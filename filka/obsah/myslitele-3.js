@@ -1,7 +1,7 @@
 /* Filka – myslitelé, část 3 (okruhy Mistři podezření, Fenomenologie a existence, Jazyk a odpovědnost) */
 Filka.pridej("myslitele", [
 {
-  id: "kierkegaard", jmeno: "Søren Kierkegaard", roky: "1813 – 1855", okruh: "podezreni",
+  id: "kierkegaard", jmeno: "Søren Kierkegaard", roky: "1813 – 1855",
   heslo: "Pravda, za kterou stojí za to žít a zemřít, musí být pravdou pro mě.",
   lehce: "Kierkegaard byl dánský myslitel, kterému vadilo, že filozofie mluví o lidstvu a dějinách, ale zapomíná na jednotlivého člověka. Podle něj se každý musí sám rozhodnout, jak bude žít, a nikdo to za něj neudělá. Popsal tři způsoby života: estetický (hledání zážitků), etický (věrnost povinnosti) a náboženský (osobní vztah k Bohu). Mezi nimi se nepřechází postupně, ale skokem, rozhodnutím. Úzkost a zoufalství nejsou jen nemoc, ale znamení, že jsme svobodní.",
   myslenky: [
@@ -18,7 +18,7 @@ Filka.pridej("myslitele", [
   cteni: ["kierkegaard-baze", "kierkegaard-nemoc"]
 },
 {
-  id: "marx", jmeno: "Karl Marx", roky: "1818 – 1883", okruh: "podezreni",
+  id: "marx", jmeno: "Karl Marx", roky: "1818 – 1883",
   heslo: "Filozofové svět jen různě vykládali; jde o to jej změnit.",
   lehce: "Marx byl německý filozof a ekonom, který zkoumal, jak práce a hospodářství utvářejí život lidí. Podle něj to, jak společnost vyrábí, ovlivňuje její zákony, náboženství i myšlení. V kapitalismu dělník prodává svou práci a výsledek mu nepatří, takže se cítí odcizen. Dějiny chápal jako zápas tříd, například otroků a pánů nebo dělníků a majitelů továren. Věřil, že kapitalismus jednou vystřídá beztřídní společnost.",
   myslenky: [
@@ -35,7 +35,7 @@ Filka.pridej("myslitele", [
   cteni: ["marx-manifest", "marx-kapital"]
 },
 {
-  id: "nietzsche", jmeno: "Friedrich Nietzsche", roky: "1844 – 1900", okruh: "podezreni",
+  id: "nietzsche", jmeno: "Friedrich Nietzsche", roky: "1844 – 1900",
   heslo: "Bůh je mrtev – a člověk musí hodnoty, které tím ztratily oporu, sám přehodnotit.",
   lehce: "Nietzsche psal v krátkých úderných textech a ptal se, odkud se berou naše hodnoty. Tvrdil, že víra v Boha v evropské kultuře slábne, a s ní ztrácejí oporu i morální jistoty. Hrozí nihilismus, pocit, že nic nemá smysl. Nietzsche nechtěl zoufat, ale vyzýval k „přehodnocení všech hodnot“ a k životu, který říká ano. Jeho postava nadčlověka je obrazem člověka, který si hodnoty tvoří sám.",
   myslenky: [
@@ -52,7 +52,7 @@ Filka.pridej("myslitele", [
   cteni: ["nietzsche-zarathustra", "nietzsche-genealogie", "nietzsche-mimo"]
 },
 {
-  id: "husserl", jmeno: "Edmund Husserl", roky: "1859 – 1938", okruh: "existence",
+  id: "husserl", jmeno: "Edmund Husserl", roky: "1859 – 1938",
   heslo: "Zpět k věcem samým: popsat, jak se nám věci v zkušenosti dávají.",
   lehce: "Husserl, rodák z moravského Prostějova, založil fenomenologii. Chtěl, aby filozofie přestala stavět teorie a nejdřív pečlivě popsala, jak se nám věci ukazují. Všiml si, že vědomí je vždy vědomím něčeho: když vnímám, vnímám strom, když se bojím, bojím se něčeho. Abychom zkušenost viděli čistě, máme „uzávorkovat“ běžné přesvědčení, že svět prostě existuje. Pak lze zkoumat, jak v našem prožívání vzniká smysl.",
   myslenky: [
@@ -69,7 +69,7 @@ Filka.pridej("myslitele", [
   cteni: ["husserl-logicka"]
 },
 {
-  id: "heidegger", jmeno: "Martin Heidegger", roky: "1889 – 1976", okruh: "existence",
+  id: "heidegger", jmeno: "Martin Heidegger", roky: "1889 – 1976",
   heslo: "Zapomněli jsme se ptát, co znamená „být“ – a člověk je bytost, které o bytí jde.",
   lehce: "Heidegger byl Husserlův žák, který se ptal na otázku, kterou podle něj filozofie zapomněla: co znamená „být“? Začal u člověka, kterého nazval pobyt (Dasein), protože jen člověk se na bytí ptá. Člověk není nejdřív izolovaná mysl, ale je vždy už „na světě“, mezi věcmi, které používá, a lidmi, se kterými žije. Většinou žijeme „jako se žije“, podle toho, co dělají ostatní. K autentickému životu nás probouzí vědomí, že zemřeme.",
   myslenky: [
@@ -86,7 +86,7 @@ Filka.pridej("myslitele", [
   cteni: []
 },
 {
-  id: "sartre", jmeno: "Jean-Paul Sartre", roky: "1905 – 1980", okruh: "existence",
+  id: "sartre", jmeno: "Jean-Paul Sartre", roky: "1905 – 1980",
   heslo: "Člověk je odsouzen ke svobodě: nejprve existuje a teprve pak se sám utváří.",
   lehce: "Sartre byl francouzský filozof, spisovatel a veřejný intelektuál, nejznámější představitel existencialismu. Tvrdil, že u člověka existence předchází esenci: nejdřív jsme, a teprve svými činy se stáváme tím, čím jsme. Neexistuje žádná předem daná lidská přirozenost ani Bůh, který by nám určil smysl. Jsme proto plně svobodní a plně odpovědní, i když bychom to raději neviděli. Kdo se vymlouvá, že „jinak nemohl“, jedná ve „špatné víře“.",
   myslenky: [
@@ -103,7 +103,7 @@ Filka.pridej("myslitele", [
   cteni: []
 },
 {
-  id: "camus", jmeno: "Albert Camus", roky: "1913 – 1960", okruh: "existence",
+  id: "camus", jmeno: "Albert Camus", roky: "1913 – 1960",
   heslo: "Svět mlčí a život nemá daný smysl – a přesto stojí za to žít a vzbouřit se.",
   lehce: "Camus byl francouzský spisovatel a myslitel narozený v Alžírsku. Popsal pocit absurdity: člověk touží po smyslu a jasnosti, ale svět mu žádnou odpověď nedává. Ptal se, zda z toho plyne, že život nemá cenu. Odpověděl, že ne: máme absurditu přijmout, žít naplno a vzbouřit se proti ní. Symbolem je mu Sísyfos, který stále valí kámen do kopce, a „musíme si ho představit šťastného“.",
   myslenky: [
@@ -120,7 +120,7 @@ Filka.pridej("myslitele", [
   cteni: []
 },
 {
-  id: "wittgenstein", jmeno: "Ludwig Wittgenstein", roky: "1889 – 1951", okruh: "jazyk-odpovednost",
+  id: "wittgenstein", jmeno: "Ludwig Wittgenstein", roky: "1889 – 1951",
   heslo: "Mnoho filozofických problémů vzniká z nedorozumění o tom, jak funguje jazyk.",
   lehce: "Wittgenstein se celý život zabýval jazykem a tím, co se s ním dá a nedá říct. V mládí napsal Traktát, kde tvrdil, že věta je obrazem skutečnosti a co nelze vyslovit jasně, o tom je třeba mlčet. Později své názory změnil. Ve Filozofických zkoumáních ukázal, že význam slova je v tom, jak ho používáme v různých „jazykových hrách“. Filozofie podle něj nemá stavět teorie, ale rozplétat zmatky, do kterých nás jazyk zavádí.",
   myslenky: [
@@ -137,7 +137,7 @@ Filka.pridej("myslitele", [
   cteni: ["wittgenstein-traktat"]
 },
 {
-  id: "arendtova", jmeno: "Hannah Arendtová", roky: "1906 – 1975", okruh: "jazyk-odpovednost",
+  id: "arendtova", jmeno: "Hannah Arendtová", roky: "1906 – 1975",
   heslo: "Zlo může páchat i obyčejný člověk, který přestal myslet.",
   lehce: "Hannah Arendtová byla politická myslitelka, která jako židovka uprchla před nacisty. Zkoumala, jak mohly vzniknout totalitní režimy, nacismus i stalinismus. Když sledovala proces s nacistickým úředníkem Eichmannem, překvapilo ji, že nebyl démonický, ale spíš obyčejný a bezmyšlenkovitý. Mluvila proto o „banalitě zla“. Za nejvyšší lidskou schopnost považovala jednání ve veřejném prostoru, kde lidé spolu mluví a začínají něco nového.",
   myslenky: [
@@ -154,7 +154,7 @@ Filka.pridej("myslitele", [
   cteni: []
 },
 {
-  id: "komensky", jmeno: "Jan Amos Komenský", roky: "1592 – 1670", okruh: "jazyk-odpovednost",
+  id: "komensky", jmeno: "Jan Amos Komenský", roky: "1592 – 1670",
   heslo: "Učit všechny všemu všestranně – výchova jako cesta k nápravě světa.",
   lehce: "Komenský byl poslední biskup Jednoty bratrské a jeden z nejvýznamnějších českých myslitelů. Po roce 1620 musel kvůli víře odejít do exilu a už se nevrátil. Proslavil se jako pedagog: chtěl, aby se vzdělání dostalo všem, chlapcům i dívkám, chudým i bohatým. Učení má být názorné, postupné a příjemné, ne mučení. Jeho cílem však nebyla jen škola, ale náprava celé lidské společnosti skrze poznání, víru a mír.",
   myslenky: [
@@ -171,7 +171,7 @@ Filka.pridej("myslitele", [
   cteni: ["komensky-labyrint", "komensky-orbis"]
 },
 {
-  id: "patocka", jmeno: "Jan Patočka", roky: "1907 – 1977", okruh: "jazyk-odpovednost",
+  id: "patocka", jmeno: "Jan Patočka", roky: "1907 – 1977",
   heslo: "Péče o duši znamená žít v pravdě, i když to něco stojí.",
   lehce: "Jan Patočka byl nejvýznamnější český filozof 20. století. Studoval u Husserla a Heideggera a navázal na fenomenologii. Za základ evropské kultury považoval Sókratovu „péči o duši“, tedy snahu žít v pravdě a zkoumat, co je dobré. Komunistický režim mu opakovaně zakazoval učit a publikovat. Na konci života se stal jedním z prvních mluvčích Charty 77 a po výsleších StB zemřel.",
   myslenky: [

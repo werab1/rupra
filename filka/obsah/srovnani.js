@@ -42,3 +42,22 @@ Filka.pridej("srovnani", [
          ["Způsob učení", "Rozhovor na tržišti.", "Bytové semináře v době zákazu."]],
   shoda: "Oba zaplatili za život v pravdě cenou nejvyšší.", rozdil: "Sókratés nic nenapsal; Patočka zanechal rozsáhlé dílo fenomenologa." }
 ]);
+
+/* Doplněná srovnání */
+Filka.pridej("srovnani", [
+{ id: "gnoze-krestanstvi", a: "valentinos", b: "augustin", nazev: "Gnóze a církevní křesťanství",
+  body: [["Svět", "Dílo nižšího demiurga, vězení ducha.", "Dobré stvoření jednoho Boha."],
+         ["Cesta ke spáse", "Tajné poznání (gnósis).", "Víra a milost, dostupné všem."],
+         ["Zlo", "Spojené s hmotou a nevědomostí.", "Nedostatek dobra, důsledek hříchu vůle."]],
+  shoda: "Obojí vychází z Krista jako vykupitele a z platónských pojmů.", rozdil: "Gnóze odmítá hmotný svět, církevní křesťanství trvá na jeho dobrotě." },
+{ id: "platon-plotinos", a: "platon", b: "plotinos", nazev: "Platón a Plótínos",
+  body: [["Nejvyšší princip", "Idea dobra „nad bytím“.", "Jedno, z něhož vše vyzařuje."],
+         ["Svět smyslů", "Obraz idejí, méně skutečný.", "Poslední stupeň emanace, přesto krásný."],
+         ["Cíl duše", "Výstup k ideji dobra.", "Sjednocení s Jednem."]],
+  shoda: "Plótínos se považoval za věrného vykladače Platóna.", rozdil: "Plótínos z náznaků v dialozích vytvořil uzavřený systém stupňů a mystickou cestu." },
+{ id: "popper-marx", a: "marx", b: "popper", nazev: "Marx a Popper",
+  body: [["Dějiny", "Mají zákonitý směr k beztřídní společnosti.", "Nemají předvídatelný směr (kritika historicismu)."],
+         ["Změna společnosti", "Revoluce.", "Postupné, opravitelné reformy."],
+         ["Věda", "Historický materialismus jako věda o společnosti.", "Teorie, kterou nelze vyvrátit, není věda."]],
+  shoda: "Oba chtějí, aby společnost byla lepší a aby myšlení mělo praktický dopad.", rozdil: "Marx věří v zákonitý pokrok, Popper v pokusy a omyly." }
+]);

@@ -377,5 +377,171 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 922
+ },
+ "epikuros": {
+  "soubor": "obrazky/epikuros.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Epikouros_BM_1843.jpg",
+  "nazevSouboru": "File:Epikouros BM 1843.jpg",
+  "autor": "Unknown artistUnknown artist",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1200
+ },
+ "spinoza": {
+  "soubor": "obrazky/spinoza.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Spinoza.jpg",
+  "nazevSouboru": "File:Spinoza.jpg",
+  "autor": "anonymous",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 929
+ },
+ "hobbes": {
+  "soubor": "obrazky/hobbes.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_by_John_Michael_Wright_(colour)_(3x4_cropped).jpg",
+  "nazevSouboru": "File:Thomas Hobbes by John Michael Wright (colour) (3x4 cropped).jpg",
+  "autor": "John Michael Wright",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1061
+ },
+ "patocka": {
+  "soubor": "obrazky/patocka.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Patocka_1971.jpg",
+  "nazevSouboru": "File:Patocka 1971.jpg",
+  "autor": "Jindřich Přibík",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sirka": 743,
+  "vyska": 1024
+ },
+ "arche": {
+  "soubor": "obrazky/arche.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Arte_romana,_testa_di_talete_di_mileto,_II_sec..JPG",
+  "nazevSouboru": "File:Arte romana, testa di talete di mileto, II sec..JPG",
+  "autor": "Sailko",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 800,
+  "vyska": 1153
+ },
+ "panta-rhei": {
+  "soubor": "obrazky/panta-rhei.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Seesaw_with_mean.svg",
+  "nazevSouboru": "File:Seesaw with mean.svg",
+  "autor": "Maphry",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sirka": 800,
+  "vyska": 568
+ },
+ "byti": {
+  "soubor": "obrazky/byti.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Parmenides.jpg",
+  "nazevSouboru": "File:Parmenides.jpg",
+  "autor": "neuveden",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sirka": 283,
+  "vyska": 370
+ },
+ "maieutika": {
+  "soubor": "obrazky/maieutika.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Marcello_Bacciarelli_-_Alcibiades_Being_Taught_by_Socrates,_1776-77_crop.jpg",
+  "nazevSouboru": "File:Marcello Bacciarelli - Alcibiades Being Taught by Socrates, 1776-77 crop.jpg",
+  "autor": "Marcello Bacciarelli",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sirka": 720,
+  "vyska": 638
+ },
+ "ideje": {
+  "soubor": null
+ },
+ "jeskyne": {
+  "soubor": "obrazky/jeskyne.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Platon_Cave_Sanraedam_1604.jpg",
+  "nazevSouboru": "File:Platon Cave Sanraedam 1604.jpg",
+  "autor": "Jan Saenredam / After Cornelis van Haarlem",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 583
+ },
+ "arete": {
+  "soubor": "obrazky/arete.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Arete_-_Aret%C3%A9-_%C3%89feso.jpg",
+  "nazevSouboru": "File:Arete - Areté- Éfeso.jpg",
+  "autor": "Carlos Delgado",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 800,
+  "vyska": 1601
+ },
+ "latka-forma": {
+  "soubor": null
+ },
+ "ataraxie": {
+  "soubor": "obrazky/ataraxie.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Epikouros_Met_11.90.jpg",
+  "nazevSouboru": "File:Epikouros Met 11.90.jpg",
+  "autor": "neuveden",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+  "sirka": 800,
+  "vyska": 1200
+ },
+ "v-nasi-moci": {
+  "soubor": "obrazky/v-nasi-moci.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Epictetus_Enchiridion_1683_page1.jpg",
+  "nazevSouboru": "File:Epictetus Enchiridion 1683 page1.jpg",
+  "autor": "Epictetus. Edited by Abraham van Berkel.",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1455
+ },
+ "kosmopolis": {
+  "soubor": "obrazky/kosmopolis.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Diogenes_Mosaic_R%C3%B6misch-Germanisches_Museum.jpg",
+  "nazevSouboru": "File:Diogenes Mosaic Römisch-Germanisches Museum.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 860
+ },
+ "kazani-na-hore": {
+  "soubor": "obrazky/kazani-na-hore.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Bloch-SermonOnTheMount.jpg",
+  "nazevSouboru": "File:Bloch-SermonOnTheMount.jpg",
+  "autor": "Carl Bloch",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 898
+ },
+ "gnosticismus": {
+  "soubor": "obrazky/gnosticismus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:El_Evangelio_de_Tom%C3%A1s-Gospel_of_Thomas-_Codex_II_Manuscritos_de_Nag_Hammadi-The_Nag_Hammadi_manuscripts.png",
+  "nazevSouboru": "File:El Evangelio de Tomás-Gospel of Thomas- Codex II Manuscritos de Nag Hammadi-The Nag Hammadi manuscripts.png",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 800
+ },
+ "demiurg": {
+  "soubor": "obrazky/demiurg.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Richard_Teschner_Demiurg_1915.jpg",
+  "nazevSouboru": "File:Richard Teschner Demiurg 1915.jpg",
+  "autor": "Richard Teschner",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1028
  }
 }

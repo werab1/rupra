@@ -1,7 +1,7 @@
 /* Filka – myslitelé, část 2 (okruhy Rozum a jistota, Zkušenost a společnost, Kant a idealismus) */
 Filka.pridej("myslitele", [
 {
-  id: "descartes", jmeno: "René Descartes", roky: "1596 – 1650", okruh: "rozum-jistota",
+  id: "descartes", jmeno: "René Descartes", roky: "1596 – 1650",
   heslo: "Pochybuji o všem, co pochybné je – a zjistím, že nemohu pochybovat o tom, že myslím.",
   lehce: "Descartes chtěl postavit vědění na pevném základě, a proto se rozhodl pochybovat o všem, o čem pochybovat lze. Smysly někdy klamou, sny vypadají jako skutečnost, a možná nás dokonce klame nějaký zlý duch. Jedno ale zůstává jisté: když pochybuji, myslím, a když myslím, jsem. Z této jistoty pak vyvozoval další poznání, včetně existence Boha a světa. Člověka chápal jako spojení myslící duše a rozprostraněného těla.",
   myslenky: [
@@ -18,7 +18,7 @@ Filka.pridej("myslitele", [
   cteni: ["descartes-rozprava", "descartes-meditace"]
 },
 {
-  id: "pascal", jmeno: "Blaise Pascal", roky: "1623 – 1662", okruh: "rozum-jistota",
+  id: "pascal", jmeno: "Blaise Pascal", roky: "1623 – 1662",
   heslo: "Člověk je třtina, nejkřehčí v přírodě, ale je to třtina myslící.",
   lehce: "Pascal byl geniální matematik a fyzik, který v mládí sestrojil počítací stroj. Později se věnoval hlavně otázkám víry a lidského údělu. Člověka viděl jako bytost mezi nekonečně velkým a nekonečně malým, ztracenou a zároveň vznešenou tím, že myslí. Rozum podle něj nestačí na všechno: srdce má své důvody, které rozum nezná. Lidé se před vážnými otázkami schovávají do zábavy, aby nemuseli myslet na smrt.",
   myslenky: [
@@ -35,7 +35,7 @@ Filka.pridej("myslitele", [
   cteni: ["pascal-myslenky"]
 },
 {
-  id: "spinoza", jmeno: "Baruch Spinoza", roky: "1632 – 1677", okruh: "rozum-jistota",
+  id: "spinoza", jmeno: "Baruch Spinoza", roky: "1632 – 1677",
   heslo: "Bůh neboli příroda: vše je jedna substance a svoboda je porozumění nutnosti.",
   lehce: "Spinoza byl nizozemský filozof z židovské rodiny, který byl za své názory vyloučen z obce. Tvrdil, že existuje jen jedna substance, kterou můžeme nazývat Bůh nebo příroda. Bůh tedy není osoba mimo svět, ale je to sám řád všeho. Všechno se děje nutně a lidé se cítí svobodní jen proto, že neznají příčiny svého jednání. Skutečná svoboda je v tom, že těmto příčinám porozumíme, a tím se zbavíme moci vášní.",
   myslenky: [
@@ -52,7 +52,7 @@ Filka.pridej("myslitele", [
   cteni: ["spinoza-etika", "spinoza-traktat"]
 },
 {
-  id: "leibniz", jmeno: "Gottfried Wilhelm Leibniz", roky: "1646 – 1716", okruh: "rozum-jistota",
+  id: "leibniz", jmeno: "Gottfried Wilhelm Leibniz", roky: "1646 – 1716",
   heslo: "Svět se skládá z monád a je nejlepší z možných světů.",
   lehce: "Leibniz byl všestranný učenec: filozof, matematik, diplomat a vynálezce. Nezávisle na Newtonovi objevil diferenciální počet a navrhl dvojkovou soustavu. Ve filozofii tvrdil, že základem světa jsou monády – jednoduché duchovní jednotky bez částí. Každá monáda zrcadlí celý vesmír ze svého pohledu. Bůh vybral ze všech možných světů ten nejlepší, a proto ten náš.",
   myslenky: [
@@ -69,7 +69,7 @@ Filka.pridej("myslitele", [
   cteni: ["leibniz-monadologie", "voltaire-candide"]
 },
 {
-  id: "machiavelli", jmeno: "Niccolò Machiavelli", roky: "1469 – 1527", okruh: "zkusenost-spolecnost",
+  id: "machiavelli", jmeno: "Niccolò Machiavelli", roky: "1469 – 1527",
   heslo: "Politiku je třeba popsat, jaká je, ne jaká by měla být.",
   lehce: "Machiavelli byl florentský úředník a diplomat, který po pádu republiky sepsal rady pro vládce. Ve Vladaři tvrdí, že politik se musí umět chovat i zle, pokud to vyžaduje udržení státu. Je lepší, aby se vládce bál lid, než aby ho miloval, pokud nemůže mít obojí; nesmí však být nenáviděn. Úspěch závisí na schopnosti (virtù) a na štěstěně (fortuna). Ve Rozpravách o Liviovi však Machiavelli chválí svobodnou republiku.",
   myslenky: [
@@ -86,7 +86,7 @@ Filka.pridej("myslitele", [
   cteni: ["machiavelli-vladar"]
 },
 {
-  id: "hobbes", jmeno: "Thomas Hobbes", roky: "1588 – 1679", okruh: "zkusenost-spolecnost",
+  id: "hobbes", jmeno: "Thomas Hobbes", roky: "1588 – 1679",
   heslo: "Bez státu by byl život člověka osamělý, chudý, ošklivý, surový a krátký.",
   lehce: "Hobbes žil v době anglické občanské války a hledal, jak zajistit mír. Představil si „přirozený stav“, v němž žádný stát neexistuje. Lidé by v něm ze strachu a nedůvěry bojovali každý proti každému. Aby se z toho dostali, uzavřou smlouvu a předají moc jednomu panovníkovi nebo shromáždění. Tento silný stát, kterému říká Leviathan, má zajistit bezpečí.",
   myslenky: [
@@ -103,7 +103,7 @@ Filka.pridej("myslitele", [
   cteni: ["hobbes-leviathan"]
 },
 {
-  id: "locke", jmeno: "John Locke", roky: "1632 – 1704", okruh: "zkusenost-spolecnost",
+  id: "locke", jmeno: "John Locke", roky: "1632 – 1704",
   heslo: "Mysl je při narození nepopsaná deska; vláda je oprávněná, jen pokud chrání práva lidí.",
   lehce: "Locke tvrdil, že se nerodíme s hotovými myšlenkami. Mysl je zpočátku jako nepopsaný papír a všechno poznání pochází ze zkušenosti. V politice učil, že každý člověk má od přirozenosti právo na život, svobodu a majetek. Lidé vytvářejí vládu proto, aby tato práva chránila. Pokud je vláda porušuje, mají lidé právo ji změnit.",
   myslenky: [
@@ -120,7 +120,7 @@ Filka.pridej("myslitele", [
   cteni: ["locke-esej", "locke-vlada"]
 },
 {
-  id: "hume", jmeno: "David Hume", roky: "1711 – 1776", okruh: "zkusenost-spolecnost",
+  id: "hume", jmeno: "David Hume", roky: "1711 – 1776",
   heslo: "Z toho, co se dosud dělo, rozumem nedokážeme, co se stane zítra.",
   lehce: "Hume byl skotský filozof, který domyslel myšlenku, že všechno poznání pochází ze zkušenosti. Všiml si, že nikdy nevidíme samotnou příčinnost, jen to, že jedna věc obvykle následuje druhou. Že slunce zítra vyjde, nevíme jistě; očekáváme to ze zvyku. Ani „já“ podle něj nikdy nevidíme jako jednu věc, jen sled vjemů. V morálce tvrdil, že o dobru nerozhoduje rozum, ale cit.",
   myslenky: [
@@ -137,7 +137,7 @@ Filka.pridej("myslitele", [
   cteni: ["hume-zkoumani", "hume-pojednani", "hume-dialogy"]
 },
 {
-  id: "rousseau", jmeno: "Jean-Jacques Rousseau", roky: "1712 – 1778", okruh: "zkusenost-spolecnost",
+  id: "rousseau", jmeno: "Jean-Jacques Rousseau", roky: "1712 – 1778",
   heslo: "Člověk se rodí svobodný, a všude je v okovech.",
   lehce: "Rousseau tvrdil, že člověk je od přírody dobrý a kazí ho společnost. Civilizace podle něj přinesla nerovnost, závist a touhu po uznání. Řešením není návrat do lesů, ale nový druh společenské smlouvy. V ní se každý podřídí „obecné vůli“, tedy tomu, co je dobré pro všechny, a tak zůstane svobodný. Ve spisu Emil popsal výchovu, která se řídí přirozeným vývojem dítěte.",
   myslenky: [
@@ -154,7 +154,7 @@ Filka.pridej("myslitele", [
   cteni: ["rousseau-smlouva", "rousseau-emil"]
 },
 {
-  id: "kant", jmeno: "Immanuel Kant", roky: "1724 – 1804", okruh: "idealismus",
+  id: "kant", jmeno: "Immanuel Kant", roky: "1724 – 1804",
   heslo: "Rozum má hranice, ale v morálce nám sám dává zákon.",
   lehce: "Kant se ptal, co můžeme vědět, co máme dělat a v co smíme doufat. Ukázal, že svět nepoznáváme takový, jaký je sám o sobě, ale vždy už uspořádaný naší myslí – v prostoru, čase a podle pojmů jako příčina. Proto o Bohu nebo nesmrtelné duši nemůžeme mít vědění, protože to přesahuje zkušenost. V morálce však rozum mluví jasně: jednej tak, aby pravidlo tvého jednání mohlo platit pro všechny. Člověk má vždy být cílem, nikdy jen prostředkem.",
   myslenky: [
@@ -171,7 +171,7 @@ Filka.pridej("myslitele", [
   cteni: ["kant-osvicenstvi", "kant-zaklady", "kant-kritika", "kant-mir"]
 },
 {
-  id: "hegel", jmeno: "Georg Wilhelm Friedrich Hegel", roky: "1770 – 1831", okruh: "idealismus",
+  id: "hegel", jmeno: "Georg Wilhelm Friedrich Hegel", roky: "1770 – 1831",
   heslo: "Pravda je celek, který se vyvíjí skrze protiklady, a dějiny jsou pokrok ve vědomí svobody.",
   lehce: "Hegel chtěl pochopit skutečnost jako celek, který se vyvíjí. Každá myšlenka nebo společenská forma podle něj obsahuje vnitřní napětí, které ji žene dál. Z rozporu nevzniká chaos, ale vyšší podoba, která zachová to dobré z obou stran. Tento pohyb nazýváme dialektika. Dějiny lidstva chápal jako cestu, na níž si duch postupně uvědomuje svou svobodu.",
   myslenky: [
@@ -188,7 +188,7 @@ Filka.pridej("myslitele", [
   cteni: ["hegel-fenomenologie", "hegel-dejiny", "hegel-pravo"]
 },
 {
-  id: "schopenhauer", jmeno: "Arthur Schopenhauer", roky: "1788 – 1860", okruh: "idealismus",
+  id: "schopenhauer", jmeno: "Arthur Schopenhauer", roky: "1788 – 1860",
   heslo: "Za světem představ se skrývá slepá vůle, a proto je život hlavně utrpení.",
   lehce: "Schopenhauer navázal na Kanta, ale řekl, že věc o sobě poznat můžeme: je to vůle. Necítíme ji jen v sobě jako touhu, ale je to síla, která pohání celou přírodu. Tato vůle je slepá a nikdy nemá dost, proto život kolísá mezi bolestí z nedostatku a nudou z nasycení. Úlevu přináší umění, zvláště hudba, a soucit s druhými. Nejhlubší vysvobození vidí v utišení vůle, jak ho učí askeze a buddhismus.",
   myslenky: [

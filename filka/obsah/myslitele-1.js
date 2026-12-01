@@ -1,12 +1,12 @@
 /* Filka – myslitelé, část 1 (okruhy Počátky, Athény, Umění žít, Víra a rozum)
    Jak upravovat: měňte jen texty v uvozovkách. Každá položka má stejná pole:
-   id (bez diakritiky, nemění se), jmeno, roky, okruh, heslo (jedna věta),
+   id (bez diakritiky, nemění se), jmeno, roky, heslo (jedna věta),
    lehce (jednoduchý výklad; první tři věty se ukážou jako shrnutí),
    myslenky (nejvýš pět bodů), hloubka (pokročilý výklad), zivot, dila,
    nejiste (co je nejisté), cteni (id knih z knihy.js). */
 Filka.pridej("myslitele", [
 {
-  id: "herakleitos", jmeno: "Hérakleitos z Efesu", roky: "asi 540 – asi 480 př. n. l.", okruh: "pocatky",
+  id: "herakleitos", jmeno: "Hérakleitos z Efesu", roky: "asi 540 – asi 480 př. n. l.",
   heslo: "Svět je neustálá proměna, kterou drží pohromadě skrytý řád – logos.",
   lehce: "Hérakleitos si všiml, že nic nezůstává stejné: den přechází v noc, mládí ve stáří, teplé chladne. Přesto svět není chaos, protože proměna má svůj řád, který nazval logos. Protiklady k sobě podle něj patří a jeden bez druhého nedává smysl. Nemoc dělá zdraví příjemným, hlad dělá příjemným nasycení. Kdo chce porozumět světu, musí se naučit vidět jednotu v protikladech.",
   myslenky: [
@@ -23,7 +23,7 @@ Filka.pridej("myslitele", [
   cteni: ["herakleitos-zlomky"]
 },
 {
-  id: "parmenides", jmeno: "Parmenidés z Eleje", roky: "asi 515 – po 450 př. n. l.", okruh: "pocatky",
+  id: "parmenides", jmeno: "Parmenidés z Eleje", roky: "asi 515 – po 450 př. n. l.",
   heslo: "Je jen to, co jest; nebytí myslet nelze, a proto je skutečnost jedna a neměnná.",
   lehce: "Parmenidés šel proti zkušenosti smyslů a ptal se, co lze o skutečnosti říct čistě rozumem. Došel k tomu, že „nic“ nemůže být, protože o ničem nelze nic myslet. Pokud ale není nic, pak nemůže nic vzniknout ani zaniknout, protože by muselo vzniknout z ničeho. Změna a mnohost, které vidíme, jsou proto podle něj jen zdání. Svou myšlenku podal jako báseň, v níž mu pravdu zjevuje bohyně.",
   myslenky: [
@@ -40,7 +40,7 @@ Filka.pridej("myslitele", [
   cteni: ["parmenides-basen"]
 },
 {
-  id: "sokrates", jmeno: "Sókratés", roky: "469 – 399 př. n. l.", okruh: "atheny",
+  id: "sokrates", jmeno: "Sókratés", roky: "469 – 399 př. n. l.",
   heslo: "Moudrost začíná přiznáním vlastní nevědomosti a život bez zkoumání nestojí za to.",
   lehce: "Sókratés nic nenapsal; chodil po athénském tržišti a vyptával se lidí na to, co je spravedlnost, odvaha nebo dobro. Rozhovory obvykle končily zjištěním, že tazatel ani on sám odpověď neznají. Podle něj je moudřejší ten, kdo ví, že neví, než ten, kdo si vědění jen namlouvá. Nejdůležitější bylo pečovat o duši, tedy o to, jakým člověkem jsem. Athéňané ho nakonec odsoudili k smrti a on rozsudek přijal.",
   myslenky: [
@@ -57,7 +57,7 @@ Filka.pridej("myslitele", [
   cteni: ["platon-obrana", "platon-faidon"]
 },
 {
-  id: "platon", jmeno: "Platón", roky: "427 – 347 př. n. l.", okruh: "atheny",
+  id: "platon", jmeno: "Platón", roky: "427 – 347 př. n. l.",
   heslo: "Za proměnlivým světem smyslů stojí věčné ideje, které poznáváme rozumem.",
   lehce: "Platón byl Sókratův žák a své myšlenky psal jako dialogy, v nichž obvykle mluví Sókratés. Všiml si, že krásných věcí je mnoho a mění se, ale „krása sama“ zůstává stejná. Takové neměnné vzory nazval ideje a věřil, že jsou skutečnější než věci, které vidíme. Lidská duše podle něj ideje kdysi viděla, a učení je proto rozpomínání. Ve spisu Ústava navrhl obec, kterou by vedli filozofové, protože jen oni vidí dobro.",
   myslenky: [
@@ -74,7 +74,7 @@ Filka.pridej("myslitele", [
   cteni: ["platon-obrana", "platon-faidon", "platon-ustava", "platon-symposion"]
 },
 {
-  id: "aristoteles", jmeno: "Aristotelés", roky: "384 – 322 př. n. l.", okruh: "atheny",
+  id: "aristoteles", jmeno: "Aristotelés", roky: "384 – 322 př. n. l.",
   heslo: "Podstata věcí není v oddělených idejích, ale ve věcech samých – a dobrý život je život ctností.",
   lehce: "Aristotelés studoval dvacet let u Platóna, ale nesouhlasil s tím, že by ideje existovaly odděleně od věcí. Podle něj má každá věc v sobě látku a tvar (formu), a tvar určuje, čím věc je. Zkoumal přírodu, živočichy, logiku, politiku i umění a mnoho oborů vlastně založil. V etice učil, že štěstí je činnost duše podle ctnosti po celý život. Ctnost hledal ve středu mezi dvěma krajnostmi, například odvaha leží mezi zbabělostí a opovážlivostí.",
   myslenky: [
@@ -91,7 +91,7 @@ Filka.pridej("myslitele", [
   cteni: ["aristoteles-etika", "aristoteles-politika", "aristoteles-poetika"]
 },
 {
-  id: "epikuros", jmeno: "Epikúros", roky: "341 – 270 př. n. l.", okruh: "umeni-zit",
+  id: "epikuros", jmeno: "Epikúros", roky: "341 – 270 př. n. l.",
   heslo: "Cílem života je klidná slast: zdraví těla a mysl bez strachu.",
   lehce: "Epikúros učil, že dobrý život je život slasti, ale ne té hlučné a výstřední. Za nejvyšší slast považoval stav, kdy tělo nebolí a mysl nic nesouží. Největšími zdroji neklidu jsou podle něj strach z bohů a strach ze smrti. Oba jsou zbytečné: bohové se o lidi nestarají a smrt se nás netýká, protože když je ona, nejsme my. K šťastnému životu stačí málo – přátelé, jednoduché jídlo a přemýšlení.",
   myslenky: [
@@ -108,7 +108,7 @@ Filka.pridej("myslitele", [
   cteni: ["lucretius-o-prirode", "epikuros-listy"]
 },
 {
-  id: "epiktetos", jmeno: "Epiktétos", roky: "asi 50 – asi 135", okruh: "umeni-zit",
+  id: "epiktetos", jmeno: "Epiktétos", roky: "asi 50 – asi 135",
   heslo: "Něco je v naší moci a něco ne; svoboda začíná tím, že to rozlišíme.",
   lehce: "Epiktétos se narodil jako otrok a stal se jedním z nejvlivnějších učitelů stoické filozofie. Jeho hlavní myšlenka je jednoduchá: některé věci jsou v naší moci (naše úsudky, přání, rozhodnutí) a jiné ne (tělo, majetek, pověst, co dělají druzí). Trápení vzniká, když chceme ovládat to, co ovládat nemůžeme. Lidi neznepokojují věci samy, ale jejich mínění o věcech. Kdo to pochopí, je svobodný i v okovech.",
   myslenky: [
@@ -125,7 +125,7 @@ Filka.pridej("myslitele", [
   cteni: ["epiktetos-prirucka", "epiktetos-rozpravy"]
 },
 {
-  id: "marcus-aurelius", jmeno: "Marcus Aurelius", roky: "121 – 180", okruh: "umeni-zit",
+  id: "marcus-aurelius", jmeno: "Marcus Aurelius", roky: "121 – 180",
   heslo: "Císař, který si do soukromých zápisků psal, jak zůstat dobrým člověkem.",
   lehce: "Marcus Aurelius byl římský císař a zároveň stoický filozof. Během válek na Dunaji si psal soukromé poznámky, kterým dnes říkáme Hovory k sobě. Neučí v nich ostatní, ale napomíná sám sebe: buď trpělivý, dělej svou práci, nepřikládej váhu slávě. Často si připomíná, jak je život krátký a jak všechno pomíjí. Z toho neplyne smutek, ale klid a vděčnost za přítomnou chvíli.",
   myslenky: [
@@ -142,7 +142,7 @@ Filka.pridej("myslitele", [
   cteni: ["marcus-hovory"]
 },
 {
-  id: "jezis", jmeno: "Ježíš z Nazareta", roky: "asi 4 př. n. l. – asi 30/33", okruh: "vira-rozum",
+  id: "jezis", jmeno: "Ježíš z Nazareta", roky: "asi 4 př. n. l. – asi 30/33",
   heslo: "Učitel z Galileje, jehož etika lásky k bližnímu i nepříteli zásadně ovlivnila evropské myšlení.",
   lehce: "Ježíš z Nazareta byl židovský učitel, kterého jeho následovníci vyznávají jako Krista, tedy Mesiáše. Filozofie se jím zabývá hlavně kvůli jeho etickému učení, které známe z evangelií. Vyzýval k lásce k Bohu a k bližnímu a šel dál: učil milovat i nepřátele a neodplácet zlo zlem. Obracel obvyklé hodnoty: blahoslavení jsou chudí, plačící a ti, kdo touží po spravedlnosti. Učil v podobenstvích, krátkých příbězích, které nutí posluchače přemýšlet.",
   myslenky: [
@@ -159,7 +159,7 @@ Filka.pridej("myslitele", [
   cteni: ["bible-kralicka", "tolstoj-kralovstvi"]
 },
 {
-  id: "augustin", jmeno: "Aurelius Augustinus", roky: "354 – 430", okruh: "vira-rozum",
+  id: "augustin", jmeno: "Aurelius Augustinus", roky: "354 – 430",
   heslo: "Hledal pravdu v nitru člověka a spojil platónskou filozofii s křesťanskou vírou.",
   lehce: "Augustin byl severoafrický učitel řečnictví, který po dlouhém hledání přijal křesťanství a stal se biskupem. Ve Vyznáních otevřeně popisuje svůj neklidný život a cestu k víře. Pravdu podle něj nenajdeme venku, ale když se obrátíme do vlastního nitra. Zlo podle něj není samostatná síla, ale nedostatek dobra. Člověk se nemůže zachránit sám, potřebuje Boží milost.",
   myslenky: [
@@ -176,7 +176,7 @@ Filka.pridej("myslitele", [
   cteni: ["augustin-vyznani", "augustin-obec"]
 },
 {
-  id: "tomas-akvinsky", jmeno: "Tomáš Akvinský", roky: "1225 – 1274", okruh: "vira-rozum",
+  id: "tomas-akvinsky", jmeno: "Tomáš Akvinský", roky: "1225 – 1274",
   heslo: "Víra a rozum si neodporují: rozum může dojít daleko a víra ho dovršuje.",
   lehce: "Tomáš Akvinský byl dominikánský mnich a profesor, který spojil křesťanskou teologii s Aristotelovou filozofií. Tvrdil, že pravda je jen jedna, a proto se pravdy víry a pravdy rozumu nemohou vyvracet. Rozumem lze podle něj poznat, že Bůh existuje, ale například Trojici známe jen ze zjevení. Ve svém hlavním díle předložil pět „cest“, jak od pozorování světa dojít k Bohu. Svět chápal jako uspořádaný celek, v němž má každá věc svůj cíl.",
   myslenky: [

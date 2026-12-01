@@ -32,3 +32,21 @@ Filka.pridej("udalosti", [
 { rok: 1963, text: "Arendtová vydává Eichmanna v Jeruzalémě.", tema: "arendtova" },
 { rok: 1977, text: "Jan Patočka se stává mluvčím Charty 77 a po výsleších umírá.", tema: "patocka" }
 ]);
+
+/* Doplněné události (nová témata) */
+Filka.pridej("udalosti", [
+{ rok: -530, text: "Pythagorás zakládá své společenství v Krotónu v jižní Itálii.", tema: "pythagoras", nejiste: true },
+{ rok: 144, text: "Římská církev vylučuje Markióna; jeho církev se přesto šíří po celé říši.", tema: "markion" },
+{ rok: 244, text: "Plótínos začíná učit v Římě – počátek novoplatonismu.", tema: "plotinos" },
+{ rok: 274, text: "Mani umírá ve vězení; manicheismus se šíří od Středomoří po Čínu.", tema: "mani", nejiste: true },
+{ rok: 524, text: "Boëthius je popraven v Pavii; ve vězení napsal Útěchu z filozofie.", tema: "boethius", nejiste: true },
+{ rok: 1077, text: "Anselm píše Proslogion s ontologickým důkazem.", tema: "anselm", nejiste: true },
+{ rok: 1190, text: "Maimonides dokončuje Průvodce bloudících.", tema: "maimonides", nejiste: true },
+{ rok: 1329, text: "Papežská bula odsuzuje 28 vět Mistra Eckharta.", tema: "mistr-eckhart" },
+{ rok: 1580, text: "Montaigne vydává první dvě knihy Esejů.", tema: "montaigne" },
+{ rok: 1600, text: "Giordano Bruno je upálen v Římě na Campo de' Fiori.", tema: "giordano-bruno" },
+{ rok: 1945, text: "U Nag Hammádí v Egyptě je nalezena knihovna gnostických rukopisů.", tema: "gnosticismus" },
+{ rok: 1949, text: "Simone de Beauvoirová vydává Druhé pohlaví.", tema: "beauvoirova" },
+{ rok: 1971, text: "John Rawls vydává Teorii spravedlnosti.", tema: "rawls" },
+{ rok: 1978, text: "Václav Havel píše esej Moc bezmocných.", tema: "havel" }
+]);

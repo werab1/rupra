@@ -1,10 +1,10 @@
 /* Filka – pojmy, část 1 (okruhy Počátky až Rozum a jistota)
-   Pole: id, nazev, okruh, heslo (jedna věta), lehce (první tři věty = shrnutí),
+   Pole: id, nazev, heslo (jedna věta), lehce (první tři věty = shrnutí),
    myslenky (nejvýš pět bodů, jen to, co říká text), hloubka, autori (id myslitelů),
    cteni (id knih). */
 Filka.pridej("pojmy", [
 {
-  id: "arche", nazev: "Arché – počátek všeho", okruh: "pocatky", autori: ["herakleitos", "parmenides"],
+  id: "arche", nazev: "Arché – počátek všeho", autori: ["herakleitos", "parmenides"],
   heslo: "První řečtí filozofové hledali jediný počátek, z něhož vše vzniká.",
   lehce: "Arché je řecké slovo pro počátek, princip nebo základ. První filozofové v Mílétu se ptali, z čeho všechno je, a nehledali odpověď v mýtech, ale v přírodě samé. Thalés řekl, že počátkem je voda, Anaximenés vzduch a Hérakleitos oheň. Anaximandros přišel s odvážnou myšlenkou, že počátek je „neomezené“ (apeiron), které nemá žádnou určitou podobu. Důležitější než jejich odpovědi je otázka: poprvé se hledalo vysvětlení, které lze rozumem prověřit.",
   myslenky: [
@@ -18,7 +18,7 @@ Filka.pridej("pojmy", [
   cteni: ["diogenes-zivoty"]
 },
 {
-  id: "logos", nazev: "Logos", okruh: "pocatky", autori: ["herakleitos", "epiktetos", "jezis"],
+  id: "logos", nazev: "Logos", autori: ["herakleitos", "epiktetos", "jezis"],
   heslo: "Slovo, řeč i rozumný řád světa – jeden z nejbohatších pojmů filozofie.",
   lehce: "Logos je řecké slovo, které znamená slovo, řeč, výpočet, důvod i rozum. U Hérakleita je logos skrytý řád, podle něhož se svět proměňuje a který je všem společný. Stoikové chápali logos jako božský rozum, který proniká celým vesmírem a je přítomen i v lidské mysli. Janovo evangelium začíná větou „Na počátku bylo Slovo“, kde řecký text říká logos. Křesťanští myslitelé tak spojili řeckou filozofii s vírou v Krista jako vtělené Slovo.",
   myslenky: [
@@ -32,7 +32,7 @@ Filka.pridej("pojmy", [
   cteni: ["herakleitos-zlomky", "bible-kralicka"]
 },
 {
-  id: "panta-rhei", nazev: "Panta rhei – vše plyne", okruh: "pocatky", autori: ["herakleitos", "platon"],
+  id: "panta-rhei", nazev: "Panta rhei – vše plyne", autori: ["herakleitos", "platon"],
   heslo: "Svět je ustavičná proměna, v níž se protiklady navzájem podmiňují.",
   lehce: "Panta rhei znamená řecky „vše plyne“ a bývá spojováno s Hérakleitem. Myšlenka říká, že nic není stálé, vše se mění jako voda v řece. Hérakleitos zároveň zdůrazňoval, že protiklady k sobě patří: cesta nahoru a dolů je jedna a táž. Spor a napětí nejsou poruchou, ale tím, co svět udržuje v pohybu. Proto prý řekl, že válka je otcem všech věcí.",
   myslenky: [
@@ -46,7 +46,7 @@ Filka.pridej("pojmy", [
   cteni: ["herakleitos-zlomky"]
 },
 {
-  id: "byti", nazev: "Bytí a nebytí", okruh: "pocatky", autori: ["parmenides", "heidegger"],
+  id: "byti", nazev: "Bytí a nebytí", autori: ["parmenides", "heidegger"],
   heslo: "Parmenidova otázka, co znamená „je“, se stala základní otázkou metafyziky.",
   lehce: "Parmenidés si všiml slovíčka „je“ a ptal se, co znamená, že něco je. Došel k tomu, že nebytí nelze ani myslet, ani vyslovit. Z toho vyvodil, že nic nevzniká ani nezaniká, protože by muselo vzniknout z nebytí. Pohyb a mnohost, které vidíme, prohlásil za klam smyslů. Tím položil otázku, s níž se pak museli vyrovnat všichni další filozofové.",
   myslenky: [
@@ -60,7 +60,7 @@ Filka.pridej("pojmy", [
   cteni: ["parmenides-basen"]
 },
 {
-  id: "maieutika", nazev: "Sókratovská metoda: ironie a maieutika", okruh: "atheny", autori: ["sokrates", "platon"],
+  id: "maieutika", nazev: "Sókratovská metoda: ironie a maieutika", autori: ["sokrates", "platon"],
   heslo: "Pravdu nelze druhému nalít do hlavy – lze mu jen pomoci, aby ji v sobě porodil.",
   lehce: "Sókratés učil tak, že se ptal. Nejprve předstíral, že nic neví, a nechal partnera vyslovit jeho názor; tomu se říká sókratovská ironie. Pak dalšími otázkami ukázal, že názor vede k rozporu, a partner musel přiznat, že vlastně neví. Teprve potom mohli společně hledat lepší odpověď. Sókratés to přirovnával k řemeslu své matky, porodní báby, a říkal mu maieutika, porodnické umění duše.",
   myslenky: [
@@ -74,7 +74,7 @@ Filka.pridej("pojmy", [
   cteni: ["platon-obrana", "platon-theaitetos"]
 },
 {
-  id: "ideje", nazev: "Platónovy ideje", okruh: "atheny", autori: ["platon", "aristoteles"],
+  id: "ideje", nazev: "Platónovy ideje", autori: ["platon", "aristoteles"],
   heslo: "Věčné, neměnné vzory, podle nichž jsou věci tím, čím jsou.",
   lehce: "Platón si všiml, že kruhů nakreslených rukou je mnoho a žádný není dokonalý, a přece víme, co je kruh. Tento dokonalý kruh, který nikdy nevidíme, je idea kruhu. Stejně tak existuje idea krásy, spravedlnosti nebo dobra. Ideje jsou věčné a neměnné, kdežto věci kolem nás vznikají a zanikají. Věci jsou krásné nebo spravedlivé jen díky tomu, že mají „podíl“ na idejích.",
   myslenky: [
@@ -88,7 +88,7 @@ Filka.pridej("pojmy", [
   cteni: ["platon-ustava", "platon-faidon"]
 },
 {
-  id: "jeskyne", nazev: "Podobenství o jeskyni", okruh: "atheny", autori: ["platon", "sokrates"],
+  id: "jeskyne", nazev: "Podobenství o jeskyni", autori: ["platon", "sokrates"],
   heslo: "Lidé jsou jako vězni, kteří pokládají stíny na stěně za skutečnost.",
   lehce: "V Platónově Ústavě vypráví Sókratés příběh o vězních, kteří jsou odmalička spoutaní v jeskyni a vidí jen stíny na stěně. Stíny vrhají předměty, které za nimi kdosi nese před ohněm. Vězni považují stíny za skutečnost, protože nic jiného neznají. Když je jeden osvobozen a vyjde ven, oslní ho slunce a teprve postupně vidí skutečný svět. Až se vrátí a vypráví to ostatním, vysmějí se mu, a kdyby mohli, zabili by ho.",
   myslenky: [
@@ -102,7 +102,7 @@ Filka.pridej("pojmy", [
   cteni: ["platon-ustava"]
 },
 {
-  id: "arete", nazev: "Ctnost (areté)", okruh: "atheny", autori: ["sokrates", "platon", "aristoteles"],
+  id: "arete", nazev: "Ctnost (areté)", autori: ["sokrates", "platon", "aristoteles"],
   heslo: "Zdatnost člověka být dobrým člověkem – a otázka, zda se dá naučit.",
   lehce: "Řecké slovo areté překládáme jako ctnost, ale původně znamenalo zdatnost nebo výtečnost. Dobrý nůž ostře řeže, dobrý kůň rychle běží, a dobrý člověk má být zdatný v tom, co je lidské. Sókratés tvrdil, že ctnost je vědění, takže kdo ví, co je dobré, bude dobře jednat. Platón rozlišil čtyři hlavní ctnosti: moudrost, statečnost, uměřenost a spravedlnost. Aristotelés pak ukázal, že ctnost se získává cvikem a zvykem, jako se hra na lyru učí hraním.",
   myslenky: [
@@ -116,7 +116,7 @@ Filka.pridej("pojmy", [
   cteni: ["aristoteles-etika", "platon-ustava"]
 },
 {
-  id: "latka-forma", nazev: "Látka a forma", okruh: "atheny", autori: ["aristoteles", "tomas-akvinsky"],
+  id: "latka-forma", nazev: "Látka a forma", autori: ["aristoteles", "tomas-akvinsky"],
   heslo: "Každá věc je spojením toho, z čeho je, a toho, čím je.",
   lehce: "Aristotelés vysvětloval věci pomocí dvou pojmů: látky a formy. Bronzová socha je z bronzu (látka) a má tvar postavy (forma). Látka je to, z čeho věc je, forma je to, co z ní dělá právě tuto věc. U živých bytostí je formou duše, která tělo oživuje a dává mu jeho funkce. Tak Aristotelés nepotřeboval oddělené Platónovy ideje: forma je přímo ve věcech.",
   myslenky: [
@@ -130,7 +130,7 @@ Filka.pridej("pojmy", [
   cteni: ["aristoteles-etika"]
 },
 {
-  id: "ataraxie", nazev: "Ataraxie – klid mysli", okruh: "umeni-zit", autori: ["epikuros", "epiktetos"],
+  id: "ataraxie", nazev: "Ataraxie – klid mysli", autori: ["epikuros", "epiktetos"],
   heslo: "Stav, kdy mysl není zmítaná strachem a neklidem.",
   lehce: "Ataraxie znamená řecky „nezmítanost“ a označuje klid mysli. Pro Epikúra byla spolu s tělem bez bolesti nejvyšším cílem života. K ataraxii vede podle něj porozumění přírodě, které nás zbaví strachu z bohů a ze smrti. Také skeptici usilovali o ataraxii, ale jinou cestou: zdržet se soudů o tom, co nevíme. Stoikové mluvili spíše o apatheii, osvobození od vášní, které nás ovládají.",
   myslenky: [
@@ -144,7 +144,7 @@ Filka.pridej("pojmy", [
   cteni: ["epikuros-listy", "lucretius-o-prirode"]
 },
 {
-  id: "v-nasi-moci", nazev: "Co je a co není v naší moci", okruh: "umeni-zit", autori: ["epiktetos", "marcus-aurelius"],
+  id: "v-nasi-moci", nazev: "Co je a co není v naší moci", autori: ["epiktetos", "marcus-aurelius"],
   heslo: "Stoické rozlišení, které je základem vnitřní svobody.",
   lehce: "Epiktétova Příručka začíná rozlišením: některé věci jsou v naší moci a jiné ne. V naší moci jsou naše úsudky, přání, odpor a rozhodnutí. Nejsou v naší moci tělo, majetek, pověst, úřady a vše, co dělají druzí. Když chceme ovládat to, co ovládat nemůžeme, jsme nešťastní a závislí. Když se soustředíme na své úsudky a jednání, jsme svobodní.",
   myslenky: [
@@ -158,7 +158,7 @@ Filka.pridej("pojmy", [
   cteni: ["epiktetos-prirucka", "marcus-hovory"]
 },
 {
-  id: "kosmopolis", nazev: "Občan světa (kosmopolis)", okruh: "umeni-zit", autori: ["marcus-aurelius", "epiktetos"],
+  id: "kosmopolis", nazev: "Občan světa (kosmopolis)", autori: ["marcus-aurelius", "epiktetos"],
   heslo: "Všichni lidé sdílejí rozum, a proto patří do jedné světové obce.",
   lehce: "Když se kynika Diogena ptali, odkud je, prý odpověděl, že je občanem světa, kosmopolitou. Stoikové tuto myšlenku rozvinuli: všichni lidé mají podíl na rozumu, a proto tvoří jedno velké společenství. Rodiště, jazyk ani postavení nerozhodují o tom, kdo je člověk. Marcus Aurelius psal, že jako Antoninus je jeho obcí Řím, ale jako člověk celý svět. To neznamenalo opustit vlastní obec, ale rozšiřovat kruh, o který pečujeme.",
   myslenky: [
@@ -172,7 +172,7 @@ Filka.pridej("pojmy", [
   cteni: ["marcus-hovory", "diogenes-zivoty", "kant-mir"]
 },
 {
-  id: "kazani-na-hore", nazev: "Kázání na hoře", okruh: "vira-rozum", autori: ["jezis", "augustin"],
+  id: "kazani-na-hore", nazev: "Kázání na hoře", autori: ["jezis", "augustin"],
   heslo: "Ježíšovo nejznámější etické učení, které obrací obvyklé hodnoty.",
   lehce: "Kázání na hoře je soubor Ježíšových výroků v Matoušově evangeliu (kapitoly 5–7). Začíná blahoslavenstvími: blahoslavení jsou chudí duchem, plačící, tiší, milosrdní a ti, kdo jsou pronásledováni pro spravedlnost. Ježíš v něm učí milovat nepřátele, neodplácet zlo zlem a nastavit druhou tvář. Klade důraz na vnitřní postoj: nestačí nezabít, je třeba se i nehněvat. Kázání obsahuje i modlitbu Otče náš a takzvané zlaté pravidlo.",
   myslenky: [
@@ -186,7 +186,7 @@ Filka.pridej("pojmy", [
   cteni: ["bible-kralicka", "tolstoj-kralovstvi"]
 },
 {
-  id: "gnosticismus", nazev: "Gnosticismus", okruh: "vira-rozum", autori: ["augustin", "platon"],
+  id: "gnosticismus", nazev: "Gnosticismus", autori: ["valentinos", "markion", "mani", "plotinos", "augustin"],
   heslo: "Proudy raného křesťanského období, které hledaly spásu v tajném poznání.",
   lehce: "Gnosticismus je souhrnný název pro různá náboženská hnutí ve 2. a 3. století, která slibovala spásu skrze tajné poznání, řecky gnósis. Mnoho gnostiků věřilo, že hmotný svět nestvořil dobrý nejvyšší Bůh, ale nižší a nedokonalá bytost, demiurg. Lidská duše je podle nich jiskra světla uvězněná v těle a ve hmotě. Spasitel přináší poznání, které jiskře umožní vrátit se domů. Církevní otcové gnosticismus odmítli jako herezi, protože popíral dobrotu stvoření.",
   myslenky: [
@@ -200,7 +200,7 @@ Filka.pridej("pojmy", [
   cteni: ["irenej-proti-herezim"]
 },
 {
-  id: "demiurg", nazev: "Demiurg", okruh: "vira-rozum", autori: ["platon"],
+  id: "demiurg", nazev: "Demiurg", autori: ["platon", "valentinos", "plotinos", "cioran"],
   heslo: "Božský řemeslník, který utváří svět – u Platóna dobrý, u gnostiků nedokonalý.",
   lehce: "Demiurg znamená řecky řemeslník, ten, kdo pracuje pro lid. V Platónově dialogu Timaios je to božský tvůrce, který uspořádal chaotickou hmotu podle věčných idejí. Je dobrý a nezávistivý, proto chtěl, aby svět byl co nejlepší. Netvoří však z ničeho, ale dává tvar tomu, co už je. V gnostických textech se demiurg stal záporným: nižší, nevědomý bůh, který stvořil vězení hmoty.",
   myslenky: [
@@ -214,7 +214,7 @@ Filka.pridej("pojmy", [
   cteni: ["platon-timaios"]
 },
 {
-  id: "milost", nazev: "Milost", okruh: "vira-rozum", autori: ["augustin", "tomas-akvinsky"],
+  id: "milost", nazev: "Milost", autori: ["augustin", "tomas-akvinsky"],
   heslo: "Nezasloužený dar Boží lásky, bez něhož se podle Augustina člověk nemůže zachránit.",
   lehce: "Milost (latinsky gratia) znamená v křesťanské teologii nezasloužený dar od Boha. Augustin tvrdil, že člověk je hříchem tak oslaben, že nemůže sám chtít a dělat dobro. Potřebuje milost, která vůli uzdraví a pohne k dobru. Proti tomu mnich Pelagius učil, že člověk se může rozhodnout pro dobro vlastními silami. Spor o milost a svobodnou vůli se táhne dějinami až k reformaci.",
   myslenky: [
@@ -228,7 +228,7 @@ Filka.pridej("pojmy", [
   cteni: ["augustin-vyznani"]
 },
 {
-  id: "pet-cest", nazev: "Pět cest Tomáše Akvinského", okruh: "vira-rozum", autori: ["tomas-akvinsky", "aristoteles", "kant", "hume"],
+  id: "pet-cest", nazev: "Pět cest Tomáše Akvinského", autori: ["tomas-akvinsky", "aristoteles", "kant", "hume"],
   heslo: "Pět argumentů, jak od pozorování světa rozumem dojít k Bohu.",
   lehce: "Tomáš Akvinský předložil v Teologické sumě pět „cest“, jak dokázat Boží existenci. Všechny začínají u něčeho, co pozorujeme na světě: pohyb, příčiny, nahodilost věcí, stupně dokonalosti a uspořádanost. Například vše, co se pohybuje, je pohybováno něčím jiným, a tato řada nemůže jít do nekonečna. Musí tedy existovat první hybatel, který sám pohybován není. Tomu, říká Tomáš, všichni říkají Bůh.",
   myslenky: [
@@ -242,7 +242,7 @@ Filka.pridej("pojmy", [
   cteni: ["tomas-suma", "hume-dialogy"]
 },
 {
-  id: "cogito", nazev: "Cogito, ergo sum", okruh: "rozum-jistota", autori: ["descartes", "augustin"],
+  id: "cogito", nazev: "Cogito, ergo sum", autori: ["descartes", "augustin"],
   heslo: "Myslím, tedy jsem – jistota, která obstojí i v nejhlubší pochybnosti.",
   lehce: "Descartes chtěl najít něco, o čem nelze pochybovat, a proto začal pochybovat o všem. Smysly klamou, sen se nedá vždy odlišit od bdění, a možná nás klame i zlý démon. Ale i když se ve všem mýlím, musím existovat, abych se mohl mýlit. Myšlení je tedy jediné, co ode mě nelze oddělit. Odtud slavná věta „myslím, tedy jsem“, latinsky cogito, ergo sum.",
   myslenky: [
@@ -256,7 +256,7 @@ Filka.pridej("pojmy", [
   cteni: ["descartes-rozprava", "descartes-meditace"]
 },
 {
-  id: "sazka", nazev: "Pascalova sázka", okruh: "rozum-jistota", autori: ["pascal"],
+  id: "sazka", nazev: "Pascalova sázka", autori: ["pascal"],
   heslo: "Když nelze dokázat, zda Bůh existuje, je rozumné vsadit na to, že ano.",
   lehce: "Pascal tvrdil, že rozumem nedokážeme, zda Bůh existuje, ani že neexistuje. Přesto se musíme rozhodnout, jak žít, protože nerozhodnout se je také rozhodnutí. Pokud vsadíme na Boha a Bůh existuje, získáme nekonečně mnoho. Pokud neexistuje, ztratíme jen málo. Proto je podle Pascala rozumné vsadit na Boha.",
   myslenky: [
@@ -270,7 +270,7 @@ Filka.pridej("pojmy", [
   cteni: ["pascal-myslenky"]
 },
 {
-  id: "substance", nazev: "Bůh neboli příroda (Spinozova substance)", okruh: "rozum-jistota", autori: ["spinoza", "descartes", "leibniz"],
+  id: "substance", nazev: "Bůh neboli příroda (Spinozova substance)", autori: ["spinoza", "descartes", "leibniz"],
   heslo: "Existuje jen jedna substance, a všechny věci jsou její způsoby.",
   lehce: "Substance znamená ve filozofii to, co existuje samo o sobě a nepotřebuje k existenci nic jiného. Descartes uznával tři druhy substancí: Boha, mysl a hmotu. Spinoza řekl, že když substance nemá nic potřebovat, může být jen jedna, a to Bůh. Bůh tedy není mimo svět, ale je to sama příroda, latinsky Deus sive natura. Lidé, stromy i hvězdy jsou jen způsoby, jak se tato jedna substance projevuje.",
   myslenky: [
@@ -284,7 +284,7 @@ Filka.pridej("pojmy", [
   cteni: ["spinoza-etika"]
 },
 {
-  id: "monady", nazev: "Monády", okruh: "rozum-jistota", autori: ["leibniz"],
+  id: "monady", nazev: "Monády", autori: ["leibniz"],
   heslo: "Nejjednodušší duchovní jednotky, z nichž se skládá vesmír.",
   lehce: "Leibniz uvažoval, že vše složené se musí skládat z něčeho jednoduchého. Tyto nejjednodušší prvky nazval monády. Monády nemají části, tvar ani velikost, takže nejsou hmotné, ale podobají se duším. Každá monáda zrcadlí celý vesmír, ale ze svého úhlu a s různou jasností. Monády nemají „okna“, nepůsobí na sebe, a jejich soulad zajistil Bůh předem.",
   myslenky: [

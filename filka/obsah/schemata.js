@@ -18,3 +18,14 @@ Filka.pridej("schemata", {
 "existence-esence": { typ: "dvojice", nadpis: "Nůž a člověk", leva: { nazev: "Nůž", body: ["nejdřív návrh a účel", "pak výroba", "esence předchází existenci"] }, prava: { nazev: "Člověk", body: ["nejdřív existuje", "pak se utváří činy", "existence předchází esenci"] } },
 "aristoteles": { typ: "vrstvy", nadpis: "Ctnost jako střed (příklady)", vrstvy: ["zbabělost – ODVAHA – opovážlivost", "lakota – ŠTĚDROST – rozhazovačnost", "netečnost – UMĚŘENOST – nevázanost", "malomyslnost – VELKORYSOST – nadutost"] }
 });
+
+/* Doplněná schémata (nová témata) */
+Filka.pridej("schemata", {
+"emanace": { typ: "vrstvy", nadpis: "Plótínovy stupně skutečnosti (shora dolů ubývá jednoty)", vrstvy: ["Hmota – téměř nebytí", "Příroda a těla", "Duše", "Rozum (nús) a ideje", "Jedno – nad bytím i myšlením"] },
+"gnosticismus": { typ: "vrstvy", nadpis: "Gnostický obraz světa (typické rysy)", vrstvy: ["Hmotný svět – vězení", "Demiurg a jeho mocnosti (archonti)", "Pléróma – plnost eónů", "Nepoznatelný nejvyšší Bůh"] },
+"atomismus": { typ: "tok", nadpis: "Jak podle atomistů vzniká věc", kroky: ["Atomy se pohybují v prázdnu", "Narážejí do sebe", "Zaklesnou se k sobě", "Vzniká věc", "Rozpojením věc zaniká, atomy trvají"] },
+"zenonovy-paradoxy": { typ: "tok", nadpis: "Achilleus a želva", kroky: ["Želva má náskok", "Achilleus doběhne, kde byla", "Želva je už o kousek dál", "…a tak donekonečna", "Matematika: nekonečný součet je konečný"] },
+"falzifikace": { typ: "tok", nadpis: "Postup vědy podle Poppera", kroky: ["Problém", "Odvážná domněnka", "Předpověď, která může selhat", "Test – pokus o vyvrácení", "Teorie obstála (zatím), nebo padá"] },
+"zavoj-nevedomosti": { typ: "dvojice", nadpis: "Co víme za závojem nevědomosti", leva: { nazev: "Víme", body: ["obecná fakta o společnosti", "základy ekonomie a psychologie", "že chceme základní statky"] }, prava: { nazev: "Nevíme", body: ["zda budeme bohatí či chudí", "své schopnosti a zdraví", "své pohlaví, víru a hodnoty"] } },
+"zivot-v-pravde": { typ: "dvojice", nadpis: "Zelinář u Havla", leva: { nazev: "Život ve lži", body: ["vyvěsí heslo", "chodí k volbám bez výběru", "má klid"] }, prava: { nazev: "Život v pravdě", body: ["heslo nevyvěsí", "řekne, co si myslí", "nese následky"] } }
+});

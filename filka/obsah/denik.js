@@ -65,3 +65,12 @@ Filka.pridej("denniOtazky", [
 "Mělo by umění být krásné, nebo pravdivé?",
 "Za co jsem dnes vděčný?"
 ]);
+
+/* Doplněné citáty (nová témata) */
+Filka.pridej("citaty", [
+{ text: "Nemáme málo času, ale hodně ho promarníme.", autor: "seneca", misto: "O krátkosti života 1, 3" },
+{ text: "Ustup mi trochu ze slunce.", autor: "diogenes", misto: "podle Díogena Laertia, Životy VI, 38 (anekdota)" },
+{ text: "Co já vím?", autor: "montaigne", misto: "Eseje II, 12 (Obrana Raymonda Sebonda); franc. „Que sais-je?“" },
+{ text: "Ženou se nikdo nerodí, ženou se stává.", autor: "beauvoirova", misto: "Druhé pohlaví, sv. II, úvod 1. části" },
+{ text: "Pozornost je nejvzácnější a nejčistší forma velkorysosti.", autor: "weilova", misto: "dopis Joë Bousquetovi, 13. dubna 1942" }
+]);

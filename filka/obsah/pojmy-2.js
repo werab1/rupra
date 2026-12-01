@@ -1,7 +1,7 @@
 /* Filka – pojmy, část 2 (okruhy Zkušenost a společnost až Jazyk a odpovědnost) */
 Filka.pridej("pojmy", [
 {
-  id: "virtu-fortuna", nazev: "Virtù a fortuna", okruh: "zkusenost-spolecnost", autori: ["machiavelli"],
+  id: "virtu-fortuna", nazev: "Virtù a fortuna", autori: ["machiavelli"],
   heslo: "Schopnost jednat a nevypočitatelná štěstěna – dvě síly, které určují úspěch v politice.",
   lehce: "Machiavelli tvrdil, že o osudu vládce rozhodují dvě síly: virtù a fortuna. Fortuna je štěstěna, náhoda a okolnosti, které nemáme v moci. Virtù je schopnost, odvaha a pohotovost využít příležitost a čelit nepřízni. Podle Machiavelliho vládne fortuna asi polovině našich činů a druhou polovinu ponechává nám. Kdo má virtù, dokáže se na nepřízeň připravit, jako se staví hráze proti povodni.",
   myslenky: [
@@ -15,7 +15,7 @@ Filka.pridej("pojmy", [
   cteni: ["machiavelli-vladar"]
 },
 {
-  id: "spolecenska-smlouva", nazev: "Společenská smlouva", okruh: "zkusenost-spolecnost", autori: ["hobbes", "locke", "rousseau"],
+  id: "spolecenska-smlouva", nazev: "Společenská smlouva", autori: ["hobbes", "locke", "rousseau"],
   heslo: "Stát je oprávněný, protože by s ním rozumní lidé souhlasili.",
   lehce: "Teorie společenské smlouvy se ptá, proč bychom měli poslouchat stát. Odpovídá myšlenkovým pokusem: představme si lidi v „přirozeném stavu“, bez vlády a zákonů. Hobbes v něm viděl válku všech proti všem, a proto smlouva předává moc silnému panovníkovi. Locke viděl v přirozeném stavu lidi s právy na život, svobodu a majetek, a vláda je má jen chránit. Rousseau chtěl smlouvu, v níž každý poslouchá obecnou vůli a tím vlastně sám sebe.",
   myslenky: [
@@ -29,7 +29,7 @@ Filka.pridej("pojmy", [
   cteni: ["hobbes-leviathan", "locke-vlada", "rousseau-smlouva"]
 },
 {
-  id: "tabula-rasa", nazev: "Tabula rasa – nepopsaná deska", okruh: "zkusenost-spolecnost", autori: ["locke", "aristoteles", "leibniz"],
+  id: "tabula-rasa", nazev: "Tabula rasa – nepopsaná deska", autori: ["locke", "aristoteles", "leibniz"],
   heslo: "Mysl je zpočátku prázdná a všechno poznání do ní zapisuje zkušenost.",
   lehce: "Tabula rasa je latinsky „seškrabaná deska“, tedy voskovaná tabulka, z níž bylo vše smazáno. Locke tak popsal mysl novorozeného dítěte: nemáme vrozené ideje, všechno poznání pochází ze zkušenosti. Zkušenost má dva zdroje: vnímání smysly a přemýšlení o činnosti vlastní mysli. Z jednoduchých idejí pak mysl skládá složitější. Tento názor se nazývá empirismus.",
   myslenky: [
@@ -43,7 +43,7 @@ Filka.pridej("pojmy", [
   cteni: ["locke-esej"]
 },
 {
-  id: "indukce", nazev: "Problém indukce", okruh: "zkusenost-spolecnost", autori: ["hume", "kant"],
+  id: "indukce", nazev: "Problém indukce", autori: ["hume", "kant"],
   heslo: "Jak můžeme vědět, že budoucnost bude jako minulost?",
   lehce: "Indukce je usuzování z jednotlivých případů na obecné pravidlo: všechny labutě, které jsem viděl, byly bílé, tedy všechny labutě jsou bílé. Hume upozornil, že takový úsudek nelze rozumově dokázat. Spoléhá totiž na předpoklad, že příroda se bude chovat stejně jako dosud. Tento předpoklad bychom ale museli dokázat zase jen zkušeností, a tím bychom se točili v kruhu. Přesto indukci používáme stále, ze zvyku, a bez ní bychom nemohli žít.",
   myslenky: [
@@ -57,7 +57,7 @@ Filka.pridej("pojmy", [
   cteni: ["hume-zkoumani", "hume-pojednani"]
 },
 {
-  id: "imperativ", nazev: "Kategorický imperativ", okruh: "idealismus", autori: ["kant"],
+  id: "imperativ", nazev: "Kategorický imperativ", autori: ["kant"],
   heslo: "Jednej jen podle takové zásady, o které můžeš chtít, aby se stala obecným zákonem.",
   lehce: "Kant rozlišoval dva druhy příkazů. Hypotetický imperativ říká: když chceš něčeho dosáhnout, udělej tohle („když chceš zhubnout, cvič“). Kategorický imperativ platí bez podmínek, pro každého rozumného tvora. Jeho první podoba zní: jednej tak, aby pravidlo tvého jednání mohlo platit jako obecný zákon. Druhá podoba říká, že s člověkem musíme vždy jednat jako s cílem, nikdy jen jako s prostředkem.",
   myslenky: [
@@ -71,7 +71,7 @@ Filka.pridej("pojmy", [
   cteni: ["kant-zaklady"]
 },
 {
-  id: "vec-o-sobe", nazev: "Jev a věc o sobě", okruh: "idealismus", autori: ["kant", "schopenhauer", "hegel"],
+  id: "vec-o-sobe", nazev: "Jev a věc o sobě", autori: ["kant", "schopenhauer", "hegel"],
   heslo: "Věci poznáváme jen tak, jak se nám jeví, ne jaké jsou samy o sobě.",
   lehce: "Kant tvrdil, že naše mysl není pasivní zrcadlo. Vše, co vnímáme, je už uspořádané v prostoru a čase a podle pojmů jako příčina a účinek. To, co takto poznáváme, je jev (fenomén). Jaké jsou věci samy o sobě, bez našeho způsobu poznání, nevíme a vědět nemůžeme. Proto nemůžeme mít vědění o Bohu, duši nebo svobodě, protože přesahují zkušenost.",
   myslenky: [
@@ -85,7 +85,7 @@ Filka.pridej("pojmy", [
   cteni: ["kant-kritika"]
 },
 {
-  id: "dialektika", nazev: "Dialektika", okruh: "idealismus", autori: ["hegel", "sokrates", "platon", "marx"],
+  id: "dialektika", nazev: "Dialektika", autori: ["hegel", "sokrates", "platon", "marx"],
   heslo: "Pohyb myšlení a skutečnosti skrze rozpory, v nichž se staré ruší i uchovává.",
   lehce: "Slovo dialektika pochází z řeckého umění rozhovoru, v němž se pravda hledá výměnou argumentů. U Hegela znamená pohyb, kterým se myšlení a skutečnost vyvíjejí. Každé určení má v sobě svůj protiklad a tím i vnitřní napětí. Rozpor nevede ke zmatku, ale k vyšší, bohatší podobě, která zachovává pravdivé jádro obou stran. Hegel pro to užívá německé slovo aufheben, které znamená zrušit, uchovat i pozdvihnout.",
   myslenky: [
@@ -99,7 +99,7 @@ Filka.pridej("pojmy", [
   cteni: ["hegel-fenomenologie"]
 },
 {
-  id: "pan-rab", nazev: "Pán a rab", okruh: "idealismus", autori: ["hegel", "marx", "sartre"],
+  id: "pan-rab", nazev: "Pán a rab", autori: ["hegel", "marx", "sartre"],
   heslo: "Sebevědomí vzniká v boji o uznání – a nakonec svobodu nachází ten, kdo pracuje.",
   lehce: "V Hegelově Fenomenologii ducha je slavný oddíl o pánovi a rabovi (otrokovi). Dvě vědomí chtějí, aby je to druhé uznalo, a pustí se do boje na život a na smrt. Kdo se smrti bojí víc, podřídí se a stane se rabem; druhý se stane pánem. Pán má zdánlivě vyhráno, ale uznání od raba, kterého si neváží, mu nestačí. Rab naopak prací přetváří svět a v něm poznává sám sebe, a tak se stává skutečně samostatným.",
   myslenky: [
@@ -113,7 +113,7 @@ Filka.pridej("pojmy", [
   cteni: ["hegel-fenomenologie"]
 },
 {
-  id: "vule", nazev: "Vůle jako podstata světa", okruh: "idealismus", autori: ["schopenhauer", "nietzsche"],
+  id: "vule", nazev: "Vůle jako podstata světa", autori: ["schopenhauer", "nietzsche"],
   heslo: "Za vším, co vidíme, působí slepá, neukojitelná vůle.",
   lehce: "Schopenhauer přijal Kantovo rozlišení jevu a věci o sobě, ale tvrdil, že věc o sobě poznat můžeme. Své tělo totiž zakoušíme nejen zvenčí, ale i zevnitř, jako touhu a vůli. Tutéž vůli pak vidí v celé přírodě: v rostlinách, ve zvířatech, dokonce v tíze kamene. Tato vůle je slepá, nemá cíl a nikdy nemá dost. Proto je život v jádru utrpením, které lze na chvíli utišit uměním a soucitem.",
   myslenky: [
@@ -127,7 +127,7 @@ Filka.pridej("pojmy", [
   cteni: ["schopenhauer-svet"]
 },
 {
-  id: "uzkost", nazev: "Úzkost a skok víry", okruh: "podezreni", autori: ["kierkegaard", "heidegger", "sartre"],
+  id: "uzkost", nazev: "Úzkost a skok víry", autori: ["kierkegaard", "heidegger", "sartre"],
   heslo: "Úzkost je závrať svobody – a víru nelze vyvodit, lze se k ní jen rozhodnout.",
   lehce: "Kierkegaard rozlišoval strach a úzkost. Strach se týká něčeho určitého, například psa, který štěká. Úzkost se netýká ničeho určitého, ale možnosti, svobody samotné, a připomíná závrať nad propastí. Kdo stojí před rozhodnutím o vlastním životě, cítí úzkost, protože za něj nikdo nevolí. K víře se podle Kierkegaarda nedojde logickým důkazem, ale skokem, osobním rozhodnutím.",
   myslenky: [
@@ -141,7 +141,7 @@ Filka.pridej("pojmy", [
   cteni: ["kierkegaard-baze", "kierkegaard-nemoc"]
 },
 {
-  id: "odcizeni", nazev: "Odcizení", okruh: "podezreni", autori: ["marx", "hegel"],
+  id: "odcizeni", nazev: "Odcizení", autori: ["marx", "hegel"],
   heslo: "Stav, kdy výsledek lidské práce stojí proti člověku jako cizí moc.",
   lehce: "Marx tvrdil, že práce patří k podstatě člověka, protože jí utváříme svět i sebe. V kapitalismu však dělník pracuje za mzdu pro někoho jiného. Výrobek mu nepatří, o práci nerozhoduje a ta ho spíš vyčerpává, než rozvíjí. Proto se cítí doma jen mimo práci a v práci se cítí mimo sebe. Tomuto stavu Marx říká odcizení.",
   myslenky: [
@@ -155,7 +155,7 @@ Filka.pridej("pojmy", [
   cteni: ["marx-manifest"]
 },
 {
-  id: "materialismus", nazev: "Historický materialismus", okruh: "podezreni", autori: ["marx", "hegel"],
+  id: "materialismus", nazev: "Historický materialismus", autori: ["marx", "hegel"],
   heslo: "To, jak společnost vyrábí, utváří její zákony, ideje i dějiny.",
   lehce: "Historický materialismus je Marxův a Engelsův výklad dějin. Tvrdí, že základem každé společnosti je způsob výroby: jaké nástroje lidé používají a v jakých vztazích pracují. Na této hospodářské základně stojí „nadstavba“: právo, politika, náboženství, umění a filozofie. Když se výrobní síly vyvinou a staré vztahy jim brání, dochází ke společenským otřesům. Tak se podle Marxe střídaly otrokářství, feudalismus a kapitalismus.",
   myslenky: [
@@ -169,7 +169,7 @@ Filka.pridej("pojmy", [
   cteni: ["marx-manifest", "marx-kapital"]
 },
 {
-  id: "nihilismus", nazev: "Nihilismus", okruh: "podezreni", autori: ["nietzsche", "camus"],
+  id: "nihilismus", nazev: "Nihilismus", autori: ["nietzsche", "camus"],
   heslo: "Stav, kdy nejvyšší hodnoty ztrácejí svou hodnotu a nic se nezdá mít smysl.",
   lehce: "Nihilismus pochází z latinského nihil, nic. Označuje přesvědčení nebo pocit, že nic nemá skutečnou hodnotu ani smysl. Nietzsche tvrdil, že nihilismus přichází do Evropy jako „nejpodivnější ze všech hostů“. Když slábne víra v Boha, ztrácejí oporu i hodnoty, které na ní stály. Nietzsche nechtěl v nihilismu zůstat, ale projít jím k novým hodnotám.",
   myslenky: [
@@ -183,7 +183,7 @@ Filka.pridej("pojmy", [
   cteni: ["nietzsche-zarathustra", "nietzsche-genealogie"]
 },
 {
-  id: "nadclovek", nazev: "Nadčlověk a vůle k moci", okruh: "podezreni", autori: ["nietzsche", "schopenhauer"],
+  id: "nadclovek", nazev: "Nadčlověk a vůle k moci", autori: ["nietzsche", "schopenhauer"],
   heslo: "Obraz člověka, který sám tvoří své hodnoty a přitakává životu.",
   lehce: "Nadčlověk (německy Übermensch) je postava z Nietzscheho knihy Tak pravil Zarathustra. Zarathustra hlásá, že člověk je provaz napjatý mezi zvířetem a nadčlověkem. Nadčlověk není biologicky silnější rasa, ale člověk, který si po „smrti Boha“ dokáže vytvořit vlastní hodnoty. Vůle k moci je podle Nietzscheho základní síla života, touha růst a překonávat se. S tím souvisí myšlenka věčného návratu: chtěl bys prožít svůj život znovu a znovu?",
   myslenky: [
@@ -197,7 +197,7 @@ Filka.pridej("pojmy", [
   cteni: ["nietzsche-zarathustra", "nietzsche-mimo"]
 },
 {
-  id: "intencionalita", nazev: "Intencionalita a fenomenologie", okruh: "existence", autori: ["husserl", "heidegger", "patocka"],
+  id: "intencionalita", nazev: "Intencionalita a fenomenologie", autori: ["husserl", "heidegger", "patocka"],
   heslo: "Vědomí je vždy vědomím něčeho – a fenomenologie popisuje, jak se nám věci dávají.",
   lehce: "Intencionalita znamená, že vědomí je vždy zaměřeno na nějaký předmět. Když vnímám, vnímám něco, když se těším, těším se na něco, když vzpomínám, vzpomínám na něco. Husserl z toho vyvodil, že vědomí a svět nejsou dvě oddělené věci, které bychom museli dodatečně propojit. Fenomenologie proto pečlivě popisuje, jak se nám věci v různých zážitcích ukazují. K tomu má pomoci epoché, „uzávorkování“ samozřejmého přesvědčení, že svět prostě existuje.",
   myslenky: [
@@ -211,7 +211,7 @@ Filka.pridej("pojmy", [
   cteni: ["husserl-logicka"]
 },
 {
-  id: "pobyt", nazev: "Pobyt (Dasein) a bytí k smrti", okruh: "existence", autori: ["heidegger", "kierkegaard", "patocka"],
+  id: "pobyt", nazev: "Pobyt (Dasein) a bytí k smrti", autori: ["heidegger", "kierkegaard", "patocka"],
   heslo: "Člověk je bytost, které ve vlastním bytí jde o toto bytí.",
   lehce: "Heidegger nazývá člověka slovem Dasein, česky pobyt, doslova „tu-bytí“. Chce tím říct, že člověk není nejprve izolovaná mysl, ale je vždy už na světě, mezi věcmi a lidmi. Většinou žijeme v „se“: děláme, co se dělá, myslíme, co se myslí, a nemusíme se rozhodovat. Z této pohodlnosti nás vytrhuje úzkost a vědomí, že zemřeme. Kdo přijme svou smrtelnost, může žít autenticky, tedy jako vlastní život.",
   myslenky: [
@@ -225,7 +225,7 @@ Filka.pridej("pojmy", [
   cteni: []
 },
 {
-  id: "existence-esence", nazev: "Existence předchází esenci", okruh: "existence", autori: ["sartre", "kierkegaard", "camus"],
+  id: "existence-esence", nazev: "Existence předchází esenci", autori: ["sartre", "kierkegaard", "camus"],
   heslo: "Člověk nemá danou podstatu; svými činy teprve utváří, čím je.",
   lehce: "Sartre vysvětloval tuto větu na příkladu nože. Řemeslník má nejprve představu nože a jeho účelu (esenci) a teprve pak nůž vyrobí (existence). U člověka je to podle Sartra naopak: nejdřív existujeme, a teprve tím, co děláme, se stáváme tím, čím jsme. Neexistuje Bůh, který by nás navrhl, ani předem daná lidská přirozenost. Proto jsme plně svobodní a plně odpovědní.",
   myslenky: [
@@ -239,7 +239,7 @@ Filka.pridej("pojmy", [
   cteni: []
 },
 {
-  id: "absurdita", nazev: "Absurdita a Sísyfos", okruh: "existence", autori: ["camus", "kierkegaard"],
+  id: "absurdita", nazev: "Absurdita a Sísyfos", autori: ["camus", "kierkegaard"],
   heslo: "Střet lidské touhy po smyslu s mlčením světa – a odpověď v podobě revolty.",
   lehce: "Absurdita podle Camuse nevzniká ve světě ani v člověku samotném, ale v jejich střetu. Člověk touží po jasnosti a smyslu, svět však mlčí a odpověď nedává. Camus se ptá, zda z toho plyne, že život nestojí za to žít. Odpovídá, že ne: nemáme utíkat do falešné naděje ani do zoufalství, ale žít s jasným vědomím absurdity. Sísyfos, který věčně valí balvan do kopce, je jeho hrdina: „musíme si ho představit šťastného“.",
   myslenky: [
@@ -253,7 +253,7 @@ Filka.pridej("pojmy", [
   cteni: []
 },
 {
-  id: "jazykove-hry", nazev: "Jazykové hry", okruh: "jazyk-odpovednost", autori: ["wittgenstein"],
+  id: "jazykove-hry", nazev: "Jazykové hry", autori: ["wittgenstein"],
   heslo: "Význam slova je jeho užití – a jazyk se skládá z mnoha různých her.",
   lehce: "Pozdní Wittgenstein opustil myšlenku, že jazyk má jedinou podstatu, totiž zobrazovat skutečnost. Všiml si, že s jazykem děláme mnoho různých věcí: rozkazujeme, prosíme, vtipkujeme, modlíme se, popisujeme. Každá taková činnost je jako hra s vlastními pravidly. Význam slova proto nehledáme v hlavě ani ve věci, ke které slovo odkazuje, ale v tom, jak se slovo používá. Mnoho filozofických problémů vzniká, když vytrhneme slovo z jeho hry.",
   myslenky: [
@@ -267,7 +267,7 @@ Filka.pridej("pojmy", [
   cteni: ["wittgenstein-traktat"]
 },
 {
-  id: "banalita-zla", nazev: "Banalita zla", okruh: "jazyk-odpovednost", autori: ["arendtova", "sokrates"],
+  id: "banalita-zla", nazev: "Banalita zla", autori: ["arendtova", "sokrates"],
   heslo: "Velké zlo mohou páchat obyčejní lidé, kteří přestali myslet.",
   lehce: "Hannah Arendtová sledovala v roce 1961 v Jeruzalémě proces s Adolfem Eichmannem, který organizoval deportace Židů do vyhlazovacích táborů. Očekávala démona, ale viděla úředníka, který mluvil v klišé a zdůrazňoval, že jen plnil rozkazy. Mluvila proto o „banalitě zla“: zlo nemusí mít hluboké kořeny v nenávisti, může vyrůst z bezmyšlenkovitosti. To neznamená, že zlo je malé nebo že Eichmann byl nevinný. Arendtová souhlasila s rozsudkem smrti.",
   myslenky: [
@@ -281,7 +281,7 @@ Filka.pridej("pojmy", [
   cteni: []
 },
 {
-  id: "pece-o-dusi", nazev: "Péče o duši", okruh: "jazyk-odpovednost", autori: ["patocka", "sokrates", "platon"],
+  id: "pece-o-dusi", nazev: "Péče o duši", autori: ["patocka", "sokrates", "platon"],
   heslo: "Sókratovský úkol žít v pravdě, který podle Patočky založil Evropu.",
   lehce: "Péče o duši je Sókratova výzva, aby lidé nepečovali jen o majetek a pověst, ale o to, jací jsou. Jan Patočka v ní viděl jádro evropské kultury. Duše tu neznamená jen něco nesmrtelného, ale to v nás, co se ptá, zkoumá a rozhoduje. Pečovat o duši znamená žít v otázce, nebrat věci jako samozřejmé a jednat podle pravdy. Patočka to nakonec dosvědčil i vlastním životem jako mluvčí Charty 77.",
   myslenky: [
@@ -295,7 +295,7 @@ Filka.pridej("pojmy", [
   cteni: ["platon-obrana"]
 },
 {
-  id: "pansofie", nazev: "Pansofie – vševěda", okruh: "jazyk-odpovednost", autori: ["komensky", "leibniz"],
+  id: "pansofie", nazev: "Pansofie – vševěda", autori: ["komensky", "leibniz"],
   heslo: "Komenského sen o spojení všeho poznání v harmonický celek, který povede k nápravě světa.",
   lehce: "Pansofie znamená řecky „vševěda“, moudrost o všem. Komenský chtěl spojit všechno lidské poznání do jednoho uspořádaného celku. Svět podle něj vytváří Bůh jako harmonii, a proto i poznání má být harmonické a navzájem propojené. Takové poznání se má dostat ke všem lidem prostřednictvím škol a knih. Cílem nebyla jen učenost, ale náprava lidských věcí, smír náboženství a mír mezi národy.",
   myslenky: [
