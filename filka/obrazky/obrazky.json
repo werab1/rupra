@@ -903,5 +903,15 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sirka": 800,
   "vyska": 1085
+ },
+ "protagoras": {
+  "soubor": "obrazky/protagoras.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Ribera_-_Protagoras,_1637.jpg",
+  "nazevSouboru": "File:Ribera - Protagoras, 1637.jpg",
+  "autor": "Jusepe de Ribera",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 787,
+  "vyska": 1000
  }
 }
