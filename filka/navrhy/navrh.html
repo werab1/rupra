@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filka – návrh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Instrument+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.app{display:grid;grid-template-columns:var(--navw) 1fr;min-height:100vh}
+nav.menu{border-right:1px solid var(--rule);padding:32px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;background:var(--navbg)}
+.brand{font-family:var(--display);font-size:30px;line-height:1;margin:0 10px 36px;letter-spacing:var(--brandls);font-weight:var(--brandw)}
+.brand small{display:block;font-family:var(--ui);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px;font-weight:500}
+nav.menu a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:var(--r);text-decoration:none;font-family:var(--ui);font-size:15px;color:var(--muted)}
+nav.menu a svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
+nav.menu a.on{color:var(--ink);background:var(--navon)}
+nav.menu a.on svg{stroke:var(--accent)}
+nav.menu .grow{flex:1}
+main{padding:48px clamp(20px,6vw,88px) 80px;max-width:1040px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px;font-family:var(--ui);font-size:14px;color:var(--muted)}
+.top .tools{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;font-family:var(--ui);font-size:14px}
+.chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7}
+.eyebrow{font-family:var(--ui);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+h1{font-family:var(--display);font-weight:var(--h1w);font-size:clamp(38px,5.4vw,60px);line-height:1.05;letter-spacing:var(--h1ls);margin-bottom:16px}
+.lead{font-size:20px;color:var(--muted);max-width:34em;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:var(--onaccent);padding:16px 26px;border-radius:var(--r);font-family:var(--ui);font-weight:600;font-size:17px;text-decoration:none}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.btn2{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border:1px solid var(--rule);border-radius:var(--r);font-family:var(--ui);font-size:16px}
+.next{display:grid;grid-template-columns:160px 1fr;gap:28px;align-items:center;margin:52px 0 0;padding-top:28px;border-top:1px solid var(--rule)}
+.next img{width:160px;height:200px;object-fit:cover;border-radius:var(--imgr);filter:var(--imgf)}
+.next h2{font-family:var(--display);font-size:32px;font-weight:var(--h1w);line-height:1.1;margin:6px 0 10px}
+.next p{color:var(--muted);max-width:30em}
+.meta{font-family:var(--ui);font-size:14px;color:var(--muted)}
+.progress{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.progress div{border-top:1px solid var(--rule);padding-top:14px}
+.progress b{display:block;font-family:var(--display);font-size:44px;font-weight:var(--h1w);line-height:1}
+.bar{height:4px;background:var(--rule);border-radius:2px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:16%;background:var(--accent)}
+/* téma */
+.crumbs{font-family:var(--ui);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs a{text-decoration:none}.crumbs span{opacity:.5}
+.topicbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;gap:12px;flex-wrap:wrap}
+.topicbar .right{display:flex;gap:10px;align-items:center}
+.count{font-family:var(--ui);font-size:14px;color:var(--muted)}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px}
+.reading{max-width:36em}
+.heslo{font-family:var(--display);font-style:italic;font-size:24px;line-height:1.4;color:var(--muted);margin:-4px 0 32px}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--imgr);filter:var(--imgf)}
+figcaption{font-family:var(--ui);font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:10px}
+section.blok{margin-top:40px}
+h3{font-family:var(--ui);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+ol.ideas{list-style:none;counter-reset:i}
+ol.ideas li{counter-increment:i;display:grid;grid-template-columns:36px 1fr;padding:12px 0;border-bottom:1px solid var(--rule)}
+ol.ideas li::before{content:counter(i);font-family:var(--display);color:var(--accent);font-size:22px;line-height:1.3}
+.gl{border-bottom:1.5px dotted var(--accent);cursor:help}
+.schema{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;font-family:var(--ui);font-size:15px}
+.schema .n{border:1px solid var(--rule);padding:14px;border-radius:var(--r);background:var(--surface)}
+.schema .c{grid-column:1/-1;border-color:var(--accent);color:var(--ink)}
+.schema .x{color:var(--muted)}
+details{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+summary{list-style:none;padding:18px 0;display:flex;justify-content:space-between;font-family:var(--ui);font-size:16px;font-weight:600;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.book{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.book b{font-weight:600}.book small{display:block;font-family:var(--ui);color:var(--muted);font-size:14px}
+.quiz{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:24px}
+.quiz p{font-weight:600;margin-bottom:14px}
+.quiz button{display:block;width:100%;text-align:left;padding:12px 16px;border:1px solid var(--rule);border-radius:var(--r);margin-top:8px;font-family:var(--ui);font-size:16px;background:var(--bg)}
+.mob{display:none}
+@media (max-width:760px){
+ .app{grid-template-columns:1fr}
+ nav.menu{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--rule);z-index:5}
+ nav.menu .brand,nav.menu .grow{display:none}
+ nav.menu a{flex-direction:column;gap:3px;font-size:11.5px;padding:6px 4px;flex:1;text-align:center}
+ nav.menu a.on{background:none}
+ main{padding:20px 16px 110px}
+ .top{margin-bottom:32px}.mob{display:block;font-family:var(--display);font-size:24px;color:var(--ink);font-weight:var(--brandw)}
+ .top .chip span{display:none}
+ .next{grid-template-columns:96px 1fr;gap:18px}.next img{width:96px;height:120px}.next h2{font-size:24px}
+ .progress{grid-template-columns:1fr 1fr;gap:18px}.progress div:last-child{display:none}
+ .topic{grid-template-columns:1fr;gap:0}
+ .topic aside{order:-1;margin-bottom:28px}
+ figure img{aspect-ratio:16/11}
+ .heslo{font-size:20px}
+ .btn{width:100%;justify-content:center}
+}
+/* ===== SMĚR A: Čítárna – inkoustová modř, Newsreader ===== */
+.a{--bg:#F4F4F1;--navbg:#EEEEEA;--surface:#FBFBF9;--ink:#1A1D22;--muted:#5B606A;--rule:#D9DAD5;--accent:#22406B;--onaccent:#F4F4F1;--navon:#E2E3DE;
+ --display:"Newsreader",Georgia,serif;--body:"Newsreader",Georgia,serif;--ui:"Instrument Sans",system-ui,sans-serif;--r:6px;--imgr:2px;--imgf:grayscale(.15) contrast(1.02);--navw:232px;--h1w:500;--h1ls:-.01em;--brandw:500;--brandls:0}
+.a.dark{--bg:#121519;--navbg:#0F1215;--surface:#181C21;--ink:#E7E6E1;--muted:#9EA3AC;--rule:#2A2F36;--accent:#9DB7E0;--onaccent:#0F1215;--navon:#1C2127;--imgf:grayscale(.2) brightness(.9)}
+/* ===== SMĚR B: Atrium – moderní, zeleň, Instrument Sans + Literata ===== */
+.b{--bg:#FFFFFF;--navbg:#FFFFFF;--surface:#F5F6F4;--ink:#111312;--muted:#5E6461;--rule:#E3E5E2;--accent:#1F5F4A;--onaccent:#FFFFFF;--navon:#EEF2EF;
+ --display:"Instrument Sans",system-ui,sans-serif;--body:"Literata",Georgia,serif;--ui:"Instrument Sans",system-ui,sans-serif;--r:2px;--imgr:0;--imgf:grayscale(1) contrast(1.05);--navw:220px;--h1w:600;--h1ls:-.03em;--brandw:600;--brandls:-.03em}
+.b.dark{--bg:#0E100F;--navbg:#0E100F;--surface:#161917;--ink:#ECEEEC;--muted:#9BA29E;--rule:#262A28;--accent:#6FC3A4;--onaccent:#0E100F;--navon:#18201C;--imgf:grayscale(1) brightness(.85)}
+.b h1{font-size:clamp(40px,6vw,72px)}
+.b .eyebrow{color:var(--ink)}
+.b .btn{border-radius:0}
+/* ===== SMĚR C: Noční knihovna – tmavá zeleň a mosaz, Cormorant + Source Serif ===== */
+.c{--bg:#EEF0EC;--navbg:#E6E9E3;--surface:#F6F7F4;--ink:#1B2420;--muted:#56615B;--rule:#D2D7D0;--accent:#8A6A1F;--onaccent:#F6F7F4;--navon:#DCE1D9;
+ --display:"Cormorant Garamond",Georgia,serif;--body:"Source Serif 4",Georgia,serif;--ui:"Instrument Sans",system-ui,sans-serif;--r:10px;--imgr:999px 999px 6px 6px;--imgf:sepia(.15);--navw:240px;--h1w:600;--h1ls:0;--brandw:600;--brandls:.02em}
+.c.dark{--bg:#111A16;--navbg:#0D1512;--surface:#16211C;--ink:#E9E6DA;--muted:#A3AB9F;--rule:#26332D;--accent:#D2B064;--onaccent:#111A16;--navon:#1B2822;--imgf:sepia(.2) brightness(.85)}
+.c h1{font-size:clamp(44px,6vw,70px)}
+.c .next img{border-radius:999px 999px 4px 4px}
+.c .progress b{font-size:52px}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const q=new URLSearchParams(location.search);const dir=q.get("dir")||"a";const scr=q.get("screen")||"home";
+document.body.className=dir+(q.get("dark")?" dark":"");
+const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',temata:'<path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v4H4zM14 15h6v4h-6z"/>',knihy:'<path d="M5 4h5a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM19 4h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/>',denik:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM9 8h6M9 12h6"/>',napoveda:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',hledat:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',fokus:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',sip:'<path d="M5 12h14M13 6l6 6-6 6"/>',zpet:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+const nav=`<nav class="menu" aria-label="Hlavní menu"><div class="brand">Filka<small>Studovna filozofie</small></div>
+${[["home","Domů"],["temata","Témata"],["knihy","Knihy"],["denik","Deník"],["napoveda","Nápověda"]].map(([k,t])=>`<a href="#" class="${(scr==="home"&&k==="home")||(scr==="hegel"&&k==="temata")?"on":""}">${svg(k)}${t}</a>`).join("")}<div class="grow"></div></nav>`;
+const topbar=`<div class="top"><span class="mob">Filka</span><span class="desk"></span><div class="tools"><span class="chip">${svg("hledat")}<span>Hledat</span></span><span class="chip">${svg("fokus")}<span>Soustředění</span></span></div></div>`;
+const home=`<main>${topbar}
+<div class="eyebrow">Domů</div><h1>Pokračuj tam,<br>kde jsi skončil.</h1>
+<p class="lead">Filka tě vede tématy jedno po druhém. Přečti si shrnutí, projdi hlavní myšlenky a ověř si, co sis zapamatoval.</p>
+<a class="btn" href="#">Pokračovat ${svg("sip")}</a>
+<div class="next"><img src="../obrazky/hegel.jpg" alt="Portrét G. W. F. Hegela od Jakoba Schlesingera, 1831">
+<div><div class="meta">Další téma · Kant a idealismus · 4 z 8</div><h2>Georg Wilhelm Friedrich Hegel</h2><p>Pravda je celek, který se vyvíjí skrze protiklady, a dějiny jsou pokrok ve vědomí svobody.</p></div></div>
+<div class="progress"><div><span class="meta">Hotová témata</span><b>12</b><div class="bar"><i></i></div></div><div><span class="meta">Čeká na zopakování</span><b>3</b><span class="meta">Zopakovat (3)</span></div><div><span class="meta">Zápisky v deníku</span><b>5</b></div></div>
+</main>`;
+const hegel=`<main>${topbar}
+<div class="topicbar"><nav class="crumbs" aria-label="Drobečková navigace"><a href="#">Domů</a><span>›</span><a href="#">Témata</a><span>›</span><a href="#">Kant a idealismus</a><span>›</span>Hegel</nav>
+<div class="right"><span class="count">Téma 4 z 8</span><button class="chip">${svg("zpet")}Zpět</button></div></div>
+<div class="topic"><div class="reading">
+<div class="eyebrow">Myslitel · 1770 – 1831</div><h1>Hegel</h1>
+<p class="heslo">Pravda je celek, který se vyvíjí skrze protiklady.</p>
+<section class="blok"><h3>Shrnutí</h3><p>Hegel chtěl pochopit skutečnost jako celek, který se vyvíjí. Každá myšlenka nebo společenská forma podle něj obsahuje vnitřní napětí, které ji žene dál. Z rozporu nevzniká chaos, ale vyšší podoba, která zachová to dobré z obou stran.</p></section>
+<section class="blok"><h3>Hlavní myšlenky</h3><ol class="ideas"><li>Pravda je celek – jednotlivost dává smysl jen v souvislostech.</li><li><span><span class="gl">Dialektika</span>: rozpor pohání vývoj a je v něm překonán i zachován.</span></li><li>Sebevědomí vzniká ve vztahu k druhému, v boji o uznání.</li><li>Dějiny jsou pokrokem ve vědomí svobody.</li><li>Filozofie chápe svou dobu v myšlenkách – přichází až „za soumraku“.</li></ol></section>
+<section class="blok"><h3>Schéma</h3><div class="schema"><div class="n">Určení</div><div class="x">⟷</div><div class="n">Protiklad</div><div class="n c">Vyšší podoba, která obojí ruší i uchovává</div></div></section>
+<section class="blok"><details><summary>Hlubší výklad <span>Otevřít</span></summary></details></section>
+<section class="blok"><h3>Co si přečíst zdarma</h3><div class="book"><div><b>Fenomenologie ducha</b><small>anglický překlad · Wikisource</small></div><span class="btn2">Otevřít</span></div></section>
+<section class="blok"><h3>Ověř si</h3><div class="quiz"><p>Co podle Hegela pohání vývoj myšlení i dějin?</p><button>Náhoda</button><button>Vnitřní rozpor, který je překonán i zachován</button><button>Rozhodnutí panovníků</button></div></section>
+</div>
+<aside><figure><img src="../obrazky/hegel.jpg" alt="Portrét G. W. F. Hegela"><figcaption>Jakob Schlesinger, portrét Hegela (1831). Volné dílo. Wikimedia Commons.</figcaption></figure></aside>
+</div></main>`;
+document.getElementById("app").innerHTML=nav+(scr==="home"?home:hegel);
+</script>
+</body>
+</html>

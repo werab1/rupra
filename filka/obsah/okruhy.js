@@ -1,0 +1,35 @@
+/* Filka – okruhy (10). Pole "poradi" je doporučené pořadí čtení témat v okruhu.
+   Sem se převedly i čtenářské cesty: pořadí v okruhu = jedna doporučená cesta.
+   Okruhy jdou zhruba chronologicky, ale lze začít kterýmkoli. */
+Filka.pridej("okruhy", [
+{ id: "pocatky", nazev: "Počátky", podtitul: "Řečtí myslitelé před Sókratem",
+  popis: "Kde a jak začala filozofie: hledání počátku všeho, řádu v proměně a smyslu slova „je“.",
+  poradi: ["arche", "herakleitos", "panta-rhei", "logos", "parmenides", "byti"] },
+{ id: "atheny", nazev: "Athény", podtitul: "Sókratés, Platón, Aristotelés",
+  popis: "Tři učitelé, kteří položili základy celé evropské filozofie: ptaní, ideje a svět věcí.",
+  poradi: ["sokrates", "maieutika", "platon", "ideje", "jeskyne", "arete", "aristoteles", "latka-forma"] },
+{ id: "umeni-zit", nazev: "Umění žít", podtitul: "Epikurejci a stoici",
+  popis: "Filozofie jako praktická cesta ke klidu mysli, svobodě a dobrému životu.",
+  poradi: ["epikuros", "ataraxie", "epiktetos", "v-nasi-moci", "marcus-aurelius", "kosmopolis"] },
+{ id: "vira-rozum", nazev: "Víra a rozum", podtitul: "Ježíš, gnóze, Augustin, Tomáš",
+  popis: "Jak se křesťanství setkalo s řeckou filozofií a jak spolu víra a rozum mluví.",
+  poradi: ["jezis", "kazani-na-hore", "gnosticismus", "demiurg", "augustin", "milost", "tomas-akvinsky", "pet-cest"] },
+{ id: "rozum-jistota", nazev: "Rozum a jistota", podtitul: "Racionalisté 17. století",
+  popis: "Hledání pevného základu poznání v rozumu: od pochybnosti k jistotě.",
+  poradi: ["descartes", "cogito", "pascal", "sazka", "spinoza", "substance", "leibniz", "monady"] },
+{ id: "zkusenost-spolecnost", nazev: "Zkušenost a společnost", podtitul: "Politika a empirismus",
+  popis: "Odkud bereme poznání a proč poslouchat stát: od Machiavelliho po Rousseaua.",
+  poradi: ["machiavelli", "virtu-fortuna", "hobbes", "spolecenska-smlouva", "locke", "tabula-rasa", "hume", "indukce", "rousseau"] },
+{ id: "idealismus", nazev: "Kant a idealismus", podtitul: "Hranice rozumu a pohyb ducha",
+  popis: "Kantův obrat k tomu, jak poznáváme, a Hegelův pokus pochopit skutečnost jako celek.",
+  poradi: ["kant", "vec-o-sobe", "imperativ", "hegel", "dialektika", "pan-rab", "schopenhauer", "vule"] },
+{ id: "podezreni", nazev: "Mistři podezření", podtitul: "Kierkegaard, Marx, Nietzsche",
+  popis: "Myslitelé 19. století, kteří zpochybnili jistoty systému, společnosti a morálky.",
+  poradi: ["kierkegaard", "uzkost", "marx", "odcizeni", "materialismus", "nietzsche", "nihilismus", "nadclovek"] },
+{ id: "existence", nazev: "Fenomenologie a existence", podtitul: "Husserl, Heidegger, Sartre, Camus",
+  popis: "Návrat k žité zkušenosti a otázky svobody, smrti a smyslu ve 20. století.",
+  poradi: ["husserl", "intencionalita", "heidegger", "pobyt", "sartre", "existence-esence", "camus", "absurdita"] },
+{ id: "jazyk-odpovednost", nazev: "Jazyk a odpovědnost", podtitul: "Wittgenstein, Arendtová a česká tradice",
+  popis: "Jak jazyk utváří myšlení, jak vzniká zlo a co pro nás znamenají Komenský a Patočka.",
+  poradi: ["wittgenstein", "jazykove-hry", "arendtova", "banalita-zla", "komensky", "pansofie", "patocka", "pece-o-dusi"] }
+]);

@@ -1,0 +1,381 @@
+{
+ "okruh-pocatky": {
+  "soubor": "obrazky/okruh-pocatky.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Scuola_di_atene_16_pitagora.jpg",
+  "nazevSouboru": "File:Scuola di atene 16 pitagora.jpg",
+  "autor": "see filename or category",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 475,
+  "vyska": 552
+ },
+ "okruh-atheny": {
+  "soubor": "obrazky/okruh-atheny.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+  "nazevSouboru": "File:\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+  "autor": "Raphael",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 621
+ },
+ "okruh-umeni-zit": {
+  "soubor": "obrazky/okruh-umeni-zit.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Attica_06-13_Athens_22_View_from_Acropolis_Hill_-_Museum_of_Ancient_Agora.jpg",
+  "nazevSouboru": "File:Attica 06-13 Athens 22 View from Acropolis Hill - Museum of Ancient Agora.jpg",
+  "autor": "A.Savin",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 800,
+  "vyska": 595
+ },
+ "okruh-vira-rozum": {
+  "soubor": "obrazky/okruh-vira-rozum.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Laurentius_de_Voltolina_Vorlesung_vor_Studenten_-_Min_1233_-_Kupferstichkabinett_Berlin.jpg",
+  "nazevSouboru": "File:Laurentius de Voltolina Vorlesung vor Studenten - Min 1233 - Kupferstichkabinett Berlin.jpg",
+  "autor": "Laurentius de Voltolina",
+  "licence": "PDM-owner",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 656
+ },
+ "okruh-rozum-jistota": {
+  "soubor": null
+ },
+ "okruh-zkusenost-spolecnost": {
+  "soubor": "obrazky/okruh-zkusenost-spolecnost.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Les_salons_au_XVIIIe_si%C3%A8cle_-_Histoire_Image.jpg",
+  "nazevSouboru": "File:Les salons au XVIIIe siècle - Histoire Image.jpg",
+  "autor": "Anicet Charles Gabriel Lemonnier",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 528
+ },
+ "okruh-idealismus": {
+  "soubor": "obrazky/okruh-idealismus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_1.jpg",
+  "nazevSouboru": "File:Immanuel Kant - Gemaelde 1.jpg",
+  "autor": "Johann Gottlieb Becker (1720-1782)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1044
+ },
+ "okruh-podezreni": {
+  "soubor": "obrazky/okruh-podezreni.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg",
+  "nazevSouboru": "File:Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg",
+  "autor": "Caspar David Friedrich",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1026
+ },
+ "okruh-existence": {
+  "soubor": "obrazky/okruh-existence.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Edmund_Husserl_1910s.jpg",
+  "nazevSouboru": "File:Edmund Husserl 1910s.jpg",
+  "autor": "Unknown (Mondadori Publishers)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1147
+ },
+ "okruh-jazyk-odpovednost": {
+  "soubor": "obrazky/okruh-jazyk-odpovednost.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Charta77_Memorial_(5082).jpg",
+  "nazevSouboru": "File:Charta77 Memorial (5082).jpg",
+  "autor": "Gampe",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 800,
+  "vyska": 1200
+ },
+ "herakleitos": {
+  "soubor": "obrazky/herakleitos.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Heraclitus_b_4_compressed.jpg",
+  "nazevSouboru": "File:Heraclitus b 4 compressed.jpg",
+  "autor": "RoyFokker",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sirka": 768,
+  "vyska": 963
+ },
+ "parmenides": {
+  "soubor": "obrazky/parmenides.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Busto_di_Parmenide_(cropped).jpg",
+  "nazevSouboru": "File:Busto di Parmenide (cropped).jpg",
+  "autor": "Sergio Spolti",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sirka": 800,
+  "vyska": 972
+ },
+ "sokrates": {
+  "soubor": "obrazky/sokrates.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg",
+  "nazevSouboru": "File:Socrates Louvre.jpg",
+  "autor": "Copy of Lysippos (?)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1067
+ },
+ "platon": {
+  "soubor": "obrazky/platon.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.png",
+  "nazevSouboru": "File:Plato Silanion Musei Capitolini MC1377.png",
+  "autor": "Marie-Lan Nguyen",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1200
+ },
+ "aristoteles": {
+  "soubor": "obrazky/aristoteles.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg",
+  "nazevSouboru": "File:Aristotle Altemps Inv8575.jpg",
+  "autor": "After Lysippos",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1071
+ },
+ "epiktetos": {
+  "soubor": "obrazky/epiktetos.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Epicteti_Enchiridion_Latinis_versibus_adumbratum_(Oxford_1715)_frontispiece_(cropped).jpg",
+  "nazevSouboru": "File:Epicteti Enchiridion Latinis versibus adumbratum (Oxford 1715) frontispiece (cropped).jpg",
+  "autor": "William Sonmans / Michael Burghers",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1174
+ },
+ "marcus-aurelius": {
+  "soubor": "obrazky/marcus-aurelius.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:MSR-ra-61-b-1-DM.jpg",
+  "nazevSouboru": "File:MSR-ra-61-b-1-DM.jpg",
+  "autor": "Daniel Martin",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sirka": 800,
+  "vyska": 1067
+ },
+ "jezis": {
+  "soubor": "obrazky/jezis.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay_(cropped1).jpg",
+  "nazevSouboru": "File:Spas vsederzhitel sinay (cropped1).jpg",
+  "autor": "Unknown artistUnknown artist",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1554
+ },
+ "augustin": {
+  "soubor": "obrazky/augustin.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
+  "nazevSouboru": "File:Saint Augustine by Philippe de Champaigne.jpg",
+  "autor": "Philippe de Champaigne",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1021
+ },
+ "tomas-akvinsky": {
+  "soubor": "obrazky/tomas-akvinsky.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinasFXD.jpg",
+  "nazevSouboru": "File:St-thomas-aquinasFXD.jpg",
+  "autor": "Carlo Crivelli",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1199
+ },
+ "machiavelli": {
+  "soubor": "obrazky/machiavelli.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg",
+  "nazevSouboru": "File:Portrait of Niccolò Machiavelli by Santi di Tito.jpg",
+  "autor": "Santi di Tito",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1029
+ },
+ "descartes": {
+  "soubor": "obrazky/descartes.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+  "nazevSouboru": "File:Frans Hals - Portret van René Descartes.jpg",
+  "autor": "After Frans Hals",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 979
+ },
+ "pascal": {
+  "soubor": "obrazky/pascal.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles,_circa_1690.JPG",
+  "nazevSouboru": "File:Blaise Pascal Versailles, circa 1690.JPG",
+  "autor": "unknown; a copy of the painting of François II Quesnel, which was made for Gérard Edelinck en 1691[réf. nécessaire].",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 953
+ },
+ "leibniz": {
+  "soubor": "obrazky/leibniz.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg",
+  "nazevSouboru": "File:Christoph Bernhard Francke - Bildnis des Philosophen Leibniz (ca. 1695).jpg",
+  "autor": "Christoph Bernhard Francke",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 988
+ },
+ "locke": {
+  "soubor": "obrazky/locke.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Godfrey_Kneller_-_Portrait_of_John_Locke_(Hermitage).jpg",
+  "nazevSouboru": "File:Godfrey Kneller - Portrait of John Locke (Hermitage).jpg",
+  "autor": "Godfrey Kneller",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 975
+ },
+ "hume": {
+  "soubor": "obrazky/hume.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:David_Hume_Ramsay.jpg",
+  "nazevSouboru": "File:David Hume Ramsay.jpg",
+  "autor": "Allan Ramsay",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 968
+ },
+ "rousseau": {
+  "soubor": "obrazky/rousseau.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Maurice_Quentin_de_La_Tour_-_Portrait_of_Jean-Jacques_Rousseau_-_adjusted.jpg",
+  "nazevSouboru": "File:Maurice Quentin de La Tour - Portrait of Jean-Jacques Rousseau - adjusted.jpg",
+  "autor": "Maurice Quentin de La Tour (Life time: 1788)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1014
+ },
+ "kant": {
+  "soubor": null
+ },
+ "hegel": {
+  "soubor": "obrazky/hegel.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Jakob_Schlesinger_-_Hegel_1831.jpg",
+  "nazevSouboru": "File:Jakob Schlesinger - Hegel 1831.jpg",
+  "autor": "Jakob Schlesinger",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1008
+ },
+ "schopenhauer": {
+  "soubor": "obrazky/schopenhauer.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Arthur_Schopenhauer_by_J_Sch%C3%A4fer,_1859b.jpg",
+  "nazevSouboru": "File:Arthur Schopenhauer by J Schäfer, 1859b.jpg",
+  "autor": "Johann Schäfer",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1022
+ },
+ "kierkegaard": {
+  "soubor": "obrazky/kierkegaard.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:S%C3%B8ren_Kierkegaard_(1813-1855)_-_(cropped).jpg",
+  "nazevSouboru": "File:Søren Kierkegaard (1813-1855) - (cropped).jpg",
+  "autor": "La Biblioteca Real de Dinamarca",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 564,
+  "vyska": 796
+ },
+ "marx": {
+  "soubor": "obrazky/marx.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png",
+  "nazevSouboru": "File:Karl Marx by John Jabez Edwin Mayall 1875 - Restored.png",
+  "autor": "John Jabez Edwin Mayall",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1184
+ },
+ "nietzsche": {
+  "soubor": "obrazky/nietzsche.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg",
+  "nazevSouboru": "File:Nietzsche187a.jpg",
+  "autor": "Friedrich Hermann Hartmann",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1085
+ },
+ "husserl": {
+  "soubor": null
+ },
+ "heidegger": {
+  "soubor": "obrazky/heidegger.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Freiburg,_Z%C3%A4hringen-_Jahnhalle,_Prof._Martin_Heidegger_w%C3%A4hrend_eines_Vortrags_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._023740f_(cropped).jpeg",
+  "nazevSouboru": "File:Freiburg, Zähringen- Jahnhalle, Prof. Martin Heidegger während eines Vortrags - LABW - Staatsarchiv Freiburg W 134 Nr. 023740f (cropped).jpeg",
+  "autor": "Willy Pragher",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sirka": 322,
+  "vyska": 422
+ },
+ "wittgenstein": {
+  "soubor": "obrazky/wittgenstein.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein_1929.jpg",
+  "nazevSouboru": "File:Ludwig Wittgenstein 1929.jpg",
+  "autor": "Moritz Nähr",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1082
+ },
+ "sartre": {
+  "soubor": "obrazky/sartre.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Jean_Paul_Sartre_1965.jpg",
+  "nazevSouboru": "File:Jean Paul Sartre 1965.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "CC BY-SA 3.0 nl",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+  "sirka": 800,
+  "vyska": 1048
+ },
+ "arendtova": {
+  "soubor": "obrazky/arendtova.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Hannah_Arendt_auf_dem_1._Kulturkritikerkongress,_Barbara_Niggl_Radloff,_FM-2019-1-5-9-16_(cropped).jpg",
+  "nazevSouboru": "File:Hannah Arendt auf dem 1. Kulturkritikerkongress, Barbara Niggl Radloff, FM-2019-1-5-9-16 (cropped).jpg",
+  "autor": "Barbara Niggl Radloff",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sirka": 800,
+  "vyska": 1052
+ },
+ "camus": {
+  "soubor": "obrazky/camus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Albert_Camus,_gagnant_de_prix_Nobel,_portrait_en_buste,_pos%C3%A9_au_bureau,_faisant_face_%C3%A0_gauche,_cigarette_de_tabagisme.jpg",
+  "nazevSouboru": "File:Albert Camus, gagnant de prix Nobel, portrait en buste, posé au bureau, faisant face à gauche, cigarette de tabagisme.jpg",
+  "autor": "Photograph by United Press International",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 719,
+  "vyska": 863
+ },
+ "komensky": {
+  "soubor": "obrazky/komensky.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Jan_Amos_Comenius_(Komensky)_(1592-1670)._Tsjechisch_humanist_en_pedagoog._Als_voorganger_van_de_Moravische_of_Boheemse_Broedergemeente_verdreven_en_sedert_1656_gevestigd_te_Amsterdam_Rijksmuseum_SK-A-2161.jpeg",
+  "nazevSouboru": "File:Jan Amos Comenius (Komensky) (1592-1670). Tsjechisch humanist en pedagoog. Als voorganger van de Moravische of Boheemse Broedergemeente verdreven en sedert 1656 gevestigd te Amsterdam Rijksmuseum SK-A-2161.jpeg",
+  "autor": "Jürgen Ovens",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 922
+ }
+}

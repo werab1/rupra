@@ -1,0 +1,482 @@
+{
+ "okruh-pocatky": {
+  "wiki": [
+   "Pre-Socratic philosophy",
+   "Miletus"
+  ]
+ },
+ "okruh-atheny": {
+  "wiki": [
+   "The School of Athens",
+   "Academy of Athens (modern)"
+  ]
+ },
+ "okruh-umeni-zit": {
+  "wiki": [
+   "Stoa of Attalos",
+   "Stoicism"
+  ]
+ },
+ "okruh-vira-rozum": {
+  "wiki": [
+   "Scholasticism",
+   "Medieval philosophy"
+  ]
+ },
+ "okruh-rozum-jistota": {
+  "wiki": [
+   "Continental rationalism",
+   "Rationalism"
+  ]
+ },
+ "okruh-zkusenost-spolecnost": {
+  "wiki": [
+   "Age of Enlightenment",
+   "Encyclopédie"
+  ]
+ },
+ "okruh-idealismus": {
+  "wiki": [
+   "German idealism",
+   "University of Jena"
+  ]
+ },
+ "okruh-podezreni": {
+  "wiki": [
+   "Wanderer above the Sea of Fog"
+  ]
+ },
+ "okruh-existence": {
+  "wiki": [
+   "Existentialism",
+   "Phenomenology (philosophy)"
+  ]
+ },
+ "okruh-jazyk-odpovednost": {
+  "wiki": [
+   "Charter 77",
+   "Orbis Pictus"
+  ]
+ },
+ "herakleitos": {
+  "wiki": [
+   "Heraclitus"
+  ]
+ },
+ "parmenides": {
+  "wiki": [
+   "Parmenides"
+  ]
+ },
+ "sokrates": {
+  "wiki": [
+   "Socrates"
+  ]
+ },
+ "platon": {
+  "wiki": [
+   "Plato"
+  ]
+ },
+ "aristoteles": {
+  "wiki": [
+   "Aristotle"
+  ]
+ },
+ "epikuros": {
+  "wiki": [
+   "Epicurus"
+  ]
+ },
+ "epiktetos": {
+  "wiki": [
+   "Epictetus"
+  ]
+ },
+ "marcus-aurelius": {
+  "wiki": [
+   "Marcus Aurelius"
+  ]
+ },
+ "jezis": {
+  "wiki": [
+   "Jesus",
+   "Christ Pantocrator (Sinai)"
+  ]
+ },
+ "augustin": {
+  "wiki": [
+   "Augustine of Hippo"
+  ]
+ },
+ "tomas-akvinsky": {
+  "wiki": [
+   "Thomas Aquinas"
+  ]
+ },
+ "machiavelli": {
+  "wiki": [
+   "Niccolò Machiavelli"
+  ]
+ },
+ "descartes": {
+  "wiki": [
+   "René Descartes"
+  ]
+ },
+ "pascal": {
+  "wiki": [
+   "Blaise Pascal"
+  ]
+ },
+ "spinoza": {
+  "wiki": [
+   "Baruch Spinoza"
+  ]
+ },
+ "leibniz": {
+  "wiki": [
+   "Gottfried Wilhelm Leibniz"
+  ]
+ },
+ "hobbes": {
+  "wiki": [
+   "Thomas Hobbes"
+  ]
+ },
+ "locke": {
+  "wiki": [
+   "John Locke"
+  ]
+ },
+ "hume": {
+  "wiki": [
+   "David Hume"
+  ]
+ },
+ "rousseau": {
+  "wiki": [
+   "Jean-Jacques Rousseau"
+  ]
+ },
+ "kant": {
+  "wiki": [
+   "Immanuel Kant"
+  ]
+ },
+ "hegel": {
+  "wiki": [
+   "Georg Wilhelm Friedrich Hegel"
+  ]
+ },
+ "schopenhauer": {
+  "wiki": [
+   "Arthur Schopenhauer"
+  ]
+ },
+ "kierkegaard": {
+  "wiki": [
+   "Søren Kierkegaard"
+  ]
+ },
+ "marx": {
+  "wiki": [
+   "Karl Marx"
+  ]
+ },
+ "nietzsche": {
+  "wiki": [
+   "Friedrich Nietzsche"
+  ]
+ },
+ "husserl": {
+  "wiki": [
+   "Edmund Husserl"
+  ]
+ },
+ "heidegger": {
+  "wiki": [
+   "Martin Heidegger"
+  ]
+ },
+ "wittgenstein": {
+  "wiki": [
+   "Ludwig Wittgenstein"
+  ]
+ },
+ "sartre": {
+  "wiki": [
+   "Jean-Paul Sartre"
+  ]
+ },
+ "arendtova": {
+  "wiki": [
+   "Hannah Arendt"
+  ]
+ },
+ "camus": {
+  "wiki": [
+   "Albert Camus"
+  ]
+ },
+ "komensky": {
+  "wiki": [
+   "John Amos Comenius"
+  ]
+ },
+ "patocka": {
+  "wiki": [
+   "Jan Patočka"
+  ]
+ },
+ "arche": {
+  "wiki": [
+   "Arche",
+   "Thales of Miletus"
+  ]
+ },
+ "logos": {
+  "wiki": [
+   "Logos"
+  ]
+ },
+ "panta-rhei": {
+  "wiki": [
+   "Unity of opposites",
+   "Panta rhei"
+  ]
+ },
+ "byti": {
+  "wiki": [
+   "On Nature (Parmenides)",
+   "Eleatics"
+  ]
+ },
+ "maieutika": {
+  "wiki": [
+   "Socratic method",
+   "Socratic dialogue"
+  ]
+ },
+ "ideje": {
+  "wiki": [
+   "Theory of forms"
+  ]
+ },
+ "jeskyne": {
+  "wiki": [
+   "Allegory of the cave"
+  ]
+ },
+ "arete": {
+  "wiki": [
+   "Arete"
+  ]
+ },
+ "latka-forma": {
+  "wiki": [
+   "Hylomorphism"
+  ]
+ },
+ "ataraxie": {
+  "wiki": [
+   "Ataraxia",
+   "Epicureanism"
+  ]
+ },
+ "v-nasi-moci": {
+  "wiki": [
+   "Enchiridion of Epictetus",
+   "Dichotomy of control"
+  ]
+ },
+ "kosmopolis": {
+  "wiki": [
+   "Cosmopolitanism",
+   "Diogenes"
+  ]
+ },
+ "kazani-na-hore": {
+  "wiki": [
+   "Sermon on the Mount"
+  ]
+ },
+ "gnosticismus": {
+  "wiki": [
+   "Gnosticism",
+   "Nag Hammadi library"
+  ]
+ },
+ "demiurg": {
+  "wiki": [
+   "Demiurge",
+   "Timaeus (dialogue)"
+  ]
+ },
+ "milost": {
+  "wiki": [
+   "Divine grace",
+   "Conversion of Paul the Apostle"
+  ]
+ },
+ "pet-cest": {
+  "wiki": [
+   "Five Ways (Aquinas)",
+   "Summa Theologica"
+  ]
+ },
+ "cogito": {
+  "wiki": [
+   "Cogito, ergo sum",
+   "Discourse on the Method"
+  ]
+ },
+ "sazka": {
+  "wiki": [
+   "Pascal's wager",
+   "Pensées"
+  ]
+ },
+ "substance": {
+  "wiki": [
+   "Ethics (Spinoza book)",
+   "Pantheism"
+  ]
+ },
+ "monady": {
+  "wiki": [
+   "Monadology"
+  ]
+ },
+ "virtu-fortuna": {
+  "wiki": [
+   "Fortuna",
+   "Virtù",
+   "The Prince"
+  ]
+ },
+ "spolecenska-smlouva": {
+  "wiki": [
+   "Social contract",
+   "Leviathan (Hobbes book)"
+  ]
+ },
+ "tabula-rasa": {
+  "wiki": [
+   "Tabula rasa",
+   "An Essay Concerning Human Understanding"
+  ]
+ },
+ "indukce": {
+  "wiki": [
+   "Problem of induction",
+   "Black swan theory"
+  ]
+ },
+ "imperativ": {
+  "wiki": [
+   "Categorical imperative",
+   "Groundwork of the Metaphysics of Morals"
+  ]
+ },
+ "vec-o-sobe": {
+  "wiki": [
+   "Thing-in-itself",
+   "Critique of Pure Reason"
+  ]
+ },
+ "dialektika": {
+  "wiki": [
+   "Dialectic",
+   "The Phenomenology of Spirit"
+  ]
+ },
+ "pan-rab": {
+  "wiki": [
+   "Lord–bondsman dialectic",
+   "Master–slave dialectic"
+  ]
+ },
+ "vule": {
+  "wiki": [
+   "The World as Will and Representation"
+  ]
+ },
+ "uzkost": {
+  "wiki": [
+   "The Concept of Anxiety",
+   "Fear and Trembling"
+  ]
+ },
+ "odcizeni": {
+  "wiki": [
+   "Marx's theory of alienation",
+   "Economic and Philosophic Manuscripts of 1844"
+  ]
+ },
+ "materialismus": {
+  "wiki": [
+   "Historical materialism",
+   "The Communist Manifesto"
+  ]
+ },
+ "nihilismus": {
+  "wiki": [
+   "Nihilism"
+  ]
+ },
+ "nadclovek": {
+  "wiki": [
+   "Übermensch",
+   "Thus Spoke Zarathustra"
+  ]
+ },
+ "intencionalita": {
+  "wiki": [
+   "Intentionality",
+   "Logical Investigations (Husserl)"
+  ]
+ },
+ "pobyt": {
+  "wiki": [
+   "Dasein",
+   "Being and Time"
+  ]
+ },
+ "existence-esence": {
+  "wiki": [
+   "Existence precedes essence",
+   "Existentialism Is a Humanism"
+  ]
+ },
+ "absurdita": {
+  "wiki": [
+   "The Myth of Sisyphus",
+   "Sisyphus"
+  ]
+ },
+ "jazykove-hry": {
+  "wiki": [
+   "Language game (philosophy)",
+   "Philosophical Investigations"
+  ]
+ },
+ "banalita-zla": {
+  "wiki": [
+   "Eichmann in Jerusalem",
+   "Eichmann trial"
+  ]
+ },
+ "pece-o-dusi": {
+  "wiki": [
+   "Care of the soul",
+   "Charter 77"
+  ]
+ },
+ "pansofie": {
+  "wiki": [
+   "Pansophism",
+   "Orbis Pictus"
+  ]
+ }
+}

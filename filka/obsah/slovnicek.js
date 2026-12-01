@@ -1,0 +1,37 @@
+/* Filka – slovníček odborných pojmů. V textech témat se tato slova automaticky
+   označí tečkovaným podtržením a po ťuknutí ukážou krátké vysvětlení.
+   "tvary": všechny tvary slova, které se v textu mají označit (malými písmeny). */
+Filka.pridej("slovnicek", [
+{ heslo: "metafyzika", tvary: ["metafyzika", "metafyziky", "metafyzice", "metafyziku", "metafyzikou"], vysvetleni: "Část filozofie, která zkoumá základní povahu skutečnosti: co je bytí, co jsou věci, příčiny, čas, Bůh." },
+{ heslo: "ontologie", tvary: ["ontologie", "ontologii"], vysvetleni: "Nauka o bytí: co a jak existuje." },
+{ heslo: "epistemologie", tvary: ["epistemologie", "epistemologicky"], vysvetleni: "Teorie poznání: co je vědění, jak ho získáváme a jak jisté může být." },
+{ heslo: "etika", tvary: ["etika", "etiky", "etice", "etiku", "etikou"], vysvetleni: "Filozofické zkoumání dobra, povinnosti a toho, jak máme žít a jednat." },
+{ heslo: "empirismus", tvary: ["empirismus", "empirismu", "empirismem"], vysvetleni: "Názor, že poznání pochází především ze zkušenosti smyslů (Locke, Hume)." },
+{ heslo: "racionalismus", tvary: ["racionalismus", "racionalismu", "racionalisté"], vysvetleni: "Názor, že základem poznání je rozum, ne smysly (Descartes, Spinoza, Leibniz)." },
+{ heslo: "idealismus", tvary: ["idealismus", "idealismu"], vysvetleni: "Směr, podle něhož je základem skutečnosti něco duchovního – myšlení, idea nebo duch." },
+{ heslo: "materialismus", tvary: ["materialismus", "materialismu", "materialistický", "materialistickou"], vysvetleni: "Názor, že základem skutečnosti je hmota, a myšlení z ní vyrůstá." },
+{ heslo: "dualismus", tvary: ["dualismus", "dualismu", "dualistické", "dualistickým"], vysvetleni: "Učení o dvou základních principech, např. duše a tělo (Descartes) nebo dobro a zlo (manicheismus)." },
+{ heslo: "monismus", tvary: ["monismus", "monismu"], vysvetleni: "Učení, že skutečnost je v základu jedna (např. Spinozova jediná substance)." },
+{ heslo: "substance", tvary: ["substance", "substanci", "substancí"], vysvetleni: "To, co existuje samo o sobě a nese vlastnosti (na rozdíl od vlastností, které existují jen „na něčem“)." },
+{ heslo: "esence", tvary: ["esence", "esenci"], vysvetleni: "Podstata: to, čím věc je (na rozdíl od toho, že je – existence)." },
+{ heslo: "dialektika", tvary: ["dialektika", "dialektiky", "dialektice", "dialektiku", "dialektikou"], vysvetleni: "U Sókrata umění rozhovoru; u Hegela pohyb myšlení a skutečnosti skrze rozpory." },
+{ heslo: "sylogismus", tvary: ["sylogismus", "sylogismu"], vysvetleni: "Aristotelův typ úsudku ze dvou premis, např. Všichni lidé jsou smrtelní – Sókratés je člověk – Sókratés je smrtelný." },
+{ heslo: "premisa", tvary: ["premisa", "premis", "premisy"], vysvetleni: "Výchozí tvrzení úsudku, z něhož se vyvozuje závěr." },
+{ heslo: "indukce", tvary: ["indukce", "indukci", "indukcí"], vysvetleni: "Usuzování z jednotlivých případů na obecné pravidlo." },
+{ heslo: "skepse", tvary: ["skepse", "skepsi", "skepsí", "skepticismus", "skepticismu", "skeptici", "skeptik", "skeptika"], vysvetleni: "Postoj pochybnosti: zdržet se jistých soudů, dokud nejsou dobře zdůvodněné." },
+{ heslo: "fenomenologie", tvary: ["fenomenologie", "fenomenologii", "fenomenologií"], vysvetleni: "Směr založený Husserlem: pečlivý popis toho, jak se nám věci ve zkušenosti ukazují." },
+{ heslo: "teodicea", tvary: ["teodicea", "teodiceu"], vysvetleni: "Obhajoba Boží dobroty vzhledem ke zlu ve světě (Leibniz)." },
+{ heslo: "panteismus", tvary: ["panteismus", "panteismu", "panteistu"], vysvetleni: "Názor, že Bůh a příroda jsou totéž." },
+{ heslo: "teleologie", tvary: ["teleologie", "teleologické", "účelová příčina"], vysvetleni: "Výklad věcí podle jejich cíle nebo účelu (řec. telos – cíl)." },
+{ heslo: "apriorní", tvary: ["apriorní", "a priori"], vysvetleni: "Poznání nezávislé na zkušenosti (např. matematika); opak je aposteriorní." },
+{ heslo: "transcendentální", tvary: ["transcendentální"], vysvetleni: "U Kanta: týkající se podmínek, které umožňují zkušenost a poznání." },
+{ heslo: "heréze", tvary: ["hereze", "herezi", "herezí", "herezím"], vysvetleni: "Učení, které církev odmítla jako odchylku od pravé víry." },
+{ heslo: "novoplatonismus", tvary: ["novoplatonismus", "novoplatonismu", "novoplatonici"], vysvetleni: "Pozdně antický směr (Plótínos), podle něhož vše vychází z jediného Jedna a vrací se k němu." },
+{ heslo: "scholastika", tvary: ["scholastika", "scholastiky"], vysvetleni: "Středověká školská filozofie a teologie, která pečlivě rozebírala otázky a námitky (Tomáš Akvinský)." },
+{ heslo: "existencialismus", tvary: ["existencialismus", "existencialismu", "existencialisté", "existencialistou", "existencialistů"], vysvetleni: "Myšlení 20. století o svobodě, odpovědnosti a smyslu konkrétního lidského života (Sartre, Camus)." },
+{ heslo: "nihilismus", tvary: ["nihilismus", "nihilismu"], vysvetleni: "Stav nebo názor, že nic nemá skutečnou hodnotu ani smysl." },
+{ heslo: "ideologie", tvary: ["ideologie", "ideologii", "ideologií"], vysvetleni: "Soustava představ, která vysvětluje svět a často slouží moci určité skupiny." },
+{ heslo: "aporie", tvary: ["aporie", "aporií"], vysvetleni: "Bezvýchodnost: stav, kdy úvaha narazí na problém, který zatím nelze vyřešit." },
+{ heslo: "intencionalita", tvary: ["intencionalita", "intencionality", "intencionalitu"], vysvetleni: "Zaměřenost vědomí: vědomí je vždy vědomím něčeho." },
+{ heslo: "antinomie", tvary: ["antinomie", "antinomií"], vysvetleni: "Dvojice protikladných tvrzení, z nichž lze obě stejně dobře dokázat (Kant)." }
+]);
