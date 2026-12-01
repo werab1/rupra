@@ -972,5 +972,35 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sirka": 800,
   "vyska": 1078
+ },
+ "jakob-bohme": {
+  "soubor": "obrazky/jakob-bohme.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Jacob-B%C3%B6hme.jpg",
+  "nazevSouboru": "File:Jacob-Böhme.jpg",
+  "autor": "Christoph Gottlob Glymann",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 858
+ },
+ "giordano-bruno": {
+  "soubor": "obrazky/giordano-bruno.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Portrait_of_Giordano_Bruno_in_%22Opere%22_Wellcome_L0015152_(cropped).jpg",
+  "nazevSouboru": "File:Portrait of Giordano Bruno in \"Opere\" Wellcome L0015152 (cropped).jpg",
+  "autor": "neuveden",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sirka": 800,
+  "vyska": 999
+ },
+ "boethius": {
+  "soubor": "obrazky/boethius.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Boethius.jpeg",
+  "nazevSouboru": "File:Boethius.jpeg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 499,
+  "vyska": 705
  }
 }
