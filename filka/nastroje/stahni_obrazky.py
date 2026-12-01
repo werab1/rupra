@@ -45,19 +45,22 @@ cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 # 1) názvy obrázků článků (dávky po 40)
 vsechny = sorted({t for k in KANDIDATI.values() for t in k.get("wiki", [])})
 pageimg = cache.get("pageimg", {})
-for i in (range(0, len(vsechny), 40) if not pageimg else []):
+dotazano = set(cache.get("dotazano", []) or (list(pageimg) if pageimg else []))
+nove = [t for t in vsechny if t not in dotazano]
+for i in range(0, len(nove), 40):
     d = api("https://en.wikipedia.org/w/api.php", {"action": "query", "prop": "pageimages", "piprop": "name",
-            "redirects": "1", "titles": "|".join(vsechny[i:i+40])})
+            "redirects": "1", "titles": "|".join(nove[i:i+40])})
     q = d["query"]; mapa = {}
     for r in q.get("normalized", []) + q.get("redirects", []): mapa[r["from"]] = r["to"]
     for p in q["pages"]:
         if p.get("pageimage"): pageimg[p["title"]] = "File:" + p["pageimage"]
-    for t in vsechny[i:i+40]:
+    for t in nove[i:i+40]:
+        dotazano.add(t)
         x = t
         while x in mapa: x = mapa[x]
         if x in pageimg: pageimg[t] = pageimg[x]
 print("pageimages:", len(pageimg), flush=True)
-cache["pageimg"] = pageimg; json.dump(cache, open(CACHE, "w"))
+cache["pageimg"] = pageimg; cache["dotazano"] = sorted(dotazano); json.dump(cache, open(CACHE, "w"))
 
 # 2) metadata z Commons
 soubory = sorted({f for k in KANDIDATI.values() for f in k.get("soubory", [])} | set(pageimg.values()))

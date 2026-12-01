@@ -738,5 +738,15 @@
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sirka": 800,
   "vyska": 338
+ },
+ "milost": {
+  "soubor": "obrazky/milost.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:La_conversion_de_Saint_Paul_Giordano_Nancy_3018.jpg",
+  "nazevSouboru": "File:La conversion de Saint Paul Giordano Nancy 3018.jpg",
+  "autor": "Luca Giordano",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 519
  }
 }
