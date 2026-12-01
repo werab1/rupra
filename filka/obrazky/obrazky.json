@@ -1108,5 +1108,38 @@
   "licenceUrl": "",
   "sirka": 768,
   "vyska": 855
+ },
+ "popper": {
+  "soubor": null
+ },
+ "benjamin": {
+  "soubor": "obrazky/benjamin.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Walter_Benjamin_vers_1928.jpg",
+  "nazevSouboru": "File:Walter Benjamin vers 1928.jpg",
+  "autor": "Photo d'identité sans auteur, 1928",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 750,
+  "vyska": 907
+ },
+ "adorno": {
+  "soubor": "obrazky/adorno.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Theodor_W._Adorno.jpg",
+  "nazevSouboru": "File:Theodor W. Adorno.jpg",
+  "autor": "Jeremy J. Shapiro",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sirka": 305,
+  "vyska": 405
+ },
+ "foucault": {
+  "soubor": "obrazky/foucault.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Photo_of_Michel_Foucault_on_1970_dustjacket_of_The_Order_of_Things.jpg",
+  "nazevSouboru": "File:Photo of Michel Foucault on 1970 dustjacket of The Order of Things.jpg",
+  "autor": "Jerry Bauer",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 318,
+  "vyska": 418
  }
 }
