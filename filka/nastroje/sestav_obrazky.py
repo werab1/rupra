@@ -98,17 +98,22 @@ def autor_cesky(a):
 def licence_cesky(l):
     return "volné dílo (public domain)" if (l or "").lower().startswith(("public domain", "pd")) else l
 
+# ručně vyřazené obrázky (stažené automaticky, ale nezobrazují dané téma)
+VYRAZENE = {"pseudo-dionysios": "soubor Plotin.jpg zobrazuje Plótína, ne Pseudo-Dionýsia"}
+
 vystup = {}
 ilustraci = 0
 for id_, info in vse.items():
     m = meta.get(id_)
-    if m and m.get("soubor") and os.path.exists(m["soubor"]):
+    if m and m.get("soubor") and os.path.exists(m["soubor"]) and id_ not in VYRAZENE:
         vystup[id_] = {k: m[k] for k in ("soubor", "commons", "nazevSouboru", "autor", "licence", "licenceUrl") if k in m}
         vystup[id_]["autor"] = autor_cesky(m.get("autor")); vystup[id_]["licence"] = licence_cesky(m.get("licence"))
     else:
         open(f"obrazky/ilustrace/{id_}.svg", "w", encoding="utf-8").write(svg(id_, info))
         vystup[id_] = {"soubor": None, "ilustrace": f"obrazky/ilustrace/{id_}.svg"}
         ilustraci += 1
+for i in VYRAZENE:
+    if os.path.exists(f"obrazky/{i}.jpg"): os.remove(f"obrazky/{i}.jpg")
 # odstranit staré ilustrace k tématům, která už mají fotografii
 for f in os.listdir("obrazky/ilustrace"):
     i = f[:-4]

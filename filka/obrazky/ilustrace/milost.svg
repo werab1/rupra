@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Ilustrace Filky: Milost">
-<defs><linearGradient id="nebe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8ee8"/><stop offset=".7" stop-color="#9fd8ff"/><stop offset="1" stop-color="#dff4ff"/></linearGradient>
-<linearGradient id="trava" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f56a"/><stop offset="1" stop-color="#3fae27"/></linearGradient>
-<linearGradient id="lesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="o40022090tyrkys" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#d4fff7"/><stop offset=".4" stop-color="#4fe0cf"/><stop offset="1" stop-color="#0a9e93"/></radialGradient></defs>
-<rect width="800" height="640" fill="url(#nebe)"/>
-<path d="M0 560 Q200 500 420 535 T800 520 V640 H0Z" fill="url(#trava)"/>
-<path d="M80 360 Q240 320 400 360 T720 360" stroke="#fff" stroke-opacity="0.7" stroke-width="6" fill="none"/><path d="M80 388 Q240 348 400 388 T720 388" stroke="#fff" stroke-opacity="0.58" stroke-width="6" fill="none"/><path d="M80 416 Q240 376 400 416 T720 416" stroke="#fff" stroke-opacity="0.45999999999999996" stroke-width="6" fill="none"/><path d="M80 444 Q240 404 400 444 T720 444" stroke="#fff" stroke-opacity="0.33999999999999997" stroke-width="6" fill="none"/><circle cx="400" cy="220" r="90" fill="url(#o40022090tyrkys)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="400" cy="179.5" rx="55.8" ry="34.2" fill="url(#lesk)"/>
-</svg>

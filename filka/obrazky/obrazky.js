@@ -271,28 +271,48 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/thales.svg"
  },
  "anaximandros": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/anaximandros.svg"
+  "soubor": "obrazky/anaximandros.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Pietro_Bellotti_(attr)_Anaximander.jpg",
+  "nazevSouboru": "File:Pietro Bellotti (attr) Anaximander.jpg",
+  "autor": "Attributed to Pietro Bellotti",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "pythagoras": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/pythagoras.svg"
+  "soubor": "obrazky/pythagoras.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Pythagoras_in_the_Roman_Forum,_Colosseum.jpg",
+  "nazevSouboru": "File:Pythagoras in the Roman Forum, Colosseum.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "zenon-elejsky": {
   "soubor": null,
   "ilustrace": "obrazky/ilustrace/zenon-elejsky.svg"
  },
  "empedokles": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/empedokles.svg"
+  "soubor": "obrazky/empedokles.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Empedokles.jpeg",
+  "nazevSouboru": "File:Empedokles.jpeg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "demokritos": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/demokritos.svg"
+  "soubor": "obrazky/demokritos.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Unknown_greek_pushkin.jpg",
+  "nazevSouboru": "File:Unknown greek pushkin.jpg",
+  "autor": "user:shakko",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "protagoras": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/protagoras.svg"
+  "soubor": "obrazky/protagoras.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Ribera_-_Protagoras,_1637.jpg",
+  "nazevSouboru": "File:Ribera - Protagoras, 1637.jpg",
+  "autor": "Jusepe de Ribera",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "diogenes": {
   "soubor": null,
@@ -307,44 +327,76 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/seneca.svg"
  },
  "plotinos": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/plotinos.svg"
+  "soubor": "obrazky/plotinos.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Plotinos.jpg",
+  "nazevSouboru": "File:Plotinos.jpg",
+  "autor": "AnonymousUnknown author",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "valentinos": {
   "soubor": null,
   "ilustrace": "obrazky/ilustrace/valentinos.svg"
  },
  "markion": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/markion.svg"
+  "soubor": "obrazky/markion.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Apostle_John_and_Marcion_of_Sinope,_from_JPM_LIbrary_MS_748,_11th_c.jpg",
+  "nazevSouboru": "File:Apostle John and Marcion of Sinope, from JPM LIbrary MS 748, 11th c.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "mani": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/mani.svg"
+  "soubor": "obrazky/mani.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Seal_of_Mani_(cleaned_up)._Seal_with_figure_of_Mani,_possibly_3rd_century_CE,_possibly_Irak._Cabinet_des_M%C3%A9dailles,_Paris.jpg",
+  "nazevSouboru": "File:Seal of Mani (cleaned up). Seal with figure of Mani, possibly 3rd century CE, possibly Irak. Cabinet des Médailles, Paris.jpg",
+  "autor": "ALFGRN",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "pseudo-dionysios": {
   "soubor": null,
   "ilustrace": "obrazky/ilustrace/pseudo-dionysios.svg"
  },
  "mistr-eckhart": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/mistr-eckhart.svg"
+  "soubor": "obrazky/mistr-eckhart.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Meister_Eckhart_base_copie.jpg",
+  "nazevSouboru": "File:Meister Eckhart base copie.jpg",
+  "autor": "Andrea di Bonaiuto",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "jakob-bohme": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/jakob-bohme.svg"
+  "soubor": "obrazky/jakob-bohme.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Jacob-B%C3%B6hme.jpg",
+  "nazevSouboru": "File:Jacob-Böhme.jpg",
+  "autor": "Christoph Gottlob Glymann",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "giordano-bruno": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/giordano-bruno.svg"
+  "soubor": "obrazky/giordano-bruno.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Portrait_of_Giordano_Bruno_in_%22Opere%22_Wellcome_L0015152_(cropped).jpg",
+  "nazevSouboru": "File:Portrait of Giordano Bruno in \"Opere\" Wellcome L0015152 (cropped).jpg",
+  "autor": "Neznámý autor",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
  },
  "boethius": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/boethius.svg"
+  "soubor": "obrazky/boethius.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Boethius.jpeg",
+  "nazevSouboru": "File:Boethius.jpeg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "anselm": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/anselm.svg"
+  "soubor": "obrazky/anselm.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Anselm_of_Canterbury,_seal.svg",
+  "nazevSouboru": "File:Anselm of Canterbury, seal.svg",
+  "autor": "Anselm_of_Canterbury,_seal.jpg: The original uploader was Srnec at English Wikipedia. derivative work: MLWatts",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "avicenna": {
   "soubor": null,
@@ -355,40 +407,76 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/averroes.svg"
  },
  "maimonides": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/maimonides.svg"
+  "soubor": "obrazky/maimonides.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Portrait_of_Moses_Maimonides_in_Thesaurus_antiquitatum_sacrarum.tif",
+  "nazevSouboru": "File:Portrait of Moses Maimonides in Thesaurus antiquitatum sacrarum.tif",
+  "autor": "Blaisio Ugolino",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "ockham": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/ockham.svg"
+  "soubor": "obrazky/ockham.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:William_of_Ockham.png",
+  "nazevSouboru": "File:William of Ockham.png",
+  "autor": "self-created (Moscarlop)",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "montaigne": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/montaigne.svg"
+  "soubor": "obrazky/montaigne.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Portrait_of_Michel_de_Montaigne,_circa_unknown.jpg",
+  "nazevSouboru": "File:Portrait of Michel de Montaigne, circa unknown.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "bergson": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/bergson.svg"
+  "soubor": "obrazky/bergson.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Henri_Bergson_02.jpg",
+  "nazevSouboru": "File:Henri Bergson 02.jpg",
+  "autor": "Henri Manuel",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "russell": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/russell.svg"
+  "soubor": "obrazky/russell.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Bertrand_Russell_in_1936.jpg",
+  "nazevSouboru": "File:Bertrand Russell in 1936.jpg",
+  "autor": "Bassano Ltd",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "jaspers": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/jaspers.svg"
+  "soubor": "obrazky/jaspers.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Karl_Jaspers_1946.jpg",
+  "nazevSouboru": "File:Karl Jaspers 1946.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "merleau-ponty": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/merleau-ponty.svg"
+  "soubor": "obrazky/merleau-ponty.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Maurice_Merleau-Ponty.jpg",
+  "nazevSouboru": "File:Maurice Merleau-Ponty.jpg",
+  "autor": "http://www.philosophical-investigations.org/Users/PerigGouanvic",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
  },
  "beauvoirova": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/beauvoirova.svg"
+  "soubor": "obrazky/beauvoirova.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Simone_De_Beauvoir_(cropped).jpg",
+  "nazevSouboru": "File:Simone De Beauvoir (cropped).jpg",
+  "autor": "Moshe Milner",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "weilova": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/weilova.svg"
+  "soubor": "obrazky/weilova.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Simone_Weil_1943.jpg",
+  "nazevSouboru": "File:Simone Weil 1943.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "cioran": {
   "soubor": null,
@@ -403,16 +491,28 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/rawls.svg"
  },
  "benjamin": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/benjamin.svg"
+  "soubor": "obrazky/benjamin.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Walter_Benjamin_vers_1928.jpg",
+  "nazevSouboru": "File:Walter Benjamin vers 1928.jpg",
+  "autor": "Photo d'identité sans auteur, 1928",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "adorno": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/adorno.svg"
+  "soubor": "obrazky/adorno.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Theodor_W._Adorno.jpg",
+  "nazevSouboru": "File:Theodor W. Adorno.jpg",
+  "autor": "Jeremy J. Shapiro",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "foucault": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/foucault.svg"
+  "soubor": "obrazky/foucault.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Photo_of_Michel_Foucault_on_1970_dustjacket_of_The_Order_of_Things.jpg",
+  "nazevSouboru": "File:Photo of Michel Foucault on 1970 dustjacket of The Order of Things.jpg",
+  "autor": "Jerry Bauer",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "derrida": {
   "soubor": null,
@@ -439,8 +539,12 @@ Filka.pridej("obrazky", {
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "logos": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/logos.svg"
+  "soubor": "obrazky/logos.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Logos.svg",
+  "nazevSouboru": "File:Logos.svg",
+  "autor": "Aristeas",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "panta-rhei": {
   "soubor": "obrazky/panta-rhei.jpg",
@@ -539,12 +643,20 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "milost": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/milost.svg"
+  "soubor": "obrazky/milost.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:La_conversion_de_Saint_Paul_Giordano_Nancy_3018.jpg",
+  "nazevSouboru": "File:La conversion de Saint Paul Giordano Nancy 3018.jpg",
+  "autor": "Luca Giordano",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "pet-cest": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/pet-cest.svg"
+  "soubor": "obrazky/pet-cest.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
+  "nazevSouboru": "File:St-thomas-aquinas.jpg",
+  "autor": "Carlo Crivelli",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "cogito": {
   "soubor": "obrazky/cogito.jpg",
@@ -651,8 +763,12 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "odcizeni": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/odcizeni.svg"
+  "soubor": "obrazky/odcizeni.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Marx%27s_Theory_of_Alienation.svg",
+  "nazevSouboru": "File:Marx's Theory of Alienation.svg",
+  "autor": "Goszei",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "materialismus": {
   "soubor": "obrazky/materialismus.jpg",
@@ -715,8 +831,12 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/pece-o-dusi.svg"
  },
  "pansofie": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/pansofie.svg"
+  "soubor": "obrazky/pansofie.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Orbispictus.JPG",
+  "nazevSouboru": "File:Orbispictus.JPG",
+  "autor": "Neznámý autor",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "atomismus": {
   "soubor": null,
@@ -823,12 +943,20 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "okruh-stredovek": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/okruh-stredovek.svg"
+  "soubor": "obrazky/okruh-stredovek.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Andrea_di_bonaiuto,_apoteosi_di_san_tommaso_d%27aquino,_11_averro%C3%A8.jpg",
+  "nazevSouboru": "File:Andrea di bonaiuto, apoteosi di san tommaso d'aquino, 11 averroè.jpg",
+  "autor": "Sailko",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
  },
  "okruh-mystika": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/okruh-mystika.svg"
+  "soubor": "obrazky/okruh-mystika.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Transfiguration_by_Feofan_Grek_from_Spaso-Preobrazhensky_Cathedral_in_Pereslavl-Zalessky_(15th_c,_Tretyakov_gallery).jpeg",
+  "nazevSouboru": "File:Transfiguration by Feofan Grek from Spaso-Preobrazhensky Cathedral in Pereslavl-Zalessky (15th c, Tretyakov gallery).jpeg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "okruh-rozum-jistota": {
   "soubor": null,
@@ -863,19 +991,35 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/okruh-fenomenologie.svg"
  },
  "okruh-svoboda": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/okruh-svoboda.svg"
+  "soubor": "obrazky/okruh-svoboda.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore,_172_boulevard_Saint-Germain,_Paris_6e.jpg",
+  "nazevSouboru": "File:Café de Flore, 172 boulevard Saint-Germain, Paris 6e.jpg",
+  "autor": "Celette",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "okruh-jazyk-veda": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/okruh-jazyk-veda.svg"
+  "soubor": "obrazky/okruh-jazyk-veda.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Young_frege.jpg",
+  "nazevSouboru": "File:Young frege.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "okruh-kritika": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/okruh-kritika.svg"
+  "soubor": "obrazky/okruh-kritika.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:AdornoHorkheimerHabermasbyJeremyJShapiro2.png",
+  "nazevSouboru": "File:AdornoHorkheimerHabermasbyJeremyJShapiro2.png",
+  "autor": "Jeremy J. Shapiro",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "okruh-ceska": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/okruh-ceska.svg"
+  "soubor": "obrazky/okruh-ceska.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Charles-University-symbol-4.svg",
+  "nazevSouboru": "File:Charles-University-symbol-4.svg",
+  "autor": "WikiWriter123",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  }
 });
