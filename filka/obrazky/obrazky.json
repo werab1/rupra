@@ -1002,5 +1002,41 @@
   "licenceUrl": "",
   "sirka": 499,
   "vyska": 705
+ },
+ "anselm": {
+  "soubor": "obrazky/anselm.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Anselm_of_Canterbury,_seal.svg",
+  "nazevSouboru": "File:Anselm of Canterbury, seal.svg",
+  "autor": "Anselm_of_Canterbury,_seal.jpg: The original uploader was Srnec at English Wikipedia. derivative work: MLWatts",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 954
+ },
+ "avicenna": {
+  "soubor": null
+ },
+ "averroes": {
+  "soubor": null
+ },
+ "maimonides": {
+  "soubor": "obrazky/maimonides.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Portrait_of_Moses_Maimonides_in_Thesaurus_antiquitatum_sacrarum.tif",
+  "nazevSouboru": "File:Portrait of Moses Maimonides in Thesaurus antiquitatum sacrarum.tif",
+  "autor": "Blaisio Ugolino",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 454
+ },
+ "ockham": {
+  "soubor": "obrazky/ockham.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:William_of_Ockham.png",
+  "nazevSouboru": "File:William of Ockham.png",
+  "autor": "self-created (Moscarlop)",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 271,
+  "vyska": 361
  }
 }
