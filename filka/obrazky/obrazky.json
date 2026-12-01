@@ -1038,5 +1038,45 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "sirka": 271,
   "vyska": 361
+ },
+ "montaigne": {
+  "soubor": "obrazky/montaigne.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Portrait_of_Michel_de_Montaigne,_circa_unknown.jpg",
+  "nazevSouboru": "File:Portrait of Michel de Montaigne, circa unknown.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1092
+ },
+ "bergson": {
+  "soubor": "obrazky/bergson.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Henri_Bergson_02.jpg",
+  "nazevSouboru": "File:Henri Bergson 02.jpg",
+  "autor": "Henri Manuel",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1020
+ },
+ "russell": {
+  "soubor": "obrazky/russell.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Bertrand_Russell_in_1936.jpg",
+  "nazevSouboru": "File:Bertrand Russell in 1936.jpg",
+  "autor": "Bassano Ltd",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 640,
+  "vyska": 800
+ },
+ "jaspers": {
+  "soubor": "obrazky/jaspers.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Karl_Jaspers_1946.jpg",
+  "nazevSouboru": "File:Karl Jaspers 1946.jpg",
+  "autor": "Unknown (Mondadori Publishers)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 763,
+  "vyska": 987
  }
 }
