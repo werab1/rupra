@@ -913,5 +913,44 @@
   "licenceUrl": "",
   "sirka": 787,
   "vyska": 1000
+ },
+ "diogenes": {
+  "soubor": null
+ },
+ "pyrrhon": {
+  "soubor": null
+ },
+ "plotinos": {
+  "soubor": "obrazky/plotinos.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Plotinos.jpg",
+  "nazevSouboru": "File:Plotinos.jpg",
+  "autor": "AnonymousUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 569,
+  "vyska": 681
+ },
+ "valentinos": {
+  "soubor": null
+ },
+ "markion": {
+  "soubor": "obrazky/markion.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Apostle_John_and_Marcion_of_Sinope,_from_JPM_LIbrary_MS_748,_11th_c.jpg",
+  "nazevSouboru": "File:Apostle John and Marcion of Sinope, from JPM LIbrary MS 748, 11th c.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 484,
+  "vyska": 648
+ },
+ "mani": {
+  "soubor": "obrazky/mani.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Seal_of_Mani_(cleaned_up)._Seal_with_figure_of_Mani,_possibly_3rd_century_CE,_possibly_Irak._Cabinet_des_M%C3%A9dailles,_Paris.jpg",
+  "nazevSouboru": "File:Seal of Mani (cleaned up). Seal with figure of Mani, possibly 3rd century CE, possibly Irak. Cabinet des Médailles, Paris.jpg",
+  "autor": "ALFGRN",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sirka": 618,
+  "vyska": 624
  }
 }
