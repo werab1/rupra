@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Ilustrace Filky: Látka a forma">
+<defs><linearGradient id="nebe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8ee8"/><stop offset=".7" stop-color="#9fd8ff"/><stop offset="1" stop-color="#dff4ff"/></linearGradient>
+<linearGradient id="trava" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f56a"/><stop offset="1" stop-color="#3fae27"/></linearGradient>
+<linearGradient id="lesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="o25030080fialova" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#f1e3ff"/><stop offset=".4" stop-color="#b58cff"/><stop offset="1" stop-color="#6a3fd1"/></radialGradient><radialGradient id="o55030080zelena" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#e3ffc2"/><stop offset=".4" stop-color="#7fe35a"/><stop offset="1" stop-color="#2ea31f"/></radialGradient></defs>
+<rect width="800" height="640" fill="url(#nebe)"/>
+<path d="M0 560 Q200 500 420 535 T800 520 V640 H0Z" fill="url(#trava)"/>
+<path d="M290 300 Q400 240 510 300" stroke="#fff" stroke-opacity=".8" stroke-width="5" fill="none"/><circle cx="250" cy="300" r="80" fill="url(#o25030080fialova)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="250" cy="264.0" rx="49.6" ry="30.4" fill="url(#lesk)"/><circle cx="550" cy="300" r="80" fill="url(#o55030080zelena)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="550" cy="264.0" rx="49.6" ry="30.4" fill="url(#lesk)"/>
+<text x="400" y="600" text-anchor="middle" font-family="Open Sans, Segoe UI, sans-serif" font-size="40" font-weight="700" fill="#0c3d1a" fill-opacity=".85">Látka a forma</text>
+</svg>

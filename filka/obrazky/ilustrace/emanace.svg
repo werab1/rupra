@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Ilustrace Filky: Emanace a Jedno">
+<defs><linearGradient id="nebe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8ee8"/><stop offset=".7" stop-color="#9fd8ff"/><stop offset="1" stop-color="#dff4ff"/></linearGradient>
+<linearGradient id="trava" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f56a"/><stop offset="1" stop-color="#3fae27"/></linearGradient>
+<linearGradient id="lesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="o40015044zlata" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffc94a"/><stop offset="1" stop-color="#e8860a"/></radialGradient></defs>
+<rect width="800" height="640" fill="url(#nebe)"/>
+<path d="M0 560 Q200 500 420 535 T800 520 V640 H0Z" fill="url(#trava)"/>
+<rect x="190.0" y="394" width="420" height="52" rx="26" fill="#fff" fill-opacity="0.35" stroke="#fff" stroke-opacity=".9"/><rect x="230.0" y="324" width="340" height="52" rx="26" fill="#fff" fill-opacity="0.47" stroke="#fff" stroke-opacity=".9"/><rect x="270.0" y="254" width="260" height="52" rx="26" fill="#fff" fill-opacity="0.59" stroke="#fff" stroke-opacity=".9"/><rect x="310.0" y="184" width="180" height="52" rx="26" fill="#fff" fill-opacity="0.71" stroke="#fff" stroke-opacity=".9"/><circle cx="400" cy="150" r="44" fill="url(#o40015044zlata)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="400" cy="130.2" rx="27.28" ry="16.72" fill="url(#lesk)"/>
+<text x="400" y="600" text-anchor="middle" font-family="Open Sans, Segoe UI, sans-serif" font-size="40" font-weight="700" fill="#0c3d1a" fill-opacity=".85">Emanace a Jedno</text>
+</svg>

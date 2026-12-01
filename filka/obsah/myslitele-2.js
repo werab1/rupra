@@ -100,7 +100,7 @@ Filka.pridej("myslitele", [
   zivot: "Narodil se v Malmesbury údajně předčasně, když matka slyšela o blížící se španělské Armadě; sám později psal, že se narodil „jako dvojče se strachem“. Byl vychovatelem v rodině Cavendishů, setkal se s Galileem i Descartem. Během občanské války žil v Paříži, po vydání Leviathana se vrátil do Anglie. Dožil se 91 let.",
   dila: ["O občanu (1642)", "Leviathan (1651)", "O tělese (1655)", "Behemoth"],
   nejiste: "Historka o předčasném porodu kvůli Armadě pochází od Hobbese samotného a je spíš literární.",
-  cteni: ["hobbes-leviathan"]
+  cteni: ["hobbes-o-obcanu", "hobbes-leviathan"]
 },
 {
   id: "locke", jmeno: "John Locke", roky: "1632 – 1704",

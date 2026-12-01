@@ -543,5 +543,190 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 1028
+ },
+ "cogito": {
+  "soubor": "obrazky/cogito.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Descartes_Discours_de_la_Methode.jpg",
+  "nazevSouboru": "File:Descartes Discours de la Methode.jpg",
+  "autor": "Ian Maire",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 429,
+  "vyska": 584
+ },
+ "sazka": {
+  "soubor": "obrazky/sazka.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles.JPG",
+  "nazevSouboru": "File:Blaise Pascal Versailles.JPG",
+  "autor": "unknown; a copy of the painting of François II Quesnel, which was made for Gérard Edelinck en 1691[réf. nécessaire].",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 952
+ },
+ "substance": {
+  "soubor": "obrazky/substance.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Spinoza_Ethica.jpg",
+  "nazevSouboru": "File:Spinoza Ethica.jpg",
+  "autor": "neuveden",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1135
+ },
+ "monady": {
+  "soubor": "obrazky/monady.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Leibniz_Monadology_1.jpg",
+  "nazevSouboru": "File:Leibniz Monadology 1.jpg",
+  "autor": "neuveden",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 347,
+  "vyska": 552
+ },
+ "virtu-fortuna": {
+  "soubor": "obrazky/virtu-fortuna.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Fortuna,_inv._2244_-_Braccio_Nuovo,_Museo_Chiaramonti_-_Vatican_Museums_-_DSC00920.jpg",
+  "nazevSouboru": "File:Fortuna, inv. 2244 - Braccio Nuovo, Museo Chiaramonti - Vatican Museums - DSC00920.jpg",
+  "autor": "Daderot",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sirka": 800,
+  "vyska": 1276
+ },
+ "spolecenska-smlouva": {
+  "soubor": "obrazky/spolecenska-smlouva.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Leviathan_frontispiece_cropped_British_Library.jpg",
+  "nazevSouboru": "File:Leviathan frontispiece cropped British Library.jpg",
+  "autor": "Abraham Bosse",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sirka": 800,
+  "vyska": 1276
+ },
+ "tabula-rasa": {
+  "soubor": "obrazky/tabula-rasa.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Wachstafel.jpg",
+  "nazevSouboru": "File:Wachstafel.jpg",
+  "autor": "Sippel2707 at German Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sirka": 800,
+  "vyska": 734
+ },
+ "indukce": {
+  "soubor": "obrazky/indukce.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Buck_Creek_IN_-_sunrise.jpg",
+  "nazevSouboru": "File:Buck Creek IN - sunrise.jpg",
+  "autor": "John Schanlaub from Lafayette,IN, USA",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "sirka": 800,
+  "vyska": 514
+ },
+ "imperativ": {
+  "soubor": "obrazky/imperativ.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_portrait_c1790.jpg",
+  "nazevSouboru": "File:Immanuel Kant portrait c1790.jpg",
+  "autor": "Unknown, possibly Elisabeth von Stägemann (Anton Graff school)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 892
+ },
+ "vec-o-sobe": {
+  "soubor": null
+ },
+ "dialektika": {
+  "soubor": "obrazky/dialektika.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Ph%C3%A4nomenologie_des_Geistes.jpg",
+  "nazevSouboru": "File:Phänomenologie des Geistes.jpg",
+  "autor": "The original uploader was Nihil Kainer at German Wikipedia.",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 573,
+  "vyska": 847
+ },
+ "pan-rab": {
+  "soubor": null
+ },
+ "vule": {
+  "soubor": "obrazky/vule.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Schop_welt_2ed.jpg",
+  "nazevSouboru": "File:Schop welt 2ed.jpg",
+  "autor": "Originally uploaded by User: (Transferred by Esculapio)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 485,
+  "vyska": 777
+ },
+ "uzkost": {
+  "soubor": "obrazky/uzkost.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Concept_of_Anxiety.jpg",
+  "nazevSouboru": "File:Concept of Anxiety.jpg",
+  "autor": "Copy of Concept of Anxiety cover sheet 1855 issue",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 532,
+  "vyska": 767
+ },
+ "materialismus": {
+  "soubor": "obrazky/materialismus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Historical_Materialism.svg",
+  "nazevSouboru": "File:Historical Materialism.svg",
+  "autor": "Goszei",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sirka": 800,
+  "vyska": 800
+ },
+ "nihilismus": {
+  "soubor": "obrazky/nihilismus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Forms_of_nihilism_(contrast_adjusted).svg",
+  "nazevSouboru": "File:Forms of nihilism (contrast adjusted).svg",
+  "autor": "Phlsph7",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sirka": 800,
+  "vyska": 640
+ },
+ "nadclovek": {
+  "soubor": "obrazky/nadclovek.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Nietzsche1882.jpg",
+  "nazevSouboru": "File:Nietzsche1882.jpg",
+  "autor": "Gustav-Adolf Schultze (d. 1897)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1068
+ },
+ "intencionalita": {
+  "soubor": null
+ },
+ "pobyt": {
+  "soubor": "obrazky/pobyt.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Being_and_Time_(German_edition).jpg",
+  "nazevSouboru": "File:Being and Time (German edition).jpg",
+  "autor": "unknown",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 200,
+  "vyska": 325
+ },
+ "existence-esence": {
+  "soubor": null
+ },
+ "jazykove-hry": {
+  "soubor": null
+ },
+ "banalita-zla": {
+  "soubor": "obrazky/banalita-zla.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Eichmann_in_Jerusalem_book_cover.jpg",
+  "nazevSouboru": "File:Eichmann in Jerusalem book cover.jpg",
+  "autor": "neuveden",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 250,
+  "vyska": 366
  }
 }
