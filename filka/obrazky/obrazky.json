@@ -781,5 +781,51 @@
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "sirka": 800,
   "vyska": 571
+ },
+ "okruh-byti": {
+  "soubor": "obrazky/okruh-byti.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Portretbuste_van_Zeno_van_Elea_Paradigmata_graphices_variorum_artificum_(serietitel),_RP-P-1907-4495.jpg",
+  "nazevSouboru": "File:Portretbuste van Zeno van Elea Paradigmata graphices variorum artificum (serietitel), RP-P-1907-4495.jpg",
+  "autor": "Jan de Bisschop",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sirka": 800,
+  "vyska": 1152
+ },
+ "okruh-gnoze": {
+  "soubor": null
+ },
+ "okruh-mystika": {
+  "soubor": "obrazky/okruh-mystika.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Transfiguration_by_Feofan_Grek_from_Spaso-Preobrazhensky_Cathedral_in_Pereslavl-Zalessky_(15th_c,_Tretyakov_gallery).jpeg",
+  "nazevSouboru": "File:Transfiguration by Feofan Grek from Spaso-Preobrazhensky Cathedral in Pereslavl-Zalessky (15th c, Tretyakov gallery).jpeg",
+  "autor": "Unknown artistUnknown artist",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1111
+ },
+ "okruh-stredovek": {
+  "soubor": "obrazky/okruh-stredovek.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Andrea_di_bonaiuto,_apoteosi_di_san_tommaso_d%27aquino,_11_averro%C3%A8.jpg",
+  "nazevSouboru": "File:Andrea di bonaiuto, apoteosi di san tommaso d'aquino, 11 averroè.jpg",
+  "autor": "Sailko",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sirka": 800,
+  "vyska": 862
+ },
+ "okruh-fenomenologie": {
+  "soubor": null
+ },
+ "okruh-svoboda": {
+  "soubor": "obrazky/okruh-svoboda.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore,_172_boulevard_Saint-Germain,_Paris_6e.jpg",
+  "nazevSouboru": "File:Café de Flore, 172 boulevard Saint-Germain, Paris 6e.jpg",
+  "autor": "Celette",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sirka": 800,
+  "vyska": 510
  }
 }
