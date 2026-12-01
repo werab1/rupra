@@ -827,5 +827,35 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "sirka": 800,
   "vyska": 510
+ },
+ "okruh-jazyk-veda": {
+  "soubor": "obrazky/okruh-jazyk-veda.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Young_frege.jpg",
+  "nazevSouboru": "File:Young frege.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 458,
+  "vyska": 619
+ },
+ "okruh-kritika": {
+  "soubor": "obrazky/okruh-kritika.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:AdornoHorkheimerHabermasbyJeremyJShapiro2.png",
+  "nazevSouboru": "File:AdornoHorkheimerHabermasbyJeremyJShapiro2.png",
+  "autor": "Jeremy J. Shapiro",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 800,
+  "vyska": 599
+ },
+ "okruh-ceska": {
+  "soubor": "obrazky/okruh-ceska.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Charles-University-symbol-4.svg",
+  "nazevSouboru": "File:Charles-University-symbol-4.svg",
+  "autor": "WikiWriter123",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 805
  }
 }
