@@ -768,5 +768,18 @@
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "sirka": 800,
   "vyska": 800
+ },
+ "pece-o-dusi": {
+  "soubor": null
+ },
+ "pansofie": {
+  "soubor": "obrazky/pansofie.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Orbispictus.JPG",
+  "nazevSouboru": "File:Orbispictus.JPG",
+  "autor": "neuveden",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sirka": 800,
+  "vyska": 571
  }
 }
