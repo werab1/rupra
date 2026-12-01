@@ -857,5 +857,51 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 805
+ },
+ "thales": {
+  "soubor": null
+ },
+ "anaximandros": {
+  "soubor": "obrazky/anaximandros.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Pietro_Bellotti_(attr)_Anaximander.jpg",
+  "nazevSouboru": "File:Pietro Bellotti (attr) Anaximander.jpg",
+  "autor": "Attributed to Pietro Bellotti",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 852
+ },
+ "pythagoras": {
+  "soubor": "obrazky/pythagoras.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Pythagoras_in_the_Roman_Forum,_Colosseum.jpg",
+  "nazevSouboru": "File:Pythagoras in the Roman Forum, Colosseum.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1158
+ },
+ "zenon-elejsky": {
+  "soubor": null
+ },
+ "empedokles": {
+  "soubor": "obrazky/empedokles.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Empedokles.jpeg",
+  "nazevSouboru": "File:Empedokles.jpeg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 400,
+  "vyska": 618
+ },
+ "demokritos": {
+  "soubor": "obrazky/demokritos.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Unknown_greek_pushkin.jpg",
+  "nazevSouboru": "File:Unknown greek pushkin.jpg",
+  "autor": "user:shakko",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 800,
+  "vyska": 1085
  }
 }
