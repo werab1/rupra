@@ -1,85 +1,70 @@
-/* ═══════════════════════════ /zapis – mobil na stadionu ═══════════════════════════
-   Mobile-first, tmavý režim, ovládání palcem, tlačítka ≥ 56 px, velké kontrastní písmo. */
+/* ═══════════════════════════ /zapis – přímý zápis na mobilu ═══════════════════════════
+   Světlý papír (na slunci čitelnější než tmavý režim), tlustý inkoust, cíle ≥ 56 px.
+   Hlavička = dvě plochy v barvách týmů. Sekce dělí linky, ne karty. */
 
 .zp {
   min-height: 100dvh;
-  background: var(--c-bg);
-  font-size: 16px;
   max-width: 640px;
   margin: 0 auto;
-  padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
   -webkit-user-select: none;
   user-select: none;
 }
 
-/* ───────────── Horní lišta ───────────── */
+/* ───────────── Hlavička ───────────── */
 
 .zp-bar {
   position: sticky;
   top: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: 1fr auto 1fr 48px;
-  align-items: stretch;
-  height: 76px;
+  grid-template-columns: 1fr auto 1fr 56px;
+  height: calc(88px + env(safe-area-inset-top));
   padding-top: env(safe-area-inset-top);
-  background: var(--c-surface-1);
-  border-bottom: 1px solid var(--c-border);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  background: var(--ink);
+  border-bottom: var(--rule);
 }
 .zp-bar-team {
-  position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 6px;
-  padding: 0 12px 0 16px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 38%, transparent), transparent);
-}
-.zp-bar-team::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 6px;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
   background: var(--tc);
+  color: var(--tc-text);
 }
 .zp-bar-team.is-away {
-  padding: 0 16px 0 12px;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--tc) 38%, transparent), transparent);
-}
-.zp-bar-team.is-away::before {
-  left: auto;
-  right: 0;
+  flex-direction: row;
 }
 .zp-bar-short {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: 0.05em;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2);
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
 }
 .zp-bar-score {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 48px;
-  line-height: 1;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-8);
+  line-height: 0.8;
 }
 .zp-bar-mid {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 12px;
-  border-left: 1px solid var(--c-border);
-  border-right: 1px solid var(--c-border);
+  gap: var(--s-1);
+  padding: 0 var(--s-3);
+  color: var(--paper);
 }
 .zp-bar-time {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 34px;
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-6);
   line-height: 1;
-  color: var(--c-text-2);
+  color: var(--paper-3);
 }
 .zp-bar-time.is-running {
   color: #fff;
@@ -87,22 +72,20 @@
 .zp-bar-period {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--c-text-2);
+  gap: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
 }
 .zp-bar-period .conn-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 .zp-bar-gear {
   border: 0;
-  border-left: 1px solid var(--c-border);
-  background: transparent;
-  color: var(--c-text-2);
+  background: var(--ink);
+  color: var(--paper);
   display: grid;
   place-items: center;
 }
@@ -117,257 +100,236 @@
   position: fixed;
   z-index: 40;
   left: 50%;
-  top: calc(86px + env(safe-area-inset-top));
+  top: calc(96px + env(safe-area-inset-top));
   transform: translateX(-50%);
-  max-width: calc(100% - 24px);
-  padding: 12px 18px;
-  border-radius: var(--r-md);
-  background: #f3f5f8;
-  color: var(--c-text-inverse);
-  font-weight: 700;
-  font-size: 15px;
-  box-shadow: var(--shadow-2);
-  border-left: 6px solid var(--c-ok);
-  animation: toast-in 260ms var(--ease-out);
+  max-width: calc(100% - var(--s-5));
+  padding: var(--s-3) var(--s-4);
+  background: var(--ink);
+  color: var(--paper);
+  border-left: 8px solid var(--ok);
+  font-weight: var(--w-strong);
+  animation: toast-in 240ms var(--ease-out);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .zp-toast.is-warn {
-  border-left-color: var(--c-warn);
+  border-left-color: var(--card-yellow);
 }
 .zp-toast.is-undo {
-  border-left-color: var(--c-focus);
+  border-left-color: var(--ultra-tint);
 }
 @keyframes toast-in {
-  from { opacity: 0; transform: translate(-50%, -10px); }
+  from { opacity: 0; transform: translate(-50%, -8px); }
 }
 
 /* ───────────── Sekce ───────────── */
 
 .zp-main {
-  padding: 12px 12px 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 .zp-sec {
-  background: var(--c-surface-1);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-lg);
-  padding: 12px;
+  padding: var(--s-4);
+  border-bottom: var(--rule);
 }
 .zp-sec-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  gap: var(--s-3);
+  min-height: var(--ctl-sm);
+  margin-bottom: var(--s-3);
 }
 .zp-sec-head h2,
 .zp-form-h {
   margin: 0;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-stretch: 85%;
+  font-weight: var(--w-display);
+  font-size: var(--fs-5);
+  line-height: 1;
   text-transform: uppercase;
-  color: var(--c-text-2);
 }
 .zp-sec-meta {
-  font-size: 13px;
-  color: var(--c-text-3);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 500;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 .zp-chip {
-  height: 36px;
-  padding: 0 12px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--c-border-strong);
+  height: var(--ctl-sm);
+  padding: 0 var(--s-3);
+  border: var(--rule);
   background: transparent;
-  color: var(--c-text-2);
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 .zp-chip.is-on {
-  background: var(--c-surface-3);
-  color: var(--c-text);
+  background: var(--ink);
+  color: var(--paper);
 }
 .zp-empty {
-  margin: 4px 0;
-  color: var(--c-text-3);
-  font-size: 15px;
+  margin: 0;
+  color: var(--ink-3);
 }
 
-/* ───────────── Bodování ───────────── */
+/* ───────────── Bodování a akce ───────────── */
 
 .zp-score-grid,
 .zp-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--s-2);
 }
 .zp-score-col,
 .zp-actions-col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--s-2);
+  min-width: 0;
 }
 .zp-col-head {
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-sm);
-  background: var(--tc);
-  color: var(--tc-text);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: 0.08em;
+  padding: var(--s-1) 0;
+  border-bottom: 8px solid var(--tc);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
+  line-height: 1;
 }
-.zp-score-btn {
-  min-height: var(--tap-min);
+.zp-score-btn,
+.zp-act-btn {
+  min-height: var(--tap);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 12px;
-  border-radius: var(--r-md);
-  border: 2px solid color-mix(in srgb, var(--tc) 70%, transparent);
-  background: color-mix(in srgb, var(--tc) 22%, var(--c-surface-2));
-  color: #fff;
+  gap: var(--s-3);
+  padding: 0 var(--s-3) 0 var(--s-4);
+  border: var(--rule);
+  background: var(--paper);
+  box-shadow: inset 8px 0 0 var(--tc);
   text-align: left;
-  transition: transform var(--dur-fast), background var(--dur-fast);
+  transition: background var(--dur-fast);
+}
+.zp-score-btn:active:not(:disabled),
+.zp-act-btn:active {
+  background: var(--paper-2);
 }
 .zp-score-btn.is-primary {
   min-height: var(--tap-lg);
   background: var(--tc);
   color: var(--tc-text);
-  border-color: var(--tc);
-}
-.zp-score-btn:active:not(:disabled) {
-  transform: scale(0.97);
+  border-color: var(--ink);
+  box-shadow: none;
 }
 .zp-score-btn:disabled {
-  opacity: 0.35;
+  border-color: var(--paper-3);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  box-shadow: none;
 }
 .zp-score-pts {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 28px;
+  min-width: 40px;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
   line-height: 1;
-  min-width: 34px;
 }
 .zp-score-btn.is-primary .zp-score-pts {
-  font-size: 36px;
+  font-size: var(--fs-7);
 }
 .zp-score-lbl {
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.15;
+  font-weight: var(--w-strong);
+  line-height: var(--lh-tight);
+}
+.zp-act-btn {
+  font-weight: var(--w-strong);
+}
+.zp-act-btn .card-chip {
+  font-size: var(--fs-4);
+}
+.zp-act-ico {
+  width: 20px;
+  height: 20px;
 }
 
 /* ───────────── Čas ───────────── */
 
 .zp-clock {
   display: grid;
-  gap: 10px;
+  gap: var(--s-2);
 }
 .zp-clock-main {
-  height: 84px;
+  height: 88px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  border-radius: var(--r-lg);
+  gap: var(--s-3);
   border: 0;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 38px;
-  letter-spacing: 0.08em;
-  transition: transform var(--dur-fast);
-}
-.zp-clock-main:active:not(:disabled) {
-  transform: scale(0.98);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-7);
+  line-height: 1;
+  letter-spacing: 0.02em;
 }
 .zp-clock-main.is-start {
-  background: var(--c-ok);
-  color: #04120a;
+  background: var(--ink);
+  color: var(--paper);
 }
 .zp-clock-main.is-stop {
-  background: var(--c-danger);
+  background: var(--live);
   color: #fff;
 }
 .zp-clock-main:disabled {
-  background: var(--c-surface-3);
-  color: var(--c-text-3);
+  background: var(--paper-2);
+  color: var(--ink-3);
 }
 .zp-clock-ico {
   width: 32px;
   height: 32px;
 }
 .zp-clock-next {
-  min-height: var(--tap-min);
+  min-height: var(--tap);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
-  background: var(--c-surface-3);
-  font-weight: 700;
-  font-size: 17px;
+  gap: var(--s-2);
+  border: var(--rule);
+  background: transparent;
+  font-weight: var(--w-strong);
 }
 .zp-clock-next:disabled {
-  opacity: 0.4;
+  border-color: var(--paper-3);
+  color: var(--ink-3);
+}
+.zp-clock-next.is-armed,
+.zp-wide-btn.is-armed {
+  border-color: var(--warn);
+  background: var(--warn-tint);
+  color: var(--warn);
 }
 
-/* ───────────── Akce ───────────── */
-
-.zp-act-btn {
-  min-height: var(--tap-min);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 12px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
-  border-left: 5px solid var(--tc);
-  background: var(--c-surface-2);
-  font-weight: 700;
-  font-size: 16px;
-  text-align: left;
-}
-.zp-act-btn:active {
-  background: var(--c-surface-3);
-}
-.zp-act-btn .card-chip {
-  font-size: 20px;
-}
-.zp-act-ico {
-  width: 22px;
-  height: 22px;
-}
+/* ───────────── Aktivní karty ───────────── */
 
 .zp-cards {
   list-style: none;
-  margin: 12px 0 0;
+  margin: var(--s-4) 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 .zp-cards li {
   display: grid;
-  grid-template-columns: 16px 44px 1fr auto;
+  grid-template-columns: 16px 48px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--r-md);
-  background: var(--c-surface-2);
-  border-left: 4px solid var(--tc);
-  font-size: 15px;
+  gap: var(--s-2);
+  padding: var(--s-3) 0 var(--s-3) var(--s-3);
+  border-top: var(--hair);
+  box-shadow: inset 4px 0 0 var(--tc);
 }
 .zp-cards b {
-  font-family: var(--font-display);
-  font-size: 18px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2);
 }
 .zp-cards span {
   white-space: nowrap;
@@ -375,15 +337,13 @@
   text-overflow: ellipsis;
 }
 .zp-cards-time {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 24px;
-  color: var(--c-card-yellow);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-4);
 }
 .zp-cards-time.is-red {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  color: var(--c-text-3);
+  font-size: var(--fs-1);
+  color: var(--live-text);
 }
 
 /* ───────────── Časová osa ───────────── */
@@ -395,40 +355,38 @@
 }
 .zp-timeline li {
   display: grid;
-  grid-template-columns: 42px 34px 1fr;
+  grid-template-columns: 40px 32px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
-  padding: 10px 4px;
-  border-bottom: 1px solid var(--c-border);
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-2);
+  border-top: var(--hair);
 }
 .zp-timeline li.is-last {
-  background: var(--c-surface-2);
-  border-radius: var(--r-md);
-  border-bottom-color: transparent;
+  background: var(--ultra-tint);
+  border-top: var(--rule);
 }
 .zp-tl-min {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 20px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-2);
   text-align: right;
-  color: var(--c-text-2);
+  color: var(--ink-2);
 }
 .zp-tl-ico {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
-  border-radius: var(--r-sm);
-  background: var(--c-surface-3);
-  color: var(--c-text-2);
+  background: var(--paper-2);
+  color: var(--ink-2);
 }
 .zp-tl-ico.has-team {
-  background: color-mix(in srgb, var(--tc) 30%, var(--c-surface-3));
-  color: #fff;
+  background: var(--tc);
+  color: var(--tc-text);
 }
 .zp-tl-ico .ico {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 .zp-tl-text {
   display: flex;
@@ -436,25 +394,26 @@
   min-width: 0;
 }
 .zp-tl-text b {
-  font-size: 16px;
+  font-weight: var(--w-strong);
 }
 .zp-tl-text em {
   font-style: normal;
-  color: var(--c-ok);
+  color: var(--ok-text);
 }
 .zp-tl-team {
-  color: var(--c-text-2);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  color: var(--ink-2);
 }
 .zp-tl-text > span {
-  font-size: 14px;
-  color: var(--c-text-2);
+  font-size: var(--fs-2);
+  color: var(--ink-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* ───────────── Spodní lišta ZPĚT ───────────── */
+/* ───────────── ZPĚT ───────────── */
 
 .zp-bottom {
   position: fixed;
@@ -462,37 +421,34 @@
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, transparent, var(--c-bg) 30%);
+  padding: var(--s-2) var(--s-3) calc(var(--s-2) + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: var(--rule);
 }
 .zp-undo {
   width: 100%;
   max-width: 616px;
   margin: 0 auto;
-  height: 76px;
+  height: 80px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 0 18px;
-  border-radius: var(--r-lg);
-  border: 2px solid var(--c-focus);
-  background: #12233a;
+  gap: var(--s-4);
+  padding: 0 var(--s-4);
+  border: 0;
+  background: var(--ultra);
   color: #fff;
   text-align: left;
-  box-shadow: var(--shadow-2);
 }
 .zp-undo:active:not(:disabled) {
-  transform: scale(0.98);
+  background: var(--ultra-deep);
 }
 .zp-undo:disabled {
-  border-color: var(--c-border);
-  background: var(--c-surface-2);
-  color: var(--c-text-3);
+  background: var(--paper-2);
+  color: var(--ink-3);
 }
 .zp-undo-ico {
-  width: 34px;
-  height: 34px;
-  flex: none;
+  width: 32px;
+  height: 32px;
 }
 .zp-undo-txt {
   display: flex;
@@ -500,31 +456,31 @@
   min-width: 0;
 }
 .zp-undo-txt b {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 30px;
-  letter-spacing: 0.1em;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
   line-height: 1;
+  letter-spacing: 0.04em;
 }
 .zp-undo-txt span {
-  font-size: 14px;
-  color: var(--c-text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* ───────────── Výběr hráče (bottom sheet) ───────────── */
+/* ───────────── Výběr hráče ───────────── */
 
 .zp-sheet-backdrop {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(0, 0, 0, 0.66);
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  animation: fade-in 180ms ease-out;
+  background: rgba(17, 17, 17, 0.6);
+  animation: fade-in 160ms ease-out;
 }
 @keyframes fade-in {
   from { opacity: 0; }
@@ -535,75 +491,73 @@
   max-height: 88dvh;
   display: flex;
   flex-direction: column;
-  border-radius: var(--r-xl) var(--r-xl) 0 0;
-  background: var(--c-surface-1);
-  border-top: 6px solid var(--tc);
-  padding: 16px 14px calc(14px + env(safe-area-inset-bottom));
-  animation: sheet-in 280ms var(--ease-out);
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 8px solid var(--tc);
+  animation: sheet-in 260ms var(--ease-out);
 }
 @keyframes sheet-in {
-  from { transform: translateY(40%); opacity: 0.4; }
+  from { transform: translateY(32%); }
 }
 .zp-sheet-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--s-3);
 }
 .zp-sheet-team {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 500;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
-  color: var(--c-text-2);
+  color: var(--ink-3);
 }
 .zp-sheet-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 30px;
-  line-height: 1.05;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
+  line-height: 1;
   text-transform: uppercase;
 }
 .zp-sheet-sub {
-  margin-top: 2px;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--c-text);
+  margin-top: var(--s-1);
+  font-weight: var(--w-strong);
 }
 .zp-sheet-close,
 .zp-icon-btn {
   flex: none;
-  width: var(--tap-min);
-  height: var(--tap-min);
+  width: var(--tap);
+  height: var(--tap);
   display: grid;
   place-items: center;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
-  background: var(--c-surface-2);
+  border: var(--rule);
+  background: transparent;
 }
 .zp-sheet-close .ico,
 .zp-icon-btn .ico {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 .zp-jerseys {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-  gap: 8px;
+  gap: var(--s-2);
   overflow-y: auto;
-  padding: 2px;
+  padding: var(--s-1);
 }
 .zp-jersey {
   position: relative;
-  height: 76px;
+  height: 80px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  border-radius: var(--r-md);
-  border: 2px solid color-mix(in srgb, var(--tc) 70%, transparent);
-  background: color-mix(in srgb, var(--tc) 20%, var(--c-surface-2));
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--s-2);
+  border: var(--rule);
+  background: var(--paper);
+  box-shadow: inset 0 6px 0 var(--tc);
+  text-align: left;
 }
 .zp-jersey:active {
   background: var(--tc);
@@ -612,25 +566,24 @@
 .zp-jersey.has-yellow::after {
   content: '';
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 9px;
-  height: 13px;
-  border-radius: 2px;
-  background: var(--c-card-yellow);
+  top: var(--s-3);
+  right: var(--s-2);
+  width: 8px;
+  height: 12px;
+  background: var(--card-yellow);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
 .zp-jersey-num {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 34px;
+  margin-top: var(--s-1);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
   line-height: 1;
 }
 .zp-jersey-name {
   max-width: 100%;
-  padding: 0 4px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--c-text-2);
+  font-size: var(--fs-1);
+  font-weight: var(--w-strong);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -638,32 +591,30 @@
 .zp-sheet-foot {
   display: grid;
   grid-auto-flow: column;
-  gap: 8px;
-  margin-top: 12px;
+  grid-auto-columns: 1fr;
+  gap: var(--s-2);
 }
 .zp-sheet-none,
 .zp-sheet-cancel {
-  height: var(--tap-min);
-  border-radius: var(--r-md);
-  font-weight: 800;
-  font-size: 17px;
+  height: var(--tap);
+  font-weight: var(--w-strong);
 }
 .zp-sheet-none {
   border: 0;
-  background: var(--tc);
-  color: var(--tc-text);
+  background: var(--ink);
+  color: var(--paper);
 }
 .zp-sheet-cancel {
-  border: 1px solid var(--c-border-strong);
-  background: var(--c-surface-3);
+  border: var(--rule);
+  background: transparent;
 }
 
-/* ───────────── Nastavení ───────────── */
+/* ───────────── Nastavení zápasu ───────────── */
 
 .zp-setup {
+  padding-bottom: var(--s-7);
   user-select: auto;
   -webkit-user-select: auto;
-  padding-bottom: 40px;
 }
 .zp-setup-bar {
   position: sticky;
@@ -671,144 +622,159 @@
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
-  background: var(--c-surface-1);
-  border-bottom: 1px solid var(--c-border);
+  gap: var(--s-3);
+  padding: calc(var(--s-2) + env(safe-area-inset-top)) var(--s-3) var(--s-2);
+  background: var(--paper);
+  border-bottom: var(--rule);
 }
 .zp-setup-bar h1 {
   flex: 1;
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 24px;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
+  line-height: 1;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .zp-save {
-  height: var(--tap-min);
-  padding: 0 22px;
-  border-radius: var(--r-md);
+  height: var(--tap);
+  padding: 0 var(--s-5);
   border: 0;
-  background: var(--c-ok);
-  color: #04120a;
-  font-weight: 800;
-  font-size: 17px;
+  background: var(--ultra);
+  color: #fff;
+  font-weight: var(--w-strong);
 }
 .zp-save:disabled {
-  opacity: 0.4;
+  background: var(--paper-2);
+  color: var(--ink-3);
 }
 .zp-form-h {
-  margin-bottom: 10px;
+  margin-bottom: var(--s-4);
 }
 .zp-form-h-team {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--s-2);
 }
 .zp-form-h-team::before {
   content: '';
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
+  width: 16px;
+  height: 16px;
   background: var(--tc);
 }
 .zp-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin-bottom: var(--s-4);
 }
 .zp-field > span {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--c-text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 500;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 .zp-field input,
 .zp-official input,
 .zp-roster-row input {
-  height: 52px;
-  padding: 0 12px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
-  background: var(--c-surface-2);
-  font-size: 17px; /* ≥ 16 px – iOS nezoomuje */
+  height: var(--tap);
   min-width: 0;
+  padding: 0 var(--s-3);
+  border: var(--rule);
+  border-radius: 0;
+  background: #fff;
+  font-size: 17px; /* ≥ 16 px – iOS nezoomuje */
+}
+.zp-field input:invalid {
+  border-color: var(--live);
 }
 .zp-short-input {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 24px !important;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-5) !important;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .zp-field-row {
   display: flex;
-  gap: 10px;
+  gap: var(--s-3);
 }
 .zp-color {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 52px;
+  gap: var(--s-3);
+  height: var(--tap);
 }
 .zp-color input[type='color'] {
   width: 64px;
-  padding: 4px;
+  padding: var(--s-1);
 }
 .zp-color code {
-  font-size: 15px;
-  color: var(--c-text-2);
+  font-family: var(--font-mono);
+  color: var(--ink-2);
 }
 .zp-seg {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  border: var(--rule);
 }
 .zp-seg button {
-  min-height: var(--tap-min);
-  padding: 10px;
+  min-height: var(--tap);
+  padding: var(--s-3);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
-  background: var(--c-surface-2);
+  border: 0;
+  background: transparent;
   text-align: left;
 }
+.zp-seg button + button {
+  border-left: var(--rule);
+}
 .zp-seg button b {
-  font-size: 16px;
+  font-weight: var(--w-strong);
 }
 .zp-seg button span {
-  font-size: 13px;
-  color: var(--c-text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  color: var(--ink-3);
 }
 .zp-seg button.is-active {
-  border: 2px solid var(--c-ok);
-  background: rgba(43, 212, 106, 0.1);
+  background: var(--ink);
+  color: var(--paper);
+}
+.zp-seg button.is-active span {
+  color: var(--paper-3);
 }
 .zp-roster summary {
-  min-height: var(--tap-min);
+  min-height: var(--tap);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 14px;
-  border-radius: var(--r-md);
-  background: var(--c-surface-2);
-  border: 1px solid var(--c-border-strong);
-  font-weight: 800;
+  padding: 0 var(--s-3);
+  border: var(--rule);
+  font-weight: var(--w-strong);
   cursor: pointer;
 }
 .zp-roster summary span {
-  font-weight: 600;
-  color: var(--c-text-2);
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  color: var(--ink-3);
+}
+.zp-roster[open] summary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.zp-roster[open] summary span {
+  color: var(--paper-3);
 }
 .zp-hint {
-  font-size: 14px;
-  color: var(--c-text-2);
+  font-size: var(--fs-2);
+  color: var(--ink-2);
 }
 .zp-roster-list {
   list-style: none;
@@ -816,55 +782,60 @@
   padding: 0;
 }
 .zp-roster-div {
-  margin: 14px 0 6px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  margin: var(--s-4) 0 var(--s-2);
+  padding-bottom: var(--s-1);
+  border-bottom: 4px solid var(--tc);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
-  color: var(--tc);
 }
 .zp-roster-div.is-out {
-  color: var(--c-text-3);
+  border-bottom-color: var(--paper-3);
+  color: var(--ink-3);
 }
 .zp-roster-row {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 56px minmax(0, 1fr);
   grid-template-areas: 'num name' 'pos tools';
-  gap: 6px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--c-border);
+  gap: var(--s-2);
+  padding: var(--s-2) 0;
+  border-bottom: var(--hair);
 }
 .zp-roster-num {
   grid-area: num;
   text-align: center;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 22px !important;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-4) !important;
+  padding: 0 !important;
 }
-.zp-roster-name { grid-area: name; }
+.zp-roster-name {
+  grid-area: name;
+}
 .zp-roster-pos {
   grid-area: pos;
   grid-column: 1 / 2;
-  font-size: 14px !important;
-  padding: 0 6px !important;
+  font-size: var(--fs-2) !important;
+  padding: 0 var(--s-1) !important;
 }
 .zp-roster-tools {
   grid-area: tools;
   display: flex;
-  gap: 6px;
   justify-content: flex-end;
+  gap: var(--s-2);
 }
 .zp-roster-tools button {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
-  background: var(--c-surface-3);
-  font-size: 18px;
+  width: var(--tap);
+  height: var(--tap);
+  border: var(--rule);
+  background: transparent;
+  font-size: var(--fs-4);
 }
 @media (min-width: 480px) {
   .zp-roster-row {
-    grid-template-columns: 56px 1fr 150px auto;
+    grid-template-columns: 56px minmax(0, 1fr) 152px auto;
     grid-template-areas: 'num name pos tools';
   }
   .zp-roster-pos {
@@ -874,43 +845,29 @@
 .zp-add,
 .zp-wide-btn {
   width: 100%;
-  min-height: var(--tap-min);
-  margin-top: 10px;
-  border-radius: var(--r-md);
-  border: 1px dashed var(--c-border-strong);
+  min-height: var(--tap);
+  margin-top: var(--s-3);
+  border: 2px dashed var(--ink);
   background: transparent;
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--c-text-2);
+  font-weight: var(--w-strong);
 }
 .zp-wide-btn {
   border-style: solid;
-  background: var(--c-surface-2);
-  color: var(--c-text);
 }
 .zp-wide-btn.is-danger {
-  border-color: rgba(255, 77, 79, 0.6);
-  color: var(--c-danger);
+  border-color: var(--live);
+  color: var(--live-text);
 }
 .zp-official {
-  margin-bottom: 8px;
+  margin-bottom: var(--s-2);
 }
 .zp-official input {
   flex: 1;
 }
 
-/* Na širším displeji (tablet/desktop) zachovat mobilní šířku */
 @media (min-width: 641px) {
   .zp {
-    border-left: 1px solid var(--c-border);
-    border-right: 1px solid var(--c-border);
+    border-left: var(--rule);
+    border-right: var(--rule);
   }
-}
-
-/* Potvrzení druhým klepnutím */
-.zp-clock-next.is-armed,
-.zp-wide-btn.is-armed {
-  border: 2px solid var(--c-warn);
-  background: rgba(255, 173, 31, 0.14);
-  color: var(--c-warn);
 }

@@ -6,7 +6,7 @@ Rupra propojuje tři obrazovky:
 |---|---|---|
 | **`/hriste`** | člověk přímo u hřiště: vybere hráče, zaškrtne, co udělal, a odešle **ke kontrole** | mobil |
 | **`/kontrola`** | druhý člověk schvaluje nebo zamítá hlášení z hřiště; do režie jde jen schválené | tablet / desktop |
-| **`/zapis`** | přímý zápis: body, čas, střídání, karty, ZPĚT (jde rovnou do režie) | mobil (tmavý režim, ovládání palcem) |
+| **`/zapis`** | přímý zápis: body, čas, střídání, karty, ZPĚT (jde rovnou do režie) | mobil (světlý papír kvůli slunci, ovládání palcem) |
 | **`/panel`** | klient doma: náhled výstupu, spouštění grafik, export dat | desktop |
 | **`/overlay`** | výstup do vysílání: 1920 × 1080, průhledné pozadí | vMix → Browser input |
 
@@ -127,6 +127,10 @@ Středové grafiky (2–4, 7, 8) se vzájemně vylučují, stejně tak oba spodn
 - **XV**: 2 × 40 min, žlutá karta 10 min, 15 + 8 hráčů. **Sedmičky**: 2 × 7 min, žlutá 2 min, 7 + 5 hráčů. Variantu zvolíte v nastavení zápasu (ozubené kolo v zápisu).
 - Odpočet žluté karty běží jen při běžícím čase. Červená karta = hráč trvale mimo, už nejde vystřídat zpět.
 - Ve 2. poločase čas navazuje (40:00 → 80:00).
+
+## Vzhled
+
+Designový systém „Klein na betonu“ (švýcarský plakát, jeden akcent: Kleinova modř) je popsaný v [`docs/REDESIGN.md`](docs/REDESIGN.md). Všechny barvy, písma, mezery a pohyb jsou proměnné v `src/styles/tokens.css`.
 
 ## Architektura
 

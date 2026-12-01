@@ -1,255 +1,257 @@
-/* ═══════════════════════════ /hriste – hlášení přímo od hřiště ═══════════════════════════
-   Mobil, jedna ruka, velké cíle. Vybrat hráče → zaškrtnout → odeslat ke kontrole. */
+/* ═══════════════════════════ /hriste – hlášení od hřiště ═══════════════════════════
+   Seznam hráčů jako soupiska na papíře: řádky dělené linkami, číslo v poli barvy týmu.
+   Zaškrtnuté = ultramarínová. Jedna velká akce dole: ODESLAT KE KONTROLE. */
 
 .hr {
   min-height: 100dvh;
   max-width: 640px;
   margin: 0 auto;
-  background: var(--c-bg);
-  font-size: 16px;
-  padding-bottom: calc(150px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  padding-bottom: calc(160px + env(safe-area-inset-bottom));
   -webkit-user-select: none;
   user-select: none;
 }
 
-/* Horní lišta – jen pro orientaci */
+/* ── Orientační lišta ── */
 .hr-top {
   position: sticky;
   top: 0;
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 14px;
-  height: 52px;
-  padding: env(safe-area-inset-top) 14px 0;
-  background: var(--c-surface-1);
-  border-bottom: 1px solid var(--c-border);
+  gap: var(--s-3);
+  height: calc(56px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--s-4) 0;
+  background: var(--ink);
+  color: var(--paper);
 }
 .hr-score {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-weight: 800;
+  gap: var(--s-2);
 }
 .hr-score b {
-  font-size: 28px;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
   line-height: 1;
 }
 .hr-score-team {
-  font-size: 17px;
-  letter-spacing: 0.06em;
-  padding: 2px 6px;
-  border-radius: 3px;
+  padding: var(--s-1) var(--s-2);
   background: var(--tc);
   color: var(--tc-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 .hr-clock {
   margin-left: auto;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 24px;
+  font-stretch: var(--stretch-display);
+  font-weight: var(--w-display);
+  font-size: var(--fs-5);
+  line-height: 1;
 }
 .hr-clock span {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--c-text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--paper-3);
 }
 
-/* Výběr týmu */
+/* ── Výběr týmu: dvě plochy ── */
 .hr-teams {
   position: sticky;
-  top: 52px;
+  top: calc(56px + env(safe-area-inset-top));
   z-index: 19;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 10px 12px;
-  background: var(--c-bg);
-  border-bottom: 1px solid var(--c-border);
+  background: var(--paper);
+  border-bottom: var(--rule);
 }
 .hr-teams button {
   position: relative;
-  min-height: 64px;
+  min-height: var(--tap-lg);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  padding: 6px 14px;
-  border-radius: var(--r-md);
-  border: 2px solid color-mix(in srgb, var(--tc) 60%, transparent);
-  background: var(--c-surface-2);
+  justify-content: flex-end;
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  background: var(--paper);
+  box-shadow: inset 0 -8px 0 var(--tc);
   text-align: left;
 }
+.hr-teams button + button {
+  border-left: var(--rule);
+}
 .hr-teams button b {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 28px;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
   line-height: 1;
-  letter-spacing: 0.06em;
 }
 .hr-teams button span {
-  font-size: 12px;
-  color: var(--c-text-2);
+  max-width: 100%;
+  padding-bottom: var(--s-2);
+  font-size: var(--fs-1);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
 }
 .hr-teams button.is-active {
   background: var(--tc);
-  border-color: var(--tc);
   color: var(--tc-text);
-}
-.hr-teams button.is-active span {
-  color: inherit;
-  opacity: 0.85;
+  box-shadow: none;
 }
 .hr-teams em {
   position: absolute;
-  top: 8px;
-  right: 10px;
-  min-width: 26px;
-  height: 26px;
-  padding: 0 7px;
+  top: var(--s-2);
+  right: var(--s-3);
+  min-width: 28px;
+  height: 28px;
+  padding: 0 var(--s-2);
   display: grid;
   place-items: center;
-  border-radius: var(--r-pill);
-  background: #fff;
-  color: #0a0c0f;
+  background: var(--ultra);
+  color: #fff;
+  font-family: var(--font-mono);
   font-style: normal;
-  font-weight: 800;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: var(--fs-2);
 }
 
 .hr-main {
-  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  padding: var(--s-4);
+  gap: var(--s-3);
 }
 .hr-help {
   margin: 0;
-  color: var(--c-text-2);
-  font-size: 15px;
+  max-width: 40ch;
+  font-size: var(--fs-4);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-tight);
 }
 .hr-h {
-  margin: 10px 0 0;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  margin: var(--s-5) 0 0;
+  padding-bottom: var(--s-2);
+  border-bottom: var(--rule);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
-  color: var(--c-text-3);
 }
 .hr-empty {
   margin: 0;
-  color: var(--c-text-3);
+  color: var(--ink-3);
 }
 
-/* Zaškrtávací políčko (vlastní, velké) */
+/* ── Zaškrtávací pole ── */
 .hr-check {
   flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  border: 2px solid var(--c-border-strong);
-  background: var(--c-bg);
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
+  border: var(--rule);
+  background: #fff;
 }
 .is-checked > .hr-check {
-  background: var(--c-ok);
-  border-color: var(--c-ok);
+  background: var(--ultra);
+  border-color: var(--ultra);
 }
 .is-checked > .hr-check::after {
   content: '';
   width: 8px;
-  height: 15px;
-  border: solid #04120a;
-  border-width: 0 3.5px 3.5px 0;
+  height: 16px;
+  border: solid #fff;
+  border-width: 0 4px 4px 0;
   transform: translateY(-2px) rotate(45deg);
 }
 
 .hr-teamact {
-  min-height: 64px;
+  min-height: var(--tap-lg);
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 0 14px;
-  border-radius: var(--r-md);
-  border: 1px dashed var(--c-border-strong);
-  background: var(--c-surface-1);
+  gap: var(--s-4);
+  padding: 0 var(--s-4);
+  border: 2px dashed var(--ink);
+  background: transparent;
   text-align: left;
 }
 .hr-teamact b {
   display: block;
-  font-size: 17px;
+  font-weight: var(--w-strong);
+  font-size: var(--fs-4);
+  line-height: var(--lh-tight);
 }
 .hr-teamact small {
-  color: var(--c-text-2);
-  font-size: 13px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  color: var(--ink-3);
 }
 .hr-teamact.is-checked {
   border-style: solid;
-  border-color: var(--c-ok);
-  background: rgba(43, 212, 106, 0.08);
+  border-color: var(--ultra);
+  background: var(--ultra-tint);
 }
 
-/* Seznam hráčů */
-.hr-list {
+/* ── Hráči ── */
+.hr-list,
+.hr-sent {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 .hr-player {
   width: 100%;
-  min-height: 64px;
+  min-height: var(--tap-lg);
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 10px 6px 6px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border);
-  background: var(--c-surface-1);
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  border: 0;
+  border-bottom: var(--hair);
+  background: transparent;
   text-align: left;
 }
 .hr-player:active {
-  background: var(--c-surface-3);
+  background: var(--paper-2);
 }
 .hr-player.has-draft {
-  border-color: var(--c-ok);
-  background: rgba(43, 212, 106, 0.07);
+  background: var(--ultra-tint);
+  box-shadow: inset -6px 0 0 var(--ultra);
 }
-.hr-player.is-off {
-  opacity: 0.5;
-}
-.is-bench .hr-num {
-  background: var(--c-surface-3);
-  color: var(--c-text);
+.hr-player.is-off .hr-name b {
+  text-decoration: line-through;
+  color: var(--ink-3);
 }
 .hr-num {
   flex: none;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 var(--s-1) var(--s-1);
   background: var(--tc);
   color: var(--tc-text);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 30px;
-  line-height: 1;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
+  line-height: 0.85;
+}
+.is-bench .hr-num {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 .hr-num-lg {
-  width: 64px;
-  height: 64px;
-  font-size: 38px;
+  width: 72px;
+  height: 72px;
+  font-size: var(--fs-7);
 }
 .hr-name {
   flex: 1;
@@ -258,7 +260,9 @@
   flex-direction: column;
 }
 .hr-name b {
-  font-size: 18px;
+  font-weight: var(--w-strong);
+  font-size: var(--fs-4);
+  line-height: var(--lh-tight);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -266,98 +270,88 @@
 .hr-name span {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--c-text-2);
+  gap: var(--s-2);
+  font-size: var(--fs-2);
+  color: var(--ink-2);
 }
 .hr-tags {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--s-1);
   max-width: 45%;
 }
 .hr-tag {
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: var(--c-ok);
-  color: #04120a;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.04em;
+  padding: var(--s-1) var(--s-2);
+  background: var(--ultra);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-1);
 }
 .hr-tag.k-yellow {
-  background: var(--c-card-yellow);
+  background: var(--card-yellow);
+  color: var(--ink);
 }
 .hr-tag.k-red {
-  background: var(--c-card-red);
+  background: var(--card-red);
   color: #fff;
 }
 
-/* Historie odeslaného */
-.hr-sent {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+/* ── Odesláno ── */
 .hr-sent-row {
   display: grid;
-  grid-template-columns: 38px 1fr auto;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: var(--r-md);
-  background: var(--c-surface-1);
-  border-left: 4px solid var(--tc);
-  font-size: 14px;
+  gap: var(--s-3);
+  padding: var(--s-3) 0 var(--s-3) var(--s-3);
+  border-bottom: var(--hair);
+  box-shadow: inset 4px 0 0 var(--tc);
 }
 .hr-sent-min {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 18px;
-  color: var(--c-text-2);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-2);
+  color: var(--ink-2);
 }
 .hr-sent-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  font-size: var(--fs-2);
 }
 .hr-sent-text b {
-  font-weight: 600;
+  font-weight: var(--w-strong);
 }
 .hr-sent-text span {
-  font-size: 12px;
-  color: var(--c-text-3);
+  font-size: var(--fs-1);
+  color: var(--ink-3);
 }
 .hr-sent-status {
-  padding: 4px 8px;
-  border-radius: var(--r-pill);
-  font-size: 12px;
-  font-weight: 700;
+  padding: var(--s-1) var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
   white-space: nowrap;
 }
 .is-pending .hr-sent-status {
-  background: rgba(255, 173, 31, 0.16);
-  color: var(--c-warn);
+  background: var(--warn-tint);
+  color: var(--warn);
 }
 .is-approved .hr-sent-status {
-  background: rgba(43, 212, 106, 0.16);
-  color: var(--c-ok);
+  background: var(--ok);
+  color: #fff;
 }
 .is-rejected .hr-sent-status {
-  background: rgba(255, 77, 79, 0.16);
-  color: var(--c-danger);
+  box-shadow: inset 0 0 0 2px var(--live);
+  color: var(--live-text);
 }
 .is-rejected .hr-sent-text b {
   text-decoration: line-through;
-  color: var(--c-text-2);
+  color: var(--ink-3);
 }
 
-/* Spodní zásobník a ODESLAT */
+/* ── Zásobník a ODESLAT ── */
 .hr-tray {
   position: fixed;
   z-index: 25;
@@ -368,76 +362,70 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, transparent, var(--c-bg) 22%);
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3) calc(var(--s-2) + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: var(--rule);
 }
 .hr-tray-items {
   display: flex;
-  gap: 6px;
+  gap: var(--s-2);
   overflow-x: auto;
-  padding-bottom: 2px;
   scrollbar-width: none;
 }
 .hr-chip {
   flex: none;
-  height: 40px;
+  height: var(--ctl-sm);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 10px 0 12px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--c-border-strong);
-  border-left: 5px solid var(--tc);
-  background: var(--c-surface-2);
-  font-size: 14px;
-  font-weight: 600;
+  gap: var(--s-2);
+  padding: 0 var(--s-2) 0 var(--s-3);
+  border: var(--rule);
+  background: #fff;
+  box-shadow: inset 6px 0 0 var(--tc);
+  font-size: var(--fs-2);
+  font-weight: var(--w-strong);
   white-space: nowrap;
 }
 .hr-chip-x {
   width: 16px;
   height: 16px;
-  color: var(--c-text-2);
 }
 .hr-send {
-  height: 72px;
+  height: 80px;
   border: 0;
-  border-radius: var(--r-lg);
-  background: var(--c-brand);
+  background: var(--ultra);
   color: #fff;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 28px;
-  letter-spacing: 0.06em;
-  box-shadow: var(--shadow-2);
-}
-.hr-send:disabled {
-  background: var(--c-surface-3);
-  color: var(--c-text-3);
-  box-shadow: none;
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-6);
+  line-height: 1;
+  letter-spacing: 0.02em;
 }
 .hr-send:active:not(:disabled) {
-  transform: scale(0.98);
+  background: var(--ultra-deep);
+}
+.hr-send:disabled {
+  background: var(--paper-2);
+  color: var(--ink-3);
 }
 
 .hr-toast {
   position: fixed;
   z-index: 40;
   left: 50%;
-  top: calc(124px + env(safe-area-inset-top));
+  top: calc(140px + env(safe-area-inset-top));
   transform: translateX(-50%);
-  max-width: calc(100% - 24px);
-  padding: 12px 18px;
-  border-radius: var(--r-md);
-  background: #f3f5f8;
-  color: #0a0c0f;
-  border-left: 6px solid var(--c-ok);
-  font-weight: 700;
-  box-shadow: var(--shadow-2);
-  animation: hr-toast-in 260ms var(--ease-out);
+  max-width: calc(100% - var(--s-5));
+  padding: var(--s-3) var(--s-4);
+  background: var(--ink);
+  color: var(--paper);
+  border-left: 8px solid var(--ultra-tint);
+  font-weight: var(--w-strong);
+  animation: hr-toast-in 240ms var(--ease-out);
 }
 
-/* Volby u hráče */
+/* ── Volby u hráče ── */
 .hr-sheet-bg {
   position: fixed;
   inset: 0;
@@ -445,7 +433,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.66);
+  background: rgba(17, 17, 17, 0.6);
   animation: hr-fade-in 160ms ease-out;
 }
 .hr-sheet {
@@ -455,78 +443,100 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 16px 14px calc(14px + env(safe-area-inset-bottom));
-  border-radius: var(--r-xl) var(--r-xl) 0 0;
-  border-top: 6px solid var(--tc);
-  background: var(--c-surface-1);
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 8px solid var(--tc);
   animation: hr-sheet-in 260ms var(--ease-out);
 }
 .hr-sheet-head {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--s-4);
 }
 .hr-sheet-head .hr-name b {
-  font-size: 22px;
+  font-stretch: 80%;
+  font-weight: var(--w-display);
+  font-size: var(--fs-6);
+  line-height: 1;
+  text-transform: uppercase;
 }
 .hr-opts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--rule);
+  border-left: var(--rule);
 }
 .hr-opt {
-  min-height: 72px;
-  display: flex;
+  min-width: 0;
+  min-height: 80px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-areas: 'check label' 'check pts';
+  align-content: center;
   align-items: center;
-  gap: 10px;
-  padding: 0 12px;
-  border-radius: var(--r-md);
-  border: 2px solid var(--c-border-strong);
-  background: var(--c-surface-2);
+  column-gap: var(--s-3);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+  background: var(--paper);
   text-align: left;
 }
+.hr-opt:active {
+  background: var(--paper-2);
+}
+.hr-opt > .hr-check {
+  grid-area: check;
+}
 .hr-opt-label {
-  flex: 1;
+  grid-area: label;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 1.15;
+  gap: var(--s-2);
+  font-weight: var(--w-strong);
+  line-height: var(--lh-tight);
 }
 .hr-opt-label .card-chip {
-  font-size: 18px;
+  font-size: var(--fs-4);
 }
 .hr-opt-pts {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 24px;
-  color: var(--c-text-2);
+  grid-area: pts;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-2);
+  line-height: 1.4;
+  color: var(--ink-2);
 }
 .hr-opt.is-checked {
-  border-color: var(--c-ok);
-  background: rgba(43, 212, 106, 0.12);
+  background: var(--ultra-tint);
 }
 .hr-opt.is-checked .hr-opt-pts {
-  color: var(--c-ok);
+  color: var(--ultra);
 }
 .hr-done {
-  height: 64px;
+  height: var(--tap-lg);
   border: 0;
-  border-radius: var(--r-lg);
-  background: var(--c-text);
-  color: #0a0c0f;
-  font-weight: 800;
-  font-size: 19px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: var(--w-strong);
+  font-size: var(--fs-4);
 }
 
 @keyframes hr-toast-in {
-  from { opacity: 0; transform: translate(-50%, -10px); }
+  from { opacity: 0; transform: translate(-50%, -8px); }
 }
 @keyframes hr-fade-in {
   from { opacity: 0; }
 }
 @keyframes hr-sheet-in {
-  from { transform: translateY(40%); opacity: 0.4; }
+  from { transform: translateY(32%); }
+}
+
+@media (min-width: 641px) {
+  .hr {
+    border-left: var(--rule);
+    border-right: var(--rule);
+  }
 }
