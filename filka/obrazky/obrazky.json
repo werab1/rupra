@@ -1078,5 +1078,35 @@
   "licenceUrl": "",
   "sirka": 763,
   "vyska": 987
+ },
+ "merleau-ponty": {
+  "soubor": "obrazky/merleau-ponty.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Maurice_Merleau-Ponty.jpg",
+  "nazevSouboru": "File:Maurice Merleau-Ponty.jpg",
+  "autor": "http://www.philosophical-investigations.org/Users/PerigGouanvic",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sirka": 463,
+  "vyska": 652
+ },
+ "beauvoirova": {
+  "soubor": "obrazky/beauvoirova.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Simone_De_Beauvoir_(cropped).jpg",
+  "nazevSouboru": "File:Simone De Beauvoir (cropped).jpg",
+  "autor": "Moshe Milner",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 516,
+  "vyska": 689
+ },
+ "weilova": {
+  "soubor": "obrazky/weilova.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Simone_Weil_1943.jpg",
+  "nazevSouboru": "File:Simone Weil 1943.jpg",
+  "autor": "Unknown",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 768,
+  "vyska": 855
  }
 }
