@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Prezidentské závody</title>
+<style>
+/* =====================================================================
+   STYLY – menu, karty, dotyková tlačítka (samotný závod kreslí <canvas>)
+   ===================================================================== */
+:root {
+  --cervena: #d62839;
+  --tcervena: #8e1422;
+  --modra: #1d3c78;
+  --tmodra: #0b1d44;
+  --zlata: #ffcc33;
+  --krem: #fff8ec;
+  --text: #1d2a4a;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #0f2350;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #fff;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas#hra { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* --- Obrazovky (překryvné vrstvy nad canvasem) --- */
+.obrazovka {
+  position: fixed; inset: 0; display: none;
+  flex-direction: column; padding: 16px;
+  overflow-y: auto; touch-action: pan-y;
+  background: rgba(11, 29, 68, .55);
+}
+.obrazovka.aktivni { display: flex; }
+.panel {
+  margin: auto; width: 100%; max-width: 1100px;
+  background: var(--krem); color: var(--text);
+  border-radius: 22px; padding: 26px 20px 20px;
+  border: 5px solid #fff; position: relative; overflow: hidden;
+  box-shadow: 0 10px 0 rgba(0,0,0,.25), 0 20px 50px rgba(0,0,0,.4);
+}
+.panel.uzky { max-width: 560px; }
+/* pruhy jako na vlajce nahoře */
+.panel::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  background: repeating-linear-gradient(90deg, var(--cervena) 0 28px, #fff 28px 56px);
+}
+h1.titulek {
+  margin: 6px 0 2px; text-align: center; line-height: 1.05;
+  font-size: clamp(32px, 7vw, 62px); color: var(--modra);
+  text-shadow: 3px 3px 0 var(--cervena), 6px 6px 0 rgba(0,0,0,.12);
+  letter-spacing: 1px;
+}
+.podtitulek { text-align: center; font-size: clamp(15px, 2.4vw, 19px); margin: 6px 0 16px; color: #4a5679; }
+.hvezdy { text-align: center; color: var(--cervena); font-size: 22px; letter-spacing: 8px; }
+h2 { margin: 4px 0 14px; color: var(--modra); font-size: clamp(24px, 4.5vw, 34px); text-align: center; }
+
+/* --- Tlačítka --- */
+.tlacitko {
+  font: inherit; font-weight: 800; font-size: 19px;
+  padding: 13px 20px; border: none; border-radius: 14px;
+  background: var(--modra); color: #fff; cursor: pointer;
+  box-shadow: 0 5px 0 var(--tmodra); transition: transform .08s, filter .1s;
+}
+.tlacitko:hover { filter: brightness(1.12); }
+.tlacitko:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--tmodra); }
+.tlacitko.cervene { background: var(--cervena); box-shadow: 0 5px 0 var(--tcervena); }
+.tlacitko.cervene:active { box-shadow: 0 2px 0 var(--tcervena); }
+.tlacitko.velke { font-size: 25px; padding: 17px 28px; }
+.tlacitko.male { font-size: 16px; padding: 9px 14px; }
+.sloupec { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin: 0 auto; }
+.radek { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px; }
+
+/* --- Souhrn výběru v hlavním menu --- */
+.souhrn {
+  display: flex; align-items: center; gap: 14px; justify-content: center; flex-wrap: wrap;
+  background: #fff; border-radius: 16px; padding: 10px 14px; margin: 0 auto 16px; max-width: 560px;
+  border: 3px dashed #c9d2e8;
+}
+.souhrn .info { font-size: 16px; line-height: 1.45; }
+.souhrn b { color: var(--cervena); }
+
+/* --- Karty (prezidenti, tratě) --- */
+.mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; }
+.karta {
+  background: #fff; border-radius: 16px; padding: 12px; cursor: pointer;
+  border: 4px solid #e3e7f1; transition: transform .1s, border-color .1s, box-shadow .1s;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.karta:hover { transform: translateY(-3px); }
+.karta.vybrana { border-color: var(--cervena); box-shadow: 0 0 0 4px rgba(214,40,57,.22); }
+.karta .hlava { display: flex; align-items: center; gap: 10px; }
+.karta h3 { margin: 0; font-size: 18px; color: var(--modra); line-height: 1.15; }
+.karta .roky { font-size: 14px; color: #6b7593; }
+.stat { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.stat span { width: 108px; }
+.stat .body { display: flex; gap: 3px; }
+.stat .body i { width: 18px; height: 11px; border-radius: 3px; background: #e2e6f0; display: block; }
+.stat .body i.plny { background: var(--cervena); }
+.stat:nth-child(2n) .body i.plny { background: var(--modra); }
+.schopnost {
+  background: #eef2fb; border-radius: 10px; padding: 7px 9px; font-size: 14px; line-height: 1.35;
+}
+.schopnost b { color: var(--modra); }
+.hlaska { font-style: italic; color: #a01d2c; font-size: 14px; }
+.vybrano-stitek {
+  display: none; align-self: flex-start; background: var(--cervena); color: #fff;
+  font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+}
+.karta.vybrana .vybrano-stitek { display: inline-block; }
+.karta canvas.nahled { width: 100%; height: auto; border-radius: 10px; background: #5fae4b; }
+.rekord { font-size: 14px; color: #39456a; }
+
+/* --- Obtížnost --- */
+.obtiznost-volba { text-align: left; }
+.obtiznost-volba small { display: block; font-weight: 400; font-size: 14px; opacity: .9; margin-top: 3px; }
+.obtiznost-volba.vybrana { outline: 4px solid var(--zlata); }
+
+/* --- Nápověda --- */
+.napoveda { font-size: 16px; line-height: 1.55; }
+.napoveda kbd {
+  display: inline-block; background: #fff; border: 2px solid #c6cde0; border-bottom-width: 4px;
+  border-radius: 7px; padding: 0 7px; font-family: inherit; font-weight: 700; font-size: 14px;
+}
+.napoveda ul { padding-left: 20px; margin: 6px 0 12px; }
+
+/* --- Výsledky --- */
+.tabulka { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tabulka th { text-align: left; font-size: 13px; color: #6b7593; padding: 4px 6px; text-transform: uppercase; }
+.tabulka td { padding: 6px; border-top: 2px solid #ece3d2; vertical-align: middle; }
+.tabulka tr.ja td { background: #fff1c2; }
+.tabulka td.misto { font-size: 24px; font-weight: 900; color: var(--modra); width: 44px; text-align: center; }
+.tabulka td.av { width: 54px; }
+.tabulka .odhad { color: #8a93ad; font-size: 13px; }
+.hlavni-vysledek { text-align: center; font-size: clamp(20px, 4vw, 28px); font-weight: 800; margin: 0 0 12px; }
+.vys-info { text-align: center; margin-top: 12px; line-height: 1.6; }
+.novy-rekord { color: var(--cervena); font-weight: 900; }
+
+/* --- Rohová tlačítka během závodu --- */
+#rohy { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); display: none; gap: 8px; z-index: 5; }
+#rohy.aktivni { display: flex; }
+#rohy button {
+  width: 44px; height: 44px; border-radius: 12px; border: 3px solid #fff;
+  background: rgba(29,60,120,.85); color: #fff; font-size: 20px; cursor: pointer; padding: 0;
+}
+
+/* --- Dotykové ovládání --- */
+#dotyk { position: fixed; left: 0; right: 0; bottom: 0; display: none; pointer-events: none; z-index: 4;
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom)); justify-content: space-between; align-items: flex-end; }
+#dotyk.aktivni { display: flex; }
+.dskupina { display: flex; gap: 10px; align-items: flex-end; pointer-events: none; }
+.dskupina.prava { flex-direction: column; align-items: flex-end; }
+.dskupina.prava .spodek { display: flex; gap: 10px; }
+#dotyk button {
+  pointer-events: auto; touch-action: none;
+  width: 74px; height: 74px; border-radius: 50%;
+  border: 4px solid rgba(255,255,255,.9); color: #fff; font: inherit; font-weight: 900; font-size: 15px;
+  background: rgba(29,60,120,.55); box-shadow: 0 4px 0 rgba(0,0,0,.3);
+}
+#dotyk button.drzeno { background: rgba(214,40,57,.8); transform: scale(.94); }
+#dotyk button.sipka { font-size: 30px; }
+#dotyk button.plyn { width: 86px; height: 86px; background: rgba(46,160,67,.6); }
+#dotyk button.schop {
+  width: 66px; height: 66px; font-size: 28px;
+  background: conic-gradient(rgba(255,204,51,.95) calc(var(--nabiti, 0) * 1%), rgba(40,40,60,.6) 0);
+}
+#dotyk button.schop.pripraveno { animation: pulz .7s infinite alternate; }
+@keyframes pulz { from { box-shadow: 0 0 0 0 rgba(255,204,51,.9); } to { box-shadow: 0 0 0 10px rgba(255,204,51,0); } }
+@media (max-height: 430px) {
+  #dotyk button { width: 62px; height: 62px; }
+  #dotyk button.plyn { width: 72px; height: 72px; }
+  #dotyk button.schop { width: 56px; height: 56px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="hra"></canvas>
+
+<!-- ===================== HLAVNÍ MENU ===================== -->
+<div id="menu" class="obrazovka aktivni">
+  <div class="panel uzky">
+    <div class="hvezdy">★ ★ ★ ★ ★</div>
+    <h1 class="titulek">Prezidentské<br>závody</h1>
+    <p class="podtitulek">Kdo první projede 3 kola, ten vyhrává volby… teda závod!</p>
+    <div class="souhrn" id="souhrn"></div>
+    <div class="sloupec">
+      <button class="tlacitko cervene velke" id="btnHrat">▶ Hrát</button>
+      <button class="tlacitko" id="btnPrezident">Výběr prezidenta</button>
+      <button class="tlacitko" id="btnTrat">Výběr trati</button>
+      <button class="tlacitko" id="btnObtiznost">Obtížnost</button>
+      <div class="radek" style="margin-top:0">
+        <button class="tlacitko male" id="btnNapoveda">❓ Jak hrát</button>
+        <button class="tlacitko male" id="btnZvukMenu">🔊 Zvuk: zapnutý</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== VÝBĚR PREZIDENTA ===================== -->
+<div id="obrPrezident" class="obrazovka">
+  <div class="panel">
+    <h2>Vyber svého prezidenta</h2>
+    <div class="mrizka" id="seznamPrezidentu"></div>
+    <div class="radek"><button class="tlacitko cervene velke zpet">Hotovo</button></div>
+  </div>
+</div>
+
+<!-- ===================== VÝBĚR TRATI ===================== -->
+<div id="obrTrat" class="obrazovka">
+  <div class="panel">
+    <h2>Vyber trať</h2>
+    <div class="mrizka" id="seznamTrati"></div>
+    <div class="radek"><button class="tlacitko cervene velke zpet">Hotovo</button></div>
+  </div>
+</div>
+
+<!-- ===================== OBTÍŽNOST ===================== -->
+<div id="obrObtiznost" class="obrazovka">
+  <div class="panel uzky">
+    <h2>Obtížnost</h2>
+    <div class="sloupec" id="seznamObtiznosti"></div>
+    <div class="radek"><button class="tlacitko cervene velke zpet">Hotovo</button></div>
+  </div>
+</div>
+
+<!-- ===================== NÁPOVĚDA ===================== -->
+<div id="obrNapoveda" class="obrazovka">
+  <div class="panel uzky napoveda">
+    <h2>Jak hrát</h2>
+    <b>Klávesnice</b>
+    <ul>
+      <li><kbd>↑</kbd> / <kbd>W</kbd> plyn, <kbd>↓</kbd> / <kbd>S</kbd> brzda a couvání</li>
+      <li><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd> zatáčení (brzda v zatáčce = smyk)</li>
+      <li><kbd>Mezerník</kbd> speciální schopnost</li>
+      <li><kbd>P</kbd> / <kbd>Esc</kbd> pauza</li>
+    </ul>
+    <b>Mobil</b>
+    <ul><li>Vlevo šipky na zatáčení, vpravo PLYN, BRZDA a ★ schopnost.</li></ul>
+    <b>Pravidla</b>
+    <ul>
+      <li>Projeď 3 kola. Musíš projet všemi praporky (kontrolními body) – zkratky přes trávu se nepočítají.</li>
+      <li>Na trávě a ve vodě auto zpomalí. Pozor na kužely a olej!</li>
+      <li>Bonusy: <b>N</b> nitro, <b>🛡</b> štít (chrání před útoky a nástrahami), <b>★</b> schopnost ihned nabitá.</li>
+    </ul>
+    <div class="radek"><button class="tlacitko cervene velke zpet">Rozumím</button></div>
+  </div>
+</div>
+
+<!-- ===================== PAUZA ===================== -->
+<div id="obrPauza" class="obrazovka">
+  <div class="panel uzky">
+    <h2>Pauza</h2>
+    <div class="sloupec">
+      <button class="tlacitko cervene velke" id="btnPokracovat">▶ Pokračovat</button>
+      <button class="tlacitko" id="btnRestart">↻ Začít znovu</button>
+      <button class="tlacitko" id="btnZvukPauza">🔊 Zvuk: zapnutý</button>
+      <button class="tlacitko" id="btnPauzaMenu">Hlavní menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== VÝSLEDKY ===================== -->
+<div id="obrVysledky" class="obrazovka">
+  <div class="panel">
+    <h2 id="vysTitulek">Výsledky</h2>
+    <p class="hlavni-vysledek" id="vysHlavni"></p>
+    <table class="tabulka">
+      <thead><tr><th>#</th><th></th><th>Prezident</th><th>Celkový čas</th><th>Nejlepší kolo</th></tr></thead>
+      <tbody id="vysTabulka"></tbody>
+    </table>
+    <div class="vys-info" id="vysInfo"></div>
+    <div class="radek">
+      <button class="tlacitko cervene velke" id="btnZnovu">↻ Znovu</button>
+      <button class="tlacitko velke" id="btnVysMenu">Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rohová tlačítka během závodu -->
+<div id="rohy">
+  <button id="btnPauzaRoh" aria-label="Pauza">⏸</button>
+  <button id="btnZvukRoh" aria-label="Zvuk">🔊</button>
+</div>
+
+<!-- Dotykové ovládání -->
+<div id="dotyk">
+  <div class="dskupina">
+    <button class="sipka" data-k="vlevo" aria-label="Vlevo">◀</button>
+    <button class="sipka" data-k="vpravo" aria-label="Vpravo">▶</button>
+  </div>
+  <div class="dskupina prava">
+    <button class="schop" data-k="schopnost" id="btnSchopnost" aria-label="Schopnost">★</button>
+    <div class="spodek">
+      <button data-k="brzda" style="font-size:13px">BRZDA</button>
+      <button class="plyn" data-k="plyn">PLYN</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   PREZIDENTSKÉ ZÁVODY
+   Struktura:
+    1. Data: PREZIDENTI, SCHOPNOSTI, OBTIZNOSTI, TRATE
+    2. Pomocné funkce, ukládání (localStorage), zvuk (Web Audio)
+    3. Příprava trati (spline → body po 10 px, kontrolní body, dekorace)
+    4. Závod: auta, fyzika, AI, kolize, bonusy, překážky, pořadí
+    5. Kreslení: svět, auta, avatary, částice, HUD, minimapa
+    6. Obrazovky (menu, výběry, pauza, výsledky) a ovládání
+    7. Hlavní smyčka (requestAnimationFrame + pevný krok fyziky)
+   ===================================================================== */
+
+/* =====================================================================
+   1. DATA
+   ===================================================================== */
+
+// Každý prezident: statistiky 1–5 (součet vždy 10), vzhled avataru,
+// schopnost (typ odkazuje do objektu SCHOPNOSTI) a hlášky.
+const PREZIDENTI = [
+  {
+    id: 'washington', jmeno: 'George Washington', kratce: 'Washington', roky: '1789–1797',
+    barva: '#1f4fa8', pruh: '#ffffff',
+    staty: { rychlost: 3, zrychleni: 3, ovladatelnost: 4 },
+    vzhled: { kuze: '#f6d5bb', vlasy: '#f2f2ee', prvky: ['paruka'] },
+    schopnost: { typ: 'delaware', nazev: 'Přechod přes Delaware', popis: 'Na 5 s jede mimo trať (i vodou) bez zpomalení.', cooldown: 12 },
+    hlasky: ['Nemohu lhát – jsem rychlejší!', 'Přes řeku i přes trávník!', 'První prezident, první v cíli!']
+  },
+  {
+    id: 'jefferson', jmeno: 'Thomas Jefferson', kratce: 'Jefferson', roky: '1801–1809',
+    barva: '#2e8b57', pruh: '#ffffff',
+    staty: { rychlost: 2, zrychleni: 3, ovladatelnost: 5 },
+    vzhled: { kuze: '#f4d0b0', vlasy: '#c98a5a', prvky: ['paruka', 'pihy'] },
+    schopnost: { typ: 'deklarace', nazev: 'Deklarace nezávislosti', popis: 'Na 5 s nezávislý na všem: štít proti útokům a nástrahám + malé nitro.', cooldown: 13 },
+    hlasky: ['Všichni jezdci jsou si rovni… jen já dřív!', 'Píšu dějiny i stopu pneumatik.', 'Svoboda, rovnost, plný plyn!']
+  },
+  {
+    id: 'lincoln', jmeno: 'Abraham Lincoln', kratce: 'Lincoln', roky: '1861–1865',
+    barva: '#2a2f3a', pruh: '#d62839',
+    staty: { rychlost: 4, zrychleni: 2, ovladatelnost: 4 },
+    vzhled: { kuze: '#eec7a3', vlasy: '#2a1f1a', prvky: ['kratke', 'plnovous', 'cylindr'] },
+    schopnost: { typ: 'cylindr', nazev: 'Cylindr turbo', popis: 'Krátké, ale pořádné zrychlení.', cooldown: 11 },
+    hlasky: ['Před osmdesáti sedmi kily… kilometry!', 'Poctivý Abe, poctivý plyn.', 'Cylindr na maximum!']
+  },
+  {
+    id: 'troosevelt', jmeno: 'Theodore Roosevelt', kratce: 'T. Roosevelt', roky: '1901–1909',
+    barva: '#8b5a2b', pruh: '#ffcc33',
+    staty: { rychlost: 4, zrychleni: 4, ovladatelnost: 2 },
+    vzhled: { kuze: '#f1c9a5', vlasy: '#7a5230', prvky: ['kratke', 'bryle', 'knir', 'usmev'] },
+    schopnost: { typ: 'klacek', nazev: 'Velký klacek', popis: 'Odstrčí nejbližšího soupeře v dosahu.', cooldown: 10 },
+    hlasky: ['Mluv tiše a nos velký klacek!', 'Bully! Paráda!', 'Uhni, medvídku!']
+  },
+  {
+    id: 'fdroosevelt', jmeno: 'Franklin D. Roosevelt', kratce: 'F. D. Roosevelt', roky: '1933–1945',
+    barva: '#6a3fa0', pruh: '#ffffff',
+    staty: { rychlost: 2, zrychleni: 5, ovladatelnost: 3 },
+    vzhled: { kuze: '#f3cfb0', vlasy: '#9a9aa0', prvky: ['uhlazene', 'skripec', 'usmev'] },
+    schopnost: { typ: 'krb', nazev: 'Besedy u krbu', popis: 'Soupeři v okolí se zaposlouchají do rádia a na 2 s zpomalí.', cooldown: 12 },
+    hlasky: ['Jediné, čeho se bát, je zatáčka!', 'Usaďte se, budu vyprávět…', 'Nový úděl, nové kolo!']
+  },
+  {
+    id: 'eisenhower', jmeno: 'Dwight D. Eisenhower', kratce: 'Eisenhower', roky: '1953–1961',
+    barva: '#5b7f2a', pruh: '#ffffff',
+    staty: { rychlost: 3, zrychleni: 4, ovladatelnost: 3 },
+    vzhled: { kuze: '#f4cfae', vlasy: '#d9c4a0', prvky: ['plesaty', 'usmev'] },
+    schopnost: { typ: 'kuzely', nazev: 'Operace Kužel', popis: 'Za sebou rozmístí 3 dopravní kužely.', cooldown: 11 },
+    hlasky: ['I like Ike – a Ike má rád plyn!', 'Plán je nic, plánování je vše!', 'Pozor, kužely!']
+  },
+  {
+    id: 'kennedy', jmeno: 'John F. Kennedy', kratce: 'Kennedy', roky: '1961–1963',
+    barva: '#1a9bd7', pruh: '#ffffff',
+    staty: { rychlost: 4, zrychleni: 3, ovladatelnost: 3 },
+    vzhled: { kuze: '#f5d2b3', vlasy: '#8a4b22', prvky: ['jfk', 'usmev'] },
+    schopnost: { typ: 'mesic', nazev: 'Na Měsíc!', popis: 'Krátký skok přes překážky, soupeře i trávu.', cooldown: 11 },
+    hlasky: ['Neptej se, co trať udělá pro tebe…', 'Ich bin ein Rennfahrer!', 'Míříme na Měsíc!']
+  },
+  {
+    id: 'reagan', jmeno: 'Ronald Reagan', kratce: 'Reagan', roky: '1981–1989',
+    barva: '#c62828', pruh: '#ffffff',
+    staty: { rychlost: 5, zrychleni: 2, ovladatelnost: 3 },
+    vzhled: { kuze: '#f2c6a2', vlasy: '#4a2e1c', prvky: ['pompadour', 'rumenec', 'usmev'] },
+    schopnost: { typ: 'hvezdne', nazev: 'Hvězdné války', popis: 'Vystřelí hvězdný štít, který zpomalí auto před ním.', cooldown: 12 },
+    hlasky: ['Strhněte tu zeď… a uhněte!', 'Tak zase znova!', 'Hvězdné války zahájeny!']
+  },
+  {
+    id: 'obama', jmeno: 'Barack Obama', kratce: 'Obama', roky: '2009–2017',
+    barva: '#eeeeee', pruh: '#1f4fa8',
+    staty: { rychlost: 2, zrychleni: 4, ovladatelnost: 4 },
+    vzhled: { kuze: '#9c6b46', vlasy: '#1d1d1d', prvky: ['kratke', 'usi', 'usmev'] },
+    schopnost: { typ: 'yeswecan', nazev: 'Yes We Can!', popis: 'Na 4 s lepší přilnavost, vyšší rychlost a imunita proti zpomalení.', cooldown: 12 },
+    hlasky: ['Yes we can!', 'Změna, které můžeš věřit – řadím pětku!', 'Naděje a hodně koní pod kapotou.']
+  }
+];
+
+// Obtížnosti mění rychlost AI, přesnost řízení a ochotu používat schopnosti.
+const OBTIZNOSTI = {
+  lehka:   { id: 'lehka',   nazev: 'Lehká',   popis: 'Prezidenti jedou na nedělní projížďku.', rychlost: 0.86, chyba: 45, brzdi: 0.62, schopnost: 0.25, vyhyba: 0.3 },
+  stredni: { id: 'stredni', nazev: 'Střední', popis: 'Férová předvolební kampaň.',             rychlost: 0.95, chyba: 22, brzdi: 0.5,  schopnost: 0.5,  vyhyba: 0.6 },
+  tezka:   { id: 'tezka',   nazev: 'Těžká',   popis: 'Superúterý! AI jede naplno a bez chyb.',  rychlost: 1.03, chyba: 7,  brzdi: 0.4,  schopnost: 0.9,  vyhyba: 0.95 }
+};
+
+// Tratě: body okruhu (prochází jimi Catmull-Rom spline), šířka, barvy,
+// překážky (f = poloha 0–1 podél trati, o = posun napříč −1…1) a dekorace.
+const TRATE = [
+  {
+    id: 'dc', nazev: 'Washington D.C.', meritko: 1.3, sirka: 170, seed: 11,
+    popis: 'Okruh kolem Bílého domu, Kapitolu a Washingtonova monumentu. Rychlé rovinky a pár ostrých zatáček.',
+    barvy: { trava: '#5fae4b', travaTecky: '#4f9a3e', asfalt: '#575c68', obrubnik: '#d62839', pruhy: true },
+    body: [[390, 1400], [380, 1000], [560, 520], [1050, 360], [1500, 560], [1950, 380], [2550, 430], [2760, 880],
+           [2480, 1280], [2740, 1700], [2320, 1960], [1650, 1780], [1150, 1980], [650, 1940], [420, 1750]],
+    prekazky: [
+      { f: 0.16, o: 0.4, typ: 'kuzel' }, { f: 0.165, o: 0.15, typ: 'kuzel' },
+      { f: 0.33, o: -0.1, typ: 'olej' }, { f: 0.52, o: 0.45, typ: 'olej' },
+      { f: 0.70, o: -0.4, typ: 'kuzel' }, { f: 0.705, o: -0.15, typ: 'kuzel' }, { f: 0.88, o: 0.2, typ: 'olej' }
+    ],
+    dekorace: [
+      { typ: 'bilydum', x: 1360, y: 1150 },
+      { typ: 'fontana', x: 1360, y: 1330 },
+      { typ: 'kapitol', x: 820, y: 1180 },
+      { typ: 'obelisk', x: 1900, y: 1060 },
+      { typ: 'bazen', x: 2130, y: 1080, w: 260, h: 60 },
+      { typ: 'tribuna', x: 160, y: 1250, w: 110, h: 330 },
+      { typ: 'vlajka', x: 270, y: 1030 }, { typ: 'vlajka', x: 270, y: 1500 },
+      { typ: 'vlajka', x: 1150, y: 980 }, { typ: 'vlajka', x: 1570, y: 980 }
+    ],
+    nahodne: { pocet: 170, typy: [{ typ: 'strom', vaha: 5, r: [26, 40] }, { typ: 'tresen', vaha: 2, r: [24, 34] }, { typ: 'ker', vaha: 2, r: [14, 20] }] }
+  },
+  {
+    id: 'rushmore', nazev: 'Mount Rushmore', meritko: 1.15, sirka: 160, seed: 5,
+    popis: 'Horská trať plná vlásenek, borovic a kamení. Pod dohledem čtyř kamenných kolegů.',
+    barvy: { trava: '#7a9e4c', travaTecky: '#8a7650', asfalt: '#5d5953', obrubnik: '#d62839', pruhy: false },
+    body: [[500, 1900], [450, 1400], [700, 1050], [520, 700], [800, 380], [1400, 330], [1720, 650], [1520, 1050],
+           [1900, 1350], [2380, 1080], [2480, 620], [3000, 480], [3320, 880], [3100, 1450], [3320, 1950],
+           [2850, 2330], [2150, 2120], [1600, 2380], [1000, 2300], [600, 2250]],
+    prekazky: [
+      { f: 0.12, o: 0.3, typ: 'kamen' }, { f: 0.27, o: -0.35, typ: 'blato' }, { f: 0.41, o: 0.1, typ: 'kamen' },
+      { f: 0.415, o: 0.45, typ: 'kamen' }, { f: 0.60, o: -0.2, typ: 'blato' }, { f: 0.76, o: 0.35, typ: 'kamen' },
+      { f: 0.9, o: 0, typ: 'blato' }
+    ],
+    dekorace: [
+      { typ: 'rushmore', x: 2480, y: 1740 },
+      { typ: 'jezero', x: 1080, y: 1680, rx: 230, ry: 160 },
+      { typ: 'hora', x: 1150, y: 120, w: 520, h: 300 },
+      { typ: 'hora', x: 2000, y: 230, w: 420, h: 240 },
+      { typ: 'hora', x: 3700, y: 1300, w: 460, h: 300 },
+      { typ: 'vlajka', x: 330, y: 1700 }, { typ: 'vlajka', x: 330, y: 2000 }
+    ],
+    nahodne: { pocet: 200, typy: [{ typ: 'jedle', vaha: 7, r: [24, 38] }, { typ: 'skala', vaha: 2, r: [16, 30] }, { typ: 'ker', vaha: 1, r: [12, 18] }] }
+  }
+];
+
+const POCET_KOL = 3;
+const POCET_CP = 10;     // počet kontrolních bodů na kolo (vč. cíle)
+const KROK_TRATI = 10;   // vzdálenost vzorků středové čáry v px
+const POLOMER_AUTA = 17;
+
+/* =====================================================================
+   2. POMOCNÉ FUNKCE
+   ===================================================================== */
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const nahoda = (a, b) => a + Math.random() * (b - a);
+const vyber = (pole) => pole[Math.floor(Math.random() * pole.length)];
+function normUhel(u) { while (u > Math.PI) u -= Math.PI * 2; while (u < -Math.PI) u += Math.PI * 2; return u; }
+function formatCas(s) {
+  if (!isFinite(s)) return '–:––.––';
+  const cs = Math.floor(s * 100);
+  const m = Math.floor(cs / 6000), sek = Math.floor(cs / 100) % 60, c = cs % 100;
+  return m + ':' + String(sek).padStart(2, '0') + '.' + String(c).padStart(2, '0');
+}
+// Deterministický generátor náhody (aby dekorace vypadaly pokaždé stejně)
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function zaoblenyObd(c, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+function kresliHvezdu(c, x, y, r1, r2, n = 5, rot = -Math.PI / 2) {
+  c.beginPath();
+  for (let i = 0; i < n * 2; i++) {
+    const r = i % 2 ? r2 : r1, u = rot + (i * Math.PI) / n;
+    c.lineTo(x + Math.cos(u) * r, y + Math.sin(u) * r);
+  }
+  c.closePath();
+}
+
+/* ---------- Ukládání (localStorage, vše v try/catch) ---------- */
+const KLIC_ULOZISTE = 'prezidentskeZavody.v1';
+function nactiData() {
+  try { const t = localStorage.getItem(KLIC_ULOZISTE); return t ? JSON.parse(t) : {}; }
+  catch (e) { return {}; }
+}
+const data = Object.assign({ rekordy: {}, zvuk: true, prezident: 'lincoln', trat: 'dc', obtiznost: 'stredni' }, nactiData());
+if (!PREZIDENTI.some(p => p.id === data.prezident)) data.prezident = 'lincoln';
+if (!TRATE.some(t => t.id === data.trat)) data.trat = 'dc';
+if (!OBTIZNOSTI[data.obtiznost]) data.obtiznost = 'stredni';
+if (typeof data.rekordy !== 'object' || !data.rekordy) data.rekordy = {};
+function ulozData() {
+  try { localStorage.setItem(KLIC_ULOZISTE, JSON.stringify(data)); } catch (e) { /* úložiště nedostupné – nevadí */ }
+}
+
+/* ---------- Zvuk (Web Audio API, vše generované) ---------- */
+const Zvuk = {
+  ctx: null, master: null, motor: null, sumBuffer: null,
+  init() {
+    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = data.zvuk ? 0.55 : 0;
+      this.master.connect(this.ctx.destination);
+      // bílý šum pro nárazy a smyk
+      const delka = this.ctx.sampleRate;
+      this.sumBuffer = this.ctx.createBuffer(1, delka, this.ctx.sampleRate);
+      const d = this.sumBuffer.getChannelData(0);
+      for (let i = 0; i < delka; i++) d[i] = Math.random() * 2 - 1;
+    } catch (e) { this.ctx = null; }
+  },
+  prepni() {
+    data.zvuk = !data.zvuk; ulozData();
+    if (this.ctx) this.master.gain.setTargetAtTime(data.zvuk ? 0.55 : 0, this.ctx.currentTime, 0.02);
+    aktualizujTlacitkaZvuku();
+  },
+  // jednoduchý tón s obálkou (volitelně s klouzáním frekvence)
+  ton(f, dur, typ = 'square', vol = 0.15, f2 = null, zpozdeni = 0) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime + zpozdeni;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = typ; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.master);
+    o.start(t); o.stop(t + dur + 0.05);
+  },
+  sum(dur, vol = 0.25, filtr = 700) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const s = this.ctx.createBufferSource(); s.buffer = this.sumBuffer;
+    const f = this.ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filtr;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(this.master);
+    s.start(t); s.stop(t + dur + 0.05);
+  },
+  motorStart() {
+    if (!this.ctx || this.motor) return;
+    const c = this.ctx;
+    const o1 = c.createOscillator(), o2 = c.createOscillator();
+    o1.type = 'sawtooth'; o2.type = 'square';
+    o1.frequency.value = 55; o2.frequency.value = 27;
+    const filtr = c.createBiquadFilter(); filtr.type = 'lowpass'; filtr.frequency.value = 500;
+    const g = c.createGain(); g.gain.value = 0;
+    const g2 = c.createGain(); g2.gain.value = 0.4;
+    o1.connect(filtr); o2.connect(g2); g2.connect(filtr); filtr.connect(g); g.connect(this.master);
+    // šum pneumatik při smyku
+    const sum = c.createBufferSource(); sum.buffer = this.sumBuffer; sum.loop = true;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1400; bp.Q.value = 2;
+    const gs = c.createGain(); gs.gain.value = 0;
+    sum.connect(bp); bp.connect(gs); gs.connect(this.master);
+    o1.start(); o2.start(); sum.start();
+    this.motor = { o1, o2, filtr, g, sum, gs };
+  },
+  motorNastav(pomer, plyn, smyk) {
+    if (!this.motor) return;
+    const t = this.ctx.currentTime, m = this.motor;
+    const f = 50 + pomer * 150;
+    m.o1.frequency.setTargetAtTime(f, t, 0.06);
+    m.o2.frequency.setTargetAtTime(f * 0.5, t, 0.06);
+    m.filtr.frequency.setTargetAtTime(350 + pomer * 1500, t, 0.08);
+    m.g.gain.setTargetAtTime(0.05 + (plyn ? 0.05 : 0.01), t, 0.1);
+    m.gs.gain.setTargetAtTime(clamp(smyk, 0, 1) * 0.06, t, 0.05);
+  },
+  motorStop() {
+    if (!this.motor) return;
+    const m = this.motor;
+    try { m.o1.stop(); m.o2.stop(); m.sum.stop(); m.g.disconnect(); m.gs.disconnect(); } catch (e) {}
+    this.motor = null;
+  },
+  // zvukové efekty
+  klik() { this.ton(700, 0.06, 'square', 0.07); },
+  odpocet() { this.ton(440, 0.2, 'square', 0.16); },
+  start() { this.ton(880, 0.55, 'square', 0.18); },
+  bonus() { [660, 880, 1320].forEach((f, i) => this.ton(f, 0.12, 'triangle', 0.2, null, i * 0.07)); },
+  schopnost() { this.ton(260, 0.35, 'sawtooth', 0.12, 900); },
+  naraz() { this.sum(0.18, 0.35, 500); },
+  zasah() { this.ton(900, 0.35, 'sine', 0.15, 180); },
+  nelze() { this.ton(160, 0.15, 'square', 0.08); },
+  kolo() { this.ton(784, 0.12, 'triangle', 0.18); this.ton(1047, 0.25, 'triangle', 0.18, null, 0.12); },
+  cil() {
+    const noty = [523, 659, 784, 1047, 784, 1047];
+    noty.forEach((f, i) => this.ton(f, i === noty.length - 1 ? 0.7 : 0.16, 'square', 0.14, null, i * 0.14));
+  }
+};
+
+/* =====================================================================
+   3. PŘÍPRAVA TRATÍ
+   ===================================================================== */
+
+// Typy dekorací: bounding poloměr (kvůli ořezu kreslení), pevné části (kolize) a voda.
+const DEKORACE = {
+  bilydum: { br: 230, pevne: d => [{ typ: 'obd', x: d.x, y: d.y, w: 300, h: 150 }] },
+  kapitol: { br: 210, pevne: d => [{ typ: 'obd', x: d.x, y: d.y + 15, w: 280, h: 110 }] },
+  obelisk: { br: 280, pevne: d => [{ typ: 'kruh', x: d.x, y: d.y, r: 28 }] },
+  fontana: { br: 70, pevne: d => [{ typ: 'kruh', x: d.x, y: d.y, r: 48 }] },
+  bazen: { br: 160, voda: d => ({ typ: 'obd', x: d.x, y: d.y, w: d.w, h: d.h }) },
+  jezero: { br: 260, voda: d => ({ typ: 'elipsa', x: d.x, y: d.y, rx: d.rx, ry: d.ry }) },
+  tribuna: { br: 200, pevne: d => [{ typ: 'obd', x: d.x, y: d.y, w: d.w, h: d.h }] },
+  vlajka: { br: 80, pevne: d => [{ typ: 'kruh', x: d.x, y: d.y, r: 7 }] },
+  strom: { br: 50, pevne: d => [{ typ: 'kruh', x: d.x, y: d.y, r: d.r * 0.45 }] },
+  tresen: { br: 50, pevne: d => [{ typ: 'kruh', x: d.x, y: d.y, r: d.r * 0.45 }] },
+  ker: { br: 25 },
+  jedle: { br: 50, pevne: d => [{ typ: 'kruh', x: d.x, y: d.y, r: d.r * 0.4 }] },
+  skala: { br: 40, pevne: d => [{ typ: 'kruh', x: d.x, y: d.y, r: d.r * 0.75 }] },
+  hora: { br: 340, pevne: d => [{ typ: 'kruh', x: d.x, y: d.y - d.h * 0.3, r: d.w * 0.3 }] },
+  rushmore: { br: 340, pevne: d => [{ typ: 'obd', x: d.x, y: d.y, w: 540, h: 330 }] }
+};
+
+function vytvorTrat(def) {
+  const m = def.meritko || 1;
+  const P = def.body.map(([x, y]) => [x * m, y * m]);
+  const n = P.length;
+
+  // 1) hustě navzorkovaný uzavřený Catmull-Rom spline
+  const husta = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+    for (let s = 0; s < 30; s++) {
+      const t = s / 30, t2 = t * t, t3 = t2 * t;
+      const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      husta.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  // 2) převzorkování na body se stejnou vzdáleností (KROK_TRATI)
+  const xs = [husta[0][0]], ys = [husta[0][1]];
+  let px = husta[0][0], py = husta[0][1], nasbirano = 0;
+  for (let i = 1; i <= husta.length; i++) {
+    const q = husta[i % husta.length];
+    let dx = q[0] - px, dy = q[1] - py, d = Math.hypot(dx, dy);
+    while (nasbirano + d >= KROK_TRATI) {
+      const t = (KROK_TRATI - nasbirano) / d;
+      px += dx * t; py += dy * t;
+      xs.push(px); ys.push(py);
+      dx = q[0] - px; dy = q[1] - py; d = Math.hypot(dx, dy); nasbirano = 0;
+    }
+    nasbirano += d; px = q[0]; py = q[1];
+  }
+  if (Math.hypot(xs[xs.length - 1] - xs[0], ys[ys.length - 1] - ys[0]) < KROK_TRATI * 0.6) { xs.pop(); ys.pop(); }
+  const N = xs.length;
+
+  // 3) tečny, normály a úhly
+  const tx = new Float32Array(N), ty = new Float32Array(N), nx = new Float32Array(N), ny = new Float32Array(N), ua = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const a = (i - 1 + N) % N, b = (i + 1) % N;
+    let dx = xs[b] - xs[a], dy = ys[b] - ys[a]; const d = Math.hypot(dx, dy) || 1;
+    dx /= d; dy /= d;
+    tx[i] = dx; ty[i] = dy; nx[i] = -dy; ny[i] = dx; ua[i] = Math.atan2(dy, dx);
+  }
+
+  // 4) kontrolní body (index 0 = start/cíl)
+  const cp = [];
+  for (let k = 0; k < POCET_CP; k++) cp.push(Math.floor((k * N) / POCET_CP));
+
+  // 5) cesta pro kreslení + hranice
+  const cesta = new Path2D();
+  cesta.moveTo(xs[0], ys[0]);
+  for (let i = 1; i < N; i++) cesta.lineTo(xs[i], ys[i]);
+  cesta.closePath();
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (let i = 0; i < N; i++) { minX = Math.min(minX, xs[i]); maxX = Math.max(maxX, xs[i]); minY = Math.min(minY, ys[i]); maxY = Math.max(maxY, ys[i]); }
+
+  const T = {
+    def, id: def.id, nazev: def.nazev, sirka: def.sirka, barvy: def.barvy,
+    n: N, x: xs, y: ys, tx, ty, nx, ny, ua, cp, cesta,
+    delka: N * KROK_TRATI,
+    hranice: { minX, minY, maxX, maxY },
+    svet: { minX: minX - 520, minY: minY - 520, maxX: maxX + 520, maxY: maxY + 520 },
+    dekorace: [], pevne: [], voda: []
+  };
+
+  // vzdálenost bodu od středové čáry (pro rozmístění dekorací)
+  const vzdalOdTrati = (x, y) => {
+    let best = Infinity;
+    for (let i = 0; i < N; i += 2) { const d = (xs[i] - x) ** 2 + (ys[i] - y) ** 2; if (d < best) best = d; }
+    return Math.sqrt(best);
+  };
+
+  // 6) ruční dekorace (památky)
+  for (const d0 of def.dekorace) {
+    const d = Object.assign({}, d0, { x: d0.x * m, y: d0.y * m });
+    const info = DEKORACE[d.typ];
+    d.br = info.br;
+    if (vzdalOdTrati(d.x, d.y) < def.sirka / 2 + 20 && d.typ !== 'hora') console.warn('Dekorace blízko trati:', d.typ);
+    T.dekorace.push(d);
+  }
+  // 7) náhodné stromy / skály – nikdy ne na silnici ani na památkách
+  const rnd = mulberry32(def.seed);
+  const celkovaVaha = def.nahodne.typy.reduce((s, t) => s + t.vaha, 0);
+  let pokusy = 0, pridano = 0;
+  while (pridano < def.nahodne.pocet && pokusy < def.nahodne.pocet * 12) {
+    pokusy++;
+    let v = rnd() * celkovaVaha, typ = def.nahodne.typy[0];
+    for (const t of def.nahodne.typy) { if (v < t.vaha) { typ = t; break; } v -= t.vaha; }
+    const r = typ.r[0] + rnd() * (typ.r[1] - typ.r[0]);
+    const x = T.svet.minX + 60 + rnd() * (T.svet.maxX - T.svet.minX - 120);
+    const y = T.svet.minY + 60 + rnd() * (T.svet.maxY - T.svet.minY - 120);
+    if (vzdalOdTrati(x, y) < def.sirka / 2 + 34 + r) continue;
+    let koliduje = false;
+    for (const d of T.dekorace) {
+      const rozm = d.typ === 'strom' || d.typ === 'jedle' || d.typ === 'tresen' || d.typ === 'skala' || d.typ === 'ker' ? d.r * 0.8 : d.br * 0.85;
+      if (Math.hypot(d.x - x, d.y - y) < rozm + r) { koliduje = true; break; }
+    }
+    if (koliduje) continue;
+    T.dekorace.push({ typ: typ.typ, x, y, r, br: r + 20, odstin: rnd() });
+    pridano++;
+  }
+  // seřadit podle y (vzdálenější se kreslí dřív)
+  T.dekorace.sort((a, b) => a.y - b.y);
+  for (const d of T.dekorace) {
+    const info = DEKORACE[d.typ];
+    if (info.pevne) T.pevne.push(...info.pevne(d));
+    if (info.voda) T.voda.push(info.voda(d));
+  }
+
+  // 8) vzor trávy (malé plátno opakované jako pattern)
+  const vz = document.createElement('canvas'); vz.width = vz.height = 256;
+  const g = vz.getContext('2d');
+  g.fillStyle = def.barvy.trava; g.fillRect(0, 0, 256, 256);
+  const r2 = mulberry32(def.seed + 99);
+  for (let i = 0; i < 260; i++) {
+    g.fillStyle = i % 3 ? def.barvy.travaTecky : 'rgba(255,255,255,0.08)';
+    g.globalAlpha = 0.35 + r2() * 0.4;
+    g.beginPath(); g.arc(r2() * 256, r2() * 256, 1 + r2() * 3, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 1;
+  T.vzorTravy = vz;
+  T.pattern = null; // vytvoří se líně v hlavním kontextu
+  return T;
+}
+const PRIPRAVENE_TRATE = {};
+for (const d of TRATE) PRIPRAVENE_TRATE[d.id] = vytvorTrat(d);
+
+/* =====================================================================
+   4. ZÁVOD – AUTA, FYZIKA, AI
+   ===================================================================== */
+const hra = {
+  stav: 'menu',        // menu | odpocet | zavod | pauza | cil | vysledky
+  predPauzou: null,
+  z: null,             // aktuální závod (nebo ukázková jízda v menu)
+  kamera: { x: 0, y: 0, zoom: 1, otres: 0 }
+};
+
+function prezidentPodleId(id) { return PREZIDENTI.find(p => p.id === id) || PREZIDENTI[0]; }
+
+function noveAuto(prez, jeHrac, T, idx, posun, obt) {
+  const s = prez.staty;
+  // Převod statistik 1–5 na fyzikální parametry
+  const param = {
+    maxV: 330 + s.rychlost * 22,        // px/s
+    acc: 170 + s.zrychleni * 45,        // px/s²
+    zat: 2.3 + s.ovladatelnost * 0.22,  // rad/s
+    grip: 3.2 + s.ovladatelnost * 1.1,  // jak rychle mizí boční smyk
+    brzda: 560
+  };
+  if (!jeHrac) { param.maxV *= obt.rychlost; param.acc *= obt.rychlost; }
+  return {
+    p: prez, hrac: jeHrac, ai: !jeHrac, param,
+    x: T.x[idx] + T.nx[idx] * posun, y: T.y[idx] + T.ny[idx] * posun,
+    uhel: T.ua[idx], vx: 0, vy: 0, vf: 0,
+    idx, vzdal: 0, naTrati: true, veVode: false,
+    dalsiCp: 1, kola: 0, casyKol: [], zacatekKola: 0, cil: false, casCil: 0, postup: idx,
+    ef: { turbo: 0, nitro: 0, stit: 0, delaware: 0, skok: 0, zpomaleni: 0, perfekt: 0, olej: 0, klacek: 0, krb: 0 },
+    spinSmer: 1, klacekCil: null,
+    cd: prez.schopnost.cooldown * 0.6,
+    vstup: { plyn: false, brzda: false, zatoc: 0 },
+    smyk: 0, bublina: null, bublinaPauza: 0,
+    misto: 0, predMisto: 0, spatnySmer: 0, vynechano: false, rb: 1,
+    aiS: { offset: nahoda(-30, 30), cilOffset: 0, casZmeny: 0, zasek: 0, couvani: 0, schopT: nahoda(0.5, 1.5), faze: Math.random() * 10 }
+  };
+}
+
+function novyZavod(tratId, hracId, souperiIds, obtiznostId, demo) {
+  const T = PRIPRAVENE_TRATE[tratId];
+  const obt = OBTIZNOSTI[obtiznostId];
+  const z = {
+    trat: T, obt, demo, cas: 0, odpocet: 3, posledniOdpocet: 4,
+    pocetKol: demo ? Infinity : POCET_KOL,
+    auta: [], hrac: null, poradi: [], bonusy: [], prekazky: [], strely: [], castice: [],
+    bonusCas: 1.5, globBublina: 0, zprava: null, cilT: 0, novyRekord: null
+  };
+  // překážky z definice trati
+  for (const p of T.def.prekazky) {
+    const i = Math.floor(p.f * T.n) % T.n;
+    z.prekazky.push({ typ: p.typ, x: T.x[i] + T.nx[i] * p.o * T.sirka / 2, y: T.y[i] + T.ny[i] * p.o * T.sirka / 2, idx: i, lat: p.o * T.sirka / 2, aktivni: true, obnova: 0, rot: Math.random() * 6 });
+  }
+  // startovní rošt (za cílovou čárou), hráč startuje poslední
+  const roster = [...souperiIds, hracId].filter(Boolean);
+  const pozice = [[17, -0.25], [13, 0.25], [9, -0.25], [5, 0.25]];
+  roster.forEach((id, k) => {
+    const jeHrac = !demo && k === roster.length - 1;
+    const a = noveAuto(prezidentPodleId(id), jeHrac, T, pozice[k][0], pozice[k][1] * T.sirka, obt);
+    z.auta.push(a);
+    if (jeHrac) z.hrac = a;
+  });
+  z.sledovany = z.hrac || z.auta[0];
+  z.poradi = [...z.auta];
+  hra.kamera.x = z.sledovany.x; hra.kamera.y = z.sledovany.y;
+  return z;
+}
+
+// Nejbližší soupeř v dosahu (ignoruje auta ve vzduchu)
+function nejblizsiSouper(z, a, dosah, jenPred) {
+  let best = null, bd = dosah;
+  for (const b of z.auta) {
+    if (b === a || b.ef.skok > 0) continue;
+    const d = Math.hypot(b.x - a.x, b.y - a.y);
+    if (jenPred === 'za') {
+      const dot = (b.x - a.x) * Math.cos(a.uhel) + (b.y - a.y) * Math.sin(a.uhel);
+      if (dot > 0) continue;
+    }
+    if (d < bd) { bd = d; best = b; }
+  }
+  return best;
+}
+// zakřivení trati před autem (úhel mezi tečnami)
+function krivostPred(z, a, dopredu = 25) {
+  const T = z.trat;
+  return Math.abs(normUhel(T.ua[(a.idx + dopredu) % T.n] - T.ua[a.idx]));
+}
+
+/* ---------- Schopnosti prezidentů ----------
+   aktivuj(z, a) vrací false, pokud schopnost nemá cíl (pak se nespotřebuje).
+   ai(z, a) říká počítači, jestli je vhodná chvíle. */
+const SCHOPNOSTI = {
+  delaware: {
+    aktivuj(z, a) { a.ef.delaware = 5; return true; },
+    ai(z, a) { return krivostPred(z, a, 30) > 0.6 || Math.random() < 0.3; }
+  },
+  deklarace: {
+    aktivuj(z, a) { a.ef.stit = Math.max(a.ef.stit, 5); a.ef.nitro = Math.max(a.ef.nitro, 0.9); return true; },
+    ai(z, a) { return !!nejblizsiSouper(z, a, 350) || Math.random() < 0.3; }
+  },
+  cylindr: {
+    aktivuj(z, a) { a.ef.turbo = 2.5; return true; },
+    ai(z, a) { return krivostPred(z, a, 35) < 0.45; }
+  },
+  klacek: {
+    aktivuj(z, a) {
+      const c = nejblizsiSouper(z, a, 260);
+      if (!c) return false;
+      a.ef.klacek = 0.4; a.klacekCil = c;
+      const d = Math.hypot(c.x - a.x, c.y - a.y) || 1;
+      const ux = (c.x - a.x) / d, uy = (c.y - a.y) / d;
+      textCastice(z, c.x, c.y - 30, 'BUM!', '#8b5a2b');
+      if (c.ef.stit > 0) { stitZablesk(z, c); return true; }
+      c.vx += ux * 470; c.vy += uy * 470;
+      c.ef.olej = Math.max(c.ef.olej, 0.35); c.spinSmer = Math.random() < 0.5 ? -1 : 1;
+      if (c.hrac || a.hrac) { Zvuk.naraz(); hra.kamera.otres = 8; }
+      return true;
+    },
+    ai(z, a) { return !!nejblizsiSouper(z, a, 190); }
+  },
+  krb: {
+    aktivuj(z, a) {
+      let zasazeno = 0;
+      for (const b of z.auta) {
+        if (b === a || Math.hypot(b.x - a.x, b.y - a.y) > 480) continue;
+        zasazeno++;
+        for (let i = 0; i < 4; i++) pridejCastici(z, { typ: 'nota', x: b.x + nahoda(-20, 20), y: b.y - 20, vx: nahoda(-20, 20), vy: nahoda(-60, -30), zivot: 1.2, max: 1.2, vel: 18, barva: '#ffcc33' });
+        if (b.ef.stit > 0 || b.ef.perfekt > 0) { stitZablesk(z, b); continue; }
+        b.ef.zpomaleni = Math.max(b.ef.zpomaleni, 2);
+      }
+      if (!zasazeno) return false;
+      a.ef.krb = 0.9;
+      return true;
+    },
+    ai(z, a) { return !!nejblizsiSouper(z, a, 420); }
+  },
+  kuzely: {
+    aktivuj(z, a) {
+      const fx = Math.cos(a.uhel), fy = Math.sin(a.uhel);
+      const T = z.trat;
+      [[-45, 0], [-75, -28], [-75, 28]].forEach(([dz, db]) => {
+        const x = a.x + fx * dz - fy * db, y = a.y + fy * dz + fx * db;
+        const i = (a.idx + Math.round(dz / KROK_TRATI) + T.n) % T.n;
+        const lat = (x - T.x[i]) * T.nx[i] + (y - T.y[i]) * T.ny[i];
+        z.prekazky.push({ typ: 'kuzel', x, y, idx: i, lat, aktivni: true, obnova: 0, docasny: 14, vlastnik: a, imunita: 1.2, rot: Math.random() * 6 });
+      });
+      return true;
+    },
+    ai(z, a) { return !!nejblizsiSouper(z, a, 450, 'za'); }
+  },
+  mesic: {
+    aktivuj(z, a) { a.ef.skok = 1.25; a.ef.nitro = Math.max(a.ef.nitro, 0.6); return true; },
+    ai(z, a) { return Math.random() < 0.6; }
+  },
+  hvezdne: {
+    aktivuj(z, a) {
+      // cíl: auto těsně před námi; když vedeme, tak auto za námi
+      const i = z.poradi.indexOf(a);
+      let cil = i > 0 ? z.poradi[i - 1] : z.poradi[1];
+      if (!cil || cil === a || Math.hypot(cil.x - a.x, cil.y - a.y) > 1400) cil = nejblizsiSouper(z, a, 1400);
+      if (!cil) return false;
+      z.strely.push({ x: a.x + Math.cos(a.uhel) * 30, y: a.y + Math.sin(a.uhel) * 30, cil, vlastnik: a, ttl: 3.5, rot: 0 });
+      return true;
+    },
+    ai(z, a) {
+      const i = z.poradi.indexOf(a);
+      return i > 0 && Math.hypot(z.poradi[i - 1].x - a.x, z.poradi[i - 1].y - a.y) < 900;
+    }
+  },
+  yeswecan: {
+    aktivuj(z, a) { a.ef.perfekt = 4; a.ef.zpomaleni = 0; return true; },
+    ai(z, a) { return krivostPred(z, a, 40) > 0.5 || Math.random() < 0.3; }
+  }
+};
+
+function pouzijSchopnost(z, a) {
+  if (a.cd > 0) {
+    if (a.hrac) { Zvuk.nelze(); zprava(z, 'Schopnost se ještě nabíjí…', '#ffffff', 1); }
+    return;
+  }
+  const s = SCHOPNOSTI[a.p.schopnost.typ];
+  if (!s.aktivuj(z, a)) {
+    if (a.hrac) { Zvuk.nelze(); zprava(z, 'Nikdo není v dosahu!', '#ffffff', 1.1); }
+    return;
+  }
+  a.cd = a.p.schopnost.cooldown;
+  if (a.hrac || jeBlizkoKamery(a)) Zvuk.schopnost();
+  if (a.hrac) zprava(z, a.p.schopnost.nazev + '!', '#ffcc33', 1.4);
+  if (a.hrac || Math.random() < 0.75) bublina(z, a, null, true);
+  for (let i = 0; i < 14; i++) {
+    const u = Math.random() * Math.PI * 2;
+    pridejCastici(z, { typ: 'hvezdicka', x: a.x, y: a.y, vx: Math.cos(u) * 120, vy: Math.sin(u) * 120, zivot: 0.6, max: 0.6, vel: 6, barva: '#ffcc33' });
+  }
+}
+
+function bublina(z, a, text, vynutit) {
+  if (!vynutit && (a.bublinaPauza > 0 || z.globBublina > 0)) return;
+  a.bublina = { text: text || vyber(a.p.hlasky), t: 2.6 };
+  a.bublinaPauza = 5;
+  z.globBublina = 1.2;
+}
+function zprava(z, text, barva = '#ffffff', t = 1.8) {
+  if (z.demo) return;
+  z.zprava = { text, barva, t, max: t };
+}
+function jeBlizkoKamery(a) {
+  return Math.hypot(a.x - hra.kamera.x, a.y - hra.kamera.y) < 500;
+}
+
+/* ---------- Částice ---------- */
+function pridejCastici(z, c) {
+  if (z.castice.length > 650) z.castice.splice(0, 50);
+  z.castice.push(c);
+}
+function textCastice(z, x, y, text, barva) {
+  pridejCastici(z, { typ: 'text', x, y, vx: 0, vy: -50, zivot: 0.9, max: 0.9, vel: 20, barva, text });
+}
+function stitZablesk(z, a) {
+  for (let i = 0; i < 12; i++) {
+    const u = (i / 12) * Math.PI * 2;
+    pridejCastici(z, { typ: 'jiskra', x: a.x + Math.cos(u) * 28, y: a.y + Math.sin(u) * 28, vx: Math.cos(u) * 90, vy: Math.sin(u) * 90, zivot: 0.4, max: 0.4, vel: 3, barva: '#7fe7ff' });
+  }
+}
+
+/* ---------- Řízení počítačem (AI) ---------- */
+function ridAI(z, a, dt) {
+  const T = z.trat, N = T.n, s = a.aiS, obt = z.obt;
+  const v = Math.hypot(a.vx, a.vy);
+  // náhodně měněný boční posun (aby AI nejezdila po stejné čáře)
+  s.casZmeny -= dt;
+  if (s.casZmeny <= 0) { s.cilOffset = nahoda(-0.27, 0.27) * T.sirka; s.casZmeny = nahoda(2, 5); }
+  // vyhnout se překážce před sebou (podle obtížnosti)
+  s.vyhybaT = (s.vyhybaT || 0) - dt;
+  if (s.vyhybaT <= 0) {
+    s.vyhybaT = 0.25;
+    for (const o of z.prekazky) {
+      if (!o.aktivni || o.idx === undefined) continue;
+      const rel = (o.idx - a.idx + N) % N;
+      if (rel < 4 || rel > 32 || Math.abs(o.lat - s.offset) > 48) continue;
+      if (Math.random() > obt.vyhyba) continue;
+      const strana = o.lat > 0 ? -1 : 1;
+      s.cilOffset = clamp(o.lat + strana * 75, -T.sirka * 0.36, T.sirka * 0.36);
+      s.casZmeny = 1.6;
+      break;
+    }
+  }
+  s.offset += (s.cilOffset - s.offset) * Math.min(1, dt * 2.2);
+  const chyba = obt.chyba * Math.sin(z.cas * 1.3 + s.faze) * (a.cil ? 0 : 1);
+  // cílový bod kus před autem (waypoint)
+  const dopredu = 6 + Math.floor(v / 22);
+  const i = (a.idx + dopredu) % N;
+  const cx = T.x[i] + T.nx[i] * (s.offset + chyba), cy = T.y[i] + T.ny[i] * (s.offset + chyba);
+  const chtenyUhel = Math.atan2(cy - a.y, cx - a.x);
+  const rozdil = normUhel(chtenyUhel - a.uhel);
+  // rychlost podle zatáčky před námi
+  const kriv = krivostPred(z, a, dopredu + 14);
+  const cilV = a.param.maxV * a.rb * (1 - clamp(kriv * obt.brzdi, 0, 0.55));
+  a.vstup.zatoc = clamp(rozdil * 2.6, -1, 1);
+  // při velkém úhlu (po smyku) jen pomalu, aby se auto mohlo otočit
+  a.vstup.plyn = a.vf < (Math.abs(rozdil) < 1.2 ? cilV : 150);
+  a.vstup.brzda = a.vf > cilV + 70;
+  // zaseknutí → chvíli couvat
+  if (s.couvani > 0) {
+    s.couvani -= dt;
+    a.vstup.plyn = false; a.vstup.brzda = true; a.vstup.zatoc = -Math.sign(rozdil) || 1;
+  } else if (v < 25 && hra.stav !== 'odpocet') {
+    s.zasek += dt;
+    if (s.zasek > 1.4) { s.couvani = 0.8; s.zasek = 0; }
+  } else s.zasek = 0;
+  // občas použít schopnost
+  if (!a.hrac) {
+    s.schopT -= dt;
+    if (s.schopT <= 0) {
+      s.schopT = 0.5;
+      if (a.cd <= 0 && z.cas > 2 && Math.random() < obt.schopnost * 0.5 && SCHOPNOSTI[a.p.schopnost.typ].ai(z, a)) pouzijSchopnost(z, a);
+    }
+  }
+}
+
+/* ---------- Fyzika auta (arkádová) ---------- */
+function fyzikaAuta(z, a, dt) {
+  const p = a.param, ef = a.ef, v = a.vstup;
+  const vzduch = ef.skok > 0;
+  const ignorujTeren = ef.delaware > 0 || vzduch;
+  let maxV = p.maxV * a.rb, acc = p.acc, grip = p.grip, zat = p.zat;
+  if (ef.turbo > 0) { maxV *= 1.38; acc *= 2.0; }
+  if (ef.nitro > 0) { maxV *= 1.3; acc *= 1.8; }
+  if (ef.perfekt > 0) { maxV *= 1.12; grip *= 1.6; zat *= 1.12; }
+  if (ef.zpomaleni > 0 && ef.stit <= 0 && ef.perfekt <= 0) maxV *= 0.55;
+  const naTrave = !a.naTrati && !ignorujTeren;
+  if (!ignorujTeren) {
+    if (a.veVode) { maxV *= 0.3; grip *= 0.5; }
+    else if (naTrave) { maxV *= 0.45; grip *= 0.75; }
+  }
+  if (ef.olej > 0) { grip *= 0.15; a.uhel += a.spinSmer * 6 * dt; }
+
+  // 1) zatáčení (závisí na rychlosti, ve vzduchu skoro nejde)
+  const fx0 = Math.cos(a.uhel), fy0 = Math.sin(a.uhel);
+  const vf0 = a.vx * fx0 + a.vy * fy0;
+  const rf = clamp(Math.abs(vf0) / 110, 0, 1);
+  const vysoka = clamp(Math.abs(vf0) / p.maxV, 0, 1.4);
+  let zatoceni = v.zatoc * zat * rf * (1 - 0.22 * vysoka) * (vzduch ? 0.4 : 1);
+  if (v.brzda && vf0 > 150) zatoceni *= 1.25; // brzda v zatáčce = ostřejší smyk
+  a.uhel += zatoceni * (vf0 < -5 ? -1 : 1) * dt;
+
+  // 2) rozklad rychlosti do směru auta (podélná vf, boční vl)
+  const fx = Math.cos(a.uhel), fy = Math.sin(a.uhel);
+  let vf = a.vx * fx + a.vy * fy;
+  let vl = -a.vx * fy + a.vy * fx;
+
+  // 3) plyn, brzda, tření
+  if (v.plyn) vf += acc * dt;
+  if ((ef.nitro > 0 || ef.turbo > 0) && !v.brzda) vf += acc * 0.35 * dt;
+  if (v.brzda) { if (vf > 15) vf -= p.brzda * dt; else vf -= acc * 0.55 * dt; }
+  if (!v.plyn && !v.brzda) vf -= vf * (naTrave ? 2.2 : 0.8) * dt;
+  if (vf > maxV) vf = Math.max(maxV, vf - (naTrave || a.veVode ? 700 : 350) * dt);
+  const maxZpet = p.maxV * 0.35;
+  if (vf < -maxZpet) vf = -maxZpet;
+
+  // 4) boční přilnavost – čím menší, tím větší smyk
+  if (vzduch) grip *= 0.1;
+  if (v.brzda && vf > 150) grip *= 0.6;
+  vl *= Math.exp(-grip * dt);
+  a.smyk = Math.abs(vl);
+
+  a.vx = fx * vf - fy * vl;
+  a.vy = fy * vf + fx * vl;
+  a.vf = vf;
+  a.x += a.vx * dt;
+  a.y += a.vy * dt;
+}
+
+/* ---------- Poloha auta vůči trati (nejbližší vzorek, kontrolní body) ---------- */
+function polohaNaTrati(z, a) {
+  const T = z.trat, N = T.n;
+  let best = a.idx, bd = Infinity;
+  for (let k = -30; k <= 30; k++) {
+    const i = (a.idx + k + N) % N;
+    const d = (T.x[i] - a.x) ** 2 + (T.y[i] - a.y) ** 2;
+    if (d < bd) { bd = d; best = i; }
+  }
+  // daleko od trati (např. po odstrčení) → hledat po celé trati
+  if (bd > (T.sirka * 2) ** 2) {
+    for (let i = 0; i < N; i++) {
+      const d = (T.x[i] - a.x) ** 2 + (T.y[i] - a.y) ** 2;
+      if (d < bd) { bd = d; best = i; }
+    }
+  }
+  a.idx = best;
+  a.vzdal = Math.sqrt(bd);
+  a.naTrati = a.vzdal < T.sirka / 2 + 9; // obrubník se počítá jako silnice
+  // voda
+  a.veVode = false;
+  for (const w of T.voda) {
+    if (w.typ === 'obd' ? Math.abs(a.x - w.x) < w.w / 2 && Math.abs(a.y - w.y) < w.h / 2
+      : ((a.x - w.x) / w.rx) ** 2 + ((a.y - w.y) / w.ry) ** 2 < 1) { a.veVode = true; break; }
+  }
+}
+
+function kontrolniBody(z, a) {
+  const T = z.trat, N = T.n, C = T.cp.length;
+  const cilovy = a.dalsiCp % C;
+  const ci = T.cp[cilovy];
+  const rel = (a.idx - ci + N) % N;
+  const tolerance = a.hrac ? T.sirka : T.sirka * 2;
+  if (rel < 24 && a.vzdal < tolerance) {
+    if (cilovy === 0) { a.dalsiCp = 1; dokoncenoKolo(z, a); }
+    else a.dalsiCp++;
+    a.vynechano = false;
+  } else if (a.hrac) {
+    a.vynechano = rel >= 24 && rel < N * 0.3;
+  }
+  // celkový postup (pro pořadí)
+  let i = a.idx;
+  if (a.dalsiCp === 1 && i > N / 2) i -= N;          // couvá těsně za startem
+  if (a.dalsiCp === C && i < N / 2) i += N;          // těsně za cílem, ale ještě nezapočteno
+  a.postup = a.kola * N + i;
+}
+
+function dokoncenoKolo(z, a) {
+  const casKola = z.cas - a.zacatekKola;
+  a.zacatekKola = z.cas;
+  a.casyKol.push(casKola);
+  a.kola++;
+  if (a.kola >= z.pocetKol && !a.cil) {
+    a.cil = true; a.casCil = z.cas;
+    if (a.hrac) hracVCili(z, a);
+    return;
+  }
+  if (a.hrac) {
+    const nejlepsi = Math.min(...a.casyKol);
+    if (a.kola === z.pocetKol - 1) zprava(z, 'POSLEDNÍ KOLO!', '#ffcc33', 2.2);
+    else zprava(z, `Kolo ${a.kola + 1}/${z.pocetKol}`, '#ffffff', 1.6);
+    if (a.casyKol.length > 1 && casKola <= nejlepsi) setTimeout(() => zprava(z, 'Nejrychlejší kolo! ' + formatCas(casKola), '#7fe7ff', 1.6), 1500);
+    Zvuk.kolo();
+  }
+}
+
+function hracVCili(z, a) {
+  hra.stav = 'cil';
+  z.cilT = 0;
+  a.ai = true; // auto dojede samo
+  const misto = z.poradi.filter(b => b.cil).length;
+  zprava(z, misto === 1 ? 'VÍTĚZSTVÍ! 🏆' : `CÍL! ${misto}. místo`, '#ffcc33', 4);
+  Zvuk.cil();
+  for (let i = 0; i < 120; i++) {
+    const u = Math.random() * Math.PI * 2, s = nahoda(80, 360);
+    pridejCastici(z, { typ: 'konfeta', x: a.x, y: a.y, vx: Math.cos(u) * s, vy: Math.sin(u) * s, zivot: 2.2, max: 2.2, vel: 7, rot: Math.random() * 6, barva: vyber(['#d62839', '#ffffff', '#1f4fa8', '#ffcc33']) });
+  }
+  // rekordy trati
+  const nejKolo = Math.min(...a.casyKol);
+  const r = data.rekordy[z.trat.id] || {};
+  z.novyRekord = { celkem: false, kolo: false };
+  if (!r.celkem || a.casCil < r.celkem) { r.celkem = a.casCil; r.prezCelkem = a.p.id; z.novyRekord.celkem = true; }
+  if (!r.kolo || nejKolo < r.kolo) { r.kolo = nejKolo; r.prezKolo = a.p.id; z.novyRekord.kolo = true; }
+  data.rekordy[z.trat.id] = r;
+  ulozData();
+}
+
+/* ---------- Kolize ---------- */
+function kolizeAut(z) {
+  const A = z.auta, min = POLOMER_AUTA * 2;
+  for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) {
+    const a = A[i], b = A[j];
+    if (a.ef.skok > 0 || b.ef.skok > 0) continue;
+    let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+    if (d >= min || d === 0) continue;
+    const nx = dx / d, ny = dy / d, prekryv = min - d;
+    a.x -= nx * prekryv / 2; a.y -= ny * prekryv / 2;
+    b.x += nx * prekryv / 2; b.y += ny * prekryv / 2;
+    const vn = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+    if (vn > 0) {
+      const imp = (1 + 0.55) * vn / 2;
+      a.vx -= imp * nx; a.vy -= imp * ny;
+      b.vx += imp * nx; b.vy += imp * ny;
+      if (imp > 50) {
+        for (let k = 0; k < 6; k++) pridejCastici(z, { typ: 'jiskra', x: a.x + nx * POLOMER_AUTA, y: a.y + ny * POLOMER_AUTA, vx: nahoda(-160, 160), vy: nahoda(-160, 160), zivot: 0.3, max: 0.3, vel: 2.5, barva: '#ffe08a' });
+        if (a.hrac || b.hrac) { Zvuk.naraz(); hra.kamera.otres = Math.min(10, imp / 25); }
+      }
+    }
+  }
+}
+function kolizePevne(z, a) {
+  const T = z.trat, r = POLOMER_AUTA - 2;
+  for (const o of T.pevne) {
+    let nx, ny, prekryv;
+    if (o.typ === 'kruh') {
+      const dx = a.x - o.x, dy = a.y - o.y, d = Math.hypot(dx, dy);
+      if (d >= o.r + r || d === 0) continue;
+      nx = dx / d; ny = dy / d; prekryv = o.r + r - d;
+    } else {
+      const qx = clamp(a.x, o.x - o.w / 2, o.x + o.w / 2), qy = clamp(a.y, o.y - o.h / 2, o.y + o.h / 2);
+      const dx = a.x - qx, dy = a.y - qy, d = Math.hypot(dx, dy);
+      if (d >= r) continue;
+      if (d === 0) { nx = 0; ny = a.y < o.y ? -1 : 1; prekryv = r + o.h / 2 - Math.abs(a.y - o.y); }
+      else { nx = dx / d; ny = dy / d; prekryv = r - d; }
+    }
+    a.x += nx * prekryv; a.y += ny * prekryv;
+    const vn = a.vx * nx + a.vy * ny;
+    if (vn < 0) {
+      a.vx -= 1.4 * vn * nx; a.vy -= 1.4 * vn * ny;
+      a.vx *= 0.8; a.vy *= 0.8;
+      if (a.hrac && vn < -80) { Zvuk.naraz(); hra.kamera.otres = 6; }
+    }
+  }
+  // okraj světa
+  const S = T.svet;
+  if (a.x < S.minX) { a.x = S.minX; a.vx = Math.abs(a.vx) * 0.5; }
+  if (a.x > S.maxX) { a.x = S.maxX; a.vx = -Math.abs(a.vx) * 0.5; }
+  if (a.y < S.minY) { a.y = S.minY; a.vy = Math.abs(a.vy) * 0.5; }
+  if (a.y > S.maxY) { a.y = S.maxY; a.vy = -Math.abs(a.vy) * 0.5; }
+}
+
+/* ---------- Překážky a bonusy ---------- */
+function prekazkyABonusy(z, a) {
+  if (a.ef.skok > 0) return; // JFK přeskočí vše
+  for (const o of z.prekazky) {
+    if (!o.aktivni) continue;
+    if (o.vlastnik === a && o.imunita > 0) continue;
+    const d = Math.hypot(o.x - a.x, o.y - a.y);
+    if (o.typ === 'kuzel' || o.typ === 'kamen') {
+      if (d > 14 + POLOMER_AUTA - 4) continue;
+      o.aktivni = false; o.obnova = 6;
+      for (let k = 0; k < 8; k++) pridejCastici(z, { typ: 'kour', x: o.x, y: o.y, vx: a.vx * 0.4 + nahoda(-90, 90), vy: a.vy * 0.4 + nahoda(-90, 90), zivot: 0.5, max: 0.5, vel: 5, barva: o.typ === 'kuzel' ? '#ff8a1f' : '#8d8a84' });
+      if (a.ef.stit > 0) { stitZablesk(z, a); continue; }
+      a.vx *= 0.55; a.vy *= 0.55;
+      if (a.hrac) { Zvuk.naraz(); hra.kamera.otres = 5; zprava(z, o.typ === 'kuzel' ? 'Au, kužel!' : 'Au, kámen!', '#ffffff', 1); }
+    } else { // olej / bláto
+      if (d > 30) continue;
+      if (a.ef.olej > 0 || Math.hypot(a.vx, a.vy) < 90) continue;
+      if (a.ef.stit > 0) continue;
+      a.ef.olej = o.typ === 'olej' ? 0.8 : 0.55;
+      a.spinSmer = Math.random() < 0.5 ? -1 : 1;
+      if (a.hrac) zprava(z, 'Smyk!', '#ffffff', 1);
+    }
+  }
+  for (let i = z.bonusy.length - 1; i >= 0; i--) {
+    const b = z.bonusy[i];
+    if (Math.hypot(b.x - a.x, b.y - a.y) > 32) continue;
+    z.bonusy.splice(i, 1);
+    if (b.typ === 'nitro') { a.ef.nitro = 2.2; if (a.hrac) zprava(z, 'NITRO!', '#ff9a2e', 1.2); }
+    else if (b.typ === 'stit') { a.ef.stit = 6; if (a.hrac) zprava(z, 'ŠTÍT!', '#7fe7ff', 1.2); }
+    else { a.cd = 0; if (a.hrac) zprava(z, 'Schopnost nabita!', '#ffcc33', 1.2); }
+    if (a.hrac) Zvuk.bonus();
+    for (let k = 0; k < 10; k++) pridejCastici(z, { typ: 'hvezdicka', x: b.x, y: b.y, vx: nahoda(-120, 120), vy: nahoda(-120, 120), zivot: 0.5, max: 0.5, vel: 5, barva: '#ffffff' });
+  }
+}
+function spawnBonusu(z, dt) {
+  z.bonusCas -= dt;
+  if (z.bonusCas > 0) return;
+  z.bonusCas = nahoda(2.5, 4.5);
+  if (z.bonusy.length >= 5) return;
+  const T = z.trat;
+  const i = Math.floor(Math.random() * T.n);
+  // ne přímo pod auty
+  if (z.auta.some(a => Math.hypot(a.x - T.x[i], a.y - T.y[i]) < 200)) return;
+  const o = nahoda(-0.3, 0.3) * T.sirka;
+  const r = Math.random();
+  const typ = r < 0.45 ? 'nitro' : r < 0.75 ? 'stit' : 'hvezda';
+  z.bonusy.push({ typ, x: T.x[i] + T.nx[i] * o, y: T.y[i] + T.ny[i] * o, faze: Math.random() * 6 });
+}
+
+/* ---------- Jeden krok simulace ---------- */
+function aktualizujZavod(z, dt) {
+  const stav = hra.stav;
+  if (stav === 'odpocet' && !z.demo) {
+    z.odpocet -= dt;
+    const c = Math.ceil(z.odpocet);
+    if (c !== z.posledniOdpocet) {
+      z.posledniOdpocet = c;
+      if (c > 0) Zvuk.odpocet(); else Zvuk.start();
+    }
+    if (z.odpocet <= 0) { hra.stav = 'zavod'; z.cas = 0; }
+    // motor „túruje“ i při odpočtu
+    if (z.hrac) Zvuk.motorNastav(ovladani.plyn ? 0.6 : 0.05, ovladani.plyn, 0);
+    aktualizujCastice(z, dt);
+    return;
+  }
+  z.cas += dt;
+  z.globBublina -= dt;
+  if (z.zprava) { z.zprava.t -= dt; if (z.zprava.t <= 0) z.zprava = null; }
+
+  for (const a of z.auta) {
+    // vstup
+    if (a.ai) ridAI(z, a, dt);
+    else {
+      a.vstup.plyn = ovladani.plyn;
+      a.vstup.brzda = ovladani.brzda;
+      a.vstup.zatoc = (ovladani.vpravo ? 1 : 0) - (ovladani.vlevo ? 1 : 0);
+      if (ovladani.schopnostStisk) { ovladani.schopnostStisk = false; pouzijSchopnost(z, a); }
+    }
+    // časovače efektů
+    a.cd = Math.max(0, a.cd - dt);
+    for (const k in a.ef) if (a.ef[k] > 0) a.ef[k] = Math.max(0, a.ef[k] - dt);
+    if (a.bublina) { a.bublina.t -= dt; if (a.bublina.t <= 0) a.bublina = null; }
+    a.bublinaPauza -= dt;
+
+    fyzikaAuta(z, a, dt);
+    polohaNaTrati(z, a);
+    kolizePevne(z, a);
+    kontrolniBody(z, a);
+    prekazkyABonusy(z, a);
+    casticeAuta(z, a);
+
+    // jízda v protisměru (jen hráč)
+    if (a.hrac && !a.cil) {
+      const dot = Math.cos(a.uhel) * z.trat.tx[a.idx] + Math.sin(a.uhel) * z.trat.ty[a.idx];
+      a.spatnySmer = dot < -0.3 && Math.hypot(a.vx, a.vy) > 40 ? a.spatnySmer + dt : 0;
+    }
+  }
+  ovladani.schopnostStisk = false;
+  kolizeAut(z);
+
+  // střely (Hvězdné války) – navádějí se na cíl
+  for (let i = z.strely.length - 1; i >= 0; i--) {
+    const s = z.strely[i];
+    s.ttl -= dt; s.rot += dt * 10;
+    const dx = s.cil.x - s.x, dy = s.cil.y - s.y, d = Math.hypot(dx, dy) || 1;
+    s.x += (dx / d) * 820 * dt; s.y += (dy / d) * 820 * dt;
+    if (Math.random() < 0.6) pridejCastici(z, { typ: 'jiskra', x: s.x, y: s.y, vx: nahoda(-30, 30), vy: nahoda(-30, 30), zivot: 0.35, max: 0.35, vel: 3, barva: '#9fd8ff' });
+    if (d < 26 && s.cil.ef.skok <= 0) {
+      const c = s.cil;
+      if (c.ef.stit > 0 || c.ef.perfekt > 0) stitZablesk(z, c);
+      else { c.ef.zpomaleni = Math.max(c.ef.zpomaleni, 2.2); c.vx *= 0.6; c.vy *= 0.6; textCastice(z, c.x, c.y - 30, 'ZÁSAH!', '#9fd8ff'); }
+      if (c.hrac || s.vlastnik.hrac) Zvuk.zasah();
+      z.strely.splice(i, 1);
+    } else if (s.ttl <= 0) z.strely.splice(i, 1);
+  }
+
+  // překážky: obnova, dočasné kužely
+  for (let i = z.prekazky.length - 1; i >= 0; i--) {
+    const o = z.prekazky[i];
+    if (o.imunita > 0) o.imunita -= dt;
+    if (o.docasny !== undefined) { o.docasny -= dt; if (o.docasny <= 0 || !o.aktivni) { z.prekazky.splice(i, 1); continue; } }
+    if (!o.aktivni) { o.obnova -= dt; if (o.obnova <= 0) o.aktivni = true; }
+  }
+  spawnBonusu(z, dt);
+
+  // pořadí + předjíždění (hlášky)
+  z.poradi = [...z.auta].sort((a, b) => {
+    if (a.cil && b.cil) return a.casCil - b.casCil;
+    if (a.cil !== b.cil) return a.cil ? -1 : 1;
+    return b.postup - a.postup;
+  });
+  z.poradi.forEach((a, i) => {
+    a.predMisto = a.misto; a.misto = i + 1;
+    if (a.predMisto && a.misto < a.predMisto && z.cas > 3 && !a.cil) {
+      if (a.hrac) bublina(z, a, null, a.bublinaPauza <= 0);
+      else if (Math.random() < 0.5) bublina(z, a);
+    }
+  });
+
+  // „gumička“ – AI, které hodně zaostává, mírně přidá (mimo ukázku)
+  if (z.hrac && !z.demo) {
+    for (const a of z.auta) {
+      if (a.hrac) continue;
+      const rozdil = (z.hrac.postup - a.postup) / z.trat.n;
+      a.rb = rozdil > 0.25 ? 1.06 : rozdil < -0.25 && z.obt.id !== 'tezka' ? 0.95 : 1;
+    }
+  }
+
+  aktualizujCastice(z, dt);
+
+  // zvuk motoru hráče
+  if (z.hrac && (hra.stav === 'zavod' || hra.stav === 'cil')) {
+    const v = Math.hypot(z.hrac.vx, z.hrac.vy);
+    Zvuk.motorNastav(clamp(v / 450, 0, 1.3), z.hrac.vstup.plyn, z.hrac.naTrati ? (z.hrac.smyk - 70) / 150 : 0);
+  }
+
+  // po dojetí hráče chvíli počkat a ukázat výsledky
+  if (hra.stav === 'cil') {
+    z.cilT += dt;
+    if (z.cilT > 4 || z.auta.every(a => a.cil) && z.cilT > 2) zobrazVysledky();
+  }
+  // ukázková jízda v menu se po čase restartuje
+  if (z.demo && z.cas > 150) spustDemo();
+}
+
+function casticeAuta(z, a) {
+  if (a.ef.skok > 0) return;
+  const v = Math.hypot(a.vx, a.vy);
+  const fx = Math.cos(a.uhel), fy = Math.sin(a.uhel);
+  const zx = a.x - fx * 20, zy = a.y - fy * 20;
+  // prach při smyku
+  if (a.smyk > 85 && Math.random() < 0.5) {
+    pridejCastici(z, { typ: 'kour', x: zx + nahoda(-8, 8), y: zy + nahoda(-8, 8), vx: nahoda(-20, 20), vy: nahoda(-20, 20), zivot: 0.7, max: 0.7, vel: nahoda(5, 9), barva: a.naTrati ? '#dcdcdc' : '#b59a6a' });
+  }
+  // hlína na trávě
+  if (!a.naTrati && v > 80 && Math.random() < 0.35 && a.ef.delaware <= 0) {
+    pridejCastici(z, { typ: 'kour', x: zx, y: zy, vx: -a.vx * 0.2 + nahoda(-30, 30), vy: -a.vy * 0.2 + nahoda(-30, 30), zivot: 0.5, max: 0.5, vel: 5, barva: a.veVode ? '#bfe6ff' : '#7b5b32' });
+  }
+  // Washington: vodní tříšť
+  if (a.ef.delaware > 0 && v > 60 && Math.random() < 0.5) {
+    pridejCastici(z, { typ: 'kour', x: zx, y: zy, vx: nahoda(-60, 60), vy: nahoda(-60, 60), zivot: 0.5, max: 0.5, vel: 5, barva: '#8fd3ff' });
+  }
+  // plamínky při nitru / turbu
+  if ((a.ef.nitro > 0 || a.ef.turbo > 0)) {
+    for (let k = 0; k < 2; k++) pridejCastici(z, { typ: 'ohen', x: a.x - fx * 26 + nahoda(-4, 4), y: a.y - fy * 26 + nahoda(-4, 4), vx: -fx * 160 + nahoda(-30, 30), vy: -fy * 160 + nahoda(-30, 30), zivot: 0.3, max: 0.3, vel: nahoda(5, 9) });
+  }
+}
+function aktualizujCastice(z, dt) {
+  for (let i = z.castice.length - 1; i >= 0; i--) {
+    const c = z.castice[i];
+    c.zivot -= dt;
+    if (c.zivot <= 0) { z.castice.splice(i, 1); continue; }
+    c.x += c.vx * dt; c.y += c.vy * dt;
+    const tl = c.typ === 'konfeta' ? 1.2 : 2.5;
+    c.vx *= Math.exp(-tl * dt); c.vy *= Math.exp(-tl * dt);
+    if (c.rot !== undefined) c.rot += dt * 8;
+  }
+}
+
+/* =====================================================================
+   5. KRESLENÍ
+   ===================================================================== */
+const platno = document.getElementById('hra');
+const ctx = platno.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function zmenaVelikosti() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  platno.width = Math.round(W * DPR); platno.height = Math.round(H * DPR);
+}
+window.addEventListener('resize', zmenaVelikosti);
+zmenaVelikosti();
+
+/* ---------- Avatar prezidenta (kreslená hlava) ----------
+   vz.prvky: paruka, kratke, uhlazene, plesaty, jfk, pompadour, cylindr,
+             plnovous, knir, bryle, skripec, usmev, rumenec, pihy, usi
+   kamen = true → šedá kamenná verze (Mount Rushmore) */
+function kresliHlavu(c, vz, x, y, r, kamen) {
+  const ma = (p) => vz.prvky.includes(p);
+  const K = kamen
+    ? { kuze: '#bdb9ae', vlasy: '#a8a397', obrys: '#6f6a60', oci: '#5e5a52', pusa: '#6f6a60' }
+    : { kuze: vz.kuze, vlasy: vz.vlasy, obrys: '#3a2a20', oci: '#1b1b1b', pusa: '#8a2b2b' };
+  const tmaveVlasy = kamen ? '#8a867c' : (vz.vlasy === '#f2f2ee' ? '#c9c9c4' : vz.vlasy);
+  c.save();
+  c.translate(x, y);
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  c.lineWidth = r * 0.08; c.strokeStyle = K.obrys;
+
+  // zadní vlasy (paruka)
+  if (ma('paruka')) {
+    c.fillStyle = K.vlasy;
+    c.beginPath(); c.ellipse(0, -r * 0.08, r * 1.08, r * 1.02, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+  }
+  // uši
+  const ucho = ma('usi') ? 0.3 : 0.2;
+  c.fillStyle = K.kuze;
+  for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.86, r * 0.05, r * ucho, r * ucho * 1.3, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  // obličej
+  c.beginPath(); c.ellipse(0, 0, r * 0.84, r * 0.95, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+
+  // vlasy vpředu (oříznuté tvarem hlavy)
+  const vlasyKlip = (hrana, fn) => {
+    c.save();
+    c.beginPath(); c.ellipse(0, 0, r * 0.88, r * 0.99, 0, 0, Math.PI * 2); c.clip();
+    c.fillStyle = K.vlasy;
+    c.beginPath();
+    c.moveTo(-r, hrana[0] * r);
+    c.quadraticCurveTo(0, hrana[1] * r, r, hrana[2] * r);
+    c.lineTo(r, -r * 1.2); c.lineTo(-r, -r * 1.2); c.closePath(); c.fill();
+    if (fn) fn();
+    c.restore();
+    c.beginPath(); c.ellipse(0, 0, r * 0.84, r * 0.95, 0, 0, Math.PI * 2); c.stroke();
+  };
+  if (ma('kratke')) vlasyKlip([-0.25, -0.62, -0.25]);
+  if (ma('uhlazene')) vlasyKlip([-0.35, -0.75, -0.35], () => {
+    c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = r * 0.05;
+    for (let k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(k * r * 0.2, -r * 0.62); c.lineTo(k * r * 0.25, -r * 1); c.stroke(); }
+  });
+  if (ma('jfk')) {
+    vlasyKlip([-0.2, -0.5, -0.32]);
+    c.fillStyle = K.vlasy;
+    c.beginPath(); c.ellipse(-r * 0.12, -r * 0.8, r * 0.78, r * 0.32, -0.12, 0, Math.PI * 2); c.fill(); c.stroke();
+  }
+  if (ma('pompadour')) {
+    vlasyKlip([-0.3, -0.55, -0.3]);
+    c.fillStyle = K.vlasy;
+    c.beginPath(); c.ellipse(r * 0.08, -r * 0.86, r * 0.82, r * 0.36, -0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,0.25)'; c.lineWidth = r * 0.06;
+    c.beginPath(); c.arc(r * 0.05, -r * 0.78, r * 0.45, Math.PI * 1.15, Math.PI * 1.75); c.stroke();
+    c.strokeStyle = K.obrys; c.lineWidth = r * 0.08;
+  }
+  if (ma('plesaty')) {
+    c.fillStyle = K.vlasy;
+    for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.72, -r * 0.3, r * 0.17, r * 0.35, s * 0.3, 0, Math.PI * 2); c.fill(); }
+    c.fillStyle = 'rgba(255,255,255,0.45)';
+    c.beginPath(); c.ellipse(-r * 0.25, -r * 0.65, r * 0.22, r * 0.1, -0.4, 0, Math.PI * 2); c.fill();
+  }
+  if (ma('paruka')) {
+    // horní role a kudrlinky po stranách
+    c.fillStyle = K.vlasy;
+    c.beginPath(); c.ellipse(0, -r * 0.7, r * 0.8, r * 0.34, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    for (const s of [-1, 1]) for (let k = 0; k < 2; k++) {
+      c.beginPath(); c.arc(s * r * 0.95, r * (-0.05 + k * 0.38), r * 0.27, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+  }
+  // pihy / rumenec
+  if (ma('pihy')) {
+    c.fillStyle = 'rgba(160,80,40,0.55)';
+    for (const [px, py] of [[-0.42, 0.18], [-0.3, 0.26], [-0.5, 0.3], [0.42, 0.18], [0.3, 0.26], [0.5, 0.3]]) { c.beginPath(); c.arc(px * r, py * r, r * 0.04, 0, Math.PI * 2); c.fill(); }
+  }
+  if (ma('rumenec') && !kamen) {
+    c.fillStyle = 'rgba(230,90,90,0.4)';
+    for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.48, r * 0.24, r * 0.17, r * 0.11, 0, 0, Math.PI * 2); c.fill(); }
+  }
+  // plnovous (bez kníru – jako Lincoln)
+  if (ma('plnovous')) {
+    c.fillStyle = kamen ? K.vlasy : vz.vlasy;
+    c.beginPath();
+    c.moveTo(-r * 0.84, -r * 0.05);
+    c.quadraticCurveTo(-r * 0.9, r * 1.3, 0, r * 1.25);
+    c.quadraticCurveTo(r * 0.9, r * 1.3, r * 0.84, -r * 0.05);
+    c.quadraticCurveTo(r * 0.62, r * 0.55, 0, r * 0.56);
+    c.quadraticCurveTo(-r * 0.62, r * 0.55, -r * 0.84, -r * 0.05);
+    c.fill(); c.stroke();
+  }
+  // obočí a oči
+  c.strokeStyle = tmaveVlasy; c.lineWidth = r * 0.09;
+  for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * r * 0.18, -r * 0.27); c.lineTo(s * r * 0.45, -r * 0.31); c.stroke(); }
+  c.fillStyle = K.oci;
+  for (const s of [-1, 1]) { c.beginPath(); c.arc(s * r * 0.3, -r * 0.08, r * 0.1, 0, Math.PI * 2); c.fill(); }
+  if (!kamen) {
+    c.fillStyle = '#fff';
+    for (const s of [-1, 1]) { c.beginPath(); c.arc(s * r * 0.3 + r * 0.035, -r * 0.115, r * 0.035, 0, Math.PI * 2); c.fill(); }
+  }
+  // nos
+  c.strokeStyle = K.obrys; c.lineWidth = r * 0.07;
+  c.beginPath(); c.moveTo(0, -r * 0.02); c.quadraticCurveTo(r * 0.12, r * 0.14, -r * 0.02, r * 0.17); c.stroke();
+  // pusa
+  if (ma('usmev')) {
+    c.fillStyle = kamen ? K.pusa : '#7a1f24';
+    c.beginPath(); c.moveTo(-r * 0.32, r * 0.35); c.quadraticCurveTo(0, r * 0.72, r * 0.32, r * 0.35); c.closePath(); c.fill();
+    if (!kamen) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-r * 0.27, r * 0.37); c.quadraticCurveTo(0, r * 0.47, r * 0.27, r * 0.37); c.closePath(); c.fill(); }
+  } else {
+    c.strokeStyle = K.pusa; c.lineWidth = r * 0.08;
+    c.beginPath(); c.arc(0, r * 0.22, r * 0.22, Math.PI * 0.2, Math.PI * 0.8); c.stroke();
+  }
+  // knír
+  if (ma('knir')) {
+    c.fillStyle = kamen ? K.vlasy : vz.vlasy;
+    for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.2, r * 0.28, r * 0.27, r * 0.12, s * -0.25, 0, Math.PI * 2); c.fill(); }
+  }
+  // brýle
+  if (ma('bryle')) {
+    c.strokeStyle = kamen ? K.obrys : '#222'; c.lineWidth = r * 0.07;
+    for (const s of [-1, 1]) { c.beginPath(); c.arc(s * r * 0.3, -r * 0.08, r * 0.2, 0, Math.PI * 2); c.stroke(); }
+    c.beginPath(); c.moveTo(-r * 0.1, -r * 0.1); c.lineTo(r * 0.1, -r * 0.1); c.stroke();
+    c.beginPath(); c.moveTo(-r * 0.5, -r * 0.1); c.lineTo(-r * 0.8, -r * 0.15); c.moveTo(r * 0.5, -r * 0.1); c.lineTo(r * 0.8, -r * 0.15); c.stroke();
+  }
+  if (ma('skripec')) {
+    c.strokeStyle = kamen ? K.obrys : '#333'; c.lineWidth = r * 0.05;
+    for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.3, -r * 0.08, r * 0.17, r * 0.14, 0, 0, Math.PI * 2); c.stroke(); }
+    c.beginPath(); c.moveTo(-r * 0.13, -r * 0.1); c.lineTo(r * 0.13, -r * 0.1); c.stroke();
+    c.beginPath(); c.moveTo(r * 0.47, -r * 0.05); c.quadraticCurveTo(r * 0.7, r * 0.4, r * 0.62, r * 0.7); c.stroke();
+  }
+  // cylindr
+  if (ma('cylindr')) {
+    c.fillStyle = kamen ? K.vlasy : '#1a1a1a';
+    c.strokeStyle = kamen ? K.obrys : '#000'; c.lineWidth = r * 0.06;
+    c.beginPath(); c.ellipse(0, -r * 0.72, r * 1.05, r * 0.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath();
+    c.moveTo(-r * 0.6, -r * 0.75); c.lineTo(-r * 0.66, -r * 2.0); c.lineTo(r * 0.66, -r * 2.0); c.lineTo(r * 0.6, -r * 0.75); c.closePath();
+    c.fill(); c.stroke();
+    c.fillStyle = kamen ? K.obrys : '#4a4a4a';
+    c.fillRect(-r * 0.61, -r * 1.05, r * 1.22, r * 0.2);
+  }
+  c.restore();
+}
+
+// Avatar do HTML (kruh v barvě auta + hlava)
+function avatarCanvas(p, vel) {
+  const c = document.createElement('canvas');
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  c.width = c.height = Math.round(vel * d);
+  c.style.width = c.style.height = vel + 'px';
+  const g = c.getContext('2d');
+  g.scale(d, d);
+  g.fillStyle = p.barva;
+  g.beginPath(); g.arc(vel / 2, vel / 2, vel / 2 - 2, 0, Math.PI * 2); g.fill();
+  g.lineWidth = 3; g.strokeStyle = p.pruh === '#ffffff' ? '#ffffff' : p.pruh; g.stroke();
+  g.save();
+  g.beginPath(); g.arc(vel / 2, vel / 2, vel / 2 - 3.5, 0, Math.PI * 2); g.clip();
+  const r = vel * 0.25;
+  const klobouk = p.vzhled.prvky.includes('cylindr');
+  kresliHlavu(g, p.vzhled, vel / 2, vel / 2 + (klobouk ? r * 0.6 : r * 0.12), r);
+  g.restore();
+  return c;
+}
+
+/* ---------- Auto (pohled shora) ---------- */
+function kresliAuto(c, a, t) {
+  const skok = a.ef.skok > 0 ? Math.sin(Math.PI * (1 - a.ef.skok / 1.25)) : 0;
+  const s = 1 + skok * 0.5;
+  // stín
+  c.save();
+  c.translate(a.x + 5 + skok * 25, a.y + 7 + skok * 30);
+  c.rotate(a.uhel);
+  c.fillStyle = 'rgba(0,0,0,0.28)';
+  zaoblenyObd(c, -24, -14, 48, 28, 9); c.fill();
+  c.restore();
+
+  c.save();
+  c.translate(a.x, a.y);
+  // Washington: vlnky vody kolem auta
+  if (a.ef.delaware > 0) {
+    c.strokeStyle = 'rgba(140,210,255,0.8)'; c.lineWidth = 3;
+    for (let k = 0; k < 2; k++) { c.beginPath(); c.arc(0, 0, 30 + k * 8 + Math.sin(t * 8 + k) * 3, 0, Math.PI * 2); c.stroke(); }
+  }
+  // Obama: zlatá aura
+  if (a.ef.perfekt > 0) {
+    c.fillStyle = `rgba(255,204,51,${0.2 + Math.sin(t * 10) * 0.08})`;
+    c.beginPath(); c.arc(0, 0, 36, 0, Math.PI * 2); c.fill();
+  }
+  // FDR: rozpínající se vlny rádia
+  if (a.ef.krb > 0) {
+    const k = 1 - a.ef.krb / 0.9;
+    c.strokeStyle = `rgba(255,170,60,${1 - k})`; c.lineWidth = 6;
+    c.beginPath(); c.arc(0, 0, 40 + k * 440, 0, Math.PI * 2); c.stroke();
+  }
+  c.rotate(a.uhel);
+  c.scale(s, s);
+  // plameny výfuku
+  if (a.ef.nitro > 0 || a.ef.turbo > 0) {
+    const L = 16 + Math.random() * 12;
+    c.fillStyle = '#ffb02e';
+    c.beginPath(); c.moveTo(-24, -7); c.lineTo(-24 - L, 0); c.lineTo(-24, 7); c.fill();
+    c.fillStyle = '#fff3a0';
+    c.beginPath(); c.moveTo(-24, -4); c.lineTo(-24 - L * 0.55, 0); c.lineTo(-24, 4); c.fill();
+  }
+  // kola
+  c.fillStyle = '#161616';
+  const natoceni = a.vstup.zatoc * 0.4;
+  for (const [px, py, predni] of [[13, -13, 1], [13, 13, 1], [-13, -13, 0], [-13, 13, 0]]) {
+    c.save(); c.translate(px, py); if (predni) c.rotate(natoceni);
+    zaoblenyObd(c, -6, -3.5, 12, 7, 2); c.fill();
+    c.restore();
+  }
+  // karoserie
+  c.fillStyle = a.p.barva;
+  c.strokeStyle = 'rgba(0,0,0,0.45)'; c.lineWidth = 1.5;
+  c.beginPath();
+  c.moveTo(-22, -11); c.lineTo(14, -12); c.quadraticCurveTo(25, -10, 25, 0); c.quadraticCurveTo(25, 10, 14, 12); c.lineTo(-22, 11);
+  c.quadraticCurveTo(-25, 0, -22, -11); c.closePath(); c.fill(); c.stroke();
+  // závodní pruhy
+  c.fillStyle = a.p.pruh;
+  c.fillRect(-22, -4.5, 46, 3); c.fillRect(-22, 1.5, 46, 3);
+  // přítlačné křídlo
+  c.fillStyle = '#222'; c.fillRect(-27, -13, 5, 26);
+  // čelní sklo
+  c.fillStyle = 'rgba(170,220,255,0.9)';
+  c.beginPath(); c.moveTo(6, -8); c.lineTo(13, -7); c.lineTo(13, 7); c.lineTo(6, 8); c.closePath(); c.fill();
+  // světla
+  c.fillStyle = '#fff6b0';
+  c.fillRect(21, -9, 3, 4); c.fillRect(21, 5, 3, 4);
+  // kokpit
+  c.fillStyle = 'rgba(0,0,0,0.35)';
+  c.beginPath(); c.ellipse(-4, 0, 9, 8, 0, 0, Math.PI * 2); c.fill();
+  c.restore();
+
+  // hlava prezidenta – vždy „nahoru“, aby byla poznat
+  kresliHlavu(c, a.p.vzhled, a.x, a.y - 4 * s, 11 * s);
+
+  // štít
+  if (a.ef.stit > 0) {
+    const blik = a.ef.stit < 1.2 ? (Math.sin(t * 25) > 0 ? 1 : 0.3) : 1;
+    c.strokeStyle = `rgba(127,231,255,${0.9 * blik})`; c.lineWidth = 3;
+    c.fillStyle = `rgba(127,231,255,${0.18 * blik})`;
+    c.beginPath(); c.arc(a.x, a.y, 34 * s, 0, Math.PI * 2); c.fill(); c.stroke();
+  }
+  // zpomalení – modré kroužky
+  if (a.ef.zpomaleni > 0 && a.ef.stit <= 0 && a.ef.perfekt <= 0) {
+    c.strokeStyle = 'rgba(140,180,255,0.8)'; c.lineWidth = 2; c.setLineDash([6, 6]);
+    c.beginPath(); c.arc(a.x, a.y, 30, t * 3, t * 3 + Math.PI * 2); c.stroke(); c.setLineDash([]);
+  }
+  // T. Roosevelt: švih klackem
+  if (a.ef.klacek > 0 && a.klacekCil) {
+    const k = 1 - a.ef.klacek / 0.4;
+    const ex = a.x + (a.klacekCil.x - a.x) * Math.min(1, k * 1.6), ey = a.y + (a.klacekCil.y - a.y) * Math.min(1, k * 1.6);
+    c.strokeStyle = '#7a4a1e'; c.lineWidth = 9; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(ex, ey); c.stroke();
+    c.strokeStyle = '#a8703a'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(ex, ey); c.stroke();
+  }
+}
+
+/* ---------- Dekorace ---------- */
+function kresliVlajku(c, x, y, w, h, t) {
+  // stožár
+  c.fillStyle = '#ddd'; c.fillRect(x - 2, y - h * 2.6, 4, h * 2.6);
+  c.fillStyle = '#ffcc33'; c.beginPath(); c.arc(x, y - h * 2.6, 4, 0, Math.PI * 2); c.fill();
+  // vlající látka (13 pruhů + modré pole)
+  const vx = x + 2, vy = y - h * 2.6 + 4;
+  for (let i = 0; i < 13; i++) {
+    c.fillStyle = i % 2 ? '#ffffff' : '#d62839';
+    c.beginPath();
+    for (let k = 0; k <= 8; k++) {
+      const px = vx + (k / 8) * w, py = vy + (i / 13) * h + Math.sin(t * 5 + k * 0.8) * 2 * (k / 8);
+      k ? c.lineTo(px, py) : c.moveTo(px, py);
+    }
+    for (let k = 8; k >= 0; k--) {
+      const px = vx + (k / 8) * w, py = vy + ((i + 1) / 13) * h + Math.sin(t * 5 + k * 0.8) * 2 * (k / 8);
+      c.lineTo(px, py);
+    }
+    c.fill();
+  }
+  c.fillStyle = '#1f3c88';
+  c.fillRect(vx, vy, w * 0.42, h * 7 / 13);
+  c.fillStyle = '#fff';
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) { c.beginPath(); c.arc(vx + 3 + j * (w * 0.42 - 6) / 3, vy + 3 + i * (h * 7 / 13 - 6) / 2, 1, 0, Math.PI * 2); c.fill(); }
+}
+
+function kresliDekoraci(c, d, t) {
+  switch (d.typ) {
+    case 'strom': case 'tresen': {
+      c.fillStyle = 'rgba(0,0,0,0.2)';
+      c.beginPath(); c.ellipse(d.x + 8, d.y + 10, d.r, d.r * 0.85, 0, 0, Math.PI * 2); c.fill();
+      const zak = d.typ === 'tresen' ? ['#e58fb3', '#f5b8cf', '#fde1ec'] : (d.odstin > 0.5 ? ['#2f7d32', '#43a047', '#66bb6a'] : ['#2e6b2a', '#3d8a37', '#5aa84f']);
+      c.fillStyle = zak[0]; c.beginPath(); c.arc(d.x, d.y, d.r, 0, Math.PI * 2); c.fill();
+      c.fillStyle = zak[1]; c.beginPath(); c.arc(d.x - d.r * 0.2, d.y - d.r * 0.2, d.r * 0.72, 0, Math.PI * 2); c.fill();
+      c.fillStyle = zak[2]; c.beginPath(); c.arc(d.x - d.r * 0.35, d.y - d.r * 0.38, d.r * 0.35, 0, Math.PI * 2); c.fill();
+      break;
+    }
+    case 'ker': {
+      c.fillStyle = '#3f8f3a';
+      for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(d.x + (k - 1) * d.r * 0.6, d.y + (k === 1 ? -d.r * 0.3 : 0), d.r * 0.7, 0, Math.PI * 2); c.fill(); }
+      break;
+    }
+    case 'jedle': {
+      c.fillStyle = 'rgba(0,0,0,0.2)';
+      c.beginPath(); c.ellipse(d.x + 8, d.y + 10, d.r, d.r * 0.85, 0, 0, Math.PI * 2); c.fill();
+      const barvy = ['#1d4d2b', '#25633a', '#2f7a46', '#3a8f52'];
+      for (let k = 0; k < 4; k++) {
+        c.fillStyle = barvy[k];
+        kresliHvezdu(c, d.x, d.y, d.r * (1 - k * 0.22), d.r * (0.62 - k * 0.14), 8, d.odstin * 3 + k * 0.3); c.fill();
+      }
+      break;
+    }
+    case 'skala': {
+      c.fillStyle = 'rgba(0,0,0,0.2)';
+      c.beginPath(); c.ellipse(d.x + 6, d.y + 7, d.r, d.r * 0.7, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#8f8b84';
+      c.beginPath();
+      for (let k = 0; k < 7; k++) { const u = (k / 7) * Math.PI * 2 + d.odstin, rr = d.r * (0.75 + ((k * 37 + d.odstin * 100) % 10) / 40); c.lineTo(d.x + Math.cos(u) * rr, d.y + Math.sin(u) * rr * 0.8); }
+      c.closePath(); c.fill();
+      c.fillStyle = '#b3afa7'; c.beginPath(); c.ellipse(d.x - d.r * 0.2, d.y - d.r * 0.2, d.r * 0.4, d.r * 0.25, -0.3, 0, Math.PI * 2); c.fill();
+      break;
+    }
+    case 'bilydum': {
+      const x = d.x, y = d.y;
+      c.fillStyle = 'rgba(0,0,0,0.22)'; c.fillRect(x - 145, y - 60, 310, 145);
+      // trávník před domem
+      c.fillStyle = '#6cbf55'; c.beginPath(); c.ellipse(x, y + 120, 170, 60, 0, 0, Math.PI * 2); c.fill();
+      // budova
+      c.fillStyle = '#f8f8f3'; c.fillRect(x - 150, y - 70, 300, 140);
+      c.strokeStyle = '#bdbdb3'; c.lineWidth = 3; c.strokeRect(x - 150, y - 70, 300, 140);
+      c.fillStyle = '#d9dbe0'; c.fillRect(x - 150, y - 70, 300, 22);
+      // okna
+      c.fillStyle = '#5d7aa8';
+      for (let r = 0; r < 2; r++) for (let k = 0; k < 9; k++) { if (k === 4) continue; c.fillRect(x - 136 + k * 31, y - 32 + r * 46, 14, 24); }
+      // portikus se sloupy
+      c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(x, y + 70, 70, 34, 0, 0, Math.PI); c.fill();
+      c.strokeStyle = '#bdbdb3'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#e6e6df';
+      for (let k = -3; k <= 3; k++) { c.beginPath(); c.arc(x + k * 19, y + 70 + Math.cos((k / 3.5) * Math.PI / 2) * 22, 5, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#3b4b6b'; c.fillRect(x - 12, y + 30, 24, 40);
+      kresliVlajku(c, x, y - 70, 42, 24, t);
+      break;
+    }
+    case 'kapitol': {
+      const x = d.x, y = d.y;
+      c.fillStyle = 'rgba(0,0,0,0.2)'; c.fillRect(x - 135, y - 20, 290, 110);
+      c.fillStyle = '#f4f2ea'; c.fillRect(x - 140, y - 40, 280, 110);
+      c.strokeStyle = '#c4c0b3'; c.lineWidth = 3; c.strokeRect(x - 140, y - 40, 280, 110);
+      c.fillStyle = '#8a9bb8';
+      for (let k = 0; k < 12; k++) c.fillRect(x - 128 + k * 22, y - 10, 9, 22);
+      // schodiště
+      c.fillStyle = '#e3e0d5'; c.fillRect(x - 50, y + 50, 100, 30);
+      c.strokeStyle = '#c4c0b3'; c.lineWidth = 1.5;
+      for (let k = 0; k < 5; k++) { c.beginPath(); c.moveTo(x - 50, y + 52 + k * 6); c.lineTo(x + 50, y + 52 + k * 6); c.stroke(); }
+      // kupole
+      c.fillStyle = '#fbfaf5'; c.beginPath(); c.arc(x, y - 40, 60, Math.PI, 0); c.fill();
+      c.strokeStyle = '#c4c0b3'; c.lineWidth = 3; c.stroke();
+      c.lineWidth = 1.5;
+      for (let k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(x + k * 22, y - 40); c.quadraticCurveTo(x + k * 12, y - 85, x, y - 100); c.stroke(); }
+      c.fillStyle = '#e8e5da'; c.fillRect(x - 12, y - 120, 24, 22);
+      c.fillStyle = '#6b6b6b'; c.beginPath(); c.arc(x, y - 126, 7, 0, Math.PI * 2); c.fill();
+      break;
+    }
+    case 'obelisk': {
+      const x = d.x, y = d.y;
+      c.fillStyle = 'rgba(0,0,0,0.22)';
+      c.beginPath(); c.moveTo(x - 18, y); c.lineTo(x + 150, y + 90); c.lineTo(x + 160, y + 78); c.lineTo(x + 18, y); c.fill();
+      c.fillStyle = '#7fc46a'; c.beginPath(); c.arc(x, y, 46, 0, Math.PI * 2); c.fill();
+      for (let k = 0; k < 8; k++) { const u = (k / 8) * Math.PI * 2; kresliVlajku(c, x + Math.cos(u) * 40, y + Math.sin(u) * 40 + 4, 14, 8, t + k); }
+      c.fillStyle = '#f3efe4'; c.strokeStyle = '#c9c2ae'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x - 18, y); c.lineTo(x - 12, y - 210); c.lineTo(x, y - 236); c.lineTo(x + 12, y - 210); c.lineTo(x + 18, y); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(0,0,0,0.08)';
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 236); c.lineTo(x + 12, y - 210); c.lineTo(x + 18, y); c.closePath(); c.fill();
+      break;
+    }
+    case 'fontana': {
+      c.fillStyle = '#d9d4c4'; c.beginPath(); c.arc(d.x, d.y, 48, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#5bb5e8'; c.beginPath(); c.arc(d.x, d.y, 40, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 2;
+      for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(d.x, d.y, ((t * 20 + k * 13) % 38) + 2, 0, Math.PI * 2); c.stroke(); }
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(d.x, d.y, 6, 0, Math.PI * 2); c.fill();
+      break;
+    }
+    case 'bazen': {
+      c.fillStyle = '#d9d4c4'; zaoblenyObd(c, d.x - d.w / 2 - 8, d.y - d.h / 2 - 8, d.w + 16, d.h + 16, 8); c.fill();
+      c.fillStyle = '#4fa7dc'; zaoblenyObd(c, d.x - d.w / 2, d.y - d.h / 2, d.w, d.h, 5); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2;
+      for (let k = 0; k < 4; k++) { const px = d.x - d.w / 2 + ((t * 25 + k * 70) % d.w); c.beginPath(); c.moveTo(px, d.y - 10); c.lineTo(px + 26, d.y - 10); c.stroke(); }
+      break;
+    }
+    case 'jezero': {
+      c.fillStyle = '#c9b98a'; c.beginPath(); c.ellipse(d.x, d.y, d.rx + 14, d.ry + 14, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#3f8fc8'; c.beginPath(); c.ellipse(d.x, d.y, d.rx, d.ry, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#5aa9dc'; c.beginPath(); c.ellipse(d.x - 20, d.y - 15, d.rx * 0.75, d.ry * 0.65, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 3;
+      for (let k = 0; k < 5; k++) { const px = d.x - d.rx * 0.6 + k * d.rx * 0.3, py = d.y - d.ry * 0.3 + (k % 2) * d.ry * 0.5; c.beginPath(); c.arc(px, py + Math.sin(t * 2 + k) * 3, 14, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+      break;
+    }
+    case 'tribuna': {
+      const x0 = d.x - d.w / 2, y0 = d.y - d.h / 2;
+      c.fillStyle = 'rgba(0,0,0,0.2)'; c.fillRect(x0 + 8, y0 + 8, d.w, d.h);
+      c.fillStyle = '#c9ced8'; c.fillRect(x0, y0, d.w, d.h);
+      // diváci (veselé barevné tečky, mávají)
+      const barvy = ['#d62839', '#ffffff', '#1f4fa8', '#ffcc33', '#f4a3b5', '#7fd17f'];
+      for (let r = 0; r < 4; r++) for (let k = 0; k < Math.floor(d.h / 16); k++) {
+        const px = x0 + 16 + r * 24, py = y0 + 10 + k * 16 + Math.sin(t * 6 + k + r * 2) * 2;
+        c.fillStyle = barvy[(k * 7 + r * 3) % barvy.length];
+        c.beginPath(); c.arc(px, py, 6, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#f1c9a5'; c.beginPath(); c.arc(px + 4, py, 3.5, 0, Math.PI * 2); c.fill();
+      }
+      // girlanda v barvách vlajky
+      const pr = ['#d62839', '#ffffff', '#1f4fa8'];
+      for (let k = 0; k < Math.floor(d.h / 30); k++) { c.fillStyle = pr[k % 3]; c.beginPath(); c.arc(x0 + d.w, y0 + 15 + k * 30, 12, -Math.PI / 2, Math.PI / 2); c.fill(); }
+      c.strokeStyle = '#8a91a3'; c.lineWidth = 3; c.strokeRect(x0, y0, d.w, d.h);
+      break;
+    }
+    case 'vlajka': kresliVlajku(c, d.x, d.y, 40, 22, t + d.x); break;
+    case 'hora': {
+      const { x, y, w, h } = d;
+      c.fillStyle = '#7c776f';
+      c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x - w * 0.1, y - h); c.lineTo(x + w * 0.05, y - h * 0.9); c.lineTo(x + w / 2, y); c.closePath(); c.fill();
+      c.fillStyle = '#948f86';
+      c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x - w * 0.1, y - h); c.lineTo(x - w * 0.05, y); c.closePath(); c.fill();
+      c.fillStyle = '#f6f6f6';
+      c.beginPath(); c.moveTo(x - w * 0.24, y - h * 0.68); c.lineTo(x - w * 0.1, y - h); c.lineTo(x + w * 0.05, y - h * 0.9); c.lineTo(x + w * 0.12, y - h * 0.7);
+      c.lineTo(x + w * 0.02, y - h * 0.74); c.lineTo(x - w * 0.08, y - h * 0.64); c.lineTo(x - w * 0.16, y - h * 0.72); c.closePath(); c.fill();
+      break;
+    }
+    case 'rushmore': {
+      const { x, y } = d;
+      // skalní stěna
+      c.fillStyle = 'rgba(0,0,0,0.2)';
+      c.beginPath(); c.ellipse(x + 20, y + 30, 300, 190, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#a39e93';
+      c.beginPath();
+      const obrys = [[-290, 150], [-300, 20], [-250, -110], [-160, -175], [-40, -190], [80, -200], [190, -170], [270, -100], [300, 30], [280, 160], [0, 175]];
+      obrys.forEach(([px, py], i) => (i ? c.lineTo(x + px, y + py) : c.moveTo(x + px, y + py)));
+      c.closePath(); c.fill();
+      c.strokeStyle = '#7d786f'; c.lineWidth = 4; c.stroke();
+      // čtyři kamenné tváře: Washington, Jefferson, T. Roosevelt, Lincoln
+      const tvare = [
+        { prvky: ['paruka'], dx: -180, dy: -30 },
+        { prvky: ['paruka'], dx: -70, dy: -10 },
+        { prvky: ['kratke', 'bryle', 'knir'], dx: 35, dy: 10 },
+        { prvky: ['kratke', 'plnovous'], dx: 160, dy: -20 }
+      ];
+      for (const f of tvare) kresliHlavu(c, { prvky: f.prvky }, x + f.dx, y + f.dy, 50, true);
+      // sutě a borovičky dole
+      c.fillStyle = '#8f8b84';
+      for (let k = 0; k < 9; k++) { c.beginPath(); c.arc(x - 240 + k * 60, y + 150 + (k % 2) * 10, 16 + (k % 3) * 5, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = '#fff'; c.font = 'bold 26px "Trebuchet MS", sans-serif'; c.textAlign = 'center';
+      c.fillText('MOUNT RUSHMORE', x, y + 125);
+      break;
+    }
+  }
+}
+
+/* ---------- Trať ---------- */
+function kresliTrat(c, z, t) {
+  const T = z.trat;
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  // tmavší lem trávy
+  c.strokeStyle = 'rgba(0,0,0,0.13)'; c.lineWidth = T.sirka + 40; c.stroke(T.cesta);
+  // obrubník červeno-bílý
+  c.strokeStyle = T.barvy.obrubnik; c.lineWidth = T.sirka + 18; c.stroke(T.cesta);
+  c.setLineDash([26, 26]); c.strokeStyle = '#ffffff'; c.stroke(T.cesta); c.setLineDash([]);
+  // asfalt
+  c.strokeStyle = T.barvy.asfalt; c.lineWidth = T.sirka; c.stroke(T.cesta);
+  c.strokeStyle = 'rgba(255,255,255,0.04)'; c.lineWidth = T.sirka * 0.5; c.stroke(T.cesta);
+  // středová přerušovaná čára
+  c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 4; c.setLineDash([30, 34]); c.stroke(T.cesta); c.setLineDash([]);
+
+  // startovní rošt
+  c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 3;
+  for (const [i, o] of [[17, -0.25], [13, 0.25], [9, -0.25], [5, 0.25]]) {
+    c.save(); c.translate(T.x[i] + T.nx[i] * o * T.sirka, T.y[i] + T.ny[i] * o * T.sirka); c.rotate(T.ua[i]);
+    c.beginPath(); c.moveTo(26, -18); c.lineTo(32, -18); c.lineTo(32, 18); c.lineTo(26, 18); c.stroke();
+    c.restore();
+  }
+  // cílová čára (šachovnice)
+  c.save(); c.translate(T.x[0], T.y[0]); c.rotate(T.ua[0]);
+  const q = 12, polovina = T.sirka / 2;
+  for (let k = 0; k * q < T.sirka; k++) for (let r = 0; r < 2; r++) {
+    c.fillStyle = (k + r) % 2 ? '#111' : '#fff';
+    c.fillRect(-q + r * q, -polovina + k * q, q, Math.min(q, T.sirka - k * q));
+  }
+  c.restore();
+
+  // kontrolní body = praporky po stranách (další pro hráče svítí zlatě)
+  const dalsi = z.hrac ? z.trat.cp[z.hrac.dalsiCp % T.cp.length] : -1;
+  for (let k = 1; k < T.cp.length; k++) {
+    const i = T.cp[k];
+    const jeDalsi = i === dalsi;
+    for (const s of [-1, 1]) {
+      const px = T.x[i] + T.nx[i] * s * (T.sirka / 2 + 16), py = T.y[i] + T.ny[i] * s * (T.sirka / 2 + 16);
+      c.fillStyle = '#eee'; c.fillRect(px - 2, py - 34, 4, 34);
+      c.fillStyle = jeDalsi ? (Math.sin(t * 8) > 0 ? '#ffcc33' : '#ffe680') : '#1f4fa8';
+      c.beginPath(); c.moveTo(px + 2, py - 34); c.lineTo(px + 22, py - 27); c.lineTo(px + 2, py - 20); c.closePath(); c.fill();
+    }
+  }
+}
+function kresliBranuStartu(c, z) {
+  const T = z.trat, i = 0;
+  c.save(); c.translate(T.x[i], T.y[i]); c.rotate(T.ua[i]);
+  const p = T.sirka / 2 + 22;
+  c.fillStyle = 'rgba(0,0,0,0.18)'; c.fillRect(-6, -p + 10, 20, p * 2);
+  c.fillStyle = '#c0c4cc'; c.fillRect(-8, -p - 8, 16, 16); c.fillRect(-8, p - 8, 16, 16);
+  c.fillStyle = 'rgba(29,60,120,0.88)'; c.fillRect(-14, -p, 28, p * 2);
+  c.rotate(Math.PI / 2);
+  c.fillStyle = '#fff'; c.font = 'bold 18px "Trebuchet MS", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('★ START • CÍL ★', 0, 1);
+  c.restore();
+}
+
+function kresliPrekazku(c, o, t) {
+  if (!o.aktivni) return;
+  switch (o.typ) {
+    case 'kuzel':
+      c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.arc(o.x + 3, o.y + 4, 13, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ff7b1a'; c.beginPath(); c.arc(o.x, o.y, 13, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(o.x, o.y, 7.5, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = '#ff9d4d'; c.beginPath(); c.arc(o.x, o.y, 3, 0, Math.PI * 2); c.fill();
+      break;
+    case 'kamen':
+      c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.arc(o.x + 3, o.y + 4, 14, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#8d8a84'; kresliHvezdu(c, o.x, o.y, 15, 12, 6, o.rot); c.fill();
+      c.fillStyle = '#b5b1aa'; c.beginPath(); c.arc(o.x - 4, o.y - 4, 5, 0, Math.PI * 2); c.fill();
+      break;
+    case 'olej': case 'blato': {
+      const barva = o.typ === 'olej' ? ['#111318', '#2a2f3a'] : ['#5b4126', '#7a5a36'];
+      c.fillStyle = barva[0];
+      c.beginPath(); c.ellipse(o.x, o.y, 30, 22, o.rot, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(o.x + 16, o.y + 8, 14, 10, o.rot, 0, Math.PI * 2); c.fill();
+      c.fillStyle = barva[1]; c.beginPath(); c.ellipse(o.x - 6, o.y - 5, 12, 7, o.rot, 0, Math.PI * 2); c.fill();
+      if (o.typ === 'olej') { c.strokeStyle = 'rgba(150,120,255,0.35)'; c.lineWidth = 2; c.beginPath(); c.arc(o.x, o.y, 14, t, t + 2); c.stroke(); }
+      break;
+    }
+  }
+}
+function kresliBonus(c, b, t) {
+  const bob = Math.sin(t * 4 + b.faze) * 3;
+  const x = b.x, y = b.y + bob;
+  c.fillStyle = 'rgba(0,0,0,0.2)'; c.beginPath(); c.ellipse(b.x + 3, b.y + 14, 14, 5, 0, 0, Math.PI * 2); c.fill();
+  c.save(); c.translate(x, y);
+  c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.arc(0, 0, 22 + Math.sin(t * 6) * 2, 0, Math.PI * 2); c.fill();
+  if (b.typ === 'nitro') {
+    c.rotate(Math.sin(t * 2) * 0.3);
+    c.fillStyle = '#ff7b1a'; zaoblenyObd(c, -10, -15, 20, 30, 6); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = '#fff'; c.font = 'bold 16px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', 0, 1);
+  } else if (b.typ === 'stit') {
+    c.fillStyle = '#29b6f6';
+    c.beginPath(); c.moveTo(0, -16); c.lineTo(14, -10); c.quadraticCurveTo(14, 8, 0, 17); c.quadraticCurveTo(-14, 8, -14, -10); c.closePath(); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke();
+    c.fillStyle = '#fff'; kresliHvezdu(c, 0, 0, 7, 3); c.fill();
+  } else {
+    c.rotate(t * 2);
+    c.fillStyle = '#ffcc33'; kresliHvezdu(c, 0, 0, 17, 8); c.fill();
+    c.strokeStyle = '#c98f00'; c.lineWidth = 2; c.stroke();
+  }
+  c.restore();
+}
+function kresliCastice(c, z) {
+  for (const p of z.castice) {
+    const k = p.zivot / p.max;
+    switch (p.typ) {
+      case 'kour':
+        c.globalAlpha = k * 0.55; c.fillStyle = p.barva;
+        c.beginPath(); c.arc(p.x, p.y, p.vel * (1.8 - k), 0, Math.PI * 2); c.fill(); break;
+      case 'ohen':
+        c.globalAlpha = k;
+        c.fillStyle = k > 0.6 ? '#fff3a0' : k > 0.3 ? '#ffb02e' : '#e8452c';
+        c.beginPath(); c.arc(p.x, p.y, p.vel * k + 1, 0, Math.PI * 2); c.fill(); break;
+      case 'jiskra': case 'hvezdicka':
+        c.globalAlpha = k; c.fillStyle = p.barva;
+        if (p.typ === 'hvezdicka') { kresliHvezdu(c, p.x, p.y, p.vel, p.vel * 0.45); c.fill(); }
+        else { c.beginPath(); c.arc(p.x, p.y, p.vel, 0, Math.PI * 2); c.fill(); }
+        break;
+      case 'konfeta':
+        c.globalAlpha = Math.min(1, k * 2); c.fillStyle = p.barva;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.fillRect(-p.vel / 2, -p.vel / 4, p.vel, p.vel / 2); c.restore(); break;
+      case 'nota': case 'text':
+        c.globalAlpha = Math.min(1, k * 2); c.fillStyle = p.barva;
+        c.font = `bold ${p.vel}px "Trebuchet MS", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.strokeStyle = 'rgba(0,0,0,0.6)'; c.lineWidth = 3;
+        c.strokeText(p.typ === 'nota' ? '♪' : p.text, p.x, p.y); c.fillText(p.typ === 'nota' ? '♪' : p.text, p.x, p.y);
+        break;
+    }
+  }
+  c.globalAlpha = 1;
+}
+function kresliStrelu(c, s, t) {
+  c.save(); c.translate(s.x, s.y); c.rotate(s.rot);
+  c.fillStyle = 'rgba(127,200,255,0.35)'; c.beginPath(); c.arc(0, 0, 20, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#e8f6ff'; kresliHvezdu(c, 0, 0, 13, 6); c.fill();
+  c.strokeStyle = '#4fa7dc'; c.lineWidth = 2; c.stroke();
+  c.restore();
+}
+
+/* ---------- Celý svět ---------- */
+function kresliSvet(z, t) {
+  const T = z.trat, k = hra.kamera;
+  const ot = k.otres > 0 ? k.otres : 0;
+  const kx = k.x + nahoda(-ot, ot), ky = k.y + nahoda(-ot, ot);
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(k.zoom, k.zoom);
+  ctx.translate(-kx, -ky);
+  const pw = W / 2 / k.zoom, ph = H / 2 / k.zoom;
+  const V = { x1: kx - pw - 60, y1: ky - ph - 60, x2: kx + pw + 60, y2: ky + ph + 60 };
+
+  // tráva (vzor) + pruhy po sekačce
+  if (!T.pattern) T.pattern = ctx.createPattern(T.vzorTravy, 'repeat');
+  ctx.fillStyle = T.pattern;
+  ctx.fillRect(V.x1, V.y1, V.x2 - V.x1, V.y2 - V.y1);
+  if (T.barvy.pruhy) {
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    const s = 160, start = Math.floor(V.x1 / s) * s;
+    for (let x = start; x < V.x2; x += s * 2) ctx.fillRect(x, V.y1, s, V.y2 - V.y1);
+  }
+  // okraj světa
+  ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 12;
+  ctx.strokeRect(T.svet.minX - 20, T.svet.minY - 20, T.svet.maxX - T.svet.minX + 40, T.svet.maxY - T.svet.minY + 40);
+
+  const viditelna = (d) => d.x + d.br > V.x1 && d.x - d.br < V.x2 && d.y + d.br > V.y1 && d.y - d.br < V.y2;
+  // voda a nízké věci pod tratí
+  for (const d of T.dekorace) if ((d.typ === 'jezero' || d.typ === 'bazen') && viditelna(d)) kresliDekoraci(ctx, d, t);
+  kresliTrat(ctx, z, t);
+  for (const o of z.prekazky) kresliPrekazku(ctx, o, t);
+  for (const b of z.bonusy) kresliBonus(ctx, b, t);
+  // dekorace
+  for (const d of T.dekorace) if (d.typ !== 'jezero' && d.typ !== 'bazen' && viditelna(d)) kresliDekoraci(ctx, d, t);
+  // auta (auta ve vzduchu navrch)
+  const serazena = [...z.auta].sort((a, b) => (a.ef.skok > 0) - (b.ef.skok > 0));
+  for (const a of serazena) kresliAuto(ctx, a, t);
+  for (const s of z.strely) kresliStrelu(ctx, s, t);
+  kresliCastice(ctx, z);
+  kresliBranuStartu(ctx, z);
+  ctx.restore();
+}
+
+/* ---------- HUD (rozhraní během závodu) ---------- */
+function naObrazovku(x, y) {
+  const k = hra.kamera;
+  return [(x - k.x) * k.zoom + W / 2, (y - k.y) * k.zoom + H / 2];
+}
+function panel(x, y, w, h, r = 12) {
+  ctx.fillStyle = 'rgba(11,29,68,0.72)';
+  zaoblenyObd(ctx, x, y, w, h, r); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2; ctx.stroke();
+}
+function text(t, x, y, vel, barva = '#fff', zarovnani = 'left', tucne = true, obrys = false) {
+  ctx.font = `${tucne ? 'bold ' : ''}${vel}px "Trebuchet MS", "Segoe UI", sans-serif`;
+  ctx.textAlign = zarovnani; ctx.textBaseline = 'middle';
+  if (obrys) { ctx.strokeStyle = 'rgba(0,0,0,0.65)'; ctx.lineWidth = Math.max(3, vel / 7); ctx.lineJoin = 'round'; ctx.strokeText(t, x, y); }
+  ctx.fillStyle = barva; ctx.fillText(t, x, y);
+}
+
+function kresliPopiskyABubliny(z) {
+  const zoom = hra.kamera.zoom;
+  for (const a of z.auta) {
+    const [sx, sy] = naObrazovku(a.x, a.y);
+    if (sx < -100 || sx > W + 100 || sy < -100 || sy > H + 100) continue;
+    const nad = sy - 40 * zoom - 14;
+    // jmenovka
+    if (!z.demo) {
+      const jm = a.hrac ? 'TY' : a.p.kratce;
+      ctx.font = 'bold 12px "Trebuchet MS", sans-serif';
+      const w = ctx.measureText(jm).width + 12;
+      ctx.fillStyle = a.hrac ? '#ffcc33' : 'rgba(11,29,68,0.75)';
+      zaoblenyObd(ctx, sx - w / 2, nad - 9, w, 18, 9); ctx.fill();
+      text(jm, sx, nad + 1, 12, a.hrac ? '#1d2a4a' : '#fff', 'center');
+    }
+    // bublina s hláškou
+    if (a.bublina) {
+      const alfa = Math.min(1, a.bublina.t / 0.3, (2.6 - a.bublina.t) / 0.15 + 0.2);
+      ctx.globalAlpha = clamp(alfa, 0, 1);
+      ctx.font = 'bold 14px "Trebuchet MS", sans-serif';
+      const tw = Math.min(ctx.measureText(a.bublina.text).width, 240);
+      const bw = tw + 22, bh = 30, bx = clamp(sx - bw / 2, 6, W - bw - 6), by = nad - 22 - bh;
+      ctx.fillStyle = '#fff';
+      zaoblenyObd(ctx, bx, by, bw, bh, 12); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(sx - 8, by + bh - 1); ctx.lineTo(sx, by + bh + 10); ctx.lineTo(sx + 8, by + bh - 1); ctx.fill();
+      ctx.strokeStyle = a.p.barva === '#eeeeee' ? '#1f4fa8' : a.p.barva; ctx.lineWidth = 3;
+      zaoblenyObd(ctx, bx, by, bw, bh, 12); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.rect(bx + 6, by, bw - 12, bh); ctx.clip();
+      text(a.bublina.text, bx + bw / 2, by + bh / 2 + 1, 14, '#1d2a4a', 'center');
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+
+function kresliMinimapu(z, x, y, w, h) {
+  const T = z.trat, B = T.hranice;
+  panel(x, y, w, h);
+  const pad = 12;
+  const s = Math.min((w - pad * 2) / (B.maxX - B.minX), (h - pad * 2) / (B.maxY - B.minY));
+  const ox = x + (w - (B.maxX - B.minX) * s) / 2, oy = y + (h - (B.maxY - B.minY) * s) / 2;
+  const mx = (px) => ox + (px - B.minX) * s, my = (py) => oy + (py - B.minY) * s;
+  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  for (let i = 0; i < T.n; i += 3) (i ? ctx.lineTo(mx(T.x[i]), my(T.y[i])) : ctx.moveTo(mx(T.x[i]), my(T.y[i])));
+  ctx.closePath(); ctx.stroke();
+  ctx.strokeStyle = '#575c68'; ctx.lineWidth = 2.5; ctx.stroke();
+  // start
+  ctx.fillStyle = '#fff'; ctx.fillRect(mx(T.x[0]) - 4, my(T.y[0]) - 2, 8, 4);
+  // další kontrolní bod hráče
+  if (z.hrac && !z.hrac.cil) {
+    const ci = T.cp[z.hrac.dalsiCp % T.cp.length];
+    ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(mx(T.x[ci]), my(T.y[ci]), 5 + Math.sin(performance.now() / 120) * 1.5, 0, Math.PI * 2); ctx.stroke();
+  }
+  for (const a of z.auta) {
+    ctx.fillStyle = a.p.barva === '#eeeeee' ? '#ffffff' : a.p.barva;
+    ctx.strokeStyle = a.hrac ? '#ffcc33' : '#fff'; ctx.lineWidth = a.hrac ? 3 : 1.5;
+    ctx.beginPath(); ctx.arc(mx(a.x), my(a.y), a.hrac ? 6 : 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+}
+
+function kresliTachometr(z, cx, cy, r) {
+  const a = z.hrac;
+  const kmh = Math.round(Math.hypot(a.vx, a.vy) * 0.5);
+  panel(cx - r - 14, cy - r - 12, (r + 14) * 2, r + 54, 16);
+  const u0 = Math.PI * 0.85, u1 = Math.PI * 2.15;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.arc(cx, cy + 10, r, u0, u1); ctx.stroke();
+  const pomer = clamp(kmh / 300, 0, 1);
+  const grad = ctx.createLinearGradient(cx - r, 0, cx + r, 0);
+  grad.addColorStop(0, '#4fa7dc'); grad.addColorStop(0.6, '#ffffff'); grad.addColorStop(1, '#d62839');
+  ctx.strokeStyle = grad;
+  ctx.beginPath(); ctx.arc(cx, cy + 10, r, u0, u0 + (u1 - u0) * pomer); ctx.stroke();
+  // ručička
+  const u = u0 + (u1 - u0) * pomer;
+  ctx.strokeStyle = '#ffcc33'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx, cy + 10); ctx.lineTo(cx + Math.cos(u) * (r - 12), cy + 10 + Math.sin(u) * (r - 12)); ctx.stroke();
+  ctx.lineCap = 'butt';
+  text(String(kmh), cx, cy + 28, 26, '#fff', 'center');
+  text('km/h', cx, cy + 48, 12, '#c9d2e8', 'center');
+}
+
+function kresliSchopnostBar(z, cx, y, w, ui) {
+  const a = z.hrac, s = a.p.schopnost;
+  const nab = 1 - a.cd / s.cooldown;
+  const h = 40 * ui;
+  panel(cx - w / 2, y, w, h, 12);
+  ctx.fillStyle = 'rgba(255,255,255,0.15)';
+  zaoblenyObd(ctx, cx - w / 2 + 6, y + h - 14 * ui, w - 12, 8 * ui, 4); ctx.fill();
+  ctx.fillStyle = nab >= 1 ? '#ffcc33' : '#4fa7dc';
+  zaoblenyObd(ctx, cx - w / 2 + 6, y + h - 14 * ui, (w - 12) * nab, 8 * ui, 4); ctx.fill();
+  const pripraveno = a.cd <= 0;
+  const blik = pripraveno && Math.sin(performance.now() / 150) > 0;
+  text('★ ' + s.nazev + (pripraveno ? ' – MEZERNÍK' : ''), cx, y + 14 * ui, 14 * ui, blik ? '#ffcc33' : '#fff', 'center');
+}
+
+function kresliEfekty(z, x, y, ui) {
+  const a = z.hrac, ef = a.ef;
+  const seznam = [];
+  if (ef.nitro > 0) seznam.push(['NITRO', '#ff9a2e', ef.nitro]);
+  if (ef.turbo > 0) seznam.push(['TURBO', '#ff9a2e', ef.turbo]);
+  if (ef.stit > 0) seznam.push(['ŠTÍT', '#7fe7ff', ef.stit]);
+  if (ef.delaware > 0) seznam.push(['DELAWARE', '#8fd3ff', ef.delaware]);
+  if (ef.perfekt > 0) seznam.push(['YES WE CAN', '#ffcc33', ef.perfekt]);
+  if (ef.skok > 0) seznam.push(['VE VZDUCHU', '#ffffff', ef.skok]);
+  if (ef.zpomaleni > 0 && ef.stit <= 0 && ef.perfekt <= 0) seznam.push(['ZPOMALEN', '#9fb8ff', ef.zpomaleni]);
+  seznam.forEach(([t, barva, cas], i) => {
+    ctx.font = `bold ${12 * ui}px "Trebuchet MS", sans-serif`;
+    const tw = ctx.measureText(`${t} ${cas.toFixed(1)}s`).width + 14;
+    ctx.fillStyle = 'rgba(11,29,68,0.75)';
+    zaoblenyObd(ctx, x, y + i * 24 * ui, tw, 20 * ui, 10); ctx.fill();
+    text(`${t} ${cas.toFixed(1)}s`, x + 7, y + i * 24 * ui + 10 * ui + 1, 12 * ui, barva);
+  });
+}
+
+function kresliHUD(z, t) {
+  const ui = clamp(Math.min(W, H) / 700, 0.72, 1.2);
+  const a = z.hrac;
+  if (!a) return;
+  const dotykovy = jeDotyk;
+
+  // levý horní panel: pořadí, kolo, čas
+  const pw = 186 * ui, ph = (dotykovy ? 132 : 112) * ui;
+  panel(10, 10, pw, ph, 14);
+  text(`${a.misto}.`, 22, 10 + 30 * ui, 42 * ui, '#ffcc33');
+  ctx.font = `bold ${42 * ui}px "Trebuchet MS", sans-serif`;
+  const sirkaMista = ctx.measureText(`${a.misto}.`).width;
+  text(`/ ${z.auta.length}`, 26 + sirkaMista, 10 + 36 * ui, 18 * ui, '#c9d2e8');
+  const kolo = Math.min(a.kola + 1, z.pocetKol);
+  text(`KOLO ${kolo}/${z.pocetKol}`, 22, 10 + 66 * ui, 16 * ui, '#fff');
+  const cas = hra.stav === 'odpocet' ? 0 : a.cil ? a.casCil : z.cas;
+  text(`⏱ ${formatCas(cas)}`, 22, 10 + 87 * ui, 16 * ui, '#fff', 'left', false);
+  const nk = a.casyKol.length ? Math.min(...a.casyKol) : Infinity;
+  text(`Nejlepší kolo: ${formatCas(nk)}`, 22, 10 + 104 * ui, 12 * ui, '#c9d2e8', 'left', false);
+  if (dotykovy) text(`${Math.round(Math.hypot(a.vx, a.vy) * 0.5)} km/h`, 22, 10 + 122 * ui, 14 * ui, '#ffcc33');
+
+  // průběžné pořadí
+  let y = 10 + ph + 8;
+  z.poradi.forEach((b, i) => {
+    ctx.fillStyle = b.hrac ? 'rgba(255,204,51,0.9)' : 'rgba(11,29,68,0.6)';
+    zaoblenyObd(ctx, 10, y, pw, 20 * ui, 8); ctx.fill();
+    ctx.fillStyle = b.p.barva; ctx.beginPath(); ctx.arc(10 + 30 * ui, y + 10 * ui, 6 * ui, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+    text(`${i + 1}.`, 16, y + 10 * ui + 1, 12 * ui, b.hrac ? '#1d2a4a' : '#fff');
+    text(b.p.kratce + (b.cil ? ' 🏁' : ''), 10 + 42 * ui, y + 10 * ui + 1, 12 * ui, b.hrac ? '#1d2a4a' : '#fff', 'left', b.hrac);
+    y += 23 * ui;
+  });
+  kresliEfekty(z, 10, y + 6, ui);
+
+  // minimapa vpravo nahoře
+  const mw = Math.min(200 * ui, W * 0.34), mh = mw * 0.72;
+  kresliMinimapu(z, W - mw - 10, 10, mw, mh);
+
+  // spodní část (jen na počítači – na mobilu jsou tam tlačítka)
+  if (!dotykovy) {
+    kresliTachometr(z, W - 80 * ui, H - 74 * ui, 56 * ui);
+    kresliSchopnostBar(z, W / 2, H - 56 * ui, Math.min(380 * ui, W - 40), ui);
+  }
+
+  // zprávy uprostřed
+  if (a.spatnySmer > 0.8 && hra.stav === 'zavod') {
+    if (Math.sin(t * 8) > -0.3) text('⟲ ŠPATNÝ SMĚR!', W / 2, H * 0.3, 34 * ui, '#ff5a5a', 'center', true, true);
+  } else if (a.vynechano && hra.stav === 'zavod') {
+    text('Vynechaný kontrolní bod – vrať se k zlatému praporku!', W / 2, H * 0.3, 20 * ui, '#ffcc33', 'center', true, true);
+  }
+  if (z.zprava) {
+    const zp = z.zprava, k = 1 - zp.t / zp.max;
+    const sc = k < 0.12 ? 0.6 + (k / 0.12) * 0.4 : 1;
+    ctx.globalAlpha = clamp(zp.t / 0.3, 0, 1);
+    text(zp.text, W / 2, H * 0.22, 36 * ui * sc, zp.barva, 'center', true, true);
+    ctx.globalAlpha = 1;
+  }
+  // odpočet
+  if (hra.stav === 'odpocet' || (hra.stav === 'pauza' && hra.predPauzou === 'odpocet')) {
+    const c = Math.max(1, Math.ceil(z.odpocet));
+    const frak = z.odpocet - Math.floor(z.odpocet);
+    const barvy = { 3: '#d62839', 2: '#ffffff', 1: '#4fa7dc' };
+    ctx.fillStyle = 'rgba(11,29,68,0.6)';
+    ctx.beginPath(); ctx.arc(W / 2, H * 0.42, 80 * ui, 0, Math.PI * 2); ctx.fill();
+    text(String(c), W / 2, H * 0.42 + 4, (90 + frak * 40) * ui, barvy[c] || '#fff', 'center', true, true);
+    text(jeDotyk ? 'Drž PLYN pro rychlý start!' : 'Připrav se… (↑ / W = plyn)', W / 2, H * 0.42 + 110 * ui, 18 * ui, '#fff', 'center', true, true);
+  } else if (hra.stav === 'zavod' && z.cas < 1) {
+    ctx.globalAlpha = 1 - z.cas;
+    text('START!', W / 2, H * 0.42, (90 + z.cas * 60) * ui, '#ffcc33', 'center', true, true);
+    ctx.globalAlpha = 1;
+  }
+}
+
+function aktualizujKameru(z, dt) {
+  const k = hra.kamera;
+  const cil = z.sledovany;
+  const lx = cil.x + cil.vx * 0.35, ly = cil.y + cil.vy * 0.35;
+  const f = 1 - Math.exp(-dt * 5);
+  k.x += (lx - k.x) * f; k.y += (ly - k.y) * f;
+  const zakl = clamp(Math.min(W, H) / 760, 0.5, 1.2);
+  const v = clamp(Math.hypot(cil.vx, cil.vy) / 450, 0, 1);
+  const chci = zakl * (1 - 0.15 * v) * (z.demo ? 0.85 : 1);
+  k.zoom += (chci - k.zoom) * (1 - Math.exp(-dt * 2));
+  k.otres = Math.max(0, k.otres - dt * 30);
+}
+
+/* =====================================================================
+   6. OBRAZOVKY A OVLÁDÁNÍ
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const jeDotyk = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || 'ontouchstart' in window;
+
+function ukazObrazovku(id) {
+  document.querySelectorAll('.obrazovka').forEach(e => e.classList.toggle('aktivni', e.id === id));
+  const behem = !id || id === null;
+  $('rohy').classList.toggle('aktivni', behem);
+  $('dotyk').classList.toggle('aktivni', behem && jeDotyk);
+}
+
+function aktualizujTlacitkaZvuku() {
+  const t = data.zvuk ? '🔊 Zvuk: zapnutý' : '🔇 Zvuk: vypnutý';
+  $('btnZvukMenu').textContent = t;
+  $('btnZvukPauza').textContent = t;
+  $('btnZvukRoh').textContent = data.zvuk ? '🔊' : '🔇';
+}
+
+function aktualizujSouhrn() {
+  const p = prezidentPodleId(data.prezident);
+  const el = $('souhrn');
+  el.innerHTML = '';
+  el.appendChild(avatarCanvas(p, 64));
+  const info = document.createElement('div');
+  info.className = 'info';
+  info.innerHTML = `Jedeš za: <b>${p.jmeno}</b><br>Trať: <b>${PRIPRAVENE_TRATE[data.trat].nazev}</b> · Obtížnost: <b>${OBTIZNOSTI[data.obtiznost].nazev}</b>`;
+  el.appendChild(info);
+}
+
+function vytvorKartyPrezidentu() {
+  const seznam = $('seznamPrezidentu');
+  seznam.innerHTML = '';
+  for (const p of PREZIDENTI) {
+    const k = document.createElement('div');
+    k.className = 'karta' + (p.id === data.prezident ? ' vybrana' : '');
+    const hlava = document.createElement('div'); hlava.className = 'hlava';
+    hlava.appendChild(avatarCanvas(p, 72));
+    const jm = document.createElement('div');
+    jm.innerHTML = `<h3>${p.jmeno}</h3><div class="roky">${p.roky}</div><span class="vybrano-stitek">VYBRÁNO</span>`;
+    hlava.appendChild(jm);
+    k.appendChild(hlava);
+    const staty = document.createElement('div');
+    for (const [kl, nazev] of [['rychlost', 'Rychlost'], ['zrychleni', 'Zrychlení'], ['ovladatelnost', 'Ovladatelnost']]) {
+      const hodnota = p.staty[kl];
+      staty.insertAdjacentHTML('beforeend', `<div class="stat"><span>${nazev}</span><div class="body">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= hodnota ? 'plny' : ''}"></i>`).join('')}</div></div>`);
+    }
+    k.appendChild(staty);
+    k.insertAdjacentHTML('beforeend', `<div class="schopnost">★ <b>${p.schopnost.nazev}</b> <small>(nabití ${p.schopnost.cooldown} s)</small><br>${p.schopnost.popis}</div><div class="hlaska">„${p.hlasky[0]}“</div>`);
+    k.addEventListener('click', () => {
+      data.prezident = p.id; ulozData(); Zvuk.init(); Zvuk.klik();
+      seznam.querySelectorAll('.karta').forEach(e => e.classList.remove('vybrana'));
+      k.classList.add('vybrana');
+      aktualizujSouhrn();
+    });
+    seznam.appendChild(k);
+  }
+}
+
+function nahledTrati(T, w, h) {
+  const c = document.createElement('canvas');
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  c.width = w * d; c.height = h * d; c.className = 'nahled';
+  const g = c.getContext('2d'); g.scale(d, d);
+  g.fillStyle = T.barvy.trava; g.fillRect(0, 0, w, h);
+  const B = T.hranice, pad = 16;
+  const s = Math.min((w - pad * 2) / (B.maxX - B.minX), (h - pad * 2) / (B.maxY - B.minY));
+  const ox = (w - (B.maxX - B.minX) * s) / 2, oy = (h - (B.maxY - B.minY) * s) / 2;
+  g.save(); g.translate(ox, oy); g.scale(s, s); g.translate(-B.minX, -B.minY);
+  for (const d2 of T.dekorace) {
+    if (d2.typ === 'jezero') { g.fillStyle = '#3f8fc8'; g.beginPath(); g.ellipse(d2.x, d2.y, d2.rx, d2.ry, 0, 0, Math.PI * 2); g.fill(); }
+    if (d2.typ === 'bilydum' || d2.typ === 'kapitol') { g.fillStyle = '#fff'; g.fillRect(d2.x - 140, d2.y - 70, 280, 140); }
+    if (d2.typ === 'rushmore') { g.fillStyle = '#a39e93'; g.beginPath(); g.ellipse(d2.x, d2.y, 290, 180, 0, 0, Math.PI * 2); g.fill(); }
+  }
+  g.lineJoin = 'round';
+  g.strokeStyle = '#d62839'; g.lineWidth = T.sirka + 30; g.stroke(T.cesta);
+  g.strokeStyle = T.barvy.asfalt; g.lineWidth = T.sirka; g.stroke(T.cesta);
+  g.restore();
+  g.fillStyle = '#fff';
+  g.beginPath(); g.arc(ox + (T.x[0] - B.minX) * s, oy + (T.y[0] - B.minY) * s, 5, 0, Math.PI * 2); g.fill();
+  return c;
+}
+
+function vytvorKartyTrati() {
+  const seznam = $('seznamTrati');
+  seznam.innerHTML = '';
+  for (const def of TRATE) {
+    const T = PRIPRAVENE_TRATE[def.id];
+    const k = document.createElement('div');
+    k.className = 'karta' + (def.id === data.trat ? ' vybrana' : '');
+    k.appendChild(nahledTrati(T, 300, 200));
+    const r = data.rekordy[def.id];
+    const rek = r && r.celkem
+      ? `🏆 Rekord: <b>${formatCas(r.celkem)}</b> (${prezidentPodleId(r.prezCelkem).kratce})<br>⚡ Nejlepší kolo: <b>${formatCas(r.kolo)}</b> (${prezidentPodleId(r.prezKolo).kratce})`
+      : 'Zatím žádný rekord – buď první!';
+    k.insertAdjacentHTML('beforeend', `<h3>${def.nazev} <span class="vybrano-stitek">VYBRÁNO</span></h3><div style="font-size:14px">${def.popis}</div><div class="rekord">Délka kola: ${(T.delka / 1000).toFixed(1)} km (herních) · ${POCET_KOL} kola<br>${rek}</div>`);
+    k.addEventListener('click', () => {
+      data.trat = def.id; ulozData(); Zvuk.init(); Zvuk.klik();
+      seznam.querySelectorAll('.karta').forEach(e => e.classList.remove('vybrana'));
+      k.classList.add('vybrana');
+      aktualizujSouhrn();
+      spustDemo();
+    });
+    seznam.appendChild(k);
+  }
+}
+
+function vytvorObtiznosti() {
+  const seznam = $('seznamObtiznosti');
+  seznam.innerHTML = '';
+  for (const o of Object.values(OBTIZNOSTI)) {
+    const b = document.createElement('button');
+    b.className = 'tlacitko obtiznost-volba' + (o.id === data.obtiznost ? ' vybrana' : '') + (o.id === 'tezka' ? ' cervene' : '');
+    b.innerHTML = `${o.nazev}<small>${o.popis}</small>`;
+    b.addEventListener('click', () => {
+      data.obtiznost = o.id; ulozData(); Zvuk.init(); Zvuk.klik();
+      vytvorObtiznosti(); aktualizujSouhrn();
+    });
+    seznam.appendChild(b);
+  }
+}
+
+/* ---------- Přechody mezi stavy ---------- */
+function spustDemo() {
+  const ids = [...PREZIDENTI].sort(() => Math.random() - 0.5).slice(0, 4).map(p => p.id);
+  hra.z = novyZavod(data.trat, null, ids, 'tezka', true);
+}
+
+function spustZavod() {
+  Zvuk.init();
+  if (document.activeElement) document.activeElement.blur();
+  const souperi = PREZIDENTI.filter(p => p.id !== data.prezident).sort(() => Math.random() - 0.5).slice(0, 3).map(p => p.id);
+  hra.z = novyZavod(data.trat, data.prezident, souperi, data.obtiznost, false);
+  hra.kamera.zoom = clamp(Math.min(W, H) / 760, 0.5, 1.2);
+  hra.stav = 'odpocet';
+  vynulujOvladani();
+  ukazObrazovku(null);
+  Zvuk.motorStart();
+}
+
+function pauza() {
+  if (hra.stav !== 'zavod' && hra.stav !== 'odpocet') return;
+  hra.predPauzou = hra.stav;
+  hra.stav = 'pauza';
+  Zvuk.motorStop();
+  vynulujOvladani();
+  ukazObrazovku('obrPauza');
+}
+function pokracovat() {
+  if (hra.stav !== 'pauza') return;
+  hra.stav = hra.predPauzou;
+  if (document.activeElement) document.activeElement.blur();
+  ukazObrazovku(null);
+  Zvuk.init();
+  Zvuk.motorStart();
+  posledniCas = performance.now();
+}
+function doMenu() {
+  Zvuk.motorStop();
+  hra.stav = 'menu';
+  spustDemo();
+  aktualizujSouhrn();
+  ukazObrazovku('menu');
+}
+
+function zobrazVysledky() {
+  const z = hra.z;
+  hra.stav = 'vysledky';
+  Zvuk.motorStop();
+  // u aut, která ještě nedojela, odhadneme čas podle průměrné rychlosti
+  const celkovyPostup = z.trat.n * z.pocetKol;
+  const radky = z.auta.map(a => {
+    if (a.cil) return { a, cas: a.casCil, odhad: false };
+    const prumer = Math.max(1, a.postup) / Math.max(1, z.cas);
+    return { a, cas: z.cas + (celkovyPostup - a.postup) / prumer, odhad: true };
+  }).sort((x, y) => x.cas - y.cas);
+
+  const tbody = $('vysTabulka');
+  tbody.innerHTML = '';
+  let nejKolo = Infinity, nejKoloKdo = null;
+  radky.forEach((r, i) => {
+    const nk = r.a.casyKol.length ? Math.min(...r.a.casyKol) : Infinity;
+    if (nk < nejKolo) { nejKolo = nk; nejKoloKdo = r.a; }
+    const tr = document.createElement('tr');
+    if (r.a.hrac) tr.className = 'ja';
+    tr.innerHTML = `<td class="misto">${i + 1}.</td><td class="av"></td><td><b>${r.a.p.jmeno}</b>${r.a.hrac ? ' (ty)' : ''}<br><span class="odhad">${r.a.p.roky}</span></td>
+      <td>${r.odhad ? `≈ ${formatCas(r.cas)} <span class="odhad">(ještě jede)</span>` : `<b>${formatCas(r.cas)}</b>`}</td><td>${formatCas(nk)}</td>`;
+    tr.querySelector('.av').appendChild(avatarCanvas(r.a.p, 46));
+    tbody.appendChild(tr);
+  });
+  const misto = radky.findIndex(r => r.a.hrac) + 1;
+  const hlasky = { 1: 'Gratulujeme! Vítězství a čtyři roky slávy! 🏆', 2: 'Skvělé 2. místo – na viceprezidenta to stačí!', 3: '3. místo – bronz se taky počítá!', 4: '4. místo – příští volby to vyjde!' };
+  $('vysTitulek').textContent = `Výsledky – ${z.trat.nazev}`;
+  $('vysHlavni').textContent = hlasky[misto] || `${misto}. místo`;
+  const r = data.rekordy[z.trat.id] || {};
+  let info = `⚡ Nejrychlejší kolo závodu: <b>${formatCas(nejKolo)}</b> – ${nejKoloKdo ? nejKoloKdo.p.jmeno : '–'}<br>`;
+  info += `🏆 Rekord trati: <b>${formatCas(r.celkem)}</b> · nejlepší kolo trati: <b>${formatCas(r.kolo)}</b> · obtížnost: ${z.obt.nazev}`;
+  if (z.novyRekord && z.novyRekord.celkem) info += `<br><span class="novy-rekord">★ Nový rekord trati! ★</span>`;
+  else if (z.novyRekord && z.novyRekord.kolo) info += `<br><span class="novy-rekord">★ Nový rekord kola! ★</span>`;
+  $('vysInfo').innerHTML = info;
+  ukazObrazovku('obrVysledky');
+}
+
+/* ---------- Ovládání: klávesnice ---------- */
+const ovladani = { plyn: false, brzda: false, vlevo: false, vpravo: false, schopnostStisk: false };
+function vynulujOvladani() {
+  ovladani.plyn = ovladani.brzda = ovladani.vlevo = ovladani.vpravo = ovladani.schopnostStisk = false;
+  document.querySelectorAll('#dotyk button').forEach(b => b.classList.remove('drzeno'));
+}
+const MAPA_KLAVES = {
+  ArrowUp: 'plyn', KeyW: 'plyn', ArrowDown: 'brzda', KeyS: 'brzda',
+  ArrowLeft: 'vlevo', KeyA: 'vlevo', ArrowRight: 'vpravo', KeyD: 'vpravo'
+};
+const VZAVODE = () => hra.stav === 'zavod' || hra.stav === 'odpocet' || hra.stav === 'cil';
+window.addEventListener('keydown', (e) => {
+  const k = MAPA_KLAVES[e.code];
+  if (VZAVODE()) {
+    if (k) { ovladani[k] = true; e.preventDefault(); }
+    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && hra.stav === 'zavod') ovladani.schopnostStisk = true; }
+  }
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    if (hra.stav === 'pauza') pokracovat();
+    else if (hra.stav === 'zavod' || hra.stav === 'odpocet') pauza();
+    else if (hra.stav === 'menu' && e.code === 'Escape') { aktualizujSouhrn(); ukazObrazovku('menu'); }
+  }
+});
+window.addEventListener('keyup', (e) => {
+  const k = MAPA_KLAVES[e.code];
+  if (k) ovladani[k] = false;
+  if (e.code === 'Space' && VZAVODE()) e.preventDefault();
+});
+window.addEventListener('blur', () => { vynulujOvladani(); pauza(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauza(); });
+
+/* ---------- Ovládání: dotyková tlačítka (pointer events, multi-touch) ---------- */
+document.querySelectorAll('#dotyk button').forEach((b) => {
+  const k = b.dataset.k;
+  const dolu = (e) => {
+    e.preventDefault();
+    Zvuk.init();
+    try { b.setPointerCapture(e.pointerId); } catch (er) {}
+    b.classList.add('drzeno');
+    if (k === 'schopnost') { if (hra.stav === 'zavod') ovladani.schopnostStisk = true; }
+    else ovladani[k] = true;
+  };
+  const nahoru = (e) => {
+    b.classList.remove('drzeno');
+    if (k !== 'schopnost') ovladani[k] = false;
+  };
+  b.addEventListener('pointerdown', dolu);
+  b.addEventListener('pointerup', nahoru);
+  b.addEventListener('pointercancel', nahoru);
+  b.addEventListener('lostpointercapture', nahoru);
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+});
+
+/* ---------- Tlačítka menu ---------- */
+$('btnHrat').addEventListener('click', spustZavod);
+$('btnPrezident').addEventListener('click', () => { Zvuk.init(); Zvuk.klik(); vytvorKartyPrezidentu(); ukazObrazovku('obrPrezident'); });
+$('btnTrat').addEventListener('click', () => { Zvuk.init(); Zvuk.klik(); vytvorKartyTrati(); ukazObrazovku('obrTrat'); });
+$('btnObtiznost').addEventListener('click', () => { Zvuk.init(); Zvuk.klik(); vytvorObtiznosti(); ukazObrazovku('obrObtiznost'); });
+$('btnNapoveda').addEventListener('click', () => { Zvuk.init(); Zvuk.klik(); ukazObrazovku('obrNapoveda'); });
+document.querySelectorAll('.zpet').forEach(b => b.addEventListener('click', () => { Zvuk.klik(); aktualizujSouhrn(); ukazObrazovku('menu'); }));
+$('btnZvukMenu').addEventListener('click', () => { Zvuk.init(); Zvuk.prepni(); });
+$('btnZvukPauza').addEventListener('click', () => { Zvuk.init(); Zvuk.prepni(); });
+$('btnZvukRoh').addEventListener('click', () => { Zvuk.init(); Zvuk.prepni(); });
+$('btnPauzaRoh').addEventListener('click', pauza);
+$('btnPokracovat').addEventListener('click', pokracovat);
+$('btnRestart').addEventListener('click', spustZavod);
+$('btnPauzaMenu').addEventListener('click', doMenu);
+$('btnZnovu').addEventListener('click', spustZavod);
+$('btnVysMenu').addEventListener('click', doMenu);
+
+/* =====================================================================
+   7. HLAVNÍ SMYČKA – pevný krok fyziky (120 Hz) nezávislý na FPS
+   ===================================================================== */
+const KROK_FYZIKY = 1 / 120;
+let posledniCas = performance.now(), akumulator = 0, celkovyCas = 0;
+let posledniNabiti = -1;
+
+function smycka(ted) {
+  let dt = (ted - posledniCas) / 1000;
+  posledniCas = ted;
+  dt = clamp(dt, 0, 0.25);
+  celkovyCas += dt;
+  const z = hra.z;
+  if (z && hra.stav !== 'pauza') {
+    akumulator += dt;
+    let kroky = 0;
+    while (akumulator >= KROK_FYZIKY && kroky < 40) {
+      aktualizujZavod(hra.z, KROK_FYZIKY);
+      akumulator -= KROK_FYZIKY; kroky++;
+    }
+    if (kroky >= 40) akumulator = 0;
+    aktualizujKameru(hra.z, dt);
+  }
+  // kreslení
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#2f5d2a'; ctx.fillRect(0, 0, W, H);
+  if (hra.z) {
+    kresliSvet(hra.z, celkovyCas);
+    kresliPopiskyABubliny(hra.z);
+    if (!hra.z.demo && hra.stav !== 'vysledky') kresliHUD(hra.z, celkovyCas);
+    // nabití schopnosti na dotykovém tlačítku
+    if (jeDotyk && hra.z.hrac) {
+      const a = hra.z.hrac;
+      const nab = Math.round((1 - a.cd / a.p.schopnost.cooldown) * 100);
+      if (nab !== posledniNabiti) {
+        posledniNabiti = nab;
+        const btn = $('btnSchopnost');
+        btn.style.setProperty('--nabiti', nab);
+        btn.classList.toggle('pripraveno', nab >= 100);
+      }
+    }
+  }
+  requestAnimationFrame(smycka);
+}
+
+// start
+aktualizujTlacitkaZvuku();
+aktualizujSouhrn();
+spustDemo();
+ukazObrazovku('menu');
+requestAnimationFrame(smycka);
+
+// pro snadné ladění z konzole
+window.__hra = { hra, PREZIDENTI, TRATE, PRIPRAVENE_TRATE, aktualizujZavod, novyZavod, spustZavod };
+</script>
+</body>
+</html>
