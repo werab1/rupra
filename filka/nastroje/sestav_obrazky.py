@@ -84,9 +84,19 @@ def svg(id_, info):
 <rect width="800" height="640" fill="url(#nebe)"/>
 <path d="M0 560 Q200 500 420 535 T800 520 V640 H0Z" fill="url(#trava)"/>
 {body}
-<text x="400" y="600" text-anchor="middle" font-family="Open Sans, Segoe UI, sans-serif" font-size="{velikost}" font-weight="700" fill="#0c3d1a" fill-opacity=".85">{nazev}</text>
 </svg>
 '''
+
+def autor_cesky(a):
+    a = (a or "").strip()
+    # Commons někdy vrací totéž jméno dvakrát za sebou („Unknown authorUnknown author“)
+    for n in range(1, len(a) // 2 + 1):
+        if len(a) % n == 0 and a == a[:n] * (len(a) // n) and len(a) // n > 1: a = a[:n]; break
+    if a.lower().startswith(("unknown", "see filename")) or a.lower() in ("anonymous", "anonym", "neuveden", ""):
+        return "Neznámý autor"
+    return a[:160]
+def licence_cesky(l):
+    return "volné dílo (public domain)" if (l or "").lower().startswith(("public domain", "pd")) else l
 
 vystup = {}
 ilustraci = 0
@@ -94,6 +104,7 @@ for id_, info in vse.items():
     m = meta.get(id_)
     if m and m.get("soubor") and os.path.exists(m["soubor"]):
         vystup[id_] = {k: m[k] for k in ("soubor", "commons", "nazevSouboru", "autor", "licence", "licenceUrl") if k in m}
+        vystup[id_]["autor"] = autor_cesky(m.get("autor")); vystup[id_]["licence"] = licence_cesky(m.get("licence"))
     else:
         open(f"obrazky/ilustrace/{id_}.svg", "w", encoding="utf-8").write(svg(id_, info))
         vystup[id_] = {"soubor": None, "ilustrace": f"obrazky/ilustrace/{id_}.svg"}

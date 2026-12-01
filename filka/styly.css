@@ -84,6 +84,7 @@ main{display:flex;flex-direction:column;gap:20px;min-width:0}
 .pill:hover{background:var(--chip-hover)}
 .pill[aria-pressed="true"]{background:var(--sel);outline:2px solid var(--accent);outline-offset:-2px}
 .spodni{display:none}
+.horni .jen-mobil{display:none}
 
 /* ===== typografie ===== */
 h1{font-size:clamp(32px,4.4vw,50px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:4px 0 10px;text-wrap:balance}
@@ -326,6 +327,7 @@ body.soustredeni .horni{justify-content:flex-end}
   .horni{padding:6px 8px 6px 12px}
   .horni .mznacka{display:flex}
   .horni .hledat-pole{display:none}
+  .horni .jen-mobil{display:inline-flex}
   .horni .pill{padding:8px 12px;font-size:14px}
   .spodni{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;justify-content:space-around;padding:6px;border-radius:22px}
   .spodni a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;text-decoration:none;padding:4px 2px;border-radius:14px;flex:1;min-width:0}

@@ -5,5 +5,4 @@
 <rect width="800" height="640" fill="url(#nebe)"/>
 <path d="M0 560 Q200 500 420 535 T800 520 V640 H0Z" fill="url(#trava)"/>
 <circle cx="400" cy="300" r="210" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="4"/><circle cx="400" cy="300" r="160" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="4"/><circle cx="400" cy="300" r="110" fill="none" stroke="#fff" stroke-opacity="0.65" stroke-width="4"/><circle cx="400" cy="300" r="64" fill="url(#o40030064modra)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="400" cy="271.2" rx="39.68" ry="24.32" fill="url(#lesk)"/><circle cx="560" cy="190" r="26" fill="url(#o56019026tyrkys)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="560" cy="178.3" rx="16.12" ry="9.88" fill="url(#lesk)"/>
-<text x="400" y="600" text-anchor="middle" font-family="Open Sans, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0c3d1a" fill-opacity=".85">Pět cest Tomáše Akvinského</text>
 </svg>

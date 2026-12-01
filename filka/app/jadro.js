@@ -9,7 +9,10 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 F.esc = esc;
 F.$ = (sel, el = document) => el.querySelector(sel);
 F.$$ = (sel, el = document) => [...el.querySelectorAll(sel)];
-F.vety = text => (String(text || "").match(/[^.!?…]+(?:[.!?…]+[“"«»)]*|$)\s*/g) || []).map(s => s.trim()).filter(Boolean);
+// dělí text na věty: jen za . ! ? … následovanými mezerou a velkým písmenem (ne „ve 2. a 3. století“, ne iniciály „N.“)
+const VELKE = "A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽÖÜ";
+const DELIC = new RegExp(`(?<=[.!?…][“"»)]?)(?<!(?:^|\\s)[${VELKE}]\\.)\\s+(?=[„"«(]?[${VELKE}])`, "u");
+F.vety = text => String(text || "").split(DELIC).map(s => s.trim()).filter(Boolean);
 F.cz = (n, a, b, c) => n === 1 ? a : (n >= 2 && n <= 4 ? b : c);
 F.datum = t => new Date(t).toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
 F.dnes = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -225,7 +228,7 @@ F.vykresli = () => {
   <div class="horni glass">
     <a class="mznacka" href="#/">${F.ikona("zarovka")}Filka</a>
     <button class="hledat-pole" type="button" data-akce="hledat">${F.ik("hledat")}Hledat téma, myslitele, pojem nebo knihu…</button>
-    <button class="pill" type="button" data-akce="hledat">${F.ik("hledat")}<span>Hledat</span></button>
+    <button class="pill jen-mobil" type="button" data-akce="hledat">${F.ik("hledat")}<span>Hledat</span></button>
     <button class="pill" type="button" data-akce="fokus" aria-pressed="${document.body.classList.contains("soustredeni")}">${F.ik("fokus")}<span>${document.body.classList.contains("soustredeni") ? "Ukončit soustředění" : "Soustředění"}</span></button>
   </div>
   ${varovani}

@@ -728,5 +728,15 @@
   "licenceUrl": "",
   "sirka": 250,
   "vyska": 366
+ },
+ "logos": {
+  "soubor": "obrazky/logos.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Logos.svg",
+  "nazevSouboru": "File:Logos.svg",
+  "autor": "Aristeas",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sirka": 800,
+  "vyska": 338
  }
 }

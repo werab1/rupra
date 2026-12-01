@@ -65,9 +65,15 @@ meta = cache.get("meta", {})
 chybi = [f for f in soubory if f not in meta and f not in cache.get("zadne", [])]
 for i in range(0, len(chybi), 20):
     d = api("https://commons.wikimedia.org/w/api.php", {"action": "query", "prop": "imageinfo",
-            "iiprop": "url|extmetadata|size", "iiurlwidth": "800", "titles": "|".join(chybi[i:i+20])})
-    q = d["query"]; mapa = {r["from"]: r["to"] for r in q.get("normalized", [])}
-    zpet = {v: k for k, v in mapa.items()}
+            "iiprop": "url|extmetadata|size", "iiurlwidth": "800", "redirects": "1", "titles": "|".join(chybi[i:i+20])})
+    q = d["query"]; zpet = {}
+    for t in chybi[i:i+20]:
+        x = t
+        for r in q.get("normalized", []) + q.get("redirects", []):
+            if r["from"] == x: x = r["to"]
+        for r in q.get("redirects", []):
+            if r["from"] == x: x = r["to"]
+        zpet[x] = t
     for p in q["pages"]:
         if "imageinfo" not in p: continue
         ii = p["imageinfo"][0]; em = ii.get("extmetadata", {})

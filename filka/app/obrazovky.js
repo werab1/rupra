@@ -65,11 +65,8 @@ F.obrazovka("domu", () => {
       ${okruh.poradi.map((id, i) => polozkaTematu(id, i + 1, id === t.id)).join("")}</section>`;
   }
   return `${hlava}
-<div class="tri">
-  <div class="dlazdice glass"><h2 class="kicker">Hotová témata</h2><b class="cislo">${hotovo} z ${celkem}</b><div class="metr" role="progressbar" aria-valuenow="${pr}" aria-valuemin="0" aria-valuemax="100" aria-label="Postup"><i style="width:${pr}%"></i></div></div>
-  <div class="dlazdice glass"><h2 class="kicker">Čeká na zopakování</h2><b class="cislo">${opak}</b><span class="mala tlumene">${opak ? "Tlačítko Zopakovat je nahoře." : "Teď nic nečeká."}</span></div>
-  <div class="dlazdice glass"><h2 class="kicker">Zápisky v deníku</h2><b class="cislo">${s.denik.length}</b><a class="odkaz mala" href="#/denik">Otevřít deník</a></div>
-</div>
+<section class="dlazdice glass" aria-labelledby="post-h"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 id="post-h" class="kicker">Tvůj postup</h2><span class="mala tlumene">${hotovo} z ${celkem} témat hotovo</span></div>
+  <div class="metr" role="progressbar" aria-valuenow="${pr}" aria-valuemin="0" aria-valuemax="100" aria-label="Hotová témata"><i style="width:${pr}%"></i></div></section>
 ${seznam}`;
 });
 
