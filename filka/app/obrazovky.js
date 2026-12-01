@@ -305,10 +305,9 @@ F.akce.zapsat = () => {
   s.denik.push({ cas: Date.now(), text, tema: s.posledni || null });
   const ok = F.uloz(); F.vykresli(); F.zprava(ok ? "Zapsáno" : "Zapsáno jen do zavření okna – uložte si zálohu.");
 };
-F.akce["smazat-zapis"] = el => {
-  if (!confirm("Opravdu smazat tento zápis? Nejde to vrátit.")) return;
+F.akce["smazat-zapis"] = el => F.potvrd("Opravdu smazat tento zápis? Nejde to vrátit.", "Smazat zápis", () => {
   const s = F.stav(); s.denik = s.denik.filter(z => String(z.cas) !== el.dataset.cas); F.uloz(); F.vykresli();
-};
+});
 
 /* ===== Opakování ===== */
 F.obrazovka("opakovani", () => {

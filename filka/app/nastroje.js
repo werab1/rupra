@@ -146,10 +146,9 @@ F.akce.export = () => {
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   F.zprava("Záloha stažena");
 };
-F.akce["smazat-vse"] = () => {
-  if (!confirm("Opravdu smazat veškerý pokrok, deník a nastavení? Doporučujeme nejdřív stáhnout zálohu.")) return;
+F.akce["smazat-vse"] = () => F.potvrd("Opravdu smazat veškerý pokrok, deník a nastavení? Doporučujeme nejdřív stáhnout zálohu.", "Smazat všechno", () => {
   F.nahradStav({}); F.stav().nast.uvodVideno = true; F.uloz(); F.vykresli(); F.zprava("Data smazána");
-};
+});
 const normId = s => bezDiak(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const najdiTema = (klic) => {
   if (F.temata[klic]) return klic;

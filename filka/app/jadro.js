@@ -179,6 +179,17 @@ F.chybaObrazku = img => {
   img.replaceWith(div);
 };
 
+/* ---------- potvrzení (vlastní okno – funguje i tam, kde prohlížeč blokuje confirm) ---------- */
+F.potvrd = (text, tlacitko, akce) => {
+  let dlg = F.$("#potvrzeni");
+  if (!dlg) { dlg = document.createElement("dialog"); dlg.id = "potvrzeni"; document.body.appendChild(dlg); }
+  dlg.innerHTML = `<div class="hledani glass pevne" role="alertdialog" aria-labelledby="pt-t" style="max-width:480px;margin-top:20vh"><p id="pt-t" style="font-weight:600">${esc(text)}</p>
+    <div class="akce" style="margin-top:14px"><button type="button" class="btn bez" id="pt-ano">${esc(tlacitko)}</button><button type="button" class="btn bez" id="pt-ne">Zrušit</button></div></div>`;
+  dlg.showModal(); F.$("#pt-ne", dlg).focus();
+  F.$("#pt-ne", dlg).onclick = () => dlg.close();
+  F.$("#pt-ano", dlg).onclick = () => { dlg.close(); akce(); };
+};
+
 /* ---------- zprávy ---------- */
 F.zprava = text => {
   const z = document.createElement("div");
