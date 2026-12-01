@@ -748,5 +748,25 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 519
+ },
+ "pet-cest": {
+  "soubor": "obrazky/pet-cest.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinas.jpg",
+  "nazevSouboru": "File:St-thomas-aquinas.jpg",
+  "autor": "Carlo Crivelli",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1199
+ },
+ "odcizeni": {
+  "soubor": "obrazky/odcizeni.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Marx%27s_Theory_of_Alienation.svg",
+  "nazevSouboru": "File:Marx's Theory of Alienation.svg",
+  "autor": "Goszei",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "sirka": 800,
+  "vyska": 800
  }
 }

@@ -91,7 +91,8 @@ cache["meta"] = meta; cache["zadne"] = [f for f in chybi if f not in meta]; json
 
 # 3) výběr a stažení
 pouzite = {v["commons"] for v in hotovo.values() if v.get("commons")}
-for tid, k in KANDIDATI.items():
+# pořadí: nejdřív témata (myslitelé mají přednost u portrétů), obrázky okruhů až nakonec
+for tid, k in sorted(KANDIDATI.items(), key=lambda x: x[0].startswith("okruh-")):
     if tid in hotovo and hotovo[tid].get("soubor"): continue
     kand = list(k.get("soubory", [])) + [pageimg[t] for t in k.get("wiki", []) if t in pageimg]
     vybrano = None
