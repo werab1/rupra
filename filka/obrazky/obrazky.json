@@ -952,5 +952,25 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "sirka": 618,
   "vyska": 624
+ },
+ "pseudo-dionysios": {
+  "soubor": "obrazky/pseudo-dionysios.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Plotin.jpg",
+  "nazevSouboru": "File:Plotin.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 513,
+  "vyska": 792
+ },
+ "mistr-eckhart": {
+  "soubor": "obrazky/mistr-eckhart.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Meister_Eckhart_base_copie.jpg",
+  "nazevSouboru": "File:Meister Eckhart base copie.jpg",
+  "autor": "Andrea di Bonaiuto",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "sirka": 800,
+  "vyska": 1078
  }
 }
