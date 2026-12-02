@@ -8,11 +8,21 @@ Jednosouborová ukázka pro Artifact (bez `<html>`/`<head>`). Tři pohledy:
 
 Stav se sdílí přes capability `db` (kolekce `entries`, dokumenty `match/state` a `match/out`), bez ní běží jen lokálně. Čas se počítá z hodin zapisovatelova zařízení. Adresa pro vMix je zástupná, cílový program zatím není vybraný.
 
+## Pravidla rugby
+
+Katalog všech 159 událostí je vložený přímo ve stránce a pochází z `rugby_pravidla.json` (kopie je tu vedle).
+
+- Zapisovatel: záložky Body, Karty, Střídání a Vše (17 kategorií + hledání bez diakritiky). Čas a poločasy ovládají tlačítka Start/Stop a Konec poločasu.
+- Režie: stejná tlačítka, záložka Fronta (schvalování čekajících zápisů) a Vše.
+- Hlídaná pravidla: druhá žlutá → červená, sin bin s odpočtem, 20minutová červená a náhrada, kop po pětce jen po pětce (v sedmičkách drop kop), střídání jen z hřiště a z lavičky, dočasné výměny (krvácení, HIA), „Následuje“ podle polí `nasleduje` a `sankce`, varování pro režii.
+- Nastavení soutěže v přípravě zápasu: patnáctky/sedmičky, délky, dvě žluté, 20min červená, prodloužení, tabulka s bonusy. Na konci zápasu se spočítají body do tabulky.
+- Statistiky (29 událostí) se zapisují, ale nejdou na výstup do vysílání.
+- Chybí: rugby league (potřebuje vlastní sadu událostí) a poloha na hřišti (x, y).
+
 ## Vzhled (tmavý Frutiger Aero)
 
-Vychází z kolegovy verze `6ef676f` na větvi `claude/awesome-allen-jb5vqp`. Změněný je jen vzhled, texty a ikony, logika je stejná.
+Vychází z kolegovy verze `6ef676f` na větvi `claude/awesome-allen-jb5vqp`. Logika zápisu a schvalování je jeho, vzhled a pravidla jsou doplněné.
 
-- Styl okolo roku 2002: hluboká modrá obloha, skleněné panely se světlým odleskem, lesklá „gel“ tlačítka, měkká záře.
-- Jedna akcentní barva (aqua) pro hlavní akci, vybranou záložku a zápisy čekající na režii. Barvy týmů a karet nesou data.
+- Hluboká modrá obloha, skleněné panely, lesklá „gel“ tlačítka, jedna akcentní barva (aqua). Barvy týmů a karet nesou data.
 - Jedno písmo, Nunito.
-- Pryč jsou dekorativní ikony, štítek „GAMA“ a interní popisky. Skryté je i tlačítko „Adresa pro vMix“, protože kopíruje jen zástupnou adresu.
+- Tlačítko „Adresa pro vMix“ je skryté, protože kopíruje jen zástupnou adresu.
