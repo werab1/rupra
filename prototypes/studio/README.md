@@ -8,12 +8,11 @@ Jednosouborová ukázka pro Artifact (bez `<html>`/`<head>`). Tři pohledy:
 
 Stav se sdílí přes capability `db` (kolekce `entries`, dokumenty `match/state` a `match/out`), bez ní běží jen lokálně. Čas se počítá z hodin zapisovatelova zařízení. Adresa pro vMix je zástupná, cílový program zatím není vybraný.
 
-## Vzhled (tmavá verze)
+## Vzhled (tmavý Frutiger Aero)
 
 Vychází z kolegovy verze `6ef676f` na větvi `claude/awesome-allen-jb5vqp`. Změněný je jen vzhled, texty a ikony, logika je stejná.
 
-- Tmavé plochy bez přechodů a stínů, jedna barva akcentu (oranžová `#ff6b2c`) pro hlavní akci a pro zápisy čekající na režii.
-- Dvě písma (Barlow Condensed, Inter) místo tří.
-- Sekce oddělené linkou místo karet, skóre a čas v jednom bloku nahoře.
-- Pryč jsou dekorativní ikony (⏳ ✓ ⚙ ▸ ⇄ ✚ ⚕), štítek „GAMA“ a interní popisky.
-- Tlačítko „Adresa pro vMix“ je skryté, protože kopíruje jen zástupnou adresu.
+- Styl okolo roku 2002: hluboká modrá obloha, skleněné panely se světlým odleskem, lesklá „gel“ tlačítka, měkká záře.
+- Jedna akcentní barva (aqua) pro hlavní akci, vybranou záložku a zápisy čekající na režii. Barvy týmů a karet nesou data.
+- Jedno písmo, Nunito.
+- Pryč jsou dekorativní ikony, štítek „GAMA“ a interní popisky. Skryté je i tlačítko „Adresa pro vMix“, protože kopíruje jen zástupnou adresu.
