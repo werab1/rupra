@@ -163,8 +163,12 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "kant": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/kant.svg"
+  "soubor": "obrazky/kant.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_1.jpg",
+  "nazevSouboru": "File:Immanuel Kant - Gemaelde 1.jpg",
+  "autor": "Johann Gottlieb Becker (1720-1782)",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "hegel": {
   "soubor": "obrazky/hegel.jpg",
@@ -207,8 +211,12 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "husserl": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/husserl.svg"
+  "soubor": "obrazky/husserl.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Edmund_Husserl_1910s.jpg",
+  "nazevSouboru": "File:Edmund Husserl 1910s.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "heidegger": {
   "soubor": "obrazky/heidegger.jpg",
@@ -267,8 +275,12 @@ Filka.pridej("obrazky", {
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
  },
  "thales": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/thales.svg"
+  "soubor": "obrazky/thales.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Arte_romana,_testa_di_talete_di_mileto,_II_sec..JPG",
+  "nazevSouboru": "File:Arte romana, testa di talete di mileto, II sec..JPG",
+  "autor": "Sailko",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "anaximandros": {
   "soubor": "obrazky/anaximandros.jpg",
@@ -315,16 +327,24 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "diogenes": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/diogenes.svg"
+  "soubor": "obrazky/diogenes.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Diogenes_Mosaic_R%C3%B6misch-Germanisches_Museum.jpg",
+  "nazevSouboru": "File:Diogenes Mosaic Römisch-Germanisches Museum.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "pyrrhon": {
   "soubor": null,
   "ilustrace": "obrazky/ilustrace/pyrrhon.svg"
  },
  "seneca": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/seneca.svg"
+  "soubor": "obrazky/seneca.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Duble_herma_of_Socrates_and_Seneca_Antikensammlung_Berlin_07.jpg",
+  "nazevSouboru": "File:Duble herma of Socrates and Seneca Antikensammlung Berlin 07.jpg",
+  "autor": "Calidius",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "plotinos": {
   "soubor": "obrazky/plotinos.jpg",
@@ -403,8 +423,12 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/avicenna.svg"
  },
  "averroes": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/averroes.svg"
+  "soubor": "obrazky/averroes.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Andrea_di_bonaiuto,_apoteosi_di_san_tommaso_d%27aquino,_11_averro%C3%A8.jpg",
+  "nazevSouboru": "File:Andrea di bonaiuto, apoteosi di san tommaso d'aquino, 11 averroè.jpg",
+  "autor": "Sailko",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
  },
  "maimonides": {
   "soubor": "obrazky/maimonides.jpg",
@@ -479,16 +503,24 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "cioran": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/cioran.svg"
+  "soubor": "obrazky/cioran.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Cioran_in_Romania.jpg",
+  "nazevSouboru": "File:Cioran in Romania.jpg",
+  "autor": "Photographer of Keyston agency/Getty Images before Rivarol Premium. Photo taken in the last years of Cioran's life-in-Romania, before his definitive transferenc",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "popper": {
   "soubor": null,
   "ilustrace": "obrazky/ilustrace/popper.svg"
  },
  "rawls": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/rawls.svg"
+  "soubor": "obrazky/rawls.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:John_Rawls_(1971_photo_portrait).jpg",
+  "nazevSouboru": "File:John Rawls (1971 photo portrait).jpg",
+  "autor": "Published by the Belknap Press of Harvard University Press. Photograph taken by Alec Rawls, John's son. The portrait was uncredited on the original dust jacket,",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "benjamin": {
   "soubor": "obrazky/benjamin.jpg",
@@ -519,24 +551,32 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/derrida.svg"
  },
  "levinas": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/levinas.svg"
+  "soubor": "obrazky/levinas.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Emmanuel_Levinas.jpg",
+  "nazevSouboru": "File:Emmanuel Levinas.jpg",
+  "autor": "Bracha L. Ettinger",
+  "licence": "CC BY-SA 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5"
  },
  "masaryk": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/masaryk.svg"
+  "soubor": "obrazky/masaryk.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Garrigue_Masaryk_1925.PNG",
+  "nazevSouboru": "File:Tomáš Garrigue Masaryk 1925.PNG",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "havel": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/havel.svg"
+  "soubor": "obrazky/havel.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Vaclav_Havel.jpg",
+  "nazevSouboru": "File:Vaclav Havel.jpg",
+  "autor": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "arche": {
-  "soubor": "obrazky/arche.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Arte_romana,_testa_di_talete_di_mileto,_II_sec..JPG",
-  "nazevSouboru": "File:Arte romana, testa di talete di mileto, II sec..JPG",
-  "autor": "Sailko",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "soubor": null,
+  "ilustrace": "obrazky/ilustrace/arche.svg"
  },
  "logos": {
   "soubor": "obrazky/logos.jpg",
@@ -611,12 +651,8 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "kosmopolis": {
-  "soubor": "obrazky/kosmopolis.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Diogenes_Mosaic_R%C3%B6misch-Germanisches_Museum.jpg",
-  "nazevSouboru": "File:Diogenes Mosaic Römisch-Germanisches Museum.jpg",
-  "autor": "Neznámý autor",
-  "licence": "volné dílo (public domain)",
-  "licenceUrl": ""
+  "soubor": null,
+  "ilustrace": "obrazky/ilustrace/kosmopolis.svg"
  },
  "kazani-na-hore": {
   "soubor": "obrazky/kazani-na-hore.jpg",
@@ -847,40 +883,64 @@ Filka.pridej("obrazky", {
   "ilustrace": "obrazky/ilustrace/zenonovy-paradoxy.svg"
  },
  "kynismus": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/kynismus.svg"
+  "soubor": "obrazky/kynismus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Cinico_Capitolini.jpg",
+  "nazevSouboru": "File:Cinico Capitolini.jpg",
+  "autor": "LuciusCommons",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "emanace": {
   "soubor": null,
   "ilustrace": "obrazky/ilustrace/emanace.svg"
  },
  "hermetismus": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/hermetismus.svg"
+  "soubor": "obrazky/hermetismus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:HermesTrismegistusCaucHighRes.jpg",
+  "nazevSouboru": "File:HermesTrismegistusCaucHighRes.jpg",
+  "autor": "Jean-Louis Durant (1654-1718)",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "manicheismus": {
   "soubor": null,
   "ilustrace": "obrazky/ilustrace/manicheismus.svg"
  },
  "negativni-teologie": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/negativni-teologie.svg"
+  "soubor": "obrazky/negativni-teologie.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Grigorios_Palamas.jpg",
+  "nazevSouboru": "File:Grigorios Palamas.jpg",
+  "autor": "Neznámý autor",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "ontologicky-dukaz": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/ontologicky-dukaz.svg"
+  "soubor": "obrazky/ontologicky-dukaz.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Littlemore.jpg",
+  "nazevSouboru": "File:Littlemore.jpg",
+  "autor": "AnonymousUnknown author",
+  "licence": "volné dílo (public domain)",
+  "licenceUrl": ""
  },
  "ockhamova-britva": {
   "soubor": null,
   "ilustrace": "obrazky/ilustrace/ockhamova-britva.svg"
  },
  "falzifikace": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/falzifikace.svg"
+  "soubor": "obrazky/falzifikace.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Black_Swans.jpg",
+  "nazevSouboru": "File:Black Swans.jpg",
+  "autor": "Neznámý autor",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "zavoj-nevedomosti": {
-  "soubor": null,
-  "ilustrace": "obrazky/ilustrace/zavoj-nevedomosti.svg"
+  "soubor": "obrazky/zavoj-nevedomosti.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Veil_of_Ignorance.svg",
+  "nazevSouboru": "File:Veil of Ignorance.svg",
+  "autor": "Belbury",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0"
  },
  "kulturni-prumysl": {
   "soubor": null,
@@ -943,12 +1003,8 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "okruh-stredovek": {
-  "soubor": "obrazky/okruh-stredovek.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Andrea_di_bonaiuto,_apoteosi_di_san_tommaso_d%27aquino,_11_averro%C3%A8.jpg",
-  "nazevSouboru": "File:Andrea di bonaiuto, apoteosi di san tommaso d'aquino, 11 averroè.jpg",
-  "autor": "Sailko",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0"
+  "soubor": null,
+  "ilustrace": "obrazky/ilustrace/okruh-stredovek.svg"
  },
  "okruh-mystika": {
   "soubor": "obrazky/okruh-mystika.jpg",
@@ -971,12 +1027,8 @@ Filka.pridej("obrazky", {
   "licenceUrl": ""
  },
  "okruh-idealismus": {
-  "soubor": "obrazky/okruh-idealismus.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_1.jpg",
-  "nazevSouboru": "File:Immanuel Kant - Gemaelde 1.jpg",
-  "autor": "Johann Gottlieb Becker (1720-1782)",
-  "licence": "volné dílo (public domain)",
-  "licenceUrl": ""
+  "soubor": null,
+  "ilustrace": "obrazky/ilustrace/okruh-idealismus.svg"
  },
  "okruh-podezreni": {
   "soubor": "obrazky/okruh-podezreni.jpg",
