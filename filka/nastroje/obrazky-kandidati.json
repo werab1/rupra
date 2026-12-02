@@ -46,18 +46,6 @@
    "Wanderer above the Sea of Fog"
   ]
  },
- "okruh-existence": {
-  "wiki": [
-   "Existentialism",
-   "Phenomenology (philosophy)"
-  ]
- },
- "okruh-jazyk-odpovednost": {
-  "wiki": [
-   "Charter 77",
-   "Orbis Pictus"
-  ]
- },
  "herakleitos": {
   "wiki": [
    "Heraclitus"
@@ -479,12 +467,6 @@
    "Orbis Pictus"
   ]
  },
- "okruh-byti": {
-  "wiki": [
-   "Eleatics",
-   "Zeno of Elea"
-  ]
- },
  "okruh-gnoze": {
   "wiki": [
    "Gnosticism",
@@ -822,6 +804,12 @@
  "zivot-v-pravde": {
   "wiki": [
    "The Power of the Powerless"
+  ]
+ },
+ "okruh-byti-atomy": {
+  "wiki": [
+   "Eleatics",
+   "Zeno of Elea"
   ]
  }
 }

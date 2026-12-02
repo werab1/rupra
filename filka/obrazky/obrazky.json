@@ -39,9 +39,6 @@
   "sirka": 800,
   "vyska": 656
  },
- "okruh-rozum-jistota": {
-  "soubor": null
- },
  "okruh-zkusenost-spolecnost": {
   "soubor": "obrazky/okruh-zkusenost-spolecnost.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Les_salons_au_XVIIIe_si%C3%A8cle_-_Histoire_Image.jpg",
@@ -52,16 +49,6 @@
   "sirka": 800,
   "vyska": 528
  },
- "okruh-idealismus": {
-  "soubor": "obrazky/okruh-idealismus.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_1.jpg",
-  "nazevSouboru": "File:Immanuel Kant - Gemaelde 1.jpg",
-  "autor": "Johann Gottlieb Becker (1720-1782)",
-  "licence": "Public domain",
-  "licenceUrl": "",
-  "sirka": 800,
-  "vyska": 1044
- },
  "okruh-podezreni": {
   "soubor": "obrazky/okruh-podezreni.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg",
@@ -71,26 +58,6 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 1026
- },
- "okruh-existence": {
-  "soubor": "obrazky/okruh-existence.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Edmund_Husserl_1910s.jpg",
-  "nazevSouboru": "File:Edmund Husserl 1910s.jpg",
-  "autor": "Unknown (Mondadori Publishers)",
-  "licence": "Public domain",
-  "licenceUrl": "",
-  "sirka": 800,
-  "vyska": 1147
- },
- "okruh-jazyk-odpovednost": {
-  "soubor": "obrazky/okruh-jazyk-odpovednost.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Charta77_Memorial_(5082).jpg",
-  "nazevSouboru": "File:Charta77 Memorial (5082).jpg",
-  "autor": "Gampe",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "sirka": 800,
-  "vyska": 1200
  },
  "herakleitos": {
   "soubor": "obrazky/herakleitos.jpg",
@@ -262,9 +229,6 @@
   "sirka": 800,
   "vyska": 1014
  },
- "kant": {
-  "soubor": null
- },
  "hegel": {
   "soubor": "obrazky/hegel.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Jakob_Schlesinger_-_Hegel_1831.jpg",
@@ -314,9 +278,6 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 1085
- },
- "husserl": {
-  "soubor": null
  },
  "heidegger": {
   "soubor": "obrazky/heidegger.jpg",
@@ -418,16 +379,6 @@
   "sirka": 743,
   "vyska": 1024
  },
- "arche": {
-  "soubor": "obrazky/arche.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Arte_romana,_testa_di_talete_di_mileto,_II_sec..JPG",
-  "nazevSouboru": "File:Arte romana, testa di talete di mileto, II sec..JPG",
-  "autor": "Sailko",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "sirka": 800,
-  "vyska": 1153
- },
  "panta-rhei": {
   "soubor": "obrazky/panta-rhei.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Seesaw_with_mean.svg",
@@ -458,9 +409,6 @@
   "sirka": 720,
   "vyska": 638
  },
- "ideje": {
-  "soubor": null
- },
  "jeskyne": {
   "soubor": "obrazky/jeskyne.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Platon_Cave_Sanraedam_1604.jpg",
@@ -481,9 +429,6 @@
   "sirka": 800,
   "vyska": 1601
  },
- "latka-forma": {
-  "soubor": null
- },
  "ataraxie": {
   "soubor": "obrazky/ataraxie.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Epikouros_Met_11.90.jpg",
@@ -503,16 +448,6 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 1455
- },
- "kosmopolis": {
-  "soubor": "obrazky/kosmopolis.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Diogenes_Mosaic_R%C3%B6misch-Germanisches_Museum.jpg",
-  "nazevSouboru": "File:Diogenes Mosaic Römisch-Germanisches Museum.jpg",
-  "autor": "Unknown authorUnknown author",
-  "licence": "Public domain",
-  "licenceUrl": "",
-  "sirka": 800,
-  "vyska": 860
  },
  "kazani-na-hore": {
   "soubor": "obrazky/kazani-na-hore.jpg",
@@ -634,9 +569,6 @@
   "sirka": 800,
   "vyska": 892
  },
- "vec-o-sobe": {
-  "soubor": null
- },
  "dialektika": {
   "soubor": "obrazky/dialektika.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Ph%C3%A4nomenologie_des_Geistes.jpg",
@@ -646,9 +578,6 @@
   "licenceUrl": "",
   "sirka": 573,
   "vyska": 847
- },
- "pan-rab": {
-  "soubor": null
  },
  "vule": {
   "soubor": "obrazky/vule.jpg",
@@ -700,9 +629,6 @@
   "sirka": 800,
   "vyska": 1068
  },
- "intencionalita": {
-  "soubor": null
- },
  "pobyt": {
   "soubor": "obrazky/pobyt.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Being_and_Time_(German_edition).jpg",
@@ -712,12 +638,6 @@
   "licenceUrl": "",
   "sirka": 200,
   "vyska": 325
- },
- "existence-esence": {
-  "soubor": null
- },
- "jazykove-hry": {
-  "soubor": null
  },
  "banalita-zla": {
   "soubor": "obrazky/banalita-zla.jpg",
@@ -769,9 +689,6 @@
   "sirka": 800,
   "vyska": 800
  },
- "pece-o-dusi": {
-  "soubor": null
- },
  "pansofie": {
   "soubor": "obrazky/pansofie.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Orbispictus.JPG",
@@ -782,19 +699,6 @@
   "sirka": 800,
   "vyska": 571
  },
- "okruh-byti": {
-  "soubor": "obrazky/okruh-byti.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Portretbuste_van_Zeno_van_Elea_Paradigmata_graphices_variorum_artificum_(serietitel),_RP-P-1907-4495.jpg",
-  "nazevSouboru": "File:Portretbuste van Zeno van Elea Paradigmata graphices variorum artificum (serietitel), RP-P-1907-4495.jpg",
-  "autor": "Jan de Bisschop",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "sirka": 800,
-  "vyska": 1152
- },
- "okruh-gnoze": {
-  "soubor": null
- },
  "okruh-mystika": {
   "soubor": "obrazky/okruh-mystika.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Transfiguration_by_Feofan_Grek_from_Spaso-Preobrazhensky_Cathedral_in_Pereslavl-Zalessky_(15th_c,_Tretyakov_gallery).jpeg",
@@ -804,19 +708,6 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 1111
- },
- "okruh-stredovek": {
-  "soubor": "obrazky/okruh-stredovek.jpg",
-  "commons": "https://commons.wikimedia.org/wiki/File:Andrea_di_bonaiuto,_apoteosi_di_san_tommaso_d%27aquino,_11_averro%C3%A8.jpg",
-  "nazevSouboru": "File:Andrea di bonaiuto, apoteosi di san tommaso d'aquino, 11 averroè.jpg",
-  "autor": "Sailko",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
-  "sirka": 800,
-  "vyska": 862
- },
- "okruh-fenomenologie": {
-  "soubor": null
  },
  "okruh-svoboda": {
   "soubor": "obrazky/okruh-svoboda.jpg",
@@ -858,9 +749,6 @@
   "sirka": 800,
   "vyska": 805
  },
- "thales": {
-  "soubor": null
- },
  "anaximandros": {
   "soubor": "obrazky/anaximandros.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Pietro_Bellotti_(attr)_Anaximander.jpg",
@@ -880,9 +768,6 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 1158
- },
- "zenon-elejsky": {
-  "soubor": null
  },
  "empedokles": {
   "soubor": "obrazky/empedokles.jpg",
@@ -914,12 +799,6 @@
   "sirka": 787,
   "vyska": 1000
  },
- "diogenes": {
-  "soubor": null
- },
- "pyrrhon": {
-  "soubor": null
- },
  "plotinos": {
   "soubor": "obrazky/plotinos.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Plotinos.jpg",
@@ -929,9 +808,6 @@
   "licenceUrl": "",
   "sirka": 569,
   "vyska": 681
- },
- "valentinos": {
-  "soubor": null
  },
  "markion": {
   "soubor": "obrazky/markion.jpg",
@@ -1012,12 +888,6 @@
   "licenceUrl": "",
   "sirka": 800,
   "vyska": 954
- },
- "avicenna": {
-  "soubor": null
- },
- "averroes": {
-  "soubor": null
  },
  "maimonides": {
   "soubor": "obrazky/maimonides.jpg",
@@ -1109,9 +979,6 @@
   "sirka": 768,
   "vyska": 855
  },
- "popper": {
-  "soubor": null
- },
  "benjamin": {
   "soubor": "obrazky/benjamin.jpg",
   "commons": "https://commons.wikimedia.org/wiki/File:Walter_Benjamin_vers_1928.jpg",
@@ -1141,5 +1008,187 @@
   "licenceUrl": "",
   "sirka": 318,
   "vyska": 418
+ },
+ "levinas": {
+  "soubor": "obrazky/levinas.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Emmanuel_Levinas.jpg",
+  "nazevSouboru": "File:Emmanuel Levinas.jpg",
+  "autor": "Bracha L. Ettinger",
+  "licence": "CC BY-SA 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "sirka": 800,
+  "vyska": 1148
+ },
+ "masaryk": {
+  "soubor": "obrazky/masaryk.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Garrigue_Masaryk_1925.PNG",
+  "nazevSouboru": "File:Tomáš Garrigue Masaryk 1925.PNG",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 637,
+  "vyska": 828
+ },
+ "havel": {
+  "soubor": "obrazky/havel.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Vaclav_Havel.jpg",
+  "nazevSouboru": "File:Vaclav Havel.jpg",
+  "autor": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sirka": 800,
+  "vyska": 1178
+ },
+ "hermetismus": {
+  "soubor": "obrazky/hermetismus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:HermesTrismegistusCaucHighRes.jpg",
+  "nazevSouboru": "File:HermesTrismegistusCaucHighRes.jpg",
+  "autor": "Jean-Louis Durant (1654-1718)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1032
+ },
+ "negativni-teologie": {
+  "soubor": "obrazky/negativni-teologie.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Grigorios_Palamas.jpg",
+  "nazevSouboru": "File:Grigorios Palamas.jpg",
+  "autor": "neuveden",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 600,
+  "vyska": 833
+ },
+ "ontologicky-dukaz": {
+  "soubor": "obrazky/ontologicky-dukaz.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Littlemore.jpg",
+  "nazevSouboru": "File:Littlemore.jpg",
+  "autor": "AnonymousUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 400,
+  "vyska": 405
+ },
+ "kynismus": {
+  "soubor": "obrazky/kynismus.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Cinico_Capitolini.jpg",
+  "nazevSouboru": "File:Cinico Capitolini.jpg",
+  "autor": "LuciusCommons",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 585,
+  "vyska": 870
+ },
+ "falzifikace": {
+  "soubor": "obrazky/falzifikace.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Black_Swans.jpg",
+  "nazevSouboru": "File:Black Swans.jpg",
+  "autor": "neuveden",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sirka": 800,
+  "vyska": 700
+ },
+ "zavoj-nevedomosti": {
+  "soubor": "obrazky/zavoj-nevedomosti.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Veil_of_Ignorance.svg",
+  "nazevSouboru": "File:Veil of Ignorance.svg",
+  "autor": "Belbury",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "sirka": 800,
+  "vyska": 610
+ },
+ "kant": {
+  "soubor": "obrazky/kant.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_1.jpg",
+  "nazevSouboru": "File:Immanuel Kant - Gemaelde 1.jpg",
+  "autor": "Johann Gottlieb Becker (1720-1782)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1044
+ },
+ "husserl": {
+  "soubor": "obrazky/husserl.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Edmund_Husserl_1910s.jpg",
+  "nazevSouboru": "File:Edmund Husserl 1910s.jpg",
+  "autor": "Unknown (Mondadori Publishers)",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1147
+ },
+ "thales": {
+  "soubor": "obrazky/thales.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Arte_romana,_testa_di_talete_di_mileto,_II_sec..JPG",
+  "nazevSouboru": "File:Arte romana, testa di talete di mileto, II sec..JPG",
+  "autor": "Sailko",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "sirka": 800,
+  "vyska": 1153
+ },
+ "diogenes": {
+  "soubor": "obrazky/diogenes.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Diogenes_Mosaic_R%C3%B6misch-Germanisches_Museum.jpg",
+  "nazevSouboru": "File:Diogenes Mosaic Römisch-Germanisches Museum.jpg",
+  "autor": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 860
+ },
+ "pyrrhon": {
+  "soubor": null
+ },
+ "seneca": {
+  "soubor": "obrazky/seneca.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Duble_herma_of_Socrates_and_Seneca_Antikensammlung_Berlin_07.jpg",
+  "nazevSouboru": "File:Duble herma of Socrates and Seneca Antikensammlung Berlin 07.jpg",
+  "autor": "Calidius",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "sirka": 800,
+  "vyska": 987
+ },
+ "valentinos": {
+  "soubor": null
+ },
+ "avicenna": {
+  "soubor": null
+ },
+ "averroes": {
+  "soubor": "obrazky/averroes.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Andrea_di_bonaiuto,_apoteosi_di_san_tommaso_d%27aquino,_11_averro%C3%A8.jpg",
+  "nazevSouboru": "File:Andrea di bonaiuto, apoteosi di san tommaso d'aquino, 11 averroè.jpg",
+  "autor": "Sailko",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "sirka": 800,
+  "vyska": 862
+ },
+ "cioran": {
+  "soubor": "obrazky/cioran.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:Cioran_in_Romania.jpg",
+  "nazevSouboru": "File:Cioran in Romania.jpg",
+  "autor": "Photographer of Keyston agency/Getty Images before Rivarol Premium. Photo taken in the last years of Cioran's life-in-Romania, before his definitive transference in France (1947); first publication 1955-1960s; for Romanian law the artistic and non-artistic photo realized before 1956, or between the years 1956-1996, have their copyright expired.",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1062
+ },
+ "popper": {
+  "soubor": null
+ },
+ "rawls": {
+  "soubor": "obrazky/rawls.jpg",
+  "commons": "https://commons.wikimedia.org/wiki/File:John_Rawls_(1971_photo_portrait).jpg",
+  "nazevSouboru": "File:John Rawls (1971 photo portrait).jpg",
+  "autor": "Published by the Belknap Press of Harvard University Press. Photograph taken by Alec Rawls, John's son. The portrait was uncredited on the original dust jacket, but Alec is identified as its photographer on the copyright page of the 1994 German-language first edition of the book John Rawls by Thomas Pogge.",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "sirka": 800,
+  "vyska": 1120
  }
 }
