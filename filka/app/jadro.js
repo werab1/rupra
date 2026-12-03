@@ -105,7 +105,14 @@ F.oznacHotovo = id => {
   F.uloz();
 };
 const INTERVALY = [1, 3, 7, 16, 35, 80];
-F.opakovatNyni = () => Object.keys(stav.srs).filter(id => temata[id] && D.otazky[id] && stav.srs[id].kdy <= Date.now());
+// všechny otázky k tématu: hlavní (otazky.js) + další (otazky-navic-*.js); první možnost v „navíc“ je správná
+F.otazkyTematu = id => {
+  const out = [];
+  if (D.otazky && D.otazky[id]) out.push(D.otazky[id]);
+  ((D.otazkyNavic || {})[id] || []).forEach(q => out.push({ otazka: q.o, moznosti: q.m, spravne: 0, proc: q.p }));
+  return out;
+};
+F.opakovatNyni = () => Object.keys(stav.srs).filter(id => temata[id] && F.otazkyTematu(id).length && stav.srs[id].kdy <= Date.now());
 F.vysledekOpakovani = (id, dobre) => {
   const z = stav.srs[id] || { krok: 0 };
   const krok = dobre ? Math.min(z.krok + 1, INTERVALY.length - 1) : 0;

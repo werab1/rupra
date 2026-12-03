@@ -149,7 +149,7 @@ F.obrazovka("tema", tr => {
   if (pos < o.poradi.length - 1) doporuc.push(o.poradi[pos + 1]);
   autori.concat(pojmyMyslitele.map(p => p.id)).forEach(id => { if (!doporuc.includes(id) && id !== t.id) doporuc.push(id); });
   const srov = D.srovnani.filter(x => x.a === t.id || x.b === t.id);
-  const q = D.otazky[t.id];
+  if (F.posledniKviz !== t.id) { F.novyKviz(t.id); F.posledniKviz = t.id; }
   const hotovo = F.jeHotovo(t.id);
   const dalsiId = F.dalsiTema(t.id) || o.poradi[(pos + 1) % o.poradi.length];
   const dalsiT = F.temata[dalsiId];
@@ -185,7 +185,7 @@ F.obrazovka("tema", tr => {
 
   ${knihy.length ? `<section class="oddil" aria-labelledby="s-kn"><h2 id="s-kn">${F.ikona("kniha", "o", "s")}Co si přečíst zdarma</h2>${knihy.map(F.knihaHTML).join("")}</section>` : ""}
 
-  <section class="oddil kviz" aria-labelledby="s-kv" id="kviz"><h2 id="s-kv">${F.ikona("check", "g", "s")}Ověř si</h2>${q ? F.kvizHTML(t.id, q, hotovo) : ""}</section>
+  <section class="oddil kviz" aria-labelledby="s-kv" id="kviz"><h2 id="s-kv">${F.ikona("check", "g", "s")}Ověř si</h2>${F.kvizHTML(t.id, hotovo)}</section>
 
   <div class="dalsi-tema">${dalsiT ? `<a class="cta" href="#/tema/${dalsiId}">${F.ikona("dal", "g")}Další téma</a><span class="mala tlumene">${esc(dalsiT.nazev)}</span>` : ""}</div>
 </article>
@@ -205,23 +205,46 @@ F.schemaHTML = s => {
   return "";
 };
 
-/* kvíz */
-F.kvizHTML = (id, q, hotovo) => {
-  const moz = F.zamichej(q.moznosti.map((m, i) => ({ m, i })), id);
-  return `<p class="otazka" id="kv-q">${esc(q.otazka)}</p>
-  <div role="group" aria-labelledby="kv-q">${moz.map(x => `<button type="button" class="moznost" data-akce="odpoved" data-id="${id}" data-i="${x.i}">${esc(x.m)}</button>`).join("")}</div>
-  <div aria-live="polite" class="kv-vysledek">${hotovo ? `<p class="mala tlumene" style="margin-top:12px">Toto téma už máš hotové. Odpovědět můžeš znovu pro procvičení.</p>` : ""}</div>`;
+/* kvíz: vždy 3 otázky z (až) 5; téma je hotové po 3 správných odpovědích */
+const vyberKvizu = {};   // id tématu -> {otazky:[index…], dobre:Set}
+F.novyKviz = id => { delete vyberKvizu[id]; };
+const kvizPro = id => {
+  if (!vyberKvizu[id]) {
+    const vse = F.otazkyTematu(id).map((q, i) => i);
+    const semeno = id + Date.now() + Math.random();
+    vyberKvizu[id] = { otazky: F.zamichej(vse, semeno).slice(0, 3).sort((a, b) => a - b), dobre: new Set() };
+  }
+  return vyberKvizu[id];
+};
+F.kvizHTML = (id, hotovo) => {
+  const vse = F.otazkyTematu(id), k = kvizPro(id);
+  return `<p class="tlumene mala" style="margin-bottom:6px">Tři otázky k tomu, co jsi právě četl. Téma je hotové, když odpovíš správně na všechny tři.${vse.length > 3 ? " Při příštím otevření se otázky trochu obmění." : ""}</p>
+  ${k.otazky.map((qi, n) => {
+    const q = vse[qi], odp = k.dobre.has(qi);
+    const moz = F.zamichej(q.moznosti.map((m, i) => ({ m, i })), id + qi);
+    return `<div class="kviz-otazka" style="margin-top:18px"><p class="otazka" id="kv-${qi}"><span class="tlumene">${n + 1}/${k.otazky.length}</span> ${esc(q.otazka)}</p>
+    <div role="group" aria-labelledby="kv-${qi}">${moz.map(x => `<button type="button" class="moznost ${odp && x.i === q.spravne ? "spravne" : ""}" ${odp ? "disabled" : ""} data-akce="odpoved" data-id="${id}" data-q="${qi}" data-i="${x.i}">${esc(x.m)}</button>`).join("")}</div>
+    <div aria-live="polite" class="kv-vysledek">${odp ? `<div class="vysvetleni"><b>Správně.</b> ${esc(q.proc)}</div>` : ""}</div></div>`;
+  }).join("")}
+  <div aria-live="polite" class="kv-celkem">${hotovo ? `<p class="mala tlumene" style="margin-top:12px">Toto téma už máš hotové. Odpovídat můžeš znovu pro procvičení.</p>` : ""}</div>`;
 };
 F.akce.odpoved = el => {
-  const id = el.dataset.id, q = D.otazky[id], dobre = +el.dataset.i === q.spravne;
-  const skupina = el.parentElement;
-  const vysl = skupina.nextElementSibling;
+  const id = el.dataset.id, qi = +el.dataset.q, q = F.otazkyTematu(id)[qi], dobre = +el.dataset.i === q.spravne;
+  const skupina = el.parentElement, vysl = skupina.nextElementSibling;
   if (dobre) {
     F.$$(".moznost", skupina).forEach(b => { b.disabled = true; if (+b.dataset.i === q.spravne) b.classList.add("spravne"); });
-    const bylo = F.jeHotovo(id);
-    F.oznacHotovo(id);
-    vysl.innerHTML = `<div class="vysvetleni"><b>Správně.</b> ${esc(q.proc)}</div>${bylo ? "" : `<div class="hotovo-zprava">${F.ikona("check", "g")}Téma hotovo</div>`}`;
-    const dalsi = F.$(".dalsi-tema .cta"); if (dalsi) dalsi.focus({ preventScroll: true });
+    vysl.innerHTML = `<div class="vysvetleni"><b>Správně.</b> ${esc(q.proc)}</div>`;
+    const k = kvizPro(id); k.dobre.add(qi);
+    const zbyva = k.otazky.filter(x => !k.dobre.has(x)).length;
+    const celkem = F.$(".kv-celkem");
+    if (!zbyva) {
+      const bylo = F.jeHotovo(id);
+      F.oznacHotovo(id);
+      celkem.innerHTML = bylo ? `<p class="mala tlumene" style="margin-top:12px">Všechny tři správně.</p>` : `<div class="hotovo-zprava">${F.ikona("check", "g")}Téma hotovo</div>`;
+      const dalsi = F.$(".dalsi-tema .cta"); if (dalsi) dalsi.focus({ preventScroll: true });
+    } else {
+      celkem.innerHTML = `<p class="mala tlumene" style="margin-top:12px">Ještě ${zbyva} ${F.cz(zbyva, "otázka", "otázky", "otázek")}.</p>`;
+    }
   } else {
     el.classList.add("spatne"); el.disabled = true;
     vysl.innerHTML = `<div class="vysvetleni"><b>Tohle není ono.</b> Zkus to znovu – nápověda je ve shrnutí a hlavních myšlenkách.</div>`;
@@ -313,15 +336,19 @@ F.akce["smazat-zapis"] = el => F.potvrd("Opravdu smazat tento zápis? Nejde to v
 F.obrazovka("opakovani", () => {
   const fronta = F.opakovatNyni();
   if (!fronta.length) return hlavicka("Opakování", "Teď není co opakovat", "Otázky k hotovým tématům se vracejí po 1, 3, 7, 16 a více dnech. Až nějaká přijde na řadu, uvidíš na obrazovce Domů tlačítko Zopakovat.", cta("#/", "Zpět domů"));
-  const id = fronta[0], t = F.temata[id], q = D.otazky[id];
-  const moz = F.zamichej(q.moznosti.map((m, i) => ({ m, i })), id + Date.now().toString().slice(0, 7));
+  const id = fronta[0], t = F.temata[id], vse = F.otazkyTematu(id);
+  const qi = F.opakQ && F.opakQ.id === id ? F.opakQ.qi : Math.floor(Math.random() * vse.length);
+  F.opakQ = { id, qi };
+  const q = vse[qi];
+  const moz = F.zamichej(q.moznosti.map((m, i) => ({ m, i })), id + qi);
   return `${hlavicka(`Opakování · zbývá ${fronta.length}`, "Zopakuj si", `Otázka k tématu <a class="odkaz" href="#/tema/${id}">${esc(t.nazev)}</a>. Správná odpověď posune otázku na později, chybná ji vrátí na zítra.`, "")}
 <section class="cteni glass pevne kviz"><p class="otazka" id="op-q">${esc(q.otazka)}</p>
-<div role="group" aria-labelledby="op-q">${moz.map(x => `<button type="button" class="moznost" data-akce="opak-odpoved" data-id="${id}" data-i="${x.i}">${esc(x.m)}</button>`).join("")}</div>
+<div role="group" aria-labelledby="op-q">${moz.map(x => `<button type="button" class="moznost" data-akce="opak-odpoved" data-id="${id}" data-q="${qi}" data-i="${x.i}">${esc(x.m)}</button>`).join("")}</div>
 <div aria-live="polite" id="op-vysl"></div></section>`;
 });
 F.akce["opak-odpoved"] = el => {
-  const id = el.dataset.id, q = D.otazky[id], dobre = +el.dataset.i === q.spravne;
+  const id = el.dataset.id, q = F.otazkyTematu(id)[+el.dataset.q], dobre = +el.dataset.i === q.spravne;
+  F.opakQ = null;
   F.$$(".moznost").forEach(b => { b.disabled = true; if (+b.dataset.i === q.spravne) b.classList.add("spravne"); });
   if (!dobre) el.classList.add("spatne");
   F.vysledekOpakovani(id, dobre);
