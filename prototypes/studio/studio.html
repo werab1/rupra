@@ -10,7 +10,7 @@
  --glass:rgba(24,24,26,.78);--glass2:rgba(34,34,37,.72);--glass-hi:rgba(255,255,255,.10);
  --edge:rgba(255,255,255,.14);--edge2:rgba(255,255,255,.28);
  --tx:#ffffff;--tx2:#d0d0d4;--tx3:#9a9aa0;
- --aqua1:#5eead4;--aqua2:#2dd4a7;--on-aqua:#04130f;
+ --aqua1:#ffffff;--aqua2:#ffffff;--on-aqua:#0b0b0c;
  --blue1:#6a6a72;--blue2:#38383e;
  --yel:#ffd60a;--red:#ff4d4d;
  --home:#e0312b;--away:#13a8c4;
@@ -46,7 +46,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .brand em{display:none}
 .syncchip{display:flex;align-items:center;gap:var(--s2x);font:600 12px var(--ui);color:var(--tx2)}
 .syncchip i{width:10px;height:10px;border-radius:50%;background:#9aa0a6;}
-.syncchip.ok i{background:#34d399;}
+.syncchip.ok i{background:#ffffff;}
 .syncchip.err i{background:#ef4444;}
 
 /* Přepínač pohledů: skleněné záložky */
@@ -222,10 +222,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg button{min-height:48px;border:1px solid transparent;border-radius:var(--r-pill);background:none;color:var(--tx2);font:600 15px var(--ui);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .seg button small{font:600 11px var(--ui);color:var(--tx3)}
 .seg button[aria-pressed=true]{color:var(--on-aqua);border-color:rgba(255,255,255,.18);background:var(--aqua2)}
-.seg button[aria-pressed=true] small{color:#0a4a3a}
+.seg button[aria-pressed=true] small{color:#55555c}
 .tr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3x)}
 .chk{display:flex;align-items:center;gap:var(--s2x);font:600 14px var(--ui);color:var(--tx)}
-.chk input{width:22px;height:22px;accent-color:#1fc495;flex:none}
+.chk input{width:22px;height:22px;accent-color:#ffffff;flex:none}
 .fld select{width:100%;min-height:48px;padding:0 var(--s3x);border-radius:var(--r);border:1px solid var(--edge2);background:rgba(0,0,0,.65);color:#fff;font:600 15px var(--ui)}
 .tp{display:flex;flex-direction:column;padding:var(--s2x) var(--s3x);border-radius:var(--r);border:1px solid var(--edge);border-left:5px solid var(--c);background:rgba(0,0,0,.4)}
 .tp b{font:700 20px var(--ui)}.tp span{font-size:12px;color:var(--tx2)}
