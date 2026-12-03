@@ -19,10 +19,11 @@ Katalog všech 159 událostí je vložený přímo ve stránce a pochází z `ru
 - Statistiky (29 událostí) se zapisují, ale nejdou na výstup do vysílání.
 - Chybí: rugby league (potřebuje vlastní sadu událostí) a poloha na hřišti (x, y).
 
-## Vzhled (tmavý Frutiger Aero)
+## Vzhled (provozní styl Palantir / Lockheed Martin)
 
 Vychází z kolegovy verze `6ef676f` na větvi `claude/awesome-allen-jb5vqp`. Logika zápisu a schvalování je jeho, vzhled a pravidla jsou doplněné.
 
-- Hluboká modrá obloha, skleněné panely, lesklá „gel“ tlačítka, jedna akcentní barva (aqua). Barvy týmů a karet nesou data.
-- Jedno písmo, Nunito.
+- Tmavé grafitové plochy, tenké linky, ostré hrany (2 px), bez přechodů, stínů a lesku.
+- Jedna akcentní barva (ocelová modrá). Červená patří jen ON AIR a červené kartě, jantarová varování. Barvy týmů a karet nesou data.
+- IBM Plex Sans pro text, IBM Plex Mono pro popisky, časy a čísla. Grafiky pro vMix zůstávají v Barlow Condensed, jak je navrhl kolega.
 - Tlačítko „Adresa pro vMix“ je skryté, protože kopíruje jen zástupnou adresu.
