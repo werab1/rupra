@@ -256,6 +256,53 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
  .ftab{padding:0 var(--s2x)}.pb{flex-basis:68px}.tchip{width:44px}
  .pl{grid-template-columns:repeat(4,1fr)}
 }
+
+/* ── Zapisovatel: mobile first (jedna obrazovka), od 700 px dva sloupce ── */
+#vA .col{display:contents}
+#vA .bar{order:1;position:sticky;top:calc(var(--topH) + 6px);z-index:12}
+#vA .pendline{order:2}
+#vA #nextCard{order:3}
+#vA .clockcard{order:4}
+#vA .tabcard{order:5}
+#vA #cardsCard{order:6}
+#vA #waitCard{order:7}
+#vA #tableCard{order:8}
+#vA #editSetup{order:9}
+.view{padding-bottom:max(var(--s6x),env(safe-area-inset-bottom,0px))}
+#vA{gap:var(--s2x)}
+#vA .card{padding:var(--s3x);gap:var(--s2x)}
+#vA .pendline:empty{display:none}
+#vA .clockcard{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--s2x);align-items:stretch}
+#vA .clockcard>.hd,#vA .clockcard>.note{display:none}
+#vA .clockcard .big{min-height:52px;font-size:20px;letter-spacing:.02em}
+#vA .clockcard .ghost{min-height:52px;font-size:14px;line-height:1.2;padding:0 var(--s2x)}
+#vA .tabs button{min-height:44px}
+#vA .zb{min-height:52px}#vA .zb.fill{min-height:56px}
+@media(max-width:700px){
+ .top .in{flex-wrap:nowrap;gap:var(--s3x);padding-block:var(--s2x)}
+ .top .brand{font-size:21px}.top .brand::before{width:26px;height:26px}
+ .top .syncchip span{display:none}
+ .sw{order:0;width:auto;min-width:0;margin-left:auto;flex:0 1 220px}
+ .sw button{min-height:36px;font-size:14px;padding:0 var(--s2x)}
+}
+@media(min-width:700px){
+ #vA{max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s3x);align-items:start}
+ #vA .col{display:flex;flex-direction:column;gap:var(--s3x);min-width:0}
+ #vA .bar{grid-column:1 / -1}
+ #vA .pendline{grid-column:1 / -1;order:2}
+ #vA .col.l{grid-column:1;order:3}#vA .col.r{grid-column:2;order:3}
+ #vA>#editSetup{grid-column:1 / -1;order:9}
+ #vA .card{padding:var(--s4x);gap:var(--s3x)}
+ #vA .bar .tm b{font-size:52px}#vA .bar .ck b{font-size:32px}
+ #vA .clockcard{grid-template-columns:1fr}
+ #vA .clockcard .big,#vA .clockcard .ghost{min-height:60px}
+ #vA .zb{min-height:60px}#vA .zb.fill{min-height:68px;font-size:34px}
+}
+@media(min-width:1100px){
+ .split #vA{display:flex;max-width:none;gap:var(--s2x)}
+ .split #vA .col{display:contents}
+ .split #vA .bar .tm b{font-size:36px}
+}
 @media(max-height:520px){.gbtn,.pb{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -283,22 +330,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="ck"><b id="clk">00:00</b><i id="per">1. poločas</i></div>
     <div class="tm"><span id="as">VLK</span><b id="asc">0</b></div>
   </div>
+  <div class="col l">
   <div class="pendline" id="pend"></div>
   <div class="card" id="nextCard" hidden><div class="hd"><span>Následuje</span></div><div id="nextBody"></div></div>
   <div class="card" id="cardsCard" hidden><div class="hd"><span>Mimo hru</span></div><div id="cardsList" style="display:flex;flex-direction:column;gap:8px"></div></div>
-  <div class="card">
-    <div class="tabs" id="tabs" role="group" aria-label="Typ zápisu"></div>
-    <div class="hd" id="tabhd"></div>
-    <div id="tabc"></div>
-  </div>
   <div class="card" id="waitCard" hidden><div class="hd"><span>Čeká na režii</span></div><div id="waitList" style="display:flex;flex-direction:column;gap:8px"></div></div>
-  <div class="card">
+  <div class="card clockcard">
     <div class="hd"><span>Čas</span><span id="perl"></span></div>
     <button class="big" id="clkbtn" type="button"></button>
     <div class="note">Start a stop jdou na výstup hned. Body, karty a střídání čekají na režii.</div>
     <button class="ghost" id="perbtn" type="button"></button>
   </div>
   <div class="card" id="tableCard" hidden><div class="hd"><span>Body do tabulky</span></div><div id="tableBody"></div></div>
+  </div>
+  <div class="col r">
+  <div class="card tabcard">
+    <div class="tabs" id="tabs" role="group" aria-label="Typ zápisu"></div>
+    <div class="hd" id="tabhd"></div>
+    <div id="tabc"></div>
+  </div>
+  </div>
   <button class="ghost" id="editSetup" type="button">Upravit týmy a soupisky</button>
  </div>
 
