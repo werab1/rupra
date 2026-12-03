@@ -646,8 +646,8 @@ const ROWS={body:[['try'],['conversion_made','conversion_missed'],['penalty_goal
 const ROWLAB={conversion_made:'Kop po pětce',penalty_goal_made:'Trestný kop',drop_goal_made:'Drop kop',try:'Pětka'};
 const RKINDS={body:ROWS.body.flat(),karty:ROWS.karty.flat(),stridani:ROWS.stridani.flat()};
 const CURATED=new Set(Object.values(RKINDS).flat());
-const card=c=>`<span style="display:inline-block;width:13px;height:18px;border-radius:2px;border:1.5px solid rgba(255,255,255,.18);background:${c};box-shadow:0 1px 3px rgba(0,0,0,.5)"></span>`;
-const GLYPH={yellow_card:card('#ffd60a'),red_card:card('#e8262c'),red_card_20:card('#e8262c')};
+const card=()=>`<span style="display:inline-block;width:16px;height:22px;border-radius:3px;border:2px solid #fff;background:none"></span>`;
+const GLYPH={yellow_card:card(),red_card:card(),red_card_20:card()};
 const zlabel=k=>KINDS[k].pts?'+'+KINDS[k].pts:(GLYPH[k]||'＋');
 function zb(side,k,cls=''){return `<button class="zb ${k==='try'?'fill':''} ${cls}" style="--c:${T[side].color}" data-s="${side}:${k}" type="button" aria-label="${esc(T[side].short+' '+lab(k))}">${zlabel(k)}</button>`}
 function zcell(side,k,kx){const main=zb(side,k);
@@ -672,7 +672,7 @@ function renderScoreCols(){
  const k=[tab,JSON.stringify(T),M.askPlayer,S.variant,S.red20,S.et,S.kicks,cat,q.trim()?1:0].join('|');
  if(k===sig)return;sig=k;
  $('#tabs').innerHTML=TABS.map(([id,n])=>`<button type="button" data-tab="${id}" aria-pressed="${id===tab}">${n}</button>`).join('');
- $('#tabhd').innerHTML=`<span>${TABS.find(t=>t[0]===tab)[1]}</span>${tab==='body'?`<button class="chip" id="askp" type="button">Výběr hráče: ${M.askPlayer?'ANO':'NE'}</button>`:''}`;
+ $('#tabhd').innerHTML=`<span>${TABS.find(t=>t[0]===tab)[1]}</span>`;
  if(tab==='vse'){$('#tabc').innerHTML=catChips('A')+'<div class="pad3" id="vlA"></div><p class="note" id="vnoteA"></p>';renderVlist()}
  else $('#tabc').innerHTML=`<div class="pad3">${teamHead()}`+ROWS[tab].filter(r=>available(r[0])).map(([k,kx])=>`<div class="r3">${zcell('home',k,kx)}<div class="lab">${esc(ROWLAB[k]||lab(k))}${cardHint(k)?`<small>${cardHint(k)}</small>`:''}</div>${zcell('away',k,kx)}</div>`).join('')+'</div>'}
 function renderWait(){const w=waiting();$('#waitCard').hidden=!w.length;
@@ -783,7 +783,7 @@ document.addEventListener('click',e=>{
  if(d.tab){tab=d.tab;sig='';renderScoreCols()}
  else if(d.rtab){rtab=d.rtab;renderBar();layoutB()}
  else if(d.cat){cat=d.cat;q='';sig='';renderScoreCols();if(!$('#vB').hidden){renderBar();layoutB()}}
- else if(t.id==='askp'){M.askPlayer=!M.askPlayer;sig='';renderScoreCols()}
+ 
  else if(d.s){const[side,kind]=d.s.split(':');tapZ(side,kind)}
  else if(d.nx){const[side,kind]=d.nx.split(':');tapZ(side,kind)}
  else if(d.pl!==undefined)picked(d.pl);
