@@ -339,6 +339,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* události, které se zatím nepropisují do grafik: šedé a nefunkční */
 .zb.off,.pb.off,.chip.off{background:rgba(255,255,255,.05)!important;color:var(--tx3)!important;border-color:var(--edge)!important;box-shadow:none!important;filter:none!important;opacity:.45;cursor:not-allowed;text-shadow:none}
 .zb.off:hover,.zb.off:active,.pb.off:hover,.chip.off:hover{filter:none!important;transform:none!important}
+/* Režie: tlačítka bez barevné výplně, jen barevný pruh vlevo */
+.pb{background:rgba(255,255,255,.07);border-left:5px solid var(--c);border-radius:var(--r)}
+.pb b{white-space:nowrap}.pb{padding-left:6px;padding-right:4px}
+.pb.lit{background:#fff;color:#0b0b0c}
+.pb.lit b,.pb.lit span.s{color:#0b0b0c}
 @media(max-height:520px){.gbtn,.pb{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
