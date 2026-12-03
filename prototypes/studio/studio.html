@@ -213,6 +213,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vrb .lab{text-align:center;font:600 12px/1.2 var(--ui);color:var(--tx2)}
 .vrb .pb{min-height:40px;flex:none}
 .pb.sm b{font-size:12px;line-height:1.05;text-align:center}
+.pb.num b{font-size:26px;line-height:1}.pb.num span.s{font-size:10.5px;font-weight:500;letter-spacing:.04em;opacity:.85;margin-top:2px}
 .fbar .note{margin:0}
 .nxt{display:flex;flex-direction:column;gap:2px}.nxt b{font:600 15px/1.3 var(--ui)}.nxt .meta{font-size:12px;color:var(--tx3)}
 .nxb{display:flex;flex-wrap:wrap;gap:var(--s2x)}
@@ -319,13 +320,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 2px 4px rgba(0,0,0,.35),0 14px 32px -8px rgba(0,0,0,.65);
  -webkit-backdrop-filter:none;backdrop-filter:none}
 /* ── Následuje: kompaktní ── */
-#vA #nextCard{padding:var(--s2x) var(--s3x);gap:6px}
+#vA #nextCard{padding:var(--s3x);gap:var(--s2x)}
 #vA #nextCard .hd{display:none}
 #vA #nextCard .nxt{flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:var(--s2x);row-gap:0}
-#vA #nextCard .nxt b{font-size:14px}
-#vA #nextCard .nxt .meta{font-size:11px}
-#vA #nextCard .nxb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#vA #nextCard .nxt b{font-size:15px;line-height:1.2}
+#vA #nextCard .nxt:empty{display:none}
+#vA #nextCard .nxb{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2x)}
 #vA #nextCard .nxb .chip{min-height:36px;padding:0 var(--s2x);font-size:12.5px;line-height:1.15;white-space:normal;text-align:center}
+/* ── Kategorie (Body / Karty / Střídání / Vše): prosté záložky vedle sebe, ne karty ── */
+#vA .tabcard{background:none;border:0;box-shadow:none;padding:0;gap:var(--s3x)}
+.tabs,.ftabs{background:none;border:0;border-bottom:1px solid var(--edge);border-radius:0;box-shadow:none;padding:0;gap:0}
+.tabs button,.ftab{border:0;border-radius:0;background:none;color:var(--tx3);box-shadow:none;margin-bottom:-1px;border-bottom:2px solid transparent;padding:0 var(--s3x);font-weight:600}
+.tabs button:hover,.ftab:hover{background:none;color:var(--tx)}
+.tabs button[aria-pressed=true],.ftab[aria-pressed=true]{background:none;color:#fff;border-bottom-color:#fff;box-shadow:none}
+#vA #nextBody{display:flex;flex-direction:column;gap:var(--s2x)}
 @media(max-height:520px){.gbtn,.pb{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -675,7 +683,7 @@ function renderWait(){const w=waiting();$('#waitCard').hidden=!w.length;
   return `<div class="wr" style="--c:${T[e.side].color}"><div><b>${esc(lab(e.kind))}${K.pts?' +'+K.pts:''}</b><span>${esc(T[e.side].short+(who(e)?' · '+who(e):'')+(e.param?' · '+optcs(e.param):'')+' · '+e.min+"'")}${hint?' · '+hint:''}</span>${ww.map(x=>`<span class="warn">${esc(x)}</span>`).join('')}</div>
   <div class="ws">${gc}${!K.noP?`<button data-wch="${e.id}" type="button">Změnit hráče</button>`:''}<button data-wx="${e.id}" type="button" aria-label="Stáhnout">✕</button></div></div>`}).join('')}
 function renderNext(){const n=nextInfo();$('#nextCard').hidden=!n;if(!n)return;
- $('#nextBody').innerHTML=`<div class="nxt">${n.text?`<b>${esc(n.text)}</b>`:''}<span class="meta">po: ${esc(n.from)}</span></div>${n.btn.length?`<div class="nxb">${n.btn.map(([s,k])=>`<button type="button" class="chip" data-nx="${s}:${k}">${esc(T[s].short)} · ${esc(lab(k))}</button>`).join('')}</div>`:''}`}
+ $('#nextBody').innerHTML=`<div class="nxt">${n.text?`<b>${esc(n.text)}</b>`:''}</div>${n.btn.length?`<div class="nxb">${n.btn.map(([s,k])=>`<button type="button" class="chip" data-nx="${s}:${k}">${esc(T[s].short)} · ${esc(lab(k))}</button>`).join('')}</div>`:''}`}
 let cardsSig='';
 function renderCards(){
  const R=derive(zEv()),rows=[];
@@ -862,9 +870,10 @@ function toggleG(id){if(id==='scorebug')OUT.on.scorebug=!OUT.on.scorebug;else{co
 const RTABS=[['body','Body'],['karty','Karty'],['stridani','Střídání'],['vse','Vše'],['fronta','Fronta'],['graf','Grafiky']];
 function copyUrl(b){navigator.clipboard.writeText('https://rupra.example/vystup').then(()=>{b.textContent='Zkopírováno ✓ (zatím zástupná)'}).catch(()=>{b.textContent='https://rupra.example/vystup'});setTimeout(()=>b.textContent='⧉ Adresa pro vMix',2600)}
 function pb(side,k,compact){
- const K=KINDS[k],pe=pendOf(side,k),lit=pe.length>0,sub=lit?(who(pe[0])||'—'):(K.pts?'+'+K.pts:'');
- const bl=compact?(K.pts?'+'+K.pts:'＋'):bLab(k);
- return `<button class="pb ${lit?'lit':''} ${bl.length>11?'sm':''}" style="--c:${T[side].color}" data-pk="${side}:${k}" type="button" title="${esc(lab(k))}${lit?' · klik = na výstup, pravé tlačítko = změnit hráče':' · klik = zapsat a poslat na výstup'}">${pe.length>1?`<span class="n">${pe.length}</span>`:''}${lit?'<span class="x" data-rj="1" aria-label="Zamítnout">✕</span>':''}<b>${esc(bl)}</b>${compact&&!lit?'':`<span class="s">${esc(sub)}</span>`}</button>`}
+ const K=KINDS[k],pe=pendOf(side,k),lit=pe.length>0,num=!!K.pts&&!compact;
+ const sub=lit?(who(pe[0])||'—'):(num?bLab(k):'');
+ const bl=compact?(K.pts?'+'+K.pts:'＋'):(num?'+'+K.pts:bLab(k));
+ return `<button class="pb ${lit?'lit':''} ${num?'num':''} ${bl.length>11?'sm':''}" style="--c:${T[side].color}" data-pk="${side}:${k}" type="button" title="${esc(lab(k))}${lit?' · klik = na výstup, pravé tlačítko = změnit hráče':' · klik = zapsat a poslat na výstup'}">${pe.length>1?`<span class="n">${pe.length}</span>`:''}${lit?'<span class="x" data-rj="1" aria-label="Zamítnout">✕</span>':''}<b>${esc(bl)}</b>${compact&&!lit?'':`<span class="s">${esc(sub)}</span>`}</button>`}
 function renderBar(){
  const act=document.activeElement,keep=act&&act.id==='srchB'?{v:act.value,s:act.selectionStart}:null;
  const pend=waiting(),pp=pend.find(e=>e.type==='period');
