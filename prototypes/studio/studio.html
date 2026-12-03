@@ -303,12 +303,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
  .split #vA .col{display:contents}
  .split #vA .bar .tm b{font-size:36px}
 }
+
+/* ── Začít zápas: liquid glass + měkký dropfade pod ním ── */
+#vS .dock{position:sticky;bottom:0;z-index:15;margin:var(--s2x) -16px 0;padding:56px 16px max(16px,env(safe-area-inset-bottom,0px));pointer-events:none;
+ background:linear-gradient(to top,rgba(11,11,12,.96) 0%,rgba(11,11,12,.8) 45%,rgba(11,11,12,0) 100%)}
+#vS .dock .glass{pointer-events:auto;position:relative;overflow:hidden;isolation:isolate;min-height:60px;color:#fff;font:600 19px var(--ui);letter-spacing:-.005em;
+ border-radius:22px;border:1px solid rgba(255,255,255,.34);
+ background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 55%,rgba(255,255,255,.14));
+ -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.18),inset 0 0 18px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.55);
+ transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s}
+#vS .dock .glass::before{content:"";position:absolute;z-index:-1;inset:1px 12% auto;height:46%;border-radius:0 0 50% 50%/0 0 100% 100%;
+ background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));filter:blur(1px)}
+#vS .dock .glass:hover{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.1) 55%,rgba(255,255,255,.18));filter:none}
+#vS .dock .glass:active{transform:scale(.97)}
+.syncchip:not(.ok):not(.err){display:none}
 @media(max-height:520px){.gbtn,.pb{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <div class="top"><div class="in pad">
   <div class="brand">RUPRA <em>GAMA</em></div>
-  <span class="syncchip" id="sync"><i></i><span id="synct">Jen toto zařízení</span></span>
+  <span class="syncchip" id="sync"><i></i><span id="synct"></span></span>
   <div class="sw" role="group" aria-label="Strana">
     <button type="button" id="swA" aria-pressed="true"><span>Zapisovatel<small>zadává data</small></span></button>
     <button type="button" id="swB" aria-pressed="false"><span>Režie<small>schvaluje a vysílá</small></span><span class="badge" id="bdg" hidden>0</span></button>
@@ -318,10 +333,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <main class="view pad">
  <div class="phone" id="vS">
-  <div class="card"><div class="hd"><span>Příprava zápasu</span></div>
-   <div class="note" id="setupNote">Jeden hráč na řádek: číslo a příjmení. Prvních 15 řádků je základní sestava, zbytek náhradníci. Týmy a soupisky jdou na výstup hned, schvaluje se až průběh zápasu.</div></div>
   <div id="setupForm" style="display:flex;flex-direction:column;gap:12px"></div>
-  <button class="big go" id="startMatch" type="button">Začít zápas</button>
+  <div class="dock"><button class="big go glass" id="startMatch" type="button">Začít zápas</button></div>
  </div>
 
  <div class="phone" id="vA" hidden>
@@ -524,7 +537,7 @@ function applyState(d){if(document.activeElement&&document.activeElement.closest
  M.clockMs=d.clockMs??0;M.running=!!d.running;M.t0=d.t0||0;M.period=d.period||M.period;stateBy=d.by||null;applyTeams();renderScoreCols()}
 async function initDb(){
  try{DB=window.claude?.use?await window.claude.use('db'):null}catch{DB=null}
- if(!DB){seedLocal();setSync('','Jen toto zařízení');refresh();return}
+ if(!DB){seedLocal();setSync('','');refresh();return}
  try{U=await window.claude.use('user');if(U){ME=await U.me();UID=ME.id}}catch{}
  setSync('ok','Sdíleno'+(ME&&ME.name?' · '+ME.name:''));
  const t=setTimeout(()=>setSync('err','Spojení se nedaří'),10000);
@@ -815,7 +828,6 @@ function rulesCard(){
   ${chk('bonusLose','Bonus za těsnou prohru')}
   ${num('loseMax','Těsná prohra: nejvýše rozdíl (body)')}</div>`}
 function renderSetup(){
- $('#setupNote').textContent=`Jeden hráč na řádek: číslo a příjmení. Prvních ${S.starters} řádků je základní sestava, dalších ${S.bench} náhradníci. Týmy a soupisky jdou na výstup hned, schvaluje se až průběh zápasu.`;
  $('#setupForm').innerHTML=['home','away'].map(k=>`<div class="card tcard" style="--c:${T[k].color}"><div class="hd"><span>${k==='home'?'Domácí':'Hosté'}</span></div>
   <div class="tr"><label class="fld">Název týmu<input data-t="${k}:name" type="text" value="${esc(T[k].name)}"></label><label class="fld">Zkratka<input data-t="${k}:short" type="text" maxlength="4" value="${esc(T[k].short)}"></label><label class="fld">Barva<input data-t="${k}:color" type="color" value="${T[k].color}"></label></div>
   <label class="fld">Soupiska (číslo a příjmení)<textarea data-r="${k}" spellcheck="false">${esc(RT[k])}</textarea></label></div>`).join('')+rulesCard()}
