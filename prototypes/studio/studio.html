@@ -300,7 +300,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
  #vA .zb{min-height:60px}#vA .zb.fill{min-height:68px;font-size:34px}
 }
 @media(min-width:1100px){
- .split #vA{display:flex;max-width:none;gap:var(--s2x)}
+ .split #vA{display:flex;flex-direction:column;align-items:stretch;max-width:none;gap:var(--s2x)}
+ .split #vA .bar{top:0}
+ .split #vA .pendline{grid-column:auto}
  .split #vA .col{display:contents}
  .split #vA .bar .tm b{font-size:36px}
 }
