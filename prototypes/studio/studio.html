@@ -307,17 +307,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ── Začít zápas: liquid glass + měkký dropfade pod ním ── */
 #vS .dock{position:sticky;bottom:0;z-index:15;margin:var(--s2x) -16px 0;padding:56px 16px max(16px,env(safe-area-inset-bottom,0px));pointer-events:none;
  background:linear-gradient(to top,rgba(11,11,12,.96) 0%,rgba(11,11,12,.8) 45%,rgba(11,11,12,0) 100%)}
-#vS .dock .glass{pointer-events:auto;position:relative;overflow:hidden;isolation:isolate;min-height:60px;color:#fff;font:600 19px var(--ui);letter-spacing:-.005em;
- border-radius:22px;border:1px solid rgba(255,255,255,.34);
- background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 55%,rgba(255,255,255,.14));
- -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
- box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.18),inset 0 0 18px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.55);
- transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .2s}
-#vS .dock .glass::before{content:"";position:absolute;z-index:-1;inset:1px 12% auto;height:46%;border-radius:0 0 50% 50%/0 0 100% 100%;
- background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));filter:blur(1px)}
-#vS .dock .glass:hover{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.1) 55%,rgba(255,255,255,.18));filter:none}
-#vS .dock .glass:active{transform:scale(.97)}
-.syncchip:not(.ok):not(.err){display:none}
+#vS .dock .glass{pointer-events:auto;min-height:58px;color:#0b0b0c;font:600 18px var(--ui);letter-spacing:-.005em;
+ border-radius:var(--r-lg);border:1px solid #fff;background:#fff;
+ box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 28px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4);
+ transition:transform .15s,background .15s}
+#vS .dock .glass:hover{background:#ececef;filter:none}
+#vS .dock .glass:active{transform:translateY(1px);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+/* ── Karty: jemný fade a hloubka ── */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.028) 55%,rgba(255,255,255,.012) 100%),#161618;
+ border:1px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.16);
+ box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 2px 4px rgba(0,0,0,.35),0 14px 32px -8px rgba(0,0,0,.65);
+ -webkit-backdrop-filter:none;backdrop-filter:none}
 @media(max-height:520px){.gbtn,.pb{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
