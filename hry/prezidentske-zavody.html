@@ -154,6 +154,11 @@ const LAYER={
   updo:{z:1,f:(R,P,a)=>{R(4,0,4,3,a.hair);R(3,3,6,1,a.hair);R(2,4,8,1,a.hair);R(1,5,10,1,a.hair);R(1,6,2,4,a.hair);R(9,6,2,4,a.hair);P(5,1,a.hair2);P(3,4,a.hair2);P(8,5,a.hair2);R(3,3,6,1,'#ffd23f');P(5,2,'#ffd23f');P(6,2,'#ffd23f');P(4,2,'#ffd23f');P(7,2,'#ffd23f');P(5,3,'#ff6b8a');P(6,3,'#9fe0ff');}},
   walrus:{z:3,f:(R,P,a)=>{R(2,11,8,2,a.hair);P(1,12,a.hair);P(10,12,a.hair);P(1,13,a.hair);P(10,13,a.hair);P(4,11,a.hair2);P(7,11,a.hair2);}},
   goatee:{z:3,f:(R,P,a)=>{R(4,11,4,1,a.hair);R(5,13,2,2,a.hair);P(4,13,a.hair);P(7,13,a.hair);}},
+  wild:{z:1,f:(R,P,a)=>{const H=a.hair,D=a.hair2;
+    for(const[x,y,w]of[[2,0,1],[4,0,2],[7,0,1],[9,0,1],[1,1,10],[0,2,12],[0,3,12],[1,4,11],[0,5,12],[0,6,3],[9,6,3],[0,7,2],[10,7,2],[1,8,1],[11,8,1],[0,9,2],[10,9,2],[1,10,1],[10,10,1]])R(x,y,w,1,H);
+    for(const[x,y]of[[3,1],[6,1],[9,2],[1,3],[5,3],[8,4],[2,5],[10,5],[0,7],[11,9],[4,2],[7,2]])P(x,y,D);
+    for(const[x,y]of[[1,0],[10,1],[11,3],[0,4],[11,6],[0,10],[11,10]])P(x,y,H);}},
+  thinglass:{z:3,f:(R,P)=>{const d='#6a6a7a';for(const x0 of[2,7]){R(x0,8,3,1,d);P(x0,9,d);P(x0+2,9,d);P(x0+1,9,'#1a1a22');P(x0+1,10,'#cfe4f0');}P(5,8,d);P(6,8,d);}},
   bob:{z:1,f:(R,P,a)=>{R(3,3,6,1,a.hair);R(2,4,8,1,a.hair);R(1,5,10,1,a.hair);R(1,6,2,1,a.hair);R(9,6,2,1,a.hair);for(let y=7;y<=12;y++){R(0,y,2,1,a.hair);R(10,y,2,1,a.hair);}P(1,13,a.hair);P(10,13,a.hair);P(0,11,a.hair2);P(11,11,a.hair2);P(4,3,a.hair2);P(3,4,a.hair2);}},
   mutton:{z:1,f:(R,P,a)=>{R(3,4,6,1,a.hair);R(2,5,8,1,a.hair);P(2,6,a.hair);P(9,6,a.hair);R(0,7,3,1,a.hair);R(9,7,3,1,a.hair);for(let y=8;y<=10;y++){R(0,y,3,1,a.hair);R(9,y,3,1,a.hair);}R(0,11,3,1,a.hair);R(9,11,3,1,a.hair);R(1,12,2,1,a.hair);R(9,12,2,1,a.hair);P(1,9,a.hair2);P(10,9,a.hair2);P(2,10,a.hair2);P(9,10,a.hair2);P(4,4,a.hair2);}},
   hat:{z:3,f:(R,P,a)=>{R(3,0,6,4,'#1b1b24');R(3,3,6,1,'#4a4f66');P(4,1,'#3a3a4c');R(1,4,10,1,'#1b1b24');R(2,5,1,2,a.hair);R(9,5,1,2,a.hair);}},
@@ -196,6 +201,7 @@ function makeBust(p){
   }
   if(cl.trim){R(g,1,2,3,3,cl.trim);R(g,16,2,3,3,cl.trim);}
   if(cl.dots)for(const[x,y]of[[2,4],[5,8],[15,5],[13,9],[1,9],[17,8],[4,11],[16,11]])R(g,x,y,2,2,cl.dots);
+  if(cl.scarf){R(g,5,0,10,4,cl.scarf);R(g,6,4,3,7,cl.scarf);R(g,7,4,1,7,shade(cl.scarf,-.25));R(g,5,0,10,1,shade(cl.scarf,.25));}
   if(cl.shine){R(g,2,4,1,6,'#5a5a68');R(g,16,5,1,5,'#3a3a48');}
   if(k==='sweater')for(let y=4;y<12;y+=3)R(g,9,y,2,1,'#6a5030');
   return outl(c,'#0c0c14');
@@ -452,7 +458,7 @@ const CL={
  biden:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#2a6ac8',kind:'suit'},
  obama:{suit:'#1b1b24',shirt:'#f6f2e4',tie:'#2a8ae0',kind:'suit'},
  musk:{suit:'#1b1b24',shirt:'#f6f2e4',tie:null,kind:'tee'},
- karp:{suit:'#3a3f4a',shirt:'#f6f2e4',tie:null,kind:'suit'},
+ karp:{suit:'#2a2e38',kind:'tee',scarf:'#8fa8c8',shine:true},
  taft:{suit:'#3a3a48',shirt:'#f6f2e4',tie:'#8a2a2a',kind:'suit'},
  luckey:{suit:'#e86a3a',kind:'tee',dots:'#ffe9a0'},
  huang:{suit:'#151518',shirt:'#151518',kind:'suit',shine:true},
@@ -460,7 +466,7 @@ const CL={
 };
 PRES.forEach(p=>p.cl=CL[p.id]);
 (()=>{const f=id=>PRES.find(p=>p.id===id);
- f('karp').look=['curly','rgl'];f('karp').pal.mouth='grin'; 
+ f('karp').look=['wild','thinglass'];f('karp').pal=Object.assign({},f('karp').pal,{skin:'#f2d2b8',skin2:'#d8b294',hair:'#b8b8c2',hair2:'#6e6e7a',mouth:'grin',brow:'#a8a8b4'}); 
  f('bill').look=['silver','nose'];f('trump').pal.mouth='flat';
  f('trump').look=['swoop'];f('hillary').look=['bob','blush'];})();
 /* Rarity postav */
@@ -495,7 +501,7 @@ const ITEM_KINDS=['boost','shield','rocket','oil','mine','eagle'];
 const ITEM_ICON={boost:'i_nitro',shield:'i_stit',rocket:'i_raketa',oil:'i_olej',mine:'i_mina',eagle:'i_orel'};
 const ITEM_NAME={boost:'NITRO',shield:'ŠTÍT',rocket:'RAKETA',oil:'OLEJ',mine:'MINA',eagle:'OREL'};
 const OBT=[{n:'LEHKÁ',k:.86,sk:.4},{n:'STŘEDNÍ',k:.94,sk:.7},{n:'TĚŽKÁ',k:1.01,sk:1}];
-const ROADW=80,DRIFT=.5;
+const ROADW=108,DRIFT=.5;
 const TRACKS=[
  {id:'dc',n:'Washington, D.C.',sub:'MĚSTO, TŘEŠNĚ A PAMÁTKY',L:3400,seed:11,harm:[],g:['#4fa14a','#48993f'],road:['#4a4f66','#444960'],kerb:[C.red,C.white],
   deco:rg=>{const r=rg();return r<.5?pick2(rg,SPR.oaks):r<.8?pick2(rg,SPR.cherry):SPR.bush;},
@@ -561,7 +567,7 @@ const slope=s=>(rx(s+3)-rx(s-3))/6;
 function makeTrackFn(T){T.rx=s=>{let v=0;const k=6.283185/T.L;for(let i=0;i<T.harm.length;i++){const h=T.harm[i];v+=h[1]*Math.sin(k*h[0]*s+h[2]);}return v;};}
 function newCar(p,pl,slot,diff){
   const k=pl?1:OBT[diff].k;
-  return{p,pl,s:-24-Math.floor(slot/4)*36,u:(slot%4-1.5)*36,v:0,vmax:(148+p.st[0]*13)*k,acc:70+p.st[1]*20,lat:78+p.st[2]*16,
+  return{p,pl,s:-24-Math.floor(slot/5)*38,u:(slot%5-2)*40,v:0,vmax:(148+p.st[0]*13)*k,acc:70+p.st[1]*20,lat:78+p.st[2]*16,
     spin:0,ang:0,slow:0,boost:0,shield:0,star:0,leap:0,charge:0,item:null,itemT:0,spCd:pl?6:5+Math.random()*6,steer:0,brake:false,
     fin:false,finT:0,lap:0,lapStart:0,bestLap:Infinity,lane:0,laneT:0,thinkT:0,auto:!pl,skill:pl?1:OBT[diff].sk,slot,dead:0,pos:1,wob:Math.random()*6,rock:0,hits:0,rcd:0,charged:false};
 }
@@ -576,17 +582,19 @@ function startRace(){
   const T=TRACKS[CFG.track];makeTrackFn(T);
   G={T,L:T.L,laps:3,t:0,cd:3.4,go:false,state:'intro',camS:0,camx:0,haz:[],box:[],proj:[],parts:[],msg:null,endT:0,shake:0,diff:CFG.diff,cars:[],pl:null,paused:false,lastCd:4,deco:[],lm:[]};
   const pp=PRES[CFG.pres];
-  const others=PRES.filter(p=>p!==pp).sort(()=>Math.random()-.5).slice(0,15);
-  const slots=[...Array(16).keys()].sort(()=>Math.random()-.5);
+  const others=PRES.filter(p=>p!==pp).sort(()=>Math.random()-.5).slice(0,9);
+  const slots=[...Array(10).keys()].sort(()=>Math.random()-.5);
   G.pl=newCar(pp,true,slots[0],CFG.diff);G.cars.push(G.pl);
   others.forEach((p,i)=>G.cars.push(newCar(p,false,slots[i+1],CFG.diff)));
   G.cars.forEach(c=>{c.lane=c.u;c.lap=0;});
   const rg=mulberry(T.seed*7+3),f=G.L/5200;
-  for(let i=0;i<12;i++){addHaz('rock',(500+i*410+rg()*200)*f,(rg()-.5)*(ROADW*2-24));}
-  for(let i=0;i<9;i++){addHaz('mud',(700+i*530+rg()*200)*f,(rg()-.5)*(ROADW*2-30));}
-  for(let i=0;i<6;i++){addHaz('olej',(900+i*760+rg()*200)*f,(rg()-.5)*(ROADW*2-30));}
-  for(let i=0;i<7;i++){const s0=(800+i*640+rg()*100)*f,u0=(rg()-.5)*(ROADW*2-50);for(let j=-1;j<=1;j++)addHaz('cone',s0+Math.abs(j)*5,u0+j*10);}
-  for(let i=0;i<13;i++){const s0=(420+i*390)*f;for(const u of[-54,-18,18,54])G.box.push({s:s0,u,cd:0,k:i%4});}
+  const L=G.L,spread=(n,a)=>{const out=[];for(let i=0;i<n;i++)out.push(a+i*(L-a-150)/n+rg()*(L-a-150)/n*.8);return out;},ru=m=>(rg()-.5)*(ROADW*2-m);
+  spread(16,450).forEach(s=>addHaz('rock',s,ru(26)));
+  spread(11,600).forEach(s=>addHaz('mud',s,ru(34)));
+  spread(8,800).forEach(s=>addHaz('olej',s,ru(34)));
+  spread(9,700).forEach(s=>{const u0=ru(50);for(let j=-1;j<=1;j++)addHaz('cone',s+Math.abs(j)*5,u0+j*10);});
+  /* bedny s otazníkem: každá jinde, rozházené po celé šířce i délce */
+  spread(40,300).forEach((s,i)=>G.box.push({s,u:ru(30),cd:0,k:i%4}));
   buildDeco();SCR='race';
 }
 function buildDeco(){
@@ -760,9 +768,11 @@ function stepProj(dt){
   }
   G.proj=G.proj.filter(p=>p.life>0);
 }
+/* kamera: když se široká silnice nevejde na obrazovku, jede do stran s hráčem */
+function camX(){const pl=G.pl,m=Math.max(0,ROADW+22-LW/2);return rx(pl.s)+clamp(pl.u,-m,m);}
 function stepRace(dt){
   if(G.paused)return;
-  if(G.state==='intro'){G.camS=G.pl.s;G.camx=rx(G.pl.s);return;}
+  if(G.state==='intro'){G.camS=G.pl.s;G.camx=camX();return;}
   G.t+=dt;
   if(G.state==='count'){
     G.cd-=dt;const n=Math.ceil(G.cd);
@@ -788,7 +798,7 @@ function stepRace(dt){
   if(G.msg){G.msg.t-=dt;if(G.msg.t<=0)G.msg=null;}
   G.shake=Math.max(0,G.shake-dt);
   /* kamera */
-  G.camS=pl.s;G.camx=rx(pl.s);
+  G.camS=pl.s;G.camx=camX();
   if(G.state!=='count'&&pl.fin){G.endT-=dt;if(G.endT<=0&&SCR==='race')finishRace();}
 }
 function useItem(){const c=G.pl;if(!G.go||c.fin||!c.item)return;fire(c,c.item,false);c.item=null;}
@@ -824,7 +834,7 @@ function drawRoad(){
         else if(a>ROADW-5)col=edge;
         else if(sm<12&&sm>=4){col=(((x>>2)+(sm>>2))&1)?wh:ink;}
         else if(dx>=-1&&dx<=0&&rb)col=wh;
-        else if((dx===-(ROADW>>1)||dx===(ROADW>>1)-1)&&rb)col=wh;
+        else if(((dx+ROADW)%36===0||(dx+ROADW)%36===35)&&rb)col=wh;
         else col=(hashN(x+cxi,si)<5)?r1:(rb?r0:r1);
       }else if(dx>=-ROADW-2&&dx<ROADW+2)col=edge;
       else{const h=hashN(x+cxi,si);col=h<7?gd:h>248?gl:(band?g1:g0);}
@@ -919,7 +929,7 @@ function drawHud(){
     const n=Math.ceil(G.cd);
     if(n>0&&n<=3){const k=1+(G.cd%1)*.6;txt(String(n),LW/2,LH*.3,C.gold,{al:'c',s:Math.round(6*k),ol:C.ink,sh:C.redD});}
     else txt('PŘIPRAV SE',LW/2,LH*.3,C.gold,{al:'c',s:3,ol:C.ink,sh:C.redD});
-  }else if(G.msg){txt(G.msg.txt,LW/2,LH*.28,G.msg.col,{al:'c',s:G.msg.txt.length>9?2:3,ol:C.ink,sh:C.redD});}
+  }else if(G.msg){txt(G.msg.txt,LW/2,LH*.28,G.msg.col,{al:'c',s:clamp(Math.floor((LW-10)/tw(clean(G.msg.txt))),1,3),ol:C.ink,sh:C.redD});}
   if(G.state==='intro')drawIntro();
   if(pl.fin)txt('CÍL!',LW/2,LH*.4,C.gold,{al:'c',s:5,ol:C.ink,sh:C.redD});
   if(TOUCHUI){for(const b of tbtns()){const on=TP[b.id];panel(b.x,b.y,b.w,b.h,on?C.navyL:'#1d3a8f99',on?C.white:C.gold);txt(b.t,b.x+b.w/2,b.y+b.h/2-3,C.white,{al:'c',s:b.id==='pause'?1:2});}}
@@ -1129,7 +1139,7 @@ function helpLines(w){
   H('OVLÁDÁNÍ');P('JEDEŠ VŽDY PŘÍMO VPŘED. GAS JE AUTOMATICKÝ, TY JEN ZATÁČÍŠ.');
   P('A NEBO ←: DOLEVA. D NEBO →: DOPRAVA. SILNICE JE ROVNÁ, ŽÁDNÉ ZATÁČKY.');P('↓ NEBO S: BRZDA');P('MEZERNÍK: SPECIÁLNÍ ÚTOK TVÉ POSTAVY');P('E: POUŽÍT PŘEDMĚT Z BEDNY');P('P NEBO ESC: PAUZA. M: ZVUK.');
   P('NA TELEFONU POUŽIJ TLAČÍTKA NA OBRAZOVCE.');
-  H('ZÁVOD');P('JEĎ TŘI KOLA A PORAZ 15 SOUPEŘŮ. KAŽDÝ NÁRAZ DO JINÉHO AUTA NABÍJÍ SPECIÁLNÍ ÚTOK: PO PĚTI NÁRAZECH JE HNED PŘIPRAVENÝ. SBÍREJ BEDNY S OTAZNÍKEM: NITRO, ŠTÍT, RAKETA, OLEJ, MINA NEBO OREL.');
+  H('ZÁVOD');P('JEĎ TŘI KOLA A PORAZ 9 SOUPEŘŮ. KAŽDÝ NÁRAZ DO JINÉHO AUTA NABÍJÍ SPECIÁLNÍ ÚTOK: PO PĚTI NÁRAZECH JE HNED PŘIPRAVENÝ. SBÍREJ BEDNY S OTAZNÍKEM: NITRO, ŠTÍT, RAKETA, OLEJ, MINA NEBO OREL.');
   H('PŘEKÁŽKY');P('KUŽEL: ZPOMALÍ. OLEJ: SMYK. BLÁTO: ZPOMALÍ. KÁMEN: NÁRAZ. MINA: VÝBUCH. TRÁVA: JEDEŠ POMALEJC.');
   H('SPECIÁLNÍ ÚTOKY');P('VŠECHNY ÚTOKY S POPISEM NAJDEŠ V MENU POD TLAČÍTKEM ÚTOKY POSTAV.');
   for(const p of PRES){L.push({t:shortName(p)+': '+p.sn.toUpperCase(),c:C.redL,g:3});wrapText(SPEC[p.spec].d,w).forEach(l=>L.push({t:l,c:C.cream}));}
