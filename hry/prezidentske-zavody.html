@@ -163,6 +163,11 @@ const LAYER={
   trimbeard:{z:3,f:(R,P,a)=>{R(1,10,1,3,a.hair);R(2,12,1,2,a.hair);R(3,13,6,1,a.hair);R(4,14,4,1,a.hair);R(4,11,4,1,a.hair);P(2,11,a.hair);}},
   ears:{z:0,f:(R,P,a)=>{R(0,8,1,3,a.skin);P(0,8,a.skin2);}},
   hoops:{z:3,f:(R,P)=>{P(0,11,'#ffd23f');P(0,13,'#ffd23f');P(1,12,'#ffd23f');}},
+  spiky:{z:1,f:(R,P,a)=>{const H=a.hair,D=a.hair2;
+    for(const[x,y,w]of[[0,0,1],[3,0,1],[5,0,1],[0,1,2],[2,1,2],[5,1,1],[0,2,6],[0,3,6],[1,4,5],[0,5,6],[0,6,3],[0,7,2],[0,8,1],[0,9,2],[0,10,1],[0,11,1]])R(x,y,w,1,H);
+    for(const[x,y]of[[0,0],[3,0],[5,0],[2,2],[4,3],[1,5],[0,8],[0,10]])P(x,y,D);}},
+  spikes:{z:9,f:()=>{}},
+  messy:{z:1,f:(R,P,a)=>{R(3,3,7,1,a.hair);R(2,4,9,1,a.hair);R(1,5,10,1,a.hair);R(1,6,2,1,a.hair);R(9,6,2,1,a.hair);P(3,2,a.hair);P(5,2,a.hair);P(1,4,a.hair);P(0,6,a.hair);P(5,3,a.hair2);P(4,4,a.hair2);P(2,5,a.hair2);}},
   bob:{z:1,f:(R,P,a)=>{R(3,3,6,1,a.hair);R(2,4,8,1,a.hair);R(1,5,10,1,a.hair);R(1,6,2,1,a.hair);R(9,6,2,1,a.hair);for(let y=7;y<=12;y++){R(0,y,2,1,a.hair);R(10,y,2,1,a.hair);}P(1,13,a.hair);P(10,13,a.hair);P(0,11,a.hair2);P(11,11,a.hair2);P(4,3,a.hair2);P(3,4,a.hair2);}},
   mutton:{z:1,f:(R,P,a)=>{R(3,4,6,1,a.hair);R(2,5,8,1,a.hair);P(2,6,a.hair);P(9,6,a.hair);R(0,7,3,1,a.hair);R(9,7,3,1,a.hair);for(let y=8;y<=10;y++){R(0,y,3,1,a.hair);R(9,y,3,1,a.hair);}R(0,11,3,1,a.hair);R(9,11,3,1,a.hair);R(1,12,2,1,a.hair);R(9,12,2,1,a.hair);P(1,9,a.hair2);P(10,9,a.hair2);P(2,10,a.hair2);P(9,10,a.hair2);P(4,4,a.hair2);}},
   hat:{z:3,f:(R,P,a)=>{R(3,0,6,4,'#1b1b24');R(3,3,6,1,'#4a4f66');P(4,1,'#3a3a4c');R(1,4,10,1,'#1b1b24');R(2,5,1,2,a.hair);R(9,5,1,2,a.hair);}},
@@ -197,6 +202,13 @@ function detailHead(c,look,pal){
   for(let y=0;y<h;y++)for(let x=0;x<w/2;x++){const i=y*w+x;if(d[i]===hr&&((x+y*2)%5===0||(x*3+y)%11===0))d[i]=h2;}
   /* stín na okraji obličeje */
   for(let y=14;y<28;y++){for(let x=0;x<w/2;x++){const v=d[y*w+x];if(v===sk){d[y*w+x]=s2;break;}if(v!==0&&v!==hr&&v!==h2)break;}}
+  /* naježené vlasy: vyříznout nepravidelné mezery mezi ostny */
+  if(look.includes('spikes')){
+    const clr=(x,y)=>{if(x>=0&&y>=0&&x<w/2&&y<h)d[y*w+x]=0;};
+    for(const[cx,dep]of[[1,5],[5,7],[9,4],[11,6]])for(let dy=0;dy<dep;dy++){const hw=Math.floor((dep-dy)/2.2);for(let x=cx-hw;x<=cx+hw;x++)clr(x,dy);}
+    for(const[cy,dep]of[[4,3],[10,4],[16,3],[21,2]])for(let dx=0;dx<dep;dx++){const hh=Math.floor((dep-dx)/1.6);for(let y=cy-hh;y<=cy+hh;y++)clr(dx,y);}
+    for(const[x,y]of[[3,1],[3,2],[7,3],[8,2],[10,6],[2,7],[4,9],[1,13],[2,14],[1,19],[6,5],[0,8]])if(d[y*w+x]!==0)d[y*w+x]=u32(shade(pal.hair,.35));
+  }
   g.putImageData(id,0,0);
   const glasses=look.some(l=>['glasses','pince','rgl','thinglass'].includes(l));
   if(!glasses){R(g,5,18,3,2,'#f6f2e4');R(g,6,18,2,2,'#1a1a22');R(g,6,18,1,1,'#ffffff');}
@@ -484,7 +496,7 @@ const PRES=[
  {id:'musk',name:'Elon Musk',sub:'ENTREPRENEUR',look:['short'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'smile'},car:'#c8c8d4',car2:'#12162b',st:[5,2,2],spec:'rocketme',sn:'Rocket Car',joke:'His car turns into a rocket for a few seconds. He left the brakes on Mars.'},
  {id:'karp',name:'Alex Karp',sub:'PALANTIR CEO',look:['curly'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a8a94',hair2:'#5e5e68',acc:'#5e5e68',mouth:'grin'},car:'#2a2a38',car2:'#ffd23f',st:[3,3,3],spec:'scan',sn:'Palantir',joke:'Sees all the data and every car ahead of him.'},
  {id:'taft',name:'William H. Taft',sub:'27TH PRESIDENT',look:['receding','walrus'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a7a6a',hair2:'#5e5040',acc:'#5e5040',mouth:'smile'},car:'#5a3a6a',car2:'#f6f2e4',st:[3,3,3],spec:'freeze',sn:'Court Order',joke:'President and Chief Justice. Knows every rule of the race by heart.'},
- {id:'luckey',name:'Palmer Luckey',sub:'ANDURIL FOUNDER',look:['jfk','goatee'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a4a2a',hair2:'#5a3218',acc:'#5a3218',mouth:'grin'},car:'#e86a3a',car2:'#1b1b24',st:[3,4,2],spec:'drones',sn:'Drone Swarm',joke:'Races in a Hawaiian shirt and flip-flops. Drones watch his mirrors.'},
+ {id:'luckey',name:'Palmer Luckey',sub:'ANDURIL FOUNDER',look:['messy','goatee'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a4a2a',hair2:'#5a3218',acc:'#5a3218',mouth:'grin'},car:'#e86a3a',car2:'#1b1b24',st:[3,4,2],spec:'drones',sn:'Drone Swarm',joke:'Races in a Hawaiian shirt and flip-flops. Drones watch his mirrors.'},
  {id:'huang',name:'Jensen Huang',sub:'NVIDIA CEO',look:['short','thinglass'],pal:{skin:'#f0cfa8',skin2:'#d9b088',hair:'#3a3a40',hair2:'#5a5a64',acc:'#5a5a64',mouth:'grin'},car:'#76b900',car2:'#1b1b24',st:[4,3,2],spec:'overclock',sn:'Overclock',joke:'Leather jacket in any weather. His car has more compute than the rest of the grid.'},
  {id:'garfield',name:'James A. Garfield',sub:'20TH PRESIDENT',look:['receding','beard','mustache'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#5a3e22',acc:'#5a3e22',mouth:'flat'},car:'#4a6a8a',car2:'#ffd23f',st:[3,3,3],spec:'bounce',sn:'Pythagoras',joke:'Wrote his own proof of the Pythagorean theorem. Calculates bounce angles in his head.'},
  {id:'ghwbush',name:'George H. W. Bush',sub:'41ST PRESIDENT',look:['receding'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#d0d0d6',hair2:'#a8a8b4',acc:'#a8a8b4',mouth:'smile'},car:'#2a4a7a',car2:'#d8363a',st:[3,2,4],spec:'skydive',sn:'Skydive',joke:'Went skydiving on his 90th birthday. The starting grid is easy.'},
@@ -534,12 +546,12 @@ const CL={
 };
 PRES.forEach(p=>p.cl=CL[p.id]);
 (()=>{const f=id=>PRES.find(p=>p.id===id);
- f('karp').look=['wild','thinglass'];f('karp').pal=Object.assign({},f('karp').pal,{skin:'#f2d2b8',skin2:'#d8b294',hair:'#b8b8c2',hair2:'#6e6e7a',mouth:'grin',brow:'#a8a8b4'}); 
+ f('karp').look=['wild','spikes','thinglass'];f('karp').pal=Object.assign({},f('karp').pal,{skin:'#f2d2b8',skin2:'#d8b294',hair:'#b8b8c2',hair2:'#6e6e7a',mouth:'grin',brow:'#a8a8b4'}); 
  f('bill').look=['silver','nose'];f('trump').pal.mouth='flat';
  f('trump').look=['swoop'];f('hillary').look=['bob','blush'];})();
 /* Rarity postav */
 const RAR={common:{n:'COMMON',c:'#a0a4b8'},rare:{n:'RARE',c:'#4fa0ff'},epic:{n:'EPIC',c:'#c06aff'},legendary:{n:'LEGENDARY',c:'#ffb020'}};
-(()=>{const r={legendary:['hillary'],epic:['washington','lincoln','arthur','kennedy','trump','musk','huang','rubio','hegseth','cheney','gwbush'],rare:['troosevelt','froosevelt','reagan','obama','bill','karp','luckey','taft','aoc','gore','ghwbush','ossoff','elsayed','garfield']};
+(()=>{const r={legendary:['hillary','karp','luckey'],epic:['washington','lincoln','arthur','kennedy','trump','musk','huang','rubio','hegseth','cheney','gwbush'],rare:['troosevelt','froosevelt','reagan','obama','bill','taft','aoc','gore','ghwbush','ossoff','elsayed','garfield']};
  PRES.forEach(p=>{p.rar='common';for(const k in r)if(r[k].includes(p.id))p.rar=k;});
  const order=['washington','jefferson','lincoln','grant','garfield','arthur','troosevelt','taft','froosevelt','eisenhower','kennedy','carter','reagan','ghwbush','bill','gwbush','cheney','gore','obama','trump','biden','hillary','rubio','hegseth','aoc','elsayed','ossoff','musk','karp','luckey','huang'];
  const rr={legendary:0,epic:1,rare:2,common:3};
