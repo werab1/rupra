@@ -117,7 +117,7 @@ function wrapText(str,maxW,s=1){
 }
 
 /* ===================== 3. SPRITY ===================== */
-function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;return[c,g];}
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingEnabled=false;return[c,g];}
 const R=(g,x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
 function disc(g,cx,cy,r,col){g.fillStyle=col;for(let y=-r;y<=r;y++){const w=Math.floor(Math.sqrt(Math.max(0,r*r+r*.5-y*y)));g.fillRect(cx-w,cy+y,w*2+1,1);}}
 function outl(c,col){
@@ -159,6 +159,10 @@ const LAYER={
     for(const[x,y]of[[3,1],[6,1],[9,2],[1,3],[5,3],[8,4],[2,5],[10,5],[0,7],[11,9],[4,2],[7,2]])P(x,y,D);
     for(const[x,y]of[[1,0],[10,1],[11,3],[0,4],[11,6],[0,10],[11,10]])P(x,y,H);}},
   thinglass:{z:3,f:(R,P)=>{const d='#6a6a7a';for(const x0 of[2,7]){R(x0,8,3,1,d);P(x0,9,d);P(x0+2,9,d);P(x0+1,9,'#1a1a22');P(x0+1,10,'#cfe4f0');}P(5,8,d);P(6,8,d);}},
+  long:{z:1,f:(R,P,a)=>{R(3,3,6,1,a.hair);R(2,4,8,1,a.hair);R(1,5,10,1,a.hair);R(1,6,2,1,a.hair);for(let y=7;y<=15;y++)R(0,y,2,1,a.hair);P(2,6,a.hair);P(2,7,a.hair);P(1,15,a.hair2);P(0,12,a.hair2);P(4,4,a.hair2);}},
+  trimbeard:{z:3,f:(R,P,a)=>{R(1,10,1,3,a.hair);R(2,12,1,2,a.hair);R(3,13,6,1,a.hair);R(4,14,4,1,a.hair);R(4,11,4,1,a.hair);P(2,11,a.hair);}},
+  ears:{z:0,f:(R,P,a)=>{R(0,8,1,3,a.skin);P(0,8,a.skin2);}},
+  hoops:{z:3,f:(R,P)=>{P(0,11,'#ffd23f');P(0,13,'#ffd23f');P(1,12,'#ffd23f');}},
   bob:{z:1,f:(R,P,a)=>{R(3,3,6,1,a.hair);R(2,4,8,1,a.hair);R(1,5,10,1,a.hair);R(1,6,2,1,a.hair);R(9,6,2,1,a.hair);for(let y=7;y<=12;y++){R(0,y,2,1,a.hair);R(10,y,2,1,a.hair);}P(1,13,a.hair);P(10,13,a.hair);P(0,11,a.hair2);P(11,11,a.hair2);P(4,3,a.hair2);P(3,4,a.hair2);}},
   mutton:{z:1,f:(R,P,a)=>{R(3,4,6,1,a.hair);R(2,5,8,1,a.hair);P(2,6,a.hair);P(9,6,a.hair);R(0,7,3,1,a.hair);R(9,7,3,1,a.hair);for(let y=8;y<=10;y++){R(0,y,3,1,a.hair);R(9,y,3,1,a.hair);}R(0,11,3,1,a.hair);R(9,11,3,1,a.hair);R(1,12,2,1,a.hair);R(9,12,2,1,a.hair);P(1,9,a.hair2);P(10,9,a.hair2);P(2,10,a.hair2);P(9,10,a.hair2);P(4,4,a.hair2);}},
   hat:{z:3,f:(R,P,a)=>{R(3,0,6,4,'#1b1b24');R(3,3,6,1,'#4a4f66');P(4,1,'#3a3a4c');R(1,4,10,1,'#1b1b24');R(2,5,1,2,a.hair);R(9,5,1,2,a.hair);}},
@@ -169,6 +173,9 @@ const LAYER={
   band:{z:3,f:(R,P,a)=>{R(1,5,10,1,a.acc);}},
   blush:{z:3,f:(R,P)=>{P(2,11,'#f08c8c');P(9,11,'#f08c8c');}}
 };
+/* zrcadlí levou polovinu na pravou – postavy jsou pak přesně symetrické */
+function mirrorL(c){const g=c.getContext('2d'),w=c.width,h=c.height,id=g.getImageData(0,0,w,h),d=id.data;
+  for(let y=0;y<h;y++)for(let x=0;x<(w>>1);x++){const a=(y*w+x)*4,b=(y*w+w-1-x)*4;for(let k=0;k<4;k++)d[b+k]=d[a+k];}g.putImageData(id,0,0);}
 function makeHead(look,pal){
   const[c,g]=mk(12,16);const RR=(x,y,w,h,col)=>R(g,x,y,w,h,col),P=(x,y,col)=>RR(x,y,1,1,col);
   const FACE=[[3,8],[2,9],[1,10],[1,10],[1,10],[1,10],[2,9],[2,9],[3,8],[4,7]];
@@ -176,14 +183,17 @@ function makeHead(look,pal){
   for(let y=7;y<=12;y++)P(FACE[y-5][1],y,pal.skin2);
   RR(5,13,3,1,pal.skin2);RR(4,14,4,1,pal.skin2);
   const ls=look.map(n=>LAYER[n]).filter(Boolean);
+  ls.filter(l=>l.z===0).forEach(l=>l.f(RR,P,pal));
   ls.filter(l=>l.z===1).forEach(l=>l.f(RR,P,pal));
   const brow=pal.brow||pal.hair2;
   RR(3,8,2,1,brow);RR(7,8,2,1,brow);P(3,9,'#1a1a22');P(8,9,'#1a1a22');P(5,10,pal.skin2);P(6,10,pal.skin2);
   const m=pal.mouth||'smile',dk='#7a1f24';
-  if(m==='grin'){P(3,11,dk);P(8,11,dk);RR(3,12,6,1,dk);RR(4,12,4,1,'#fff');}
+  if(m==='lips'){P(3,11,'#b81a30');P(8,11,'#b81a30');RR(4,12,4,1,'#e02040');RR(5,11,2,1,'#e02040');}
+  else if(m==='grin'){P(3,11,dk);P(8,11,dk);RR(3,12,6,1,dk);RR(4,12,4,1,'#fff');}
   else if(m==='flat')RR(4,12,4,1,dk);
   else{P(3,11,dk);P(8,11,dk);RR(4,12,4,1,dk);}
   ls.filter(l=>l.z===3).forEach(l=>l.f(RR,P,pal));
+  mirrorL(c);
   return outl(c,pal.line||'#2a1812');
 }
 
@@ -204,6 +214,8 @@ function makeBust(p){
   if(cl.scarf){R(g,5,0,10,4,cl.scarf);R(g,6,4,3,7,cl.scarf);R(g,7,4,1,7,shade(cl.scarf,-.25));R(g,5,0,10,1,shade(cl.scarf,.25));}
   if(cl.shine){R(g,2,4,1,6,'#5a5a68');R(g,16,5,1,5,'#3a3a48');}
   if(k==='sweater')for(let y=4;y<12;y+=3)R(g,9,y,2,1,'#6a5030');
+  if(cl.pin)R(g,4,4,2,2,cl.pin);
+  mirrorL(c);
   return outl(c,'#0c0c14');
 }
 /* ---- Auto shora (22×34, +obrys); 4 otočení po 90° pro smyk ---- */
@@ -398,6 +410,18 @@ function buildSprites2(){
   SPR.bigRocket=[0,1].map(sprBigRocket);
   [c,g]=mk(13,10);R(g,0,0,13,8,'#6fb8ff');R(g,0,0,13,1,'#cfeaff');R(g,1,8,3,2,'#6fb8ff');R(g,4,2,5,1,'#fff');R(g,4,4,3,1,'#fff');R(g,4,6,4,1,'#fff');SPR.tweet=outl(c,C.ink);
   SPR.drone=[0,1].map(f=>{const[c,g]=mk(14,14);R(g,2,2,10,10,'#00000000');g.fillStyle='#4a4f66';for(let i=0;i<10;i++){g.fillRect(2+i,2+i,1,1);g.fillRect(11-i,2+i,1,1);}R(g,5,5,4,4,'#2a2a38');R(g,6,6,2,1,'#ff3b3b');for(const[x,y]of[[0,0],[10,0],[0,10],[10,10]])R(g,x+(f?0:1),y,f?4:2,f?1:3,'#c9c9d2');return outl(c,C.ink);});
+  SPR.desks=[0,1,2].map(i=>{const[c,g]=mk(34,24);g.globalAlpha=.25;R(g,3,4,31,20,'#000');g.globalAlpha=1;R(g,0,0,31,18,'#8a5a34');R(g,0,0,31,2,'#a8784a');R(g,0,16,31,2,'#6a4224');
+    R(g,3,3,12,8,'#2a2a38');R(g,4,4,10,6,['#6fb8ff','#7fd17f','#ffd23f'][i]);R(g,7,11,4,2,'#2a2a38');R(g,17,4,9,6,'#f6f2e4');R(g,18,5,7,1,'#9a9aa4');R(g,18,7,6,1,'#9a9aa4');R(g,4,13,12,3,'#d8d8e4');R(g,26,12,3,3,'#d8363a');
+    R(g,12,19,8,5,'#1b1b24');return outl(c,C.ink);});
+  SPR.cabinet=(()=>{const[c,g]=mk(16,24);R(g,0,0,16,24,'#8b90a4');R(g,0,0,16,2,'#aab0c4');for(let y=4;y<24;y+=7){R(g,2,y,12,5,'#7a7f94');R(g,6,y+2,4,1,'#d8d8e4');}return outl(c,C.ink);})();
+  SPR.potplant=(()=>{const[c,g]=mk(18,18);disc(g,9,8,7,'#2f7a36');disc(g,8,7,4,'#4aa046');R(g,6,12,6,6,'#b0603a');R(g,6,12,6,1,'#d0805a');return outl(c,'#14341a');})();
+  SPR.cooler=(()=>{const[c,g]=mk(12,24);R(g,0,8,12,16,'#e8e8f2');R(g,0,8,2,16,'#fff');R(g,2,0,8,9,'#6fb8ff');R(g,3,1,2,7,'#cfeaff');R(g,4,13,4,2,'#2a6ac8');return outl(c,C.ink);})();
+  SPR.globe=(()=>{const[c,g]=mk(20,24);disc(g,10,9,8,'#3f8fd0');R(g,6,5,5,4,'#4fa14a');R(g,11,10,5,4,'#4fa14a');R(g,8,19,4,2,'#8a6a3a');R(g,5,21,10,3,'#6a4a2a');return outl(c,C.ink);})();
+  SPR.signState=sprSign('DEPARTMENT OF STATE',C.navy,C.gold);
+  SPR.usflag=[sprFlag(0),sprFlag(1)];
+  SPR.nut=(()=>{const[c,g]=mk(8,6);R(g,1,0,6,6,'#c9915a');R(g,0,1,8,4,'#c9915a');R(g,3,1,2,4,'#a8703a');return outl(c,'#4a2a10');})();
+  SPR.ball=(()=>{const[c,g]=mk(10,10);g.fillStyle='#ffd23f';for(let y=0;y<9;y++){const w=Math.floor(y/2)+1;g.fillRect(4-w+1,y,w*2-1,1);}R(g,4,3,1,4,'#fff3a0');return outl(c,C.ink);})();
+  SPR.cannon=(()=>{const[c,g]=mk(10,10);disc(g,5,5,4,'#1b1b24');R(g,3,3,2,2,'#6a6a7a');return outl(c,C.ink);})();
   SPR.cacti=[22,30,38].map((h,i)=>sprCactus(h,i+1));
   SPR.sandRocks=[7,10,13].map((r,i)=>sprRockC(r,i+9,['#b08a5a','#c9a26c','#e0c08a','#5a4228']));
   SPR.marsRocks=[7,10,14].map((r,i)=>sprRockC(r,i+13,['#8a3a22','#a84a2a','#c8683a','#3a1a10']));
@@ -427,16 +451,25 @@ const PRES=[
  {id:'bill',name:'Bill Clinton',sub:'42. PREZIDENT',look:['silver'],pal:{skin:'#f3c9ab',skin2:'#d9a982',hair:'#d8d8de',hair2:'#a8a8b4',acc:'#a8a8b4',mouth:'grin',brow:'#8a8a94'},car:'#2a8fa8',car2:'#ffd23f',st:[3,2,4],spec:'wave',sn:'Saxofonová vlna',joke:'Zahraje sólo na saxofon a půlka pole zapomene šlápnout na plyn.'},
  {id:'hillary',name:'Hillary Rodham Clinton',sub:'POLITIČKA',look:['bob','blush'],pal:{skin:'#f3c9ab',skin2:'#dfae8e',hair:'#c9a05a',hair2:'#9a7430',acc:'#9a7430',mouth:'smile'},car:'#d8d8e4',car2:'#1d3a8f',st:[3,4,2],spec:'star',sn:'Zlatá hvězda',joke:'V kampani projela všech 50 států. Tady jí stačí tři kola.'},
  {id:'obama',name:'Barack Obama',sub:'44. PREZIDENT',look:['short'],pal:{skin:'#b07a52',skin2:'#8f6240',hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'grin',brow:'#2a1c14'},car:'#1d6ab0',car2:'#f6f2e4',st:[4,3,2],spec:'boost',sn:'Yes we can!',joke:'Před závodem hodí koš z deseti metrů. Potom vyhraje.'},
- {id:'grant',name:'Ulysses S. Grant',sub:'18. PREZIDENT',look:['short','beard'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#6a4a2a',hair2:'#432c16',acc:'#432c16',mouth:'flat'},car:'#3a5a8a',car2:'#ffd23f',st:[4,2,3],spec:'charge',sn:'Generálův nápor',joke:'Vyhrál občanskou válku. Dostat se před Lincolna na startu bylo těžší.'},
- {id:'carter',name:'Jimmy Carter',sub:'39. PREZIDENT',look:['short'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#c9c4b8',hair2:'#a8a398',acc:'#a8a398',mouth:'grin'},car:'#8a6a3a',car2:'#f6f2e4',st:[2,4,3],spec:'boost',sn:'Arašídové turbo',joke:'Pěstoval arašídy. Do nádrže jich dává pár pro štěstí.'},
+ {id:'grant',name:'Ulysses S. Grant',sub:'18. PREZIDENT',look:['short','beard'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#6a4a2a',hair2:'#432c16',acc:'#432c16',mouth:'flat'},car:'#3a5a8a',car2:'#ffd23f',st:[4,2,3],spec:'cannon',sn:'Dělová koule',joke:'Vyhrál občanskou válku. Dostat se před Lincolna na startu bylo těžší.'},
+ {id:'carter',name:'Jimmy Carter',sub:'39. PREZIDENT',look:['short'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#c9c4b8',hair2:'#a8a398',acc:'#a8a398',mouth:'grin'},car:'#8a6a3a',car2:'#f6f2e4',st:[2,4,3],spec:'peanuts',sn:'Arašídová past',joke:'Pěstoval arašídy. Do nádrže jich dává pár pro štěstí.'},
  {id:'trump',name:'Donald J. Trump',sub:'45. A 47. PREZIDENT',look:['swoop'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#f0c060',hair2:'#d09a30',acc:'#d09a30',mouth:'flat'},car:'#ffd23f',car2:'#d8363a',st:[3,4,2],spec:'tweets',sn:'Tweetová bouře',joke:'Před startem slíbí, že to bude nejlepší závod, jaký kdy byl. Opravdu nejlepší.'},
  {id:'biden',name:'Joe Biden',sub:'46. PREZIDENT',look:['short','glasses'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#e6e6ee',hair2:'#b8b8c8',acc:'#b8b8c8',mouth:'grin'},car:'#6fa8dc',car2:'#f6f2e4',st:[2,3,4],spec:'slime',sn:'Zmrzlinová skvrna',joke:'Dá si před startem zmrzlinu. Kapka spadne na trať a soupeři to odnesou.'},
  {id:'musk',name:'Elon Musk',sub:'PODNIKATEL',look:['short'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'smile'},car:'#c8c8d4',car2:'#12162b',st:[5,2,2],spec:'rocketme',sn:'Raketové auto',joke:'Auto se mu na pár sekund přestaví na raketu. Brzdy si nechal na Mars.'},
  {id:'karp',name:'Alex Karp',sub:'PODNIKATEL',look:['curly'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a8a94',hair2:'#5e5e68',acc:'#5e5e68',mouth:'grin'},car:'#2a2a38',car2:'#ffd23f',st:[3,3,3],spec:'scan',sn:'Palantír',joke:'Vidí všechna data i všechna auta před sebou. Zatáčky ne, ty tu nejsou.'},
- {id:'taft',name:'William H. Taft',sub:'27. PREZIDENT',look:['receding','walrus'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a7a6a',hair2:'#5e5040',acc:'#5e5040',mouth:'smile'},car:'#5a3a6a',car2:'#f6f2e4',st:[3,3,3],spec:'shield',sn:'Nejvyšší soud',joke:'Byl prezidentem i předsedou Nejvyššího soudu. Pravidla závodu zná nazpaměť.'},
+ {id:'taft',name:'William H. Taft',sub:'27. PREZIDENT',look:['receding','walrus'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a7a6a',hair2:'#5e5040',acc:'#5e5040',mouth:'smile'},car:'#5a3a6a',car2:'#f6f2e4',st:[3,3,3],spec:'freeze',sn:'Soudní příkaz',joke:'Byl prezidentem i předsedou Nejvyššího soudu. Pravidla závodu zná nazpaměť.'},
  {id:'luckey',name:'Palmer Luckey',sub:'ZAKLADATEL ANDURILU',look:['jfk','goatee'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a4a2a',hair2:'#5a3218',acc:'#5a3218',mouth:'grin'},car:'#e86a3a',car2:'#1b1b24',st:[3,4,2],spec:'drones',sn:'Roj dronů',joke:'Jezdí v havajské košili a žabkách. Drony mu hlídají zpětné zrcátko.'},
- {id:'huang',name:'Jensen Huang',sub:'ŠÉF NVIDIE',look:['short','glasses'],pal:{skin:'#f0cfa8',skin2:'#d9b088',hair:'#3a3a40',hair2:'#5a5a64',acc:'#5a5a64',mouth:'grin'},car:'#76b900',car2:'#1b1b24',st:[4,3,2],spec:'star',sn:'Přetaktování',joke:'Kožená bunda za každého počasí. Jeho auto má víc výkonu než celý zbytek startovního pole.'},
- {id:'victoria',name:'Viktorie Luisa Pruská',sub:'PRUSKÁ PRINCEZNA',look:['updo','blush'],pal:{skin:'#f6dcc8',skin2:'#e0bca4',hair:'#6a4a2a',hair2:'#4a3018',acc:'#4a3018',mouth:'smile'},car:'#1b1b24',car2:'#f6f2e4',st:[3,3,3],spec:'eagle',sn:'Pruský orel',joke:'Dcera posledního německého císaře. Netuší, co dělá na americkém závodě, ale jede naplno.'}
+ {id:'huang',name:'Jensen Huang',sub:'ŠÉF NVIDIE',look:['short','thinglass'],pal:{skin:'#f0cfa8',skin2:'#d9b088',hair:'#3a3a40',hair2:'#5a5a64',acc:'#5a5a64',mouth:'grin'},car:'#76b900',car2:'#1b1b24',st:[4,3,2],spec:'overclock',sn:'Přetaktování',joke:'Kožená bunda za každého počasí. Jeho auto má víc výkonu než celý zbytek startovního pole.'},
+ {id:'garfield',name:'James A. Garfield',sub:'20. PREZIDENT',look:['receding','beard','mustache'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#5a3e22',acc:'#5a3e22',mouth:'flat'},car:'#4a6a8a',car2:'#ffd23f',st:[3,3,3],spec:'bounce',sn:'Pythagorova věta',joke:'Vymyslel vlastní důkaz Pythagorovy věty. Odrazové úhly počítá z hlavy.'},
+ {id:'ghwbush',name:'George H. W. Bush',sub:'41. PREZIDENT',look:['receding'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#d0d0d6',hair2:'#a8a8b4',acc:'#a8a8b4',mouth:'smile'},car:'#2a4a7a',car2:'#d8363a',st:[3,2,4],spec:'skydive',sn:'Seskok padákem',joke:'K devadesátinám skočil padákem. Startovní rošt je pro něj brnkačka.'},
+ {id:'gwbush',name:'George W. Bush',sub:'43. PREZIDENT',look:['short','ears'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#9a9aa2',hair2:'#74747e',acc:'#74747e',mouth:'grin'},car:'#8a3a2a',car2:'#f6f2e4',st:[3,4,2],spec:'paint',sn:'Malířská paleta',joke:'V důchodu maluje obrazy. Soupeřům rád něco přimaluje na čelní sklo.'},
+ {id:'gore',name:'Al Gore',sub:'VICEPREZIDENT',look:['slick'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#4a3a30',hair2:'#8a8a94',acc:'#8a8a94',mouth:'smile'},car:'#2f8f5a',car2:'#9fe0ff',st:[2,3,4],spec:'ice',sn:'Klimatická změna',joke:'Celý život mluví o klimatu. Na trati umí přivolat pořádnou zimu.'},
+ {id:'cheney',name:'Dick Cheney',sub:'VICEPREZIDENT',look:['bald','thinglass'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#d8d8de',hair2:'#b0b0ba',acc:'#b0b0ba',mouth:'flat'},car:'#3a3a48',car2:'#8b90a4',st:[3,3,3],spec:'ghost',sn:'Stínová vláda',joke:'Prý řídil věci ze stínu. Tady ze stínu řídí auto.'},
+ {id:'rubio',name:'Marco Rubio',sub:'MINISTR ZAHRANIČÍ',look:['short'],pal:{skin:'#e8c0a0',skin2:'#d0a484',hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'smile',brow:'#2a1c14'},car:'#1d3a8f',car2:'#9fe0ff',st:[3,3,3],spec:'sanctions',sn:'Sankce',joke:'Než se rozjede, stihne vyjednat dohodu se třemi kužely a jedním kamenem.'},
+ {id:'hegseth',name:'Pete Hegseth',sub:'MINISTR VÁLKY',look:['slick'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#5a3e22',acc:'#5a3e22',mouth:'grin'},car:'#4a5a34',car2:'#f6f2e4',st:[4,3,2],spec:'airstrike',sn:'Letecký úder',joke:'Před nastoupením do auta dá dvacet kliků. Pro jistotu ještě dvacet.'},
+ {id:'aoc',name:'Alexandria Ocasio-Cortez',sub:'KONGRESMANKA',look:['long','hoops'],pal:{skin:'#e8c09c',skin2:'#d0a47e',hair:'#2a1810',hair2:'#4a3020',acc:'#4a3020',mouth:'lips',brow:'#2a1810'},car:'#d8363a',car2:'#f6f2e4',st:[3,4,2],spec:'shove',sn:'Megafon',joke:'Červená rtěnka, zelené plány a nejrychlejší reakce v celém startovním poli.'},
+ {id:'elsayed',name:'Abdul El-Sayed',sub:'LÉKAŘ A POLITIK',look:['short','trimbeard'],pal:{skin:'#c89a70',skin2:'#b08458',hair:'#1b1410',hair2:'#2a2018',acc:'#1b1410',mouth:'grin',brow:'#1b1410'},car:'#f6f2e4',car2:'#2a8fa8',st:[2,3,4],spec:'medic',sn:'Doktorská péče',joke:'Lékař. Po každé srážce ostatním změří tlak.'},
+ {id:'ossoff',name:'Jon Ossoff',sub:'SENÁTOR ZA GEORGII',look:['jfk'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#3a2a1c',hair2:'#2a1c10',acc:'#2a1c10',mouth:'grin',brow:'#3a2a1c'},car:'#6fa8dc',car2:'#1d3a8f',st:[3,4,2],spec:'agile',sn:'Mladická energie',joke:'Jeden z nejmladších senátorů. Do auta naskočí, aniž by otevřel dveře.'}
 ];
 PRES.find(p=>p.id==='reagan').st=[3,3,3];
 PRES.find(p=>p.id==='reagan').st=[2,3,4];
@@ -460,9 +493,18 @@ const CL={
  musk:{suit:'#1b1b24',shirt:'#f6f2e4',tie:null,kind:'tee'},
  karp:{suit:'#2a2e38',kind:'tee',scarf:'#8fa8c8',shine:true},
  taft:{suit:'#3a3a48',shirt:'#f6f2e4',tie:'#8a2a2a',kind:'suit'},
+ garfield:{suit:'#2a2a3a',shirt:'#f6f2e4',tie:'#1b1b24',kind:'bow'},
+ ghwbush:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#b02a3a',kind:'suit'},
+ gwbush:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#2a6ac8',kind:'suit',pin:'#d8363a'},
+ gore:{suit:'#2a2e38',shirt:'#f6f2e4',tie:'#2f8f5a',kind:'suit'},
+ cheney:{suit:'#3a3a48',shirt:'#f6f2e4',tie:'#4a5a8a',kind:'suit'},
+ rubio:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#6fa8dc',kind:'suit',pin:'#d8363a'},
+ hegseth:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#d8363a',kind:'suit',pin:'#ffd23f'},
+ aoc:{suit:'#f0ece4',kind:'blouse'},
+ elsayed:{suit:'#2a3040',shirt:'#f6f2e4',tie:null,kind:'suit'},
+ ossoff:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#2a4a9a',kind:'suit'},
  luckey:{suit:'#e86a3a',kind:'tee',dots:'#ffe9a0'},
  huang:{suit:'#151518',shirt:'#151518',kind:'suit',shine:true},
- victoria:{suit:'#e8e0f4',kind:'blouse'},
 };
 PRES.forEach(p=>p.cl=CL[p.id]);
 (()=>{const f=id=>PRES.find(p=>p.id===id);
@@ -471,9 +513,9 @@ PRES.forEach(p=>p.cl=CL[p.id]);
  f('trump').look=['swoop'];f('hillary').look=['bob','blush'];})();
 /* Rarity postav */
 const RAR={common:{n:'BĚŽNÁ',c:'#a0a4b8'},rare:{n:'VZÁCNÁ',c:'#4fa0ff'},epic:{n:'EPICKÁ',c:'#c06aff'},legendary:{n:'LEGENDÁRNÍ',c:'#ffb020'}};
-(()=>{const r={legendary:['hillary','victoria'],epic:['washington','lincoln','arthur','kennedy','trump','musk','huang'],rare:['troosevelt','froosevelt','reagan','obama','bill','karp','luckey','taft']};
+(()=>{const r={legendary:['hillary'],epic:['washington','lincoln','arthur','kennedy','trump','musk','huang','rubio','hegseth','cheney','gwbush'],rare:['troosevelt','froosevelt','reagan','obama','bill','karp','luckey','taft','aoc','gore','ghwbush','ossoff','elsayed','garfield']};
  PRES.forEach(p=>{p.rar='common';for(const k in r)if(r[k].includes(p.id))p.rar=k;});
- const order=['washington','jefferson','lincoln','grant','arthur','troosevelt','taft','froosevelt','eisenhower','kennedy','carter','reagan','bill','obama','trump','biden','hillary','musk','karp','luckey','huang','victoria'];
+ const order=['washington','jefferson','lincoln','grant','garfield','arthur','troosevelt','taft','froosevelt','eisenhower','kennedy','carter','reagan','ghwbush','bill','gwbush','cheney','gore','obama','trump','biden','hillary','rubio','hegseth','aoc','elsayed','ossoff','musk','karp','luckey','huang'];
  PRES.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));})();
 const PRES_BY={};PRES.forEach(p=>PRES_BY[p.id]=p);
 
@@ -495,7 +537,21 @@ const SPEC={
  rocketme:{d:'Auto se na 3 s změní na raketu.',cd:20},
  scan:{d:'Zpomalí všechna auta před tebou.',cd:14},
  warp:{d:'Skočíš o kus dopředu.',cd:15},
- drones:{d:'Až tři drony sletí na auta před tebou.',cd:15}
+ drones:{d:'Až tři drony sletí na auta před tebou.',cd:15},
+ sanctions:{d:'Auta před tebou ztratí předmět, vybije se jim útok a zpomalí.',cd:14},
+ airstrike:{d:'Zaměří až 3 auta před tebou a po chvíli tam bouchne.',cd:15},
+ shove:{d:'Megafon odhodí auta před tebou do stran.',cd:11},
+ medic:{d:'Vyléčí smyk i zpomalení, dá krátký štít a nitro do zásoby.',cd:13},
+ agile:{d:'Na 4 s rychlejší zatáčení, zrychlení i rychlost.',cd:12},
+ ghost:{d:'Na 4 s jsi neviditelný a projedeš auty, střelami i překážkami.',cd:15},
+ paint:{d:'Postříká auta před tebou barvou, chvíli nevidí, kam jedou.',cd:14},
+ skydive:{d:'Seskočíš padákem těsně před auto, které je v pořadí před tebou.',cd:16},
+ ice:{d:'Ostatním na 4 s namrzne silnice a kloužou.',cd:15},
+ bounce:{d:'Tři koule se odrážejí od krajů silnice a sráží auta.',cd:12},
+ freeze:{d:'Auto těsně před tebou na chvíli úplně zastaví.',cd:13},
+ overclock:{d:'Extrémní rychlost na 3 s a předmět navíc.',cd:16},
+ peanuts:{d:'Za sebe rozsype arašídy, na kterých soupeři kloužou.',cd:10},
+ cannon:{d:'Dělová koule proletí několika auty v řadě.',cd:14}
 };
 const ITEM_KINDS=['boost','shield','rocket','oil','mine','eagle'];
 const ITEM_ICON={boost:'i_nitro',shield:'i_stit',rocket:'i_raketa',oil:'i_olej',mine:'i_mina',eagle:'i_orel'};
@@ -518,6 +574,9 @@ const TRACKS=[
  {id:'beach',n:'Florida',sub:'PLÁŽ A PALMY',L:3300,seed:53,harm:[],g:['#f0dca0','#e8d294'],road:['#4a4f66','#444960'],kerb:[C.red,C.white],
   deco:rg=>{const r=rg();return r<.6?pick2(rg,SPR.palms):r<.85?SPR.bush:SPR.water;},
   lms:()=>[{s:800,side:-1,off:ROADW+40,spr:SPR.signBeach},{s:2300,side:1,off:ROADW+40,spr:SPR.signBeach}]},
+ {id:'state',n:'Department of State',sub:'KANCELÁŘE, STOLY A ŠANONY',L:3300,seed:79,harm:[],g:['#c9c4b0','#bfb9a4'],road:['#7a2a2e','#722629'],kerb:[C.gold,C.white],
+  deco:rg=>{const r=rg();return r<.45?pick2(rg,SPR.desks):r<.62?SPR.cabinet:r<.8?SPR.potplant:r<.9?SPR.cooler:SPR.globe;},
+  lms:()=>[{s:300,side:-1,off:ROADW+70,spr:SPR.signState},{s:1700,side:1,off:ROADW+70,spr:SPR.signState},{s:900,side:1,off:ROADW+16,spr:SPR.usflag[0],flag:1},{s:2500,side:-1,off:ROADW+16,spr:SPR.usflag[0],flag:1}]},
  {id:'mars',n:'Mars',sub:'RUDÁ PLANETA',L:3800,seed:67,harm:[],g:['#b0502e','#a64828'],road:['#4a3a3a','#443434'],kerb:[C.white,C.red],
   deco:rg=>{const r=rg();return r<.6?pick2(rg,SPR.marsRocks):SPR.crater;},
   lms:()=>[{s:900,side:1,off:ROADW+40,spr:SPR.signMars},{s:2600,side:-1,off:ROADW+50,spr:SPR.bigRocket[0]}]}
@@ -569,10 +628,10 @@ function newCar(p,pl,slot,diff){
   const k=pl?1:OBT[diff].k;
   return{p,pl,s:-24-Math.floor(slot/5)*38,u:(slot%5-2)*40,v:0,vmax:(148+p.st[0]*13)*k,acc:70+p.st[1]*20,lat:78+p.st[2]*16,
     spin:0,ang:0,slow:0,boost:0,shield:0,star:0,leap:0,charge:0,item:null,itemT:0,spCd:pl?6:5+Math.random()*6,steer:0,brake:false,
-    fin:false,finT:0,lap:0,lapStart:0,bestLap:Infinity,lane:0,laneT:0,thinkT:0,auto:!pl,skill:pl?1:OBT[diff].sk,slot,dead:0,pos:1,wob:Math.random()*6,rock:0,hits:0,rcd:0,charged:false};
+    fin:false,finT:0,lap:0,lapStart:0,bestLap:Infinity,lane:0,laneT:0,thinkT:0,auto:!pl,skill:pl?1:OBT[diff].sk,slot,dead:0,pos:1,wob:Math.random()*6,rock:0,hits:0,rcd:0,charged:false,agile:0,ghost:0,blind:0,icy:0,frozen:0,para:0,over:0};
 }
 function addHaz(k,s,u,owner){
-  const d={cone:[5,6],olej:[14,11],mud:[14,11],rock:[8,9],mina:[8,8]}[k];
+  const d={cone:[5,6],olej:[14,11],mud:[14,11],rock:[8,9],mina:[8,8],nut:[4,5]}[k];
   const h={k,s:mod(s,G.L),u:clamp(u,-ROADW+6,ROADW-6),r:d[0],rs:d[1],dead:false,owner,age:0,dyn:!!owner};
   G.haz.push(h);return h;
 }
@@ -613,7 +672,7 @@ function rankCars(){
   a.forEach((c,i)=>c.pos=i+1);return a;
 }
 function hitCar(c,power,fx){
-  if(c.shield>0||c.star>0||c.leap>0||c.rock>0){if(fx)burst(c.s,rx(c.s)+c.u,5,['#9fe0ff','#fff'],60);return false;}
+  if(c.shield>0||c.star>0||c.leap>0||c.rock>0||c.ghost>0){if(fx)burst(c.s,rx(c.s)+c.u,5,['#9fe0ff','#fff'],60);return false;}
   c.spin=power;c.v*=.4;c.dead=0;burst(c.s,rx(c.s)+c.u,10,[C.gold,'#ff7a1a','#fff'],90);
   if(c.pl){sfx('hit');G.shake=.3;}return true;
 }
@@ -637,12 +696,32 @@ function fire(c,k,spec){
    case'scan':G.proj.push({k:'ring',s:c.s+60,u:c.u,t:0,life:.6,o:c});for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L);if(ds>0&&ds<240&&!(o.shield>0||o.star>0||o.leap>0||o.rock>0))o.slow=Math.max(o.slow,2.5);}sfx('wave');break;
    case'warp':burst(c.s,x,14,['#9fe0ff','#fff','#c8a0ff'],100);c.s+=200;burst(c.s,x,14,['#9fe0ff','#fff','#c8a0ff'],100);sfx('star');break;
    case'drones':{const r=rankCars(),i=r.indexOf(c),tg=r.slice(Math.max(0,i-3),i);if(!tg.length)tg.push(null);tg.forEach((t,k)=>G.proj.push({k:'drone',s:c.s+14,u:c.u+(k-1)*12,v:c.v+190,o:c,tg:t,life:6}));sfx('eagle');break;}
+   case'sanctions':for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L);if(ds>0&&ds<260&&!prot(o)){o.item=null;o.spCd=Math.max(o.spCd,SPEC[o.p.spec].cd*.6);o.charged=false;o.slow=Math.max(o.slow,1.2);label(o,'SANKCE','#ff6b5e');}}sfx('wave');break;
+   case'airstrike':{const ah=G.cars.filter(o=>o!==c&&wrapD(o.s-c.s,G.L)>0&&wrapD(o.s-c.s,G.L)<320).sort((a,b)=>wrapD(a.s-c.s,G.L)-wrapD(b.s-c.s,G.L)).slice(0,3);
+     if(!ah.length)G.proj.push({k:'strike',s:c.s+200,u:c.u,v:0,t:1,o:c,life:3});
+     ah.forEach(o=>G.proj.push({k:'strike',s:o.s+o.v*.9,u:o.u,v:0,t:.9,o:c,life:3}));sfx('rocket');break;}
+   case'shove':G.proj.push({k:'ring',s:c.s+40,u:c.u,t:0,life:.6,o:c});for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L),du=o.u-c.u;if(ds>0&&ds<150&&Math.abs(du)<80&&!prot(o)){o.u=clamp(o.u+(du>=0?1:-1)*48,-ROADW-6,ROADW+6);o.v*=.8;label(o,'ODHOZEN!','#ffd23f');}}sfx('wave');break;
+   case'medic':c.spin=0;c.slow=0;c.icy=0;c.blind=0;c.frozen=0;c.shield=Math.max(c.shield,2.5);c.boost=Math.max(c.boost,1.2);if(!c.item)c.item='boost';burst(c.s,x,12,['#ff6b8a','#fff','#7fd17f'],70);sfx('shield');break;
+   case'agile':c.agile=4;sfx('boost');break;
+   case'ghost':c.ghost=4;sfx('star');break;
+   case'paint':for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L);if(ds>0&&ds<240&&!prot(o)){o.blind=2.6;o.paintCol=pick(['#ff6b5e','#ffd23f','#6fb8ff','#7fd17f','#c06aff']);burst(o.s,rx(o.s)+o.u,10,[o.paintCol,'#fff'],60);}}sfx('oil');break;
+   case'skydive':{const r=rankCars(),i=r.indexOf(c),t=i>0?r[i-1]:null;burst(c.s,x,10,['#fff','#d8d8e4'],60);
+     if(t&&!t.fin&&wrapD(t.s-c.s,G.L)<700){c.s=t.s+42;c.u=clamp(t.u+(Math.random()<.5?-1:1)*8,-ROADW+10,ROADW-10);}else c.s+=160;
+     c.leap=.9;c.para=1.2;sfx('leap');break;}
+   case'ice':for(const o of G.cars){if(o===c)continue;if(Math.abs(wrapD(o.s-c.s,G.L))<500&&!prot(o))o.icy=4;}sfx('shield');break;
+   case'bounce':for(let i=-1;i<=1;i++)G.proj.push({k:'ball',s:c.s+16,u:c.u+i*8,v:c.v+120,vu:i*110||(Math.random()<.5?-70:70),o:c,life:3.6});sfx('rocket');break;
+   case'freeze':{const r=rankCars(),i=r.indexOf(c),t=i>0?r[i-1]:null;if(t&&!prot(t)&&wrapD(t.s-c.s,G.L)<400){t.frozen=1.4;t.v=0;label(t,'STOP!','#9fe0ff');}sfx('shield');break;}
+   case'overclock':c.boost=Math.max(c.boost,3);c.over=3;if(!c.item)c.item=pick(ITEM_KINDS);sfx('boost');break;
+   case'peanuts':for(let i=0;i<7;i++)addHaz('nut',c.s-22-rnd(0,40),c.u+rnd(-34,34),c);sfx('cone');break;
+   case'cannon':G.proj.push({k:'cannon',s:c.s+18,u:c.u,v:c.v+200,o:c,life:3,hit:[]});sfx('boom');break;
    case'wave':{G.proj.push({k:'ring',s:c.s,u:c.u,t:0,life:.6,o:c});
      for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L);if(ds>-60&&ds<110&&!(o.shield>0||o.star>0||o.leap>0||o.rock>0)){o.slow=Math.max(o.slow,2.2);}}
      sfx('wave');break;}
   }
   if(c.pl&&spec)toast(c.p.sn.toUpperCase()+'!',C.gold,1.2);
 }
+function prot(o){return o.shield>0||o.star>0||o.leap>0||o.rock>0||o.ghost>0;}
+function label(o,t,col){G.proj.push({k:'label',s:o.s,u:o.u,o,tg:o,txt:t,col,life:1.1,v:0});}
 function aiThink(c,dt){
   const L=G.L,W=ROADW;
   c.laneT-=dt;if(c.laneT<=0){c.laneT=rnd(2,4);c.lane=rnd(-ROADW+18,ROADW-18);}
@@ -664,6 +743,7 @@ function aiThink(c,dt){
     for(const b of G.box){if(b.cd>0)continue;const ds=wrapD(b.s-c.s,L);if(ds>10&&ds<110&&Math.abs(b.u-c.u)<34){tgt=b.u;break;}}
   }
   const d=tgt-c.u;c.steer=Math.abs(d)<3?0:clamp(d/9,-1,1);c.brake=false;
+  if(c.blind>0)c.steer=Math.sin(G.t*3+c.wob*5);
   /* použití předmětů a schopností */
   c.thinkT-=dt;if(c.thinkT>0)return;c.thinkT=rnd(.5,1.1);
   const ahead=G.cars.filter(o=>o!==c&&wrapD(o.s-c.s,L)>10&&wrapD(o.s-c.s,L)<140&&Math.abs(o.u-c.u)<24&&!o.fin);
@@ -671,7 +751,11 @@ function aiThink(c,dt){
   const use=k=>{
     if(k==='rocket'||k==='volley'||k==='eagle')return ahead.length>0||(k==='eagle'&&c.pos>1&&Math.random()<.3);
     if(k==='oil'||k==='mine'||k==='cones')return behind.length>0;
-    if(k==='drones')return c.pos>1;
+    if(k==='drones'||k==='skydive'||k==='ice')return c.pos>1;
+    if(k==='sanctions'||k==='paint'||k==='airstrike'||k==='shove')return G.cars.some(o=>o!==c&&wrapD(o.s-c.s,L)>0&&wrapD(o.s-c.s,L)<200);
+    if(k==='freeze'||k==='cannon'||k==='bounce')return ahead.length>0;
+    if(k==='peanuts')return behind.length>0;
+    if(k==='medic')return c.spin>0||c.slow>0||c.icy>0||c.blind>0||Math.random()<.3;
     if(k==='tweets'||k==='scan')return ahead.length>0;
     if(k==='slime')return behind.length>0;
     if(k==='wave')return G.cars.some(o=>o!==c&&Math.abs(wrapD(o.s-c.s,L))<60);
@@ -684,17 +768,19 @@ function aiThink(c,dt){
 function stepCar(c,dt,rubber){
   const L=G.L;
   c.spin=Math.max(0,c.spin-dt);c.slow=Math.max(0,c.slow-dt);c.boost=Math.max(0,c.boost-dt);c.shield=Math.max(0,c.shield-dt);
-  c.star=Math.max(0,c.star-dt);c.leap=Math.max(0,c.leap-dt);c.charge=Math.max(0,c.charge-dt);c.rock=Math.max(0,c.rock-dt);c.rcd=Math.max(0,c.rcd-dt);c.spCd=Math.max(0,c.spCd-dt);c.itemT+=dt;
+  c.star=Math.max(0,c.star-dt);c.leap=Math.max(0,c.leap-dt);c.charge=Math.max(0,c.charge-dt);c.rock=Math.max(0,c.rock-dt);c.rcd=Math.max(0,c.rcd-dt);for(const k of['agile','ghost','blind','icy','frozen','para','over'])c[k]=Math.max(0,c[k]-dt);c.spCd=Math.max(0,c.spCd-dt);c.itemT+=dt;
   if(!G.go){c.v=0;return;}
+  if(c.frozen>0){c.v=0;return;}
   let steer=c.steer,brake=c.brake;
   if(c.spin>0){steer=0;c.ang+=720*dt;}else c.ang=0;
   const off=Math.abs(c.u)>ROADW-6&&c.leap<=0;
-  let tgt=c.vmax*rubber*((c.boost>0||c.star>0)?1.4:1)*(c.rock>0?1.7:1)*(c.slow>0?.55:1)*(off?.55:1);
+  let tgt=c.vmax*rubber*((c.boost>0||c.star>0)?1.4:1)*(c.rock>0?1.7:1)*(c.over>0?1.25:1)*(c.agile>0?1.12:1)*(c.slow>0?.55:1)*(off?.55:1);
   if(c.spin>0)tgt*=.35;
   if(brake)tgt=Math.min(tgt,45);
-  if(c.v<tgt)c.v=Math.min(tgt,c.v+c.acc*dt*((c.boost>0)?2.4:1));else c.v=Math.max(tgt,c.v-(brake?260:110)*dt);
+  if(c.v<tgt)c.v=Math.min(tgt,c.v+c.acc*dt*((c.boost>0)?2.4:1)*(c.agile>0?2:1));else c.v=Math.max(tgt,c.v-(brake?260:110)*dt);
   const grip=.4+.6*Math.min(1,c.v/90);
-  c.u+=steer*c.lat*grip*dt-slope(c.s)*c.v*DRIFT*dt;
+  c.u+=steer*c.lat*grip*(c.agile>0?1.8:1)*(c.icy>0?.35:1)*dt-slope(c.s)*c.v*DRIFT*dt;
+  if(c.icy>0)c.u+=Math.sin(G.t*2.3+c.wob*7)*38*dt;
   const lim=ROADW+8;if(c.u>lim){c.u=lim;c.v*=.985;}else if(c.u<-lim){c.u=-lim;c.v*=.985;}
   c.s+=c.v*dt;
   /* kola */
@@ -715,7 +801,8 @@ function stepCar(c,dt,rubber){
   for(const h of G.haz){
     if(h.dead)continue;if(h.owner===c&&h.age<1.3)continue;
     const ds=wrapD(h.s-c.s,L);if(Math.abs(ds)>h.rs+12||Math.abs(h.u-c.u)>h.r+9)continue;
-    if(c.leap>0||c.rock>0)continue;
+    if(c.leap>0||c.rock>0||c.ghost>0)continue;
+    if(h.k==='nut'){h.dead=true;if(c.shield<=0&&c.star<=0){c.slow=Math.max(c.slow,.8);if(c.spin<=0)c.spin=.35;}continue;}
     if(h.k==='cone'){h.dead=true;c.v*=.8;burst(h.s,rx(h.s)+h.u,5,['#ff7a1a','#fff'],70);if(c.pl)sfx('cone');}
     else if(h.k==='olej'){if(c.shield<=0&&c.star<=0&&c.spin<=0){c.spin=.9;c.v*=.85;if(c.pl)sfx('oil');}}
     else if(h.k==='mud'){c.slow=Math.max(c.slow,1.4);}
@@ -733,7 +820,7 @@ function carCollide(){
   const L=G.L;
   for(let i=0;i<G.cars.length;i++)for(let j=i+1;j<G.cars.length;j++){
     const a=G.cars[i],b=G.cars[j];
-    if(a.leap>0||b.leap>0)continue;
+    if(a.leap>0||b.leap>0||a.ghost>0||b.ghost>0)continue;
     const ds=wrapD(b.s-a.s,L),du=b.u-a.u;
     if(Math.abs(ds)<32&&Math.abs(du)<19){
       const f=ds>=0?a:b,r=ds>=0?b:a; /* r (vzadu) zpomalí */
@@ -749,6 +836,10 @@ function stepProj(dt){
   for(const p of G.proj){
     p.life-=dt;
     if(p.k==='ring'){p.t+=dt;p.s=p.o.s;p.u=p.o.u;continue;}
+    if(p.k==='label'){p.s=p.tg.s;p.u=p.tg.u;continue;}
+    if(p.k==='strike'){p.t-=dt;if(p.t<=0){p.life=0;burst(p.s,rx(p.s)+p.u,22,[C.gold,'#ff3b3b','#fff','#ff7a1a'],150);sfx('boom');if(Math.abs(wrapD(p.s-G.pl.s,L))<200)G.shake=.35;
+      for(const c of G.cars){if(c===p.o)continue;if(Math.abs(wrapD(c.s-p.s,L))<26&&Math.abs(c.u-p.u)<26)hitCar(c,1.2,true);}}continue;}
+    if(p.k==='ball'){p.u+=p.vu*dt;if(p.u>ROADW-6){p.u=ROADW-6;p.vu=-Math.abs(p.vu);}else if(p.u<-ROADW+6){p.u=-ROADW+6;p.vu=Math.abs(p.vu);}}
     if(p.k==='rocket'){
       let best=null,bd=1e9;
       for(const c of G.cars){if(c===p.o)continue;const ds=wrapD(c.s-p.s,L);if(ds>0&&ds<170&&Math.abs(c.u-p.u)<22&&ds<bd){bd=ds;best=c;}}
@@ -758,11 +849,12 @@ function stepProj(dt){
     }
     p.s+=p.v*dt;
     for(const c of G.cars){
-      if(c===p.o)continue;if((p.k==='eagle'||p.k==='drone')&&p.tg&&c!==p.tg)continue;
+      if(c===p.o||c.ghost>0)continue;if(p.hit&&p.hit.includes(c))continue;if((p.k==='eagle'||p.k==='drone')&&p.tg&&c!==p.tg)continue;
       const ds=wrapD(c.s-p.s,L);
       if(Math.abs(ds)<14&&Math.abs(c.u-p.u)<14){
         if(c.leap>0)continue;
-        if(p.k==='tweet'){if(hitCar(c,.5,true))c.slow=Math.max(c.slow,2.5);}else hitCar(c,p.k==='eagle'?1.4:1.1,true);burst(p.s,rx(p.s)+p.u,12,[C.gold,'#ff7a1a','#fff'],110);if(c.pl||p.o.pl)sfx('boom');p.life=0;break;
+        if(p.k==='tweet'){if(hitCar(c,.5,true))c.slow=Math.max(c.slow,2.5);}else hitCar(c,p.k==='eagle'?1.4:1.1,true);burst(p.s,rx(p.s)+p.u,12,[C.gold,'#ff7a1a','#fff'],110);if(c.pl||p.o.pl)sfx('boom');
+        if(p.k==='cannon'){p.hit.push(c);continue;}p.life=0;break;
       }
     }
   }
@@ -858,7 +950,7 @@ function drawWorld(){
     X.drawImage(sp,Math.round(rx(m.s)+m.side*m.off-G.camx+LW/2-sp.width/2),Math.round(carY-ds-sp.height/2));
   }
   for(const h of G.haz){
-    if(h.dead)continue;const sp=h.k==='cone'?SPR.cone:h.k==='olej'?SPR.olej:h.k==='mud'?SPR.mud:h.k==='rock'?SPR.rock:SPR.mina[(Math.floor(G.t*3))&1];
+    if(h.dead)continue;const sp=h.k==='cone'?SPR.cone:h.k==='olej'?SPR.olej:h.k==='mud'?SPR.mud:h.k==='rock'?SPR.rock:h.k==='nut'?SPR.nut:SPR.mina[(Math.floor(G.t*3))&1];
     drawSprW(sp,h.s,rx(h.s)+h.u);
   }
   for(const b of G.box){if(b.cd>0)continue;const bob=Math.round(Math.sin(G.t*4+b.s)*1.5);const ds=wrapD(b.s-G.camS,L);if(ds<-20||ds>carY+20)continue;
@@ -867,8 +959,10 @@ function drawWorld(){
   const order=G.cars.slice().sort((a,b)=>wrapD(b.s-a.s,L));
   for(const c of order)drawCar(c);
   for(const p of G.proj){
+    if(p.k==='label'){const[x,y]=scr(p.s,rx(p.s)+p.u);txt(p.txt,x,y-44-Math.round((1.1-p.life)*10),p.col,{al:'c',ol:C.ink});continue;}
+    if(p.k==='strike'){const[x,y]=scr(p.s,rx(p.s)+p.u);const col=(Math.floor(G.t*12)&1)?'#ff3b3b':'#fff';ring(X,x,y,14,col);ring(X,x,y,6,col);X.fillStyle=col;X.fillRect(x-18,y,8,1);X.fillRect(x+11,y,8,1);X.fillRect(x,y-18,1,8);X.fillRect(x,y+11,1,8);continue;}
     if(p.k==='ring'){const[x,y]=scr(p.s,rx(p.s)+p.u);const r=Math.round(p.t*160);ring(X,x,y,r,'#ffd23f');ring(X,x,y,Math.max(1,r-3),'#fff');continue;}
-    const sp=p.k==='rocket'?SPR.rocket:p.k==='tweet'?SPR.tweet:p.k==='drone'?SPR.drone[(Math.floor(G.t*12))&1]:SPR.eagle[(Math.floor(G.t*10))&1];drawSprW(sp,p.s,rx(p.s)+p.u);
+    const sp=p.k==='rocket'?SPR.rocket:p.k==='tweet'?SPR.tweet:p.k==='ball'?SPR.ball:p.k==='cannon'?SPR.cannon:p.k==='drone'?SPR.drone[(Math.floor(G.t*12))&1]:SPR.eagle[(Math.floor(G.t*10))&1];drawSprW(sp,p.s,rx(p.s)+p.u);
     if(p.k==='rocket'&&Math.random()<.7)G.parts.push({s:p.s-8,wx:rx(p.s)+p.u,vs:-50,vx:rnd(-8,8),l:.3,ml:.3,col:pick(['#ffb347','#fff3a0','#d0d0d8']),sz:2});
   }
   for(const p of G.parts){const[x,y]=scr(p.s,p.wx);X.globalAlpha=Math.min(1,p.l/p.ml*1.5);X.fillStyle=p.col;X.fillRect(x,y,p.sz,p.sz);}
@@ -880,7 +974,9 @@ function drawCar(c){
   let f=c.p.frames[0];if(c.spin>0)f=c.p.frames[Math.floor(c.ang/90)&3];
   const lift=c.leap>0?Math.round(Math.sin(Math.min(1,(1-c.leap))*Math.PI)*18):0;
   const x=Math.round(sx),y=Math.round(sy);
-  X.globalAlpha=.3;X.fillStyle='#000';X.fillRect(x-9,y-14+(lift?5:2),20,30);X.globalAlpha=1;
+  if(c.ghost>0)X.globalAlpha=.4;
+  X.globalAlpha*=.3;X.fillStyle='#000';X.fillRect(x-9,y-14+(lift?5:2),20,30);X.globalAlpha=c.ghost>0?.4:1;
+  if(c.para>0){const py=y-lift-40;X.fillStyle='#d8363a';for(let i=-14;i<=14;i++){const hh=Math.round(Math.sqrt(196-i*i)*.55);X.fillRect(x+i,py-hh,1,hh);}X.fillStyle='#f6f2e4';for(let i=-14;i<=14;i+=6)X.fillRect(x+i,py-8,2,8);X.fillStyle='#4a4f66';X.fillRect(x-12,py,1,16);X.fillRect(x+12,py,1,16);}
   if(c.star>0&&(Math.floor(G.t*14)&1)){X.globalAlpha=.55;X.fillStyle=C.gold;X.fillRect(x-f.width/2-1,y-f.height/2-lift-1,f.width+2,f.height+2);X.globalAlpha=1;}
   if(c.rock>0){const rf=SPR.bigRocket[(Math.floor(G.t*14))&1];X.drawImage(rf,Math.round(x-rf.width/2),Math.round(y-rf.height/2+4));}
   else X.drawImage(f,Math.round(x-f.width/2),Math.round(y-f.height/2-lift));
@@ -893,6 +989,11 @@ function drawCar(c){
     X.drawImage(bu,Math.round(x-bu.width/2),Math.round(y-lift+1));
     X.drawImage(hd,0,0,hd.width,hd.height,Math.round(x-hd.width*.75+lean),Math.round(y-lift-21+hy),Math.round(hd.width*1.5),Math.round(hd.height*1.5));
   }
+  X.globalAlpha=1;
+  if(c.frozen>0){X.globalAlpha=.55;X.fillStyle='#bfe8ff';X.fillRect(x-14,y-26,28,44);X.globalAlpha=1;X.fillStyle='#fff';X.fillRect(x-12,y-24,6,2);X.fillRect(x+6,y+10,4,2);}
+  if(c.blind>0&&c.paintCol){X.fillStyle=c.paintCol;X.fillRect(x-8,y-16,10,6);X.fillRect(x-2,y-12,9,7);X.fillRect(x+3,y-18,4,3);}
+  if(c.icy>0&&Math.random()<.3)G.parts.push({s:c.s+rnd(-10,14),wx:rx(c.s)+c.u+rnd(-14,14),vs:0,vx:0,l:.4,ml:.4,col:'#e6faff',sz:1});
+  if(c.over>0&&Math.random()<.6)G.parts.push({s:c.s-18,wx:rx(c.s)+c.u+rnd(-6,6),vs:-80,vx:0,l:.35,ml:.35,col:pick(['#76b900','#b8ff60']),sz:2});
   if(c.shield>0&&(c.shield>1||(Math.floor(G.t*10)&1))){ring(X,x,y-lift,21,'#9fe0ff');ring(X,x,y-lift,20,'#e6faff');}
   if(c.charge>0){X.fillStyle='#ff7a1a';X.fillRect(x-12,y-20-lift,3,3);X.fillRect(x+10,y-20-lift,3,3);}
   if(c.pl){const b=Math.round(Math.sin(G.t*6)*2);txt('▼',x,y-38+b-lift,C.gold,{al:'c',ol:C.ink});}
@@ -930,6 +1031,7 @@ function drawHud(){
     if(n>0&&n<=3){const k=1+(G.cd%1)*.6;txt(String(n),LW/2,LH*.3,C.gold,{al:'c',s:Math.round(6*k),ol:C.ink,sh:C.redD});}
     else txt('PŘIPRAV SE',LW/2,LH*.3,C.gold,{al:'c',s:3,ol:C.ink,sh:C.redD});
   }else if(G.msg){txt(G.msg.txt,LW/2,LH*.28,G.msg.col,{al:'c',s:clamp(Math.floor((LW-10)/tw(clean(G.msg.txt))),1,3),ol:C.ink,sh:C.redD});}
+  if(pl.blind>0){const a=Math.min(1,pl.blind)*.85,rg=mulberry(7);X.globalAlpha=a;X.fillStyle=pl.paintCol||'#ff6b5e';for(let i=0;i<7;i++){disc(X,Math.round(rg()*LW),Math.round(30+rg()*(LH-60)),Math.round(14+rg()*26),pl.paintCol||'#ff6b5e');}X.globalAlpha=1;}
   if(G.state==='intro')drawIntro();
   if(pl.fin)txt('CÍL!',LW/2,LH*.4,C.gold,{al:'c',s:5,ol:C.ink,sh:C.redD});
   if(TOUCHUI){for(const b of tbtns()){const on=TP[b.id];panel(b.x,b.y,b.w,b.h,on?C.navyL:'#1d3a8f99',on?C.white:C.gold);txt(b.t,b.x+b.w/2,b.y+b.h/2-3,C.white,{al:'c',s:b.id==='pause'?1:2});}}
@@ -1057,7 +1159,7 @@ function scrollSet(sc,my){const b=sc.bar;if(!b)return;sc.y=clamp((my-b.y-b.th/2)
 function scrollVis(sc,top,bot){if(top<sc.y)sc.y=top;else if(bot>sc.y+sc.rect.h)sc.y=bot-sc.rect.h;sc.y=clamp(sc.y,0,sc.max);}
 /* --- výběr prezidenta --- */
 const PS={sc:{y:0,max:0},cols:2};
-const shortName=p=>({bill:'BILL',hillary:'HILLARY',troosevelt:'TEDDY',froosevelt:'FDR',victoria:'VIKTORIE'}[p.id]||p.name.split(' ').pop().toUpperCase());
+const shortName=p=>({bill:'BILL',hillary:'HILLARY',troosevelt:'TEDDY',froosevelt:'FDR',aoc:'AOC',gwbush:'W. BUSH',ghwbush:'BUSH ST.',elsayed:'EL-SAYED'}[p.id]||p.name.split(' ').pop().toUpperCase());
 const CW=64,CH=66,GAP=4;
 function drawPres(){
   menuBg();X.fillStyle='#12162bcc';X.fillRect(0,0,LW,LH);
@@ -1103,7 +1205,7 @@ function drawPres(){
 }
 /* --- trať a obtížnost --- */
 const TS={sc:{y:0,max:0}};
-const TRPREV=[()=>SPR.whiteHouse,()=>SPR.rushmore,()=>SPR.towers[1],()=>SPR.cacti[2],()=>SPR.palms[0],()=>SPR.bigRocket[0]];
+const TRPREV=TRACKS.map(T=>({dc:()=>SPR.whiteHouse,rush:()=>SPR.rushmore,nyc:()=>SPR.towers[1],vegas:()=>SPR.cacti[2],beach:()=>SPR.palms[0],state:()=>SPR.desks[0],mars:()=>SPR.bigRocket[0]})[T.id]);
 function drawTrat(){
   menuBg();X.fillStyle='#12162bdd';X.fillRect(0,0,LW,LH);
   txt('VYBER TRAŤ',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
@@ -1286,6 +1388,6 @@ function frame(ts){
   if(AC&&engG){const on=SCR==='race'&&G&&!G.paused&&G.go&&CFG.sound;engG.gain.setTargetAtTime(on?.018:0,AC.currentTime,.05);if(on)engO.frequency.setTargetAtTime(48+G.pl.v*.8,AC.currentTime,.05);}
 }
 resize();buildSprites();buildSprites2();
-window.__g={get G(){return G},get SCR(){return SCR},set SCR(v){SCR=v},CFG,PRES,TRACKS,startRace,UI,get RES(){return RES},KEYS,TP,finishRace,stepRace,go,PS,rankCars};
+window.__dbg={HEADS,BUSTS};window.__g={get G(){return G},get SCR(){return SCR},set SCR(v){SCR=v},CFG,PRES,TRACKS,startRace,UI,get RES(){return RES},KEYS,TP,finishRace,stepRace,go,PS,rankCars};
 requestAnimationFrame(frame);
 </script></body></html>
