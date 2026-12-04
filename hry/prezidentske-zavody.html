@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs"><head><meta charset="utf-8"><title>Amerika</title>
+<html lang="en"><head><meta charset="utf-8"><title>America</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>html,body{margin:0;height:100%;background:#12162b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}canvas{display:block;outline:none;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}</style></head>
@@ -176,6 +176,32 @@ const LAYER={
 /* zrcadlí levou polovinu na pravou – postavy jsou pak přesně symetrické */
 function mirrorL(c){const g=c.getContext('2d'),w=c.width,h=c.height,id=g.getImageData(0,0,w,h),d=id.data;
   for(let y=0;y<h;y++)for(let x=0;x<(w>>1);x++){const a=(y*w+x)*4,b=(y*w+w-1-x)*4;for(let k=0;k<4;k++)d[b+k]=d[a+k];}g.putImageData(id,0,0);}
+/* Scale2x: zdvojí rozlišení pixel artu a zaoblí šikmé hrany */
+function scale2x(c){
+  const w=c.width,h=c.height,src=new Uint32Array(c.getContext('2d').getImageData(0,0,w,h).data.buffer);
+  const[o,g]=mk(w*2,h*2),id=g.createImageData(w*2,h*2),dst=new Uint32Array(id.data.buffer);
+  const at=(x,y)=>(x<0||y<0||x>=w||y>=h)?0:src[y*w+x];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const P=at(x,y),A=at(x,y-1),B=at(x+1,y),Cc=at(x-1,y),D=at(x,y+1);
+    let e0=P,e1=P,e2=P,e3=P;
+    if(Cc===A&&Cc!==D&&A!==B)e0=A;if(A===B&&A!==Cc&&B!==D)e1=B;if(D===Cc&&D!==B&&Cc!==A)e2=Cc;if(B===D&&B!==A&&D!==Cc)e3=D;
+    const i=(y*2)*w*2+x*2;dst[i]=e0;dst[i+1]=e1;dst[i+w*2]=e2;dst[i+w*2+1]=e3;
+  }
+  g.putImageData(id,0,0);return o;
+}
+/* Detaily ve dvojnásobném rozlišení: oči, nos, stínování tváří, textura vlasů */
+function detailHead(c,look,pal){
+  const g=c.getContext('2d'),w=c.width,h=c.height,id=g.getImageData(0,0,w,h),d=new Uint32Array(id.data.buffer);
+  const sk=u32(pal.skin),s2=u32(pal.skin2),hr=u32(pal.hair),h2=u32(pal.hair2),sd=u32(shade(pal.skin2,-.15));
+  /* textura vlasů a vousů */
+  for(let y=0;y<h;y++)for(let x=0;x<w/2;x++){const i=y*w+x;if(d[i]===hr&&((x+y*2)%5===0||(x*3+y)%11===0))d[i]=h2;}
+  /* stín na okraji obličeje */
+  for(let y=14;y<28;y++){for(let x=0;x<w/2;x++){const v=d[y*w+x];if(v===sk){d[y*w+x]=s2;break;}if(v!==0&&v!==hr&&v!==h2)break;}}
+  g.putImageData(id,0,0);
+  const glasses=look.some(l=>['glasses','pince','rgl','thinglass'].includes(l));
+  if(!glasses){R(g,5,18,3,2,'#f6f2e4');R(g,6,18,2,2,'#1a1a22');R(g,6,18,1,1,'#ffffff');}
+  R(g,10,21,1,1,shade(pal.skin2,-.25));R(g,11,19,1,1,shade(pal.skin,.25));
+}
 function makeHead(look,pal){
   const[c,g]=mk(12,16);const RR=(x,y,w,h,col)=>R(g,x,y,w,h,col),P=(x,y,col)=>RR(x,y,1,1,col);
   const FACE=[[3,8],[2,9],[1,10],[1,10],[1,10],[1,10],[2,9],[2,9],[3,8],[4,7]];
@@ -187,14 +213,15 @@ function makeHead(look,pal){
   ls.filter(l=>l.z===1).forEach(l=>l.f(RR,P,pal));
   const brow=pal.brow||pal.hair2;
   RR(3,8,2,1,brow);RR(7,8,2,1,brow);P(3,9,'#1a1a22');P(8,9,'#1a1a22');P(5,10,pal.skin2);P(6,10,pal.skin2);
-  const m=pal.mouth||'smile',dk='#7a1f24';
-  if(m==='lips'){P(3,11,'#b81a30');P(8,11,'#b81a30');RR(4,12,4,1,'#e02040');RR(5,11,2,1,'#e02040');}
-  else if(m==='grin'){P(3,11,dk);P(8,11,dk);RR(3,12,6,1,dk);RR(4,12,4,1,'#fff');}
+  const m=pal.mouth||'smile',dk='#7a1f24',cn=shade(pal.skin2,-.22);
+  if(m==='lips'){RR(4,12,4,1,'#e02040');RR(5,11,2,1,'#e02040');}
+  else if(m==='grin'){RR(3,12,6,1,dk);RR(4,12,4,1,'#fff');}
   else if(m==='flat')RR(4,12,4,1,dk);
-  else{P(3,11,dk);P(8,11,dk);RR(4,12,4,1,dk);}
+  else{RR(4,12,4,1,dk);}
   ls.filter(l=>l.z===3).forEach(l=>l.f(RR,P,pal));
   mirrorL(c);
-  return outl(c,pal.line||'#2a1812');
+  const big=scale2x(c);detailHead(big,look,pal);mirrorL(big);
+  return outl(big,pal.line||'#2a1812');
 }
 
 /* ---- Tělo (ramena, oblek, kravata) – vykukuje z auta pod hlavou ---- */
@@ -214,7 +241,6 @@ function makeBust(p){
   if(cl.scarf){R(g,5,0,10,4,cl.scarf);R(g,6,4,3,7,cl.scarf);R(g,7,4,1,7,shade(cl.scarf,-.25));R(g,5,0,10,1,shade(cl.scarf,.25));}
   if(cl.shine){R(g,2,4,1,6,'#5a5a68');R(g,16,5,1,5,'#3a3a48');}
   if(k==='sweater')for(let y=4;y<12;y+=3)R(g,9,y,2,1,'#6a5030');
-  if(cl.pin)R(g,4,4,2,2,cl.pin);
   mirrorL(c);
   return outl(c,'#0c0c14');
 }
@@ -431,7 +457,7 @@ function buildSprites2(){
   [c,g]=mk(40,30);R(g,0,10,40,12,'#2a6aa8');R(g,0,10,40,2,'#6fb8ff');for(let x=2;x<38;x+=6)R(g,x,14+((x/6|0)%2)*3,4,1,'#9fe0ff');SPR.water=c;
   [c,g]=mk(16,52);SPR.statue=(()=>{const[c,g]=mk(30,70);R(g,8,56,14,10,'#9a9aa4');R(g,6,66,18,4,'#7a7a84');R(g,11,22,8,34,'#4fb098');R(g,10,12,10,10,'#4fb098');R(g,12,4,2,8,'#ffd23f');R(g,16,2,2,10,'#ffd23f');R(g,8,0,2,8,'#ffd23f');R(g,20,6,2,8,'#ffd23f');R(g,19,22,5,3,'#4fb098');R(g,22,6,2,18,'#4fb098');R(g,23,0,3,6,'#ff9a3a');return outl(c,C.ink);})();
   SPR.signStart=sprSign('START',C.red,C.white);
-  SPR.signVegas=sprSign('NEVADA',C.gold,C.ink);SPR.signBeach=sprSign('PLÁŽ',C.navyL,C.white);SPR.signMars=sprSign('MARS',C.red,C.white);SPR.signNY=sprSign('NEW YORK',C.navy,C.gold);
+  SPR.signVegas=sprSign('NEVADA',C.gold,C.ink);SPR.signBeach=sprSign('BEACH',C.navyL,C.white);SPR.signMars=sprSign('MARS',C.red,C.white);SPR.signNY=sprSign('NEW YORK',C.navy,C.gold);
 }
 
 /* ===================== 4. DATA ===================== */
@@ -439,37 +465,37 @@ function buildSprites2(){
    Vrstvy vzhledu (look) jsou v LAYER. Schopnost (spec) je klíč ze SPEC. */
 const SK={sk:'#f1c9a5',sk2:'#d9a982'};
 const PRES=[
- {id:'washington',name:'George Washington',sub:'1. PREZIDENT',look:['wig','mustache'].slice(0,1),pal:{skin:SK.sk,skin2:SK.sk2,hair:'#ece9e2',hair2:'#c4c0b8',acc:'#c4c0b8',mouth:'smile'},car:'#1d3a8f',car2:'#f6f2e4',st:[3,3,3],spec:'shield',sn:'Ledový štít',joke:'Přes řeku Delaware přejel dřív, než to bylo cool.'},
- {id:'jefferson',name:'Thomas Jefferson',sub:'3. PREZIDENT',look:['ginger'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#c8642a',hair2:'#9b4318',acc:'#9b4318',mouth:'smile'},car:'#2f8f5a',car2:'#f6f2e4',st:[2,4,3],spec:'eagle',sn:'Orel svobody',joke:'Napsal Deklaraci nezávislosti. Parkování mu moc nešlo.'},
- {id:'lincoln',name:'Abraham Lincoln',sub:'16. PREZIDENT',look:['short','beard','hat'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#2a1c14',hair2:'#4a3226',acc:'#2a1c14',mouth:'flat'},car:'#2a2f44',car2:'#d8363a',st:[3,2,4],spec:'leap',sn:'Dlouhý skok',joke:'Je tak vysoký, že vidí zatáčky dřív než ostatní.'},
- {id:'arthur',name:'Chester A. Arthur',sub:'21. PREZIDENT',look:['mutton','mustache'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#4e3820',acc:'#4e3820',mouth:'smile'},car:'#7a3a9a',car2:'#ffd23f',st:[3,3,3],spec:'cones',sn:'Módní molo',joke:'Prý měl 80 párů kalhot. Do kufru auta se mu vešly všechny.'},
- {id:'troosevelt',name:'Theodore Roosevelt',sub:'26. PREZIDENT',look:['short','mustache','pince'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#6a4a2a',hair2:'#432c16',acc:'#432c16',mouth:'grin'},car:'#a8641c',car2:'#f6f2e4',st:[4,3,2],spec:'charge',sn:'Velký klacek',joke:'Mluv tiše, ale jeď rychle, a vezmi si velký klacek.'},
- {id:'froosevelt',name:'Franklin D. Roosevelt',sub:'32. PREZIDENT',look:['slick','pince'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a8a94',hair2:'#5e5e68',acc:'#5e5e68',mouth:'grin'},car:'#3a3f66',car2:'#8fcff4',st:[2,3,4],spec:'oil',sn:'Olejová lampa',joke:'Povídání u krbu mu šlo. Povídání u volantu o něco míň.'},
- {id:'eisenhower',name:'Dwight D. Eisenhower',sub:'34. PREZIDENT',look:['bald'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#c9c4b8',hair2:'#a8a398',acc:'#a8a398',mouth:'grin'},car:'#4a6a3a',car2:'#ffd23f',st:[3,4,2],spec:'mine',sn:'Minové pole',joke:'Plánoval vylodění v Normandii. Trať je proti tomu legrace.'},
- {id:'kennedy',name:'John F. Kennedy',sub:'35. PREZIDENT',look:['jfk'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#6a4a2a',hair2:'#432c16',acc:'#432c16',mouth:'grin'},car:'#d8363a',car2:'#f6f2e4',st:[4,2,3],spec:'rocket',sn:'Měsíční raketa',joke:'Slíbil Měsíc. Pro začátek stačí první místo.'},
- {id:'reagan',name:'Ronald Reagan',sub:'40. PREZIDENT',look:['pomp'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#3a2a1c',hair2:'#241810',acc:'#241810',mouth:'grin'},car:'#c8801c',car2:'#1d3a8f',st:[2,2,5].map((v,i)=>[3,3,3][i]),spec:'volley',sn:'Hvězdné války',joke:'Před startem se vždycky zeptá: „Kde je moje želé?“'},
- {id:'bill',name:'Bill Clinton',sub:'42. PREZIDENT',look:['silver'],pal:{skin:'#f3c9ab',skin2:'#d9a982',hair:'#d8d8de',hair2:'#a8a8b4',acc:'#a8a8b4',mouth:'grin',brow:'#8a8a94'},car:'#2a8fa8',car2:'#ffd23f',st:[3,2,4],spec:'wave',sn:'Saxofonová vlna',joke:'Zahraje sólo na saxofon a půlka pole zapomene šlápnout na plyn.'},
- {id:'hillary',name:'Hillary Rodham Clinton',sub:'POLITIČKA',look:['bob','blush'],pal:{skin:'#f3c9ab',skin2:'#dfae8e',hair:'#c9a05a',hair2:'#9a7430',acc:'#9a7430',mouth:'smile'},car:'#d8d8e4',car2:'#1d3a8f',st:[3,4,2],spec:'star',sn:'Zlatá hvězda',joke:'V kampani projela všech 50 států. Tady jí stačí tři kola.'},
- {id:'obama',name:'Barack Obama',sub:'44. PREZIDENT',look:['short'],pal:{skin:'#b07a52',skin2:'#8f6240',hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'grin',brow:'#2a1c14'},car:'#1d6ab0',car2:'#f6f2e4',st:[4,3,2],spec:'boost',sn:'Yes we can!',joke:'Před závodem hodí koš z deseti metrů. Potom vyhraje.'},
- {id:'grant',name:'Ulysses S. Grant',sub:'18. PREZIDENT',look:['short','beard'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#6a4a2a',hair2:'#432c16',acc:'#432c16',mouth:'flat'},car:'#3a5a8a',car2:'#ffd23f',st:[4,2,3],spec:'cannon',sn:'Dělová koule',joke:'Vyhrál občanskou válku. Dostat se před Lincolna na startu bylo těžší.'},
- {id:'carter',name:'Jimmy Carter',sub:'39. PREZIDENT',look:['short'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#c9c4b8',hair2:'#a8a398',acc:'#a8a398',mouth:'grin'},car:'#8a6a3a',car2:'#f6f2e4',st:[2,4,3],spec:'peanuts',sn:'Arašídová past',joke:'Pěstoval arašídy. Do nádrže jich dává pár pro štěstí.'},
- {id:'trump',name:'Donald J. Trump',sub:'45. A 47. PREZIDENT',look:['swoop'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#f0c060',hair2:'#d09a30',acc:'#d09a30',mouth:'flat'},car:'#ffd23f',car2:'#d8363a',st:[3,4,2],spec:'tweets',sn:'Tweetová bouře',joke:'Před startem slíbí, že to bude nejlepší závod, jaký kdy byl. Opravdu nejlepší.'},
- {id:'biden',name:'Joe Biden',sub:'46. PREZIDENT',look:['short','glasses'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#e6e6ee',hair2:'#b8b8c8',acc:'#b8b8c8',mouth:'grin'},car:'#6fa8dc',car2:'#f6f2e4',st:[2,3,4],spec:'slime',sn:'Zmrzlinová skvrna',joke:'Dá si před startem zmrzlinu. Kapka spadne na trať a soupeři to odnesou.'},
- {id:'musk',name:'Elon Musk',sub:'PODNIKATEL',look:['short'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'smile'},car:'#c8c8d4',car2:'#12162b',st:[5,2,2],spec:'rocketme',sn:'Raketové auto',joke:'Auto se mu na pár sekund přestaví na raketu. Brzdy si nechal na Mars.'},
- {id:'karp',name:'Alex Karp',sub:'PODNIKATEL',look:['curly'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a8a94',hair2:'#5e5e68',acc:'#5e5e68',mouth:'grin'},car:'#2a2a38',car2:'#ffd23f',st:[3,3,3],spec:'scan',sn:'Palantír',joke:'Vidí všechna data i všechna auta před sebou. Zatáčky ne, ty tu nejsou.'},
- {id:'taft',name:'William H. Taft',sub:'27. PREZIDENT',look:['receding','walrus'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a7a6a',hair2:'#5e5040',acc:'#5e5040',mouth:'smile'},car:'#5a3a6a',car2:'#f6f2e4',st:[3,3,3],spec:'freeze',sn:'Soudní příkaz',joke:'Byl prezidentem i předsedou Nejvyššího soudu. Pravidla závodu zná nazpaměť.'},
- {id:'luckey',name:'Palmer Luckey',sub:'ZAKLADATEL ANDURILU',look:['jfk','goatee'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a4a2a',hair2:'#5a3218',acc:'#5a3218',mouth:'grin'},car:'#e86a3a',car2:'#1b1b24',st:[3,4,2],spec:'drones',sn:'Roj dronů',joke:'Jezdí v havajské košili a žabkách. Drony mu hlídají zpětné zrcátko.'},
- {id:'huang',name:'Jensen Huang',sub:'ŠÉF NVIDIE',look:['short','thinglass'],pal:{skin:'#f0cfa8',skin2:'#d9b088',hair:'#3a3a40',hair2:'#5a5a64',acc:'#5a5a64',mouth:'grin'},car:'#76b900',car2:'#1b1b24',st:[4,3,2],spec:'overclock',sn:'Přetaktování',joke:'Kožená bunda za každého počasí. Jeho auto má víc výkonu než celý zbytek startovního pole.'},
- {id:'garfield',name:'James A. Garfield',sub:'20. PREZIDENT',look:['receding','beard','mustache'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#5a3e22',acc:'#5a3e22',mouth:'flat'},car:'#4a6a8a',car2:'#ffd23f',st:[3,3,3],spec:'bounce',sn:'Pythagorova věta',joke:'Vymyslel vlastní důkaz Pythagorovy věty. Odrazové úhly počítá z hlavy.'},
- {id:'ghwbush',name:'George H. W. Bush',sub:'41. PREZIDENT',look:['receding'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#d0d0d6',hair2:'#a8a8b4',acc:'#a8a8b4',mouth:'smile'},car:'#2a4a7a',car2:'#d8363a',st:[3,2,4],spec:'skydive',sn:'Seskok padákem',joke:'K devadesátinám skočil padákem. Startovní rošt je pro něj brnkačka.'},
- {id:'gwbush',name:'George W. Bush',sub:'43. PREZIDENT',look:['short','ears'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#9a9aa2',hair2:'#74747e',acc:'#74747e',mouth:'grin'},car:'#8a3a2a',car2:'#f6f2e4',st:[3,4,2],spec:'paint',sn:'Malířská paleta',joke:'V důchodu maluje obrazy. Soupeřům rád něco přimaluje na čelní sklo.'},
- {id:'gore',name:'Al Gore',sub:'VICEPREZIDENT',look:['slick'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#4a3a30',hair2:'#8a8a94',acc:'#8a8a94',mouth:'smile'},car:'#2f8f5a',car2:'#9fe0ff',st:[2,3,4],spec:'ice',sn:'Klimatická změna',joke:'Celý život mluví o klimatu. Na trati umí přivolat pořádnou zimu.'},
- {id:'cheney',name:'Dick Cheney',sub:'VICEPREZIDENT',look:['bald','thinglass'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#d8d8de',hair2:'#b0b0ba',acc:'#b0b0ba',mouth:'flat'},car:'#3a3a48',car2:'#8b90a4',st:[3,3,3],spec:'ghost',sn:'Stínová vláda',joke:'Prý řídil věci ze stínu. Tady ze stínu řídí auto.'},
- {id:'rubio',name:'Marco Rubio',sub:'MINISTR ZAHRANIČÍ',look:['short'],pal:{skin:'#e8c0a0',skin2:'#d0a484',hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'smile',brow:'#2a1c14'},car:'#1d3a8f',car2:'#9fe0ff',st:[3,3,3],spec:'sanctions',sn:'Sankce',joke:'Než se rozjede, stihne vyjednat dohodu se třemi kužely a jedním kamenem.'},
- {id:'hegseth',name:'Pete Hegseth',sub:'MINISTR VÁLKY',look:['slick'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#5a3e22',acc:'#5a3e22',mouth:'grin'},car:'#4a5a34',car2:'#f6f2e4',st:[4,3,2],spec:'airstrike',sn:'Letecký úder',joke:'Před nastoupením do auta dá dvacet kliků. Pro jistotu ještě dvacet.'},
- {id:'aoc',name:'Alexandria Ocasio-Cortez',sub:'KONGRESMANKA',look:['long','hoops'],pal:{skin:'#e8c09c',skin2:'#d0a47e',hair:'#2a1810',hair2:'#4a3020',acc:'#4a3020',mouth:'lips',brow:'#2a1810'},car:'#d8363a',car2:'#f6f2e4',st:[3,4,2],spec:'shove',sn:'Megafon',joke:'Červená rtěnka, zelené plány a nejrychlejší reakce v celém startovním poli.'},
- {id:'elsayed',name:'Abdul El-Sayed',sub:'LÉKAŘ A POLITIK',look:['short','trimbeard'],pal:{skin:'#c89a70',skin2:'#b08458',hair:'#1b1410',hair2:'#2a2018',acc:'#1b1410',mouth:'grin',brow:'#1b1410'},car:'#f6f2e4',car2:'#2a8fa8',st:[2,3,4],spec:'medic',sn:'Doktorská péče',joke:'Lékař. Po každé srážce ostatním změří tlak.'},
- {id:'ossoff',name:'Jon Ossoff',sub:'SENÁTOR ZA GEORGII',look:['jfk'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#3a2a1c',hair2:'#2a1c10',acc:'#2a1c10',mouth:'grin',brow:'#3a2a1c'},car:'#6fa8dc',car2:'#1d3a8f',st:[3,4,2],spec:'agile',sn:'Mladická energie',joke:'Jeden z nejmladších senátorů. Do auta naskočí, aniž by otevřel dveře.'}
+ {id:'washington',name:'George Washington',sub:'1ST PRESIDENT',look:['wig','mustache'].slice(0,1),pal:{skin:SK.sk,skin2:SK.sk2,hair:'#ece9e2',hair2:'#c4c0b8',acc:'#c4c0b8',mouth:'smile'},car:'#1d3a8f',car2:'#f6f2e4',st:[3,3,3],spec:'shield',sn:'Ice Shield',joke:'Crossed the Delaware before it was cool.'},
+ {id:'jefferson',name:'Thomas Jefferson',sub:'3RD PRESIDENT',look:['ginger'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#c8642a',hair2:'#9b4318',acc:'#9b4318',mouth:'smile'},car:'#2f8f5a',car2:'#f6f2e4',st:[2,4,3],spec:'eagle',sn:'Liberty Eagle',joke:'Wrote the Declaration of Independence. Parking, not so much.'},
+ {id:'lincoln',name:'Abraham Lincoln',sub:'16TH PRESIDENT',look:['short','beard','hat'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#2a1c14',hair2:'#4a3226',acc:'#2a1c14',mouth:'flat'},car:'#2a2f44',car2:'#d8363a',st:[3,2,4],spec:'leap',sn:'Long Jump',joke:'So tall he sees the finish line before anyone else.'},
+ {id:'arthur',name:'Chester A. Arthur',sub:'21ST PRESIDENT',look:['mutton','mustache'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#4e3820',acc:'#4e3820',mouth:'smile'},car:'#7a3a9a',car2:'#ffd23f',st:[3,3,3],spec:'cones',sn:'Catwalk',joke:'Said to own 80 pairs of trousers. All of them fit in the trunk.'},
+ {id:'troosevelt',name:'Theodore Roosevelt',sub:'26TH PRESIDENT',look:['short','mustache','pince'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#6a4a2a',hair2:'#432c16',acc:'#432c16',mouth:'grin'},car:'#a8641c',car2:'#f6f2e4',st:[4,3,2],spec:'charge',sn:'Big Stick',joke:'Speak softly, drive fast and carry a big stick.'},
+ {id:'froosevelt',name:'Franklin D. Roosevelt',sub:'32ND PRESIDENT',look:['slick','pince'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a8a94',hair2:'#5e5e68',acc:'#5e5e68',mouth:'grin'},car:'#3a3f66',car2:'#8fcff4',st:[2,3,4],spec:'oil',sn:'Oil Lamp',joke:'Great at fireside chats. Steering-wheel chats, a little less.'},
+ {id:'eisenhower',name:'Dwight D. Eisenhower',sub:'34TH PRESIDENT',look:['bald'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#c9c4b8',hair2:'#a8a398',acc:'#a8a398',mouth:'grin'},car:'#4a6a3a',car2:'#ffd23f',st:[3,4,2],spec:'mine',sn:'Minefield',joke:'Planned D-Day. This race is a walk in the park.'},
+ {id:'kennedy',name:'John F. Kennedy',sub:'35TH PRESIDENT',look:['jfk'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#6a4a2a',hair2:'#432c16',acc:'#432c16',mouth:'grin'},car:'#d8363a',car2:'#f6f2e4',st:[4,2,3],spec:'rocket',sn:'Moon Rocket',joke:'Promised the Moon. First place will do for now.'},
+ {id:'reagan',name:'Ronald Reagan',sub:'40TH PRESIDENT',look:['pomp'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#3a2a1c',hair2:'#241810',acc:'#241810',mouth:'grin'},car:'#c8801c',car2:'#1d3a8f',st:[2,2,5].map((v,i)=>[3,3,3][i]),spec:'volley',sn:'Star Wars',joke:'Before every start he asks: "Where are my jelly beans?"'},
+ {id:'bill',name:'Bill Clinton',sub:'42ND PRESIDENT',look:['silver'],pal:{skin:'#f3c9ab',skin2:'#d9a982',hair:'#d8d8de',hair2:'#a8a8b4',acc:'#a8a8b4',mouth:'grin',brow:'#8a8a94'},car:'#2a8fa8',car2:'#ffd23f',st:[3,2,4],spec:'wave',sn:'Sax Wave',joke:'Plays a sax solo and half the field forgets to hit the gas.'},
+ {id:'hillary',name:'Hillary Rodham Clinton',sub:'POLITICIAN',look:['bob','blush'],pal:{skin:'#f3c9ab',skin2:'#dfae8e',hair:'#c9a05a',hair2:'#9a7430',acc:'#9a7430',mouth:'smile'},car:'#d8d8e4',car2:'#1d3a8f',st:[3,4,2],spec:'star',sn:'Gold Star',joke:'Campaigned in all 50 states. Three laps are nothing.'},
+ {id:'obama',name:'Barack Obama',sub:'44TH PRESIDENT',look:['short'],pal:{skin:'#b07a52',skin2:'#8f6240',hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'grin',brow:'#2a1c14'},car:'#1d6ab0',car2:'#f6f2e4',st:[4,3,2],spec:'boost',sn:'Yes we can!',joke:'Sinks a three-pointer before the race. Then wins it.'},
+ {id:'grant',name:'Ulysses S. Grant',sub:'18TH PRESIDENT',look:['short','beard'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#6a4a2a',hair2:'#432c16',acc:'#432c16',mouth:'flat'},car:'#3a5a8a',car2:'#ffd23f',st:[4,2,3],spec:'cannon',sn:'Cannonball',joke:'Won the Civil War. Getting ahead of Lincoln at the start was harder.'},
+ {id:'carter',name:'Jimmy Carter',sub:'39TH PRESIDENT',look:['short'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#c9c4b8',hair2:'#a8a398',acc:'#a8a398',mouth:'grin'},car:'#8a6a3a',car2:'#f6f2e4',st:[2,4,3],spec:'peanuts',sn:'Peanut Trap',joke:'Former peanut farmer. Drops a few in the tank for luck.'},
+ {id:'trump',name:'Donald J. Trump',sub:'45TH AND 47TH PRESIDENT',look:['swoop'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#f0c060',hair2:'#d09a30',acc:'#d09a30',mouth:'flat'},car:'#ffd23f',car2:'#d8363a',st:[3,4,2],spec:'tweets',sn:'Tweetstorm',joke:'Promises this will be the best race ever. Truly the best.'},
+ {id:'biden',name:'Joe Biden',sub:'46TH PRESIDENT',look:['short','glasses'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#e6e6ee',hair2:'#b8b8c8',acc:'#b8b8c8',mouth:'grin'},car:'#6fa8dc',car2:'#f6f2e4',st:[2,3,4],spec:'slime',sn:'Ice Cream Spill',joke:'Grabs an ice cream before the start. One drop hits the track and rivals pay for it.'},
+ {id:'musk',name:'Elon Musk',sub:'ENTREPRENEUR',look:['short'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'smile'},car:'#c8c8d4',car2:'#12162b',st:[5,2,2],spec:'rocketme',sn:'Rocket Car',joke:'His car turns into a rocket for a few seconds. He left the brakes on Mars.'},
+ {id:'karp',name:'Alex Karp',sub:'PALANTIR CEO',look:['curly'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a8a94',hair2:'#5e5e68',acc:'#5e5e68',mouth:'grin'},car:'#2a2a38',car2:'#ffd23f',st:[3,3,3],spec:'scan',sn:'Palantir',joke:'Sees all the data and every car ahead of him.'},
+ {id:'taft',name:'William H. Taft',sub:'27TH PRESIDENT',look:['receding','walrus'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#8a7a6a',hair2:'#5e5040',acc:'#5e5040',mouth:'smile'},car:'#5a3a6a',car2:'#f6f2e4',st:[3,3,3],spec:'freeze',sn:'Court Order',joke:'President and Chief Justice. Knows every rule of the race by heart.'},
+ {id:'luckey',name:'Palmer Luckey',sub:'ANDURIL FOUNDER',look:['jfk','goatee'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a4a2a',hair2:'#5a3218',acc:'#5a3218',mouth:'grin'},car:'#e86a3a',car2:'#1b1b24',st:[3,4,2],spec:'drones',sn:'Drone Swarm',joke:'Races in a Hawaiian shirt and flip-flops. Drones watch his mirrors.'},
+ {id:'huang',name:'Jensen Huang',sub:'NVIDIA CEO',look:['short','thinglass'],pal:{skin:'#f0cfa8',skin2:'#d9b088',hair:'#3a3a40',hair2:'#5a5a64',acc:'#5a5a64',mouth:'grin'},car:'#76b900',car2:'#1b1b24',st:[4,3,2],spec:'overclock',sn:'Overclock',joke:'Leather jacket in any weather. His car has more compute than the rest of the grid.'},
+ {id:'garfield',name:'James A. Garfield',sub:'20TH PRESIDENT',look:['receding','beard','mustache'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#5a3e22',acc:'#5a3e22',mouth:'flat'},car:'#4a6a8a',car2:'#ffd23f',st:[3,3,3],spec:'bounce',sn:'Pythagoras',joke:'Wrote his own proof of the Pythagorean theorem. Calculates bounce angles in his head.'},
+ {id:'ghwbush',name:'George H. W. Bush',sub:'41ST PRESIDENT',look:['receding'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#d0d0d6',hair2:'#a8a8b4',acc:'#a8a8b4',mouth:'smile'},car:'#2a4a7a',car2:'#d8363a',st:[3,2,4],spec:'skydive',sn:'Skydive',joke:'Went skydiving on his 90th birthday. The starting grid is easy.'},
+ {id:'gwbush',name:'George W. Bush',sub:'43RD PRESIDENT',look:['short','ears'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#9a9aa2',hair2:'#74747e',acc:'#74747e',mouth:'grin'},car:'#8a3a2a',car2:'#f6f2e4',st:[3,4,2],spec:'paint',sn:'Paint Palette',joke:'Paints in retirement. Likes to add a little art to rivals windshields.'},
+ {id:'gore',name:'Al Gore',sub:'VICE PRESIDENT',look:['slick'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#4a3a30',hair2:'#8a8a94',acc:'#8a8a94',mouth:'smile'},car:'#2f8f5a',car2:'#9fe0ff',st:[2,3,4],spec:'ice',sn:'Climate Change',joke:'Talks about the climate a lot. On the track he can summon a real cold snap.'},
+ {id:'cheney',name:'Dick Cheney',sub:'VICE PRESIDENT',look:['bald','thinglass'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#d8d8de',hair2:'#b0b0ba',acc:'#b0b0ba',mouth:'flat'},car:'#3a3a48',car2:'#8b90a4',st:[3,3,3],spec:'ghost',sn:'Shadow Govt',joke:'Said to run things from the shadows. Here he drives from them.'},
+ {id:'rubio',name:'Marco Rubio',sub:'SECRETARY OF STATE',look:['short'],pal:{skin:'#e8c0a0',skin2:'#d0a484',hair:'#2a1c14',hair2:'#3a2a20',acc:'#2a1c14',mouth:'smile',brow:'#2a1c14'},car:'#1d3a8f',car2:'#9fe0ff',st:[3,3,3],spec:'sanctions',sn:'Sanctions',joke:'Negotiates a treaty with three cones and a rock before the green light.'},
+ {id:'hegseth',name:'Pete Hegseth',sub:'SECRETARY OF WAR',look:['slick'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#7a5a3a',hair2:'#5a3e22',acc:'#5a3e22',mouth:'grin'},car:'#4a5a34',car2:'#f6f2e4',st:[4,3,2],spec:'airstrike',sn:'Air Strike',joke:'Does twenty push-ups before getting in the car. Then twenty more.'},
+ {id:'aoc',name:'AOC',sub:'CONGRESSWOMAN',look:['long','hoops'],pal:{skin:'#e8c09c',skin2:'#d0a47e',hair:'#2a1810',hair2:'#4a3020',acc:'#4a3020',mouth:'lips',brow:'#2a1810'},car:'#d8363a',car2:'#f6f2e4',st:[3,4,2],spec:'shove',sn:'Megaphone',joke:'Red lipstick, green plans and the fastest replies on the grid.'},
+ {id:'elsayed',name:'Abdul El-Sayed',sub:'DOCTOR, POLITICIAN',look:['short','trimbeard'],pal:{skin:'#c89a70',skin2:'#b08458',hair:'#1b1410',hair2:'#2a2018',acc:'#1b1410',mouth:'grin',brow:'#1b1410'},car:'#f6f2e4',car2:'#2a8fa8',st:[2,3,4],spec:'medic',sn:'Doctor Care',joke:'A doctor. Checks everyone blood pressure after each crash.'},
+ {id:'ossoff',name:'Jon Ossoff',sub:'SENATOR, GEORGIA',look:['jfk'],pal:{skin:SK.sk,skin2:SK.sk2,hair:'#3a2a1c',hair2:'#2a1c10',acc:'#2a1c10',mouth:'grin',brow:'#3a2a1c'},car:'#6fa8dc',car2:'#1d3a8f',st:[3,4,2],spec:'agile',sn:'Youth Energy',joke:'One of the youngest senators. Jumps into the car without opening the door.'}
 ];
 PRES.find(p=>p.id==='reagan').st=[3,3,3];
 PRES.find(p=>p.id==='reagan').st=[2,3,4];
@@ -495,11 +521,11 @@ const CL={
  taft:{suit:'#3a3a48',shirt:'#f6f2e4',tie:'#8a2a2a',kind:'suit'},
  garfield:{suit:'#2a2a3a',shirt:'#f6f2e4',tie:'#1b1b24',kind:'bow'},
  ghwbush:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#b02a3a',kind:'suit'},
- gwbush:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#2a6ac8',kind:'suit',pin:'#d8363a'},
+ gwbush:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#2a6ac8',kind:'suit'},
  gore:{suit:'#2a2e38',shirt:'#f6f2e4',tie:'#2f8f5a',kind:'suit'},
  cheney:{suit:'#3a3a48',shirt:'#f6f2e4',tie:'#4a5a8a',kind:'suit'},
- rubio:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#6fa8dc',kind:'suit',pin:'#d8363a'},
- hegseth:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#d8363a',kind:'suit',pin:'#ffd23f'},
+ rubio:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#6fa8dc',kind:'suit'},
+ hegseth:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#d8363a',kind:'suit'},
  aoc:{suit:'#f0ece4',kind:'blouse'},
  elsayed:{suit:'#2a3040',shirt:'#f6f2e4',tie:null,kind:'suit'},
  ossoff:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#2a4a9a',kind:'suit'},
@@ -512,7 +538,7 @@ PRES.forEach(p=>p.cl=CL[p.id]);
  f('bill').look=['silver','nose'];f('trump').pal.mouth='flat';
  f('trump').look=['swoop'];f('hillary').look=['bob','blush'];})();
 /* Rarity postav */
-const RAR={common:{n:'BĚŽNÁ',c:'#a0a4b8'},rare:{n:'VZÁCNÁ',c:'#4fa0ff'},epic:{n:'EPICKÁ',c:'#c06aff'},legendary:{n:'LEGENDÁRNÍ',c:'#ffb020'}};
+const RAR={common:{n:'COMMON',c:'#a0a4b8'},rare:{n:'RARE',c:'#4fa0ff'},epic:{n:'EPIC',c:'#c06aff'},legendary:{n:'LEGENDARY',c:'#ffb020'}};
 (()=>{const r={legendary:['hillary'],epic:['washington','lincoln','arthur','kennedy','trump','musk','huang','rubio','hegseth','cheney','gwbush'],rare:['troosevelt','froosevelt','reagan','obama','bill','karp','luckey','taft','aoc','gore','ghwbush','ossoff','elsayed','garfield']};
  PRES.forEach(p=>{p.rar='common';for(const k in r)if(r[k].includes(p.id))p.rar=k;});
  const order=['washington','jefferson','lincoln','grant','garfield','arthur','troosevelt','taft','froosevelt','eisenhower','kennedy','carter','reagan','ghwbush','bill','gwbush','cheney','gore','obama','trump','biden','hillary','rubio','hegseth','aoc','elsayed','ossoff','musk','karp','luckey','huang'];
@@ -521,64 +547,64 @@ const RAR={common:{n:'BĚŽNÁ',c:'#a0a4b8'},rare:{n:'VZÁCNÁ',c:'#4fa0ff'},epi
 const PRES_BY={};PRES.forEach(p=>PRES_BY[p.id]=p);
 
 const SPEC={
- shield:{d:'Na 4 sekundy tě nic nezastaví.',cd:14},
- leap:{d:'Přeskočíš překážky i auta.',cd:12},
- charge:{d:'Turbo, které odhazuje soupeře.',cd:14},
- cones:{d:'Za sebe vyskládá řadu kuželů.',cd:10},
- oil:{d:'Za sebou nechá kluzkou skvrnu.',cd:9},
- mine:{d:'Za sebe pokládá tři miny.',cd:13},
- rocket:{d:'Raketa letí rovně a sundá auto před tebou.',cd:11},
- volley:{d:'Tři rakety najednou.',cd:16},
- wave:{d:'Zvuková vlna zpomalí auta kolem.',cd:13},
- star:{d:'Hvězda: nezranitelnost a rychlost.',cd:18},
- boost:{d:'Silné turbo na 2 sekundy.',cd:10},
- eagle:{d:'Orel sletí na auto před tebou.',cd:15},
- tweets:{d:'Pět tweetů vystřelí před tebe a zpomalí zasažené.',cd:13},
- slime:{d:'Za sebe nechá tři kluzké škraloupy.',cd:11},
- rocketme:{d:'Auto se na 3 s změní na raketu.',cd:20},
- scan:{d:'Zpomalí všechna auta před tebou.',cd:14},
- warp:{d:'Skočíš o kus dopředu.',cd:15},
- drones:{d:'Až tři drony sletí na auta před tebou.',cd:15},
- sanctions:{d:'Auta před tebou ztratí předmět, vybije se jim útok a zpomalí.',cd:14},
- airstrike:{d:'Zaměří až 3 auta před tebou a po chvíli tam bouchne.',cd:15},
- shove:{d:'Megafon odhodí auta před tebou do stran.',cd:11},
- medic:{d:'Vyléčí smyk i zpomalení, dá krátký štít a nitro do zásoby.',cd:13},
- agile:{d:'Na 4 s rychlejší zatáčení, zrychlení i rychlost.',cd:12},
- ghost:{d:'Na 4 s jsi neviditelný a projedeš auty, střelami i překážkami.',cd:15},
- paint:{d:'Postříká auta před tebou barvou, chvíli nevidí, kam jedou.',cd:14},
- skydive:{d:'Seskočíš padákem těsně před auto, které je v pořadí před tebou.',cd:16},
- ice:{d:'Ostatním na 4 s namrzne silnice a kloužou.',cd:15},
- bounce:{d:'Tři koule se odrážejí od krajů silnice a sráží auta.',cd:12},
- freeze:{d:'Auto těsně před tebou na chvíli úplně zastaví.',cd:13},
- overclock:{d:'Extrémní rychlost na 3 s a předmět navíc.',cd:16},
- peanuts:{d:'Za sebe rozsype arašídy, na kterých soupeři kloužou.',cd:10},
- cannon:{d:'Dělová koule proletí několika auty v řadě.',cd:14}
+ shield:{d:'Nothing can stop you for 4 seconds.',cd:14},
+ leap:{d:'Jump over obstacles and cars.',cd:12},
+ charge:{d:'A turbo that knocks rivals aside.',cd:14},
+ cones:{d:'Drops a row of cones behind you.',cd:10},
+ oil:{d:'Leaves a slippery oil slick behind you.',cd:9},
+ mine:{d:'Drops three mines behind you.',cd:13},
+ rocket:{d:'A rocket that flies straight and takes out the car ahead.',cd:11},
+ volley:{d:'Three rockets at once.',cd:16},
+ wave:{d:'A sound wave slows down nearby cars.',cd:13},
+ star:{d:'Star: invincibility and speed.',cd:18},
+ boost:{d:'A strong 2-second turbo.',cd:10},
+ eagle:{d:'An eagle swoops on the car ahead of you.',cd:15},
+ tweets:{d:'Fires five tweets ahead that slow down anyone hit.',cd:13},
+ slime:{d:'Leaves three sticky puddles behind you.',cd:11},
+ rocketme:{d:'Your car becomes a rocket for 3 s.',cd:20},
+ scan:{d:'Slows down every car ahead of you.',cd:14},
+ warp:{d:'Jump a little way ahead.',cd:15},
+ drones:{d:'Up to three drones hit the cars ahead of you.',cd:15},
+ sanctions:{d:'Cars ahead lose their item, their attack drains and they slow down.',cd:14},
+ airstrike:{d:'Targets up to 3 cars ahead, then it blows up there.',cd:15},
+ shove:{d:'The megaphone blasts the cars ahead to the sides.',cd:11},
+ medic:{d:'Cures spins and slowdowns, gives a short shield and a spare nitro.',cd:13},
+ agile:{d:'Faster steering, acceleration and speed for 4 s.',cd:12},
+ ghost:{d:'Invisible for 4 s: drive through cars, shots and obstacles.',cd:15},
+ paint:{d:'Splashes paint on the cars ahead, they cannot see for a moment.',cd:14},
+ skydive:{d:'Parachute down right in front of the car one place ahead.',cd:16},
+ ice:{d:'Freezes the road for everyone else for 4 s, they slide around.',cd:15},
+ bounce:{d:'Three balls bounce off the road edges and hit cars.',cd:12},
+ freeze:{d:'Stops the car right ahead of you completely for a moment.',cd:13},
+ overclock:{d:'Extreme speed for 3 s plus a bonus item.',cd:16},
+ peanuts:{d:'Scatters peanuts behind you that rivals slip on.',cd:10},
+ cannon:{d:'A cannonball that smashes through several cars in a row.',cd:14}
 };
 const ITEM_KINDS=['boost','shield','rocket','oil','mine','eagle'];
 const ITEM_ICON={boost:'i_nitro',shield:'i_stit',rocket:'i_raketa',oil:'i_olej',mine:'i_mina',eagle:'i_orel'};
-const ITEM_NAME={boost:'NITRO',shield:'ŠTÍT',rocket:'RAKETA',oil:'OLEJ',mine:'MINA',eagle:'OREL'};
-const OBT=[{n:'LEHKÁ',k:.86,sk:.4},{n:'STŘEDNÍ',k:.94,sk:.7},{n:'TĚŽKÁ',k:1.01,sk:1}];
+const ITEM_NAME={boost:'NITRO',shield:'SHIELD',rocket:'ROCKET',oil:'OIL',mine:'MINE',eagle:'EAGLE'};
+const OBT=[{n:'EASY',k:.86,sk:.4},{n:'MEDIUM',k:.94,sk:.7},{n:'HARD',k:1.01,sk:1}];
 const ROADW=108,DRIFT=.5;
 const TRACKS=[
- {id:'dc',n:'Washington, D.C.',sub:'MĚSTO, TŘEŠNĚ A PAMÁTKY',L:3400,seed:11,harm:[],g:['#4fa14a','#48993f'],road:['#4a4f66','#444960'],kerb:[C.red,C.white],
+ {id:'dc',n:'Washington, D.C.',sub:'CITY, CHERRIES, MONUMENTS',L:3400,seed:11,harm:[],g:['#4fa14a','#48993f'],road:['#4a4f66','#444960'],kerb:[C.red,C.white],
   deco:rg=>{const r=rg();return r<.5?pick2(rg,SPR.oaks):r<.8?pick2(rg,SPR.cherry):SPR.bush;},
   lms:()=>[{s:900,side:-1,off:ROADW+78,spr:SPR.whiteHouse},{s:2300,side:1,off:ROADW+78,spr:SPR.capitol},{s:1600,side:-1,off:ROADW+30,spr:SPR.obelisk[0]},{s:3000,side:1,off:ROADW+34,spr:SPR.pool},{s:4200,side:-1,off:ROADW+78,spr:SPR.lincolnM}]},
- {id:'rush',n:'Mount Rushmore',sub:'SKÁLY A ČTYŘI HLAVY',L:3700,seed:23,harm:[],g:['#c9a26a','#bf9860'],road:['#5a5568','#524d60'],kerb:[C.gold,C.ink],
+ {id:'rush',n:'Mount Rushmore',sub:'ROCKS AND FOUR HEADS',L:3700,seed:23,harm:[],g:['#c9a26a','#bf9860'],road:['#5a5568','#524d60'],kerb:[C.gold,C.ink],
   deco:rg=>{const r=rg();return r<.55?pick2(rg,SPR.pines):r<.8?pick2(rg,SPR.rocks):pick2(rg,SPR.cliffs);},
   lms:()=>[{s:1400,side:1,off:ROADW+84,spr:SPR.rushmore},{s:3400,side:-1,off:ROADW+84,spr:SPR.rushmore},{s:4700,side:1,off:ROADW+90,spr:SPR.rushmore}]},
- {id:'nyc',n:'New York',sub:'VELKÉ MĚSTO',L:3500,seed:31,harm:[],g:['#6a6e7a','#62666f'],road:['#3a3d4c','#343746'],kerb:[C.gold,C.ink],
+ {id:'nyc',n:'New York',sub:'THE BIG CITY',L:3500,seed:31,harm:[],g:['#6a6e7a','#62666f'],road:['#3a3d4c','#343746'],kerb:[C.gold,C.ink],
   deco:rg=>{const r=rg();return r<.7?pick2(rg,SPR.towers):pick2(rg,SPR.rocks);},
   lms:()=>[{s:1200,side:-1,off:ROADW+50,spr:SPR.statue},{s:2800,side:1,off:ROADW+50,spr:SPR.statue},{s:500,side:1,off:ROADW+30,spr:SPR.signNY}]},
- {id:'vegas',n:'Nevada',sub:'POUŠŤ A KAKTUSY',L:3600,seed:41,harm:[],g:['#e0c080','#d8b772'],road:['#5a4a4a','#524242'],kerb:[C.red,C.white],
+ {id:'vegas',n:'Nevada',sub:'DESERT AND CACTI',L:3600,seed:41,harm:[],g:['#e0c080','#d8b772'],road:['#5a4a4a','#524242'],kerb:[C.red,C.white],
   deco:rg=>{const r=rg();return r<.55?pick2(rg,SPR.cacti):pick2(rg,SPR.sandRocks);},
   lms:()=>[{s:1000,side:1,off:ROADW+40,spr:SPR.signVegas},{s:2600,side:-1,off:ROADW+40,spr:SPR.signVegas}]},
- {id:'beach',n:'Florida',sub:'PLÁŽ A PALMY',L:3300,seed:53,harm:[],g:['#f0dca0','#e8d294'],road:['#4a4f66','#444960'],kerb:[C.red,C.white],
+ {id:'beach',n:'Florida',sub:'BEACH AND PALMS',L:3300,seed:53,harm:[],g:['#f0dca0','#e8d294'],road:['#4a4f66','#444960'],kerb:[C.red,C.white],
   deco:rg=>{const r=rg();return r<.6?pick2(rg,SPR.palms):r<.85?SPR.bush:SPR.water;},
   lms:()=>[{s:800,side:-1,off:ROADW+40,spr:SPR.signBeach},{s:2300,side:1,off:ROADW+40,spr:SPR.signBeach}]},
- {id:'state',n:'Department of State',sub:'KANCELÁŘE, STOLY A ŠANONY',L:3300,seed:79,harm:[],g:['#c9c4b0','#bfb9a4'],road:['#7a2a2e','#722629'],kerb:[C.gold,C.white],
+ {id:'state',n:'Department of State',sub:'OFFICES, DESKS, FILES',L:3300,seed:79,harm:[],g:['#c9c4b0','#bfb9a4'],road:['#7a2a2e','#722629'],kerb:[C.gold,C.white],
   deco:rg=>{const r=rg();return r<.45?pick2(rg,SPR.desks):r<.62?SPR.cabinet:r<.8?SPR.potplant:r<.9?SPR.cooler:SPR.globe;},
   lms:()=>[{s:300,side:-1,off:ROADW+70,spr:SPR.signState},{s:1700,side:1,off:ROADW+70,spr:SPR.signState},{s:900,side:1,off:ROADW+16,spr:SPR.usflag[0],flag:1},{s:2500,side:-1,off:ROADW+16,spr:SPR.usflag[0],flag:1}]},
- {id:'mars',n:'Mars',sub:'RUDÁ PLANETA',L:3800,seed:67,harm:[],g:['#b0502e','#a64828'],road:['#4a3a3a','#443434'],kerb:[C.white,C.red],
+ {id:'mars',n:'Mars',sub:'THE RED PLANET',L:3800,seed:67,harm:[],g:['#b0502e','#a64828'],road:['#4a3a3a','#443434'],kerb:[C.white,C.red],
   deco:rg=>{const r=rg();return r<.6?pick2(rg,SPR.marsRocks):SPR.crater;},
   lms:()=>[{s:900,side:1,off:ROADW+40,spr:SPR.signMars},{s:2600,side:-1,off:ROADW+50,spr:SPR.bigRocket[0]}]}
 ];
@@ -641,7 +667,7 @@ function toast(txt,col,t){G.msg={txt,col:col||C.gold,t:t||1.4};}
 function startRace(){
   const T=TRACKS[CFG.track];makeTrackFn(T);
   G={T,L:T.L,laps:3,t:0,cd:3.4,go:false,state:'intro',camS:0,camx:0,haz:[],box:[],proj:[],parts:[],msg:null,endT:0,shake:0,diff:CFG.diff,cars:[],pl:null,paused:false,lastCd:4,deco:[],lm:[]};
-  const pp=PRES[CFG.pres];
+  if(!PRES[CFG.pres])CFG.pres=0;const pp=PRES[CFG.pres];
   const others=PRES.filter(p=>p!==pp).sort(()=>Math.random()-.5).slice(0,9);
   const slots=[...Array(10).keys()].sort(()=>Math.random()-.5);
   G.pl=newCar(pp,true,slots[0],CFG.diff);G.cars.push(G.pl);
@@ -697,11 +723,11 @@ function fire(c,k,spec){
    case'scan':G.proj.push({k:'ring',s:c.s+60,u:c.u,t:0,life:.6,o:c});for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L);if(ds>0&&ds<240&&!(o.shield>0||o.star>0||o.leap>0||o.rock>0))o.slow=Math.max(o.slow,2.5);}sfx('wave');break;
    case'warp':burst(c.s,x,14,['#9fe0ff','#fff','#c8a0ff'],100);c.s+=200;burst(c.s,x,14,['#9fe0ff','#fff','#c8a0ff'],100);sfx('star');break;
    case'drones':{const r=rankCars(),i=r.indexOf(c),tg=r.slice(Math.max(0,i-3),i);if(!tg.length)tg.push(null);tg.forEach((t,k)=>G.proj.push({k:'drone',s:c.s+14,u:c.u+(k-1)*12,v:c.v+190,o:c,tg:t,life:6}));sfx('eagle');break;}
-   case'sanctions':for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L);if(ds>0&&ds<260&&!prot(o)){o.item=null;o.spCd=Math.max(o.spCd,SPEC[o.p.spec].cd*.6);o.charged=false;o.slow=Math.max(o.slow,1.2);label(o,'SANKCE','#ff6b5e');}}sfx('wave');break;
+   case'sanctions':for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L);if(ds>0&&ds<260&&!prot(o)){o.item=null;o.spCd=Math.max(o.spCd,SPEC[o.p.spec].cd*.6);o.charged=false;o.slow=Math.max(o.slow,1.2);label(o,'SANCTIONED','#ff6b5e');}}sfx('wave');break;
    case'airstrike':{const ah=G.cars.filter(o=>o!==c&&wrapD(o.s-c.s,G.L)>0&&wrapD(o.s-c.s,G.L)<320).sort((a,b)=>wrapD(a.s-c.s,G.L)-wrapD(b.s-c.s,G.L)).slice(0,3);
      if(!ah.length)G.proj.push({k:'strike',s:c.s+200,u:c.u,v:0,t:1,o:c,life:3});
      ah.forEach(o=>G.proj.push({k:'strike',s:o.s+o.v*.9,u:o.u,v:0,t:.9,o:c,life:3}));sfx('rocket');break;}
-   case'shove':G.proj.push({k:'ring',s:c.s+40,u:c.u,t:0,life:.6,o:c});for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L),du=o.u-c.u;if(ds>0&&ds<150&&Math.abs(du)<80&&!prot(o)){o.u=clamp(o.u+(du>=0?1:-1)*48,-ROADW-6,ROADW+6);o.v*=.8;label(o,'ODHOZEN!','#ffd23f');}}sfx('wave');break;
+   case'shove':G.proj.push({k:'ring',s:c.s+40,u:c.u,t:0,life:.6,o:c});for(const o of G.cars){if(o===c)continue;const ds=wrapD(o.s-c.s,G.L),du=o.u-c.u;if(ds>0&&ds<150&&Math.abs(du)<80&&!prot(o)){o.u=clamp(o.u+(du>=0?1:-1)*48,-ROADW-6,ROADW+6);o.v*=.8;label(o,'BLASTED!','#ffd23f');}}sfx('wave');break;
    case'medic':c.spin=0;c.slow=0;c.icy=0;c.blind=0;c.frozen=0;c.shield=Math.max(c.shield,2.5);c.boost=Math.max(c.boost,1.2);if(!c.item)c.item='boost';burst(c.s,x,12,['#ff6b8a','#fff','#7fd17f'],70);sfx('shield');break;
    case'agile':c.agile=4;sfx('boost');break;
    case'ghost':c.ghost=4;sfx('star');break;
@@ -787,7 +813,7 @@ function stepCar(c,dt,rubber){
   /* kola */
   const lapNow=Math.floor(c.s/L)+1;
   if(lapNow>c.lap&&!c.fin){
-    if(c.lap>=1){const lt=G.t-c.lapStart;if(lt<c.bestLap)c.bestLap=lt;if(c.pl&&lapNow<=G.laps){sfx('lap');toast('KOLO '+lapNow+'/'+G.laps,C.gold,1.2);}}
+    if(c.lap>=1){const lt=G.t-c.lapStart;if(lt<c.bestLap)c.bestLap=lt;if(c.pl&&lapNow<=G.laps){sfx('lap');toast('LAP '+lapNow+'/'+G.laps,C.gold,1.2);}}
     c.lap=lapNow;c.lapStart=G.t;
   }
   if(!c.fin&&c.s>=G.laps*L){c.fin=true;c.finT=G.t-(c.s-G.laps*L)/Math.max(c.v,1);c.auto=true;c.item=null;if(c.pl){sfx('fin');G.endT=2.6;}}
@@ -828,7 +854,7 @@ function carCollide(){
       if(Math.abs(du)>Math.abs(ds)*.5){const push=(19-Math.abs(du))*.5*(du>=0?1:-1);a.u-=push;b.u+=push;}
       else{r.s-=.6;if(r.v>f.v)r.v=f.v*.97;}
       if(a.charge>0||a.rock>0)hitCar(b,1,true);if(b.charge>0||b.rock>0)hitCar(a,1,true);
-      for(const q of[a,b]){if(q.rcd<=0){q.rcd=.7;q.hits++;if(q.hits>=5){q.hits=0;q.spCd=0;q.charged=true;if(q.pl){sfx('pick');toast('SCHOPNOST NABITA!',C.gold,1.4);}}}}
+      for(const q of[a,b]){if(q.rcd<=0){q.rcd=.7;q.hits++;if(q.hits>=5){q.hits=0;q.spCd=0;q.charged=true;if(q.pl){sfx('pick');toast('ATTACK CHARGED!',C.gold,1.4);}}}}
     }
   }
 }
@@ -988,7 +1014,7 @@ function drawCar(c){
     let hy=Math.round(Math.sin(G.t*5+c.wob)*.8);if(c.boost>0)hy+=2;
     if(c.spin>0)lean=Math.sin(c.ang/18)*7;
     X.drawImage(bu,Math.round(x-bu.width/2),Math.round(y-lift+1));
-    X.drawImage(hd,0,0,hd.width,hd.height,Math.round(x-hd.width*.75+lean),Math.round(y-lift-21+hy),Math.round(hd.width*1.5),Math.round(hd.height*1.5));
+    X.drawImage(hd,Math.round(x-hd.width/2+lean),Math.round(y-lift-26+hy));
   }
   X.globalAlpha=1;
   if(c.frozen>0){X.globalAlpha=.55;X.fillStyle='#bfe8ff';X.fillRect(x-14,y-26,28,44);X.globalAlpha=1;X.fillStyle='#fff';X.fillRect(x-12,y-24,6,2);X.fillRect(x+6,y+10,4,2);}
@@ -997,7 +1023,7 @@ function drawCar(c){
   if(c.over>0&&Math.random()<.6)G.parts.push({s:c.s-18,wx:rx(c.s)+c.u+rnd(-6,6),vs:-80,vx:0,l:.35,ml:.35,col:pick(['#76b900','#b8ff60']),sz:2});
   if(c.shield>0&&(c.shield>1||(Math.floor(G.t*10)&1))){ring(X,x,y-lift,21,'#9fe0ff');ring(X,x,y-lift,20,'#e6faff');}
   if(c.charge>0){X.fillStyle='#ff7a1a';X.fillRect(x-12,y-20-lift,3,3);X.fillRect(x+10,y-20-lift,3,3);}
-  if(c.pl){const b=Math.round(Math.sin(G.t*6)*2);txt('▼',x,y-38+b-lift,C.gold,{al:'c',ol:C.ink});}
+  if(c.pl){const b=Math.round(Math.sin(G.t*6)*2);txt('▼',x,y-40+b-lift,C.gold,{al:'c',ol:C.ink});}
 }
 /* ---- HUD ---- */
 function panel(x,y,w,h,bg,bd){X.fillStyle=C.ink;X.fillRect(x-1,y-1,w+2,h+2);X.fillStyle=bd||C.gold;X.fillRect(x,y,w,h);X.fillStyle=bg||C.navyD;X.fillRect(x+1,y+1,w-2,h-2);}
@@ -1008,10 +1034,10 @@ function tbtns(){
 const TP={};
 function drawHud(){
   const pl=G.pl,rk=rankCars();
-  txt('KOLO '+clamp(pl.lap,1,G.laps)+'/'+G.laps,4,6,C.white,{ol:C.ink});
-  txt('POZ '+pl.pos+'/'+G.cars.length,4,17,pl.pos===1?C.gold:C.white,{ol:C.ink});
+  txt('LAP '+clamp(pl.lap,1,G.laps)+'/'+G.laps,4,6,C.white,{ol:C.ink});
+  txt('POS '+pl.pos+'/'+G.cars.length,4,17,pl.pos===1?C.gold:C.white,{ol:C.ink});
   txt(fmt(G.go?G.t:0),LW/2,6,C.white,{al:'c',ol:C.ink});
-  txt(Math.round(pl.v*.9)+' KM/H',LW/2,17,C.cream,{al:'c',ol:C.ink});
+  txt(Math.round(pl.v*.56)+' MPH',LW/2,17,C.cream,{al:'c',ol:C.ink});
   /* předmět + schopnost */
   panel(4,28,20,20,C.navyD,pl.item?C.gold:C.grayD);
   if(pl.item){const ic=SPR[ITEM_ICON[pl.item]];X.drawImage(ic,5,28,18,18);}else txt('?',14,35,C.grayD,{al:'c'});
@@ -1020,37 +1046,37 @@ function drawHud(){
   txt(pl.p.sn.toUpperCase().slice(0,14),30,33,rdy?C.gold:C.gray);
   X.fillStyle=C.ink;X.fillRect(30,41,bw,4);X.fillStyle=rdy?C.gold:C.navyL;X.fillRect(30,41,Math.round(bw*(1-pl.spCd/sp.cd)),4);
   for(let k=0;k<5;k++){X.fillStyle=C.ink;X.fillRect(4+k*9,51,8,6);X.fillStyle=(pl.charged&&(Math.floor(G.t*6)&1))?C.white:(k<pl.hits?C.redL:C.grayD);X.fillRect(5+k*9,52,6,4);}
-  txt('RÁMY',4+5*9+2,51,C.gray);
+  txt('RAMS',4+5*9+2,51,C.gray);
   /* postup */
   const bx=LW-8,y0=26,y1=LH-(TOUCHUI?120:20);
   X.fillStyle=C.ink;X.fillRect(bx-1,y0-2,6,y1-y0+4);X.fillStyle=C.grayD;X.fillRect(bx,y0,4,y1-y0);
   for(const c of rk.slice().reverse()){const p=clamp(c.s/(G.laps*G.L),0,1),yy=Math.round(y1-p*(y1-y0))-3;X.fillStyle=c.pl?C.gold:C.ink;X.fillRect(bx-2,yy-1,8,8);X.fillStyle=c.p.car;X.fillRect(bx-1,yy,6,6);}
-  if(!TOUCHUI&&G.state!=='intro'){if(rdy&&!pl.fin)txt('MEZERNÍK = ÚTOK!',4,61,(Math.floor(G.t*3)&1)?C.gold:C.white,{ol:C.ink});if(pl.item)txt('E = '+ITEM_NAME[pl.item],4,71,C.white,{ol:C.ink});}
+  if(!TOUCHUI&&G.state!=='intro'){if(rdy&&!pl.fin)txt('SPACE = ATTACK!',4,61,(Math.floor(G.t*3)&1)?C.gold:C.white,{ol:C.ink});if(pl.item)txt('E = '+ITEM_NAME[pl.item],4,71,C.white,{ol:C.ink});}
   /* hlášky */
   if(G.state==='count'){
     const n=Math.ceil(G.cd);
     if(n>0&&n<=3){const k=1+(G.cd%1)*.6;txt(String(n),LW/2,LH*.3,C.gold,{al:'c',s:Math.round(6*k),ol:C.ink,sh:C.redD});}
-    else txt('PŘIPRAV SE',LW/2,LH*.3,C.gold,{al:'c',s:3,ol:C.ink,sh:C.redD});
+    else txt('GET READY',LW/2,LH*.3,C.gold,{al:'c',s:3,ol:C.ink,sh:C.redD});
   }else if(G.msg){txt(G.msg.txt,LW/2,LH*.28,G.msg.col,{al:'c',s:clamp(Math.floor((LW-10)/tw(clean(G.msg.txt))),1,3),ol:C.ink,sh:C.redD});}
   if(pl.blind>0){const a=Math.min(1,pl.blind)*.85,rg=mulberry(7);X.globalAlpha=a;X.fillStyle=pl.paintCol||'#ff6b5e';for(let i=0;i<7;i++){disc(X,Math.round(rg()*LW),Math.round(30+rg()*(LH-60)),Math.round(14+rg()*26),pl.paintCol||'#ff6b5e');}X.globalAlpha=1;}
   if(G.state==='intro')drawIntro();
-  if(pl.fin)txt('CÍL!',LW/2,LH*.4,C.gold,{al:'c',s:5,ol:C.ink,sh:C.redD});
+  if(pl.fin)txt('FINISH!',LW/2,LH*.4,C.gold,{al:'c',s:5,ol:C.ink,sh:C.redD});
   if(TOUCHUI){for(const b of tbtns()){const on=TP[b.id];panel(b.x,b.y,b.w,b.h,on?C.navyL:'#1d3a8f99',on?C.white:C.gold);txt(b.t,b.x+b.w/2,b.y+b.h/2-3,C.white,{al:'c',s:b.id==='pause'?1:2});}}
   else txt('II',LW-12,6,C.gray,{al:'c'});
 }
 function drawIntro(){
   X.fillStyle='#12162bcc';X.fillRect(0,0,LW,LH);
   const p=G.pl.p,w=Math.min(LW-16,300),x=Math.round((LW-w)/2);
-  const L=TOUCHUI?[['◀ ▶','ZATÁČENÍ DOLEVA / DOPRAVA'],['★','SPECIÁLNÍ ÚTOK'],['▲','PŘEDMĚT Z BEDNY'],['▼','BRZDA'],['II','PAUZA']]
-    :[['A / ←','DOLEVA'],['D / →','DOPRAVA'],['S / ↓','BRZDA'],['MEZERNÍK','SPECIÁLNÍ ÚTOK'],['E','PŘEDMĚT Z BEDNY'],['P / ESC','PAUZA']];
+  const L=TOUCHUI?[['◀ ▶','STEER LEFT / RIGHT'],['★','SPECIAL ATTACK'],['▲','ITEM FROM A BOX'],['▼','BRAKE'],['II','PAUSE']]
+    :[['A / ←','LEFT'],['D / →','RIGHT'],['S / ↓','BRAKE'],['SPACE','SPECIAL ATTACK'],['E','ITEM FROM A BOX'],['P / ESC','PAUSE']];
   const dl=wrapText(SPEC[p.spec].d,w-16),h=34+L.length*11+14+dl.length*9+30;
   let y=Math.max(4,Math.round((LH-h)/2));panel(x,y,w,h,C.navyD,C.gold);
-  y+=8;txt('OVLÁDÁNÍ',LW/2,y,C.gold,{al:'c',s:2});y+=22;
+  y+=8;txt('CONTROLS',LW/2,y,C.gold,{al:'c',s:2});y+=22;
   const kx=x+8+Math.max(...L.map(l=>tw(clean(l[0]))))+10;
   L.forEach(l=>{txt(l[0],x+8,y,C.gold);txt(l[1],kx,y,C.white);y+=11;});
-  y+=4;txt('TVŮJ ÚTOK: '+p.sn,x+8,y,C.redL);y+=10;dl.forEach(l=>{txt(l,x+8,y,C.cream);y+=9;});
-  txt('5 NÁRAZŮ DO AUT = ÚTOK HNED NABITÝ',x+8,y+2,C.gray);
-  if(Math.floor(menuT*2)&1)txt(TOUCHUI?'KLEPNI PRO START':'MEZERNÍK = START',LW/2,y+14,C.white,{al:'c'});
+  y+=4;txt('YOUR ATTACK: '+p.sn,x+8,y,C.redL);y+=10;dl.forEach(l=>{txt(l,x+8,y,C.cream);y+=9;});
+  txt('5 CAR CRASHES = ATTACK CHARGED',x+8,y+2,C.gray);
+  if(Math.floor(menuT*2)&1)txt(TOUCHUI?'TAP TO START':'SPACE = START',LW/2,y+14,C.white,{al:'c'});
 }
 function renderRace(){
   carY=Math.round(LH*.72);
@@ -1086,7 +1112,7 @@ function menuBg(){
 }
 function title(y){
   const s=Math.max(3,Math.min(7,Math.floor((LW-16)/41),LH<260?4:6)),w=41*s;
-  txt('AMERIKA',LW/2,y,C.gold,{al:'c',s,ol:C.ink,sh:C.redD});
+  txt('AMERICA',LW/2,y,C.gold,{al:'c',s,ol:C.ink,sh:C.redD});
   const fy=y+s*9+2,fx=Math.round(LW/2-w/2);
   for(let i=0;i<7;i++){X.fillStyle=i%2?C.white:C.red;X.fillRect(fx,fy+i*2,w,2);}
   X.fillStyle=C.navy;X.fillRect(fx,fy,Math.round(w*.35),8);
@@ -1097,7 +1123,7 @@ const MS={sc:{y:0,max:0}};
 function drawMenu(){
   menuBg();
   const y0=title(Math.max(12,Math.round(LH*.04)));
-  txt('ZÁVOD PREZIDENTŮ A LEGEND',LW/2,y0+2,C.cream,{al:'c',ol:C.ink});
+  txt('PRESIDENTS AND LEGENDS RACE',LW/2,y0+2,C.cream,{al:'c',ol:C.ink});
   const ry=y0+15,rh=LH-ry-3,sc=MS.sc,rw=Math.min(LW-8,240),rx0=Math.round((LW-rw)/2);
   const bw=Math.min(170,rw-24),bx=rx0+Math.round((rw-14-bw)/2),cx=bx+bw/2;
   const r=CFG.rec,ln=[];
@@ -1105,14 +1131,14 @@ function drawMenu(){
   const ch=184+(ln.length?14+ln.length*10:0);
   scrollBegin(sc,rx0,ry,rw,rh,ch);
   const o={clip:sc.rect,dy:Math.round(sc.y)};let y=ry+4;
-  btn('HRÁT',bx,y,bw,26,()=>{sfx('ok');go('pres');},Object.assign({s:2,on:true},o));y+=32;
-  btn('ÚTOKY POSTAV',bx,y,bw,22,()=>{sfx('click');go('utoky');},o);y+=28;
-  btn('JAK HRÁT',bx,y,bw,22,()=>{sfx('click');go('help');},o);y+=28;
-  btn('ZVUK: '+(CFG.sound?'ZAP':'VYP'),bx,y,bw,22,()=>{CFG.sound=!CFG.sound;save();sfx('click');},o);y+=32;
-  txt('A D / ← →  ZATÁČENÍ',cx,y,C.white,{al:'c',ol:C.ink});y+=11;
-  txt('MEZERNÍK  ÚTOK',cx,y,C.gold,{al:'c',ol:C.ink});y+=11;
-  txt('E  PŘEDMĚT   S / ↓  BRZDA',cx,y,C.white,{al:'c',ol:C.ink});y+=18;
-  if(ln.length){txt('REKORDY',cx,y,C.gold,{al:'c',ol:C.ink});ln.forEach((l,i)=>txt(l,cx,y+12+i*10,C.white,{al:'c',ol:C.ink}));}
+  btn('PLAY',bx,y,bw,26,()=>{sfx('ok');go('pres');},Object.assign({s:2,on:true},o));y+=32;
+  btn('CHARACTER ATTACKS',bx,y,bw,22,()=>{sfx('click');go('utoky');},o);y+=28;
+  btn('HOW TO PLAY',bx,y,bw,22,()=>{sfx('click');go('help');},o);y+=28;
+  btn('SOUND: '+(CFG.sound?'ON':'OFF'),bx,y,bw,22,()=>{CFG.sound=!CFG.sound;save();sfx('click');},o);y+=32;
+  txt('A D / ← →  STEER',cx,y,C.white,{al:'c',ol:C.ink});y+=11;
+  txt('SPACE  ATTACK',cx,y,C.gold,{al:'c',ol:C.ink});y+=11;
+  txt('E  ITEM   S / ↓  BRAKE',cx,y,C.white,{al:'c',ol:C.ink});y+=18;
+  if(ln.length){txt('RECORDS',cx,y,C.gold,{al:'c',ol:C.ink});ln.forEach((l,i)=>txt(l,cx,y+12+i*10,C.white,{al:'c',ol:C.ink}));}
   scrollEnd(sc);
 }
 /* --- útoky postav --- */
@@ -1120,23 +1146,23 @@ const US={sc:{y:0,max:0}};
 function rarCol(p){return RAR[p.rar].c;}
 function drawUtoky(){
   menuBg();X.fillStyle='#12162bdd';X.fillRect(0,0,LW,LH);
-  txt('ÚTOKY POSTAV',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
+  txt('CHARACTER ATTACKS',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
   const w=Math.min(LW-12,420),x=Math.round((LW-w)/2),y0=26,h=LH-y0-32,tx=x+40,tw_=w-56;
-  const rows=PRES.map(p=>{const d=wrapText(SPEC[p.spec].d+' NABITÍ: '+SPEC[p.spec].cd+' S NEBO 5 NÁRAZŮ.',tw_);return{p,d,h:Math.max(44,30+d.length*9)};});
+  const rows=PRES.map(p=>{const d=wrapText(SPEC[p.spec].d+' RECHARGE: '+SPEC[p.spec].cd+' S OR 5 CRASHES.',tw_);return{p,d,h:Math.max(44,30+d.length*9)};});
   let ch=4;rows.forEach(r=>ch+=r.h+4);
   const sc=US.sc;scrollBegin(sc,x,y0,w,h,ch);
   let y=y0+4;
   for(const r of rows){const p=r.p,rc=rarCol(p);
     panel(x+2,y,w-18,r.h,C.navyD,rc);
-    X.drawImage(HEADS[p.id],x+7,y+Math.round((r.h-36)/2),28,36);
+    X.drawImage(HEADS[p.id],x+8,y+Math.round((r.h-34)/2));
     txt(p.name,tx,y+5,C.white);txt(RAR[p.rar].n,x+w-20,y+5,rc,{al:'r'});
     txt('★ '+p.sn,tx,y+16,C.gold);
     r.d.forEach((l,i)=>txt(l,tx,y+27+i*9,C.cream));
     y+=r.h+4;}
   scrollEnd(sc);
   X.fillStyle=C.ink;X.fillRect(0,LH-30,LW,30);
-  txt('ÚTOK SPUSTÍŠ MEZERNÍKEM',LW/2,LH-19,C.gold,{al:'c'});
-  btn('ZPĚT',6,LH-26,60,22,()=>{sfx('click');go('menu');});
+  txt('PRESS SPACE TO ATTACK',LW/2,LH-19,C.gold,{al:'c'});
+  btn('BACK',6,LH-26,60,22,()=>{sfx('click');go('menu');});
 }
 /* --- posuvný seznam s viditelnou lištou --- */
 function scrollBegin(sc,x,y,w,h,ch){
@@ -1160,11 +1186,11 @@ function scrollSet(sc,my){const b=sc.bar;if(!b)return;sc.y=clamp((my-b.y-b.th/2)
 function scrollVis(sc,top,bot){if(top<sc.y)sc.y=top;else if(bot>sc.y+sc.rect.h)sc.y=bot-sc.rect.h;sc.y=clamp(sc.y,0,sc.max);}
 /* --- výběr prezidenta --- */
 const PS={sc:{y:0,max:0},cols:2};
-const shortName=p=>({bill:'BILL',hillary:'HILLARY',troosevelt:'TEDDY',froosevelt:'FDR',aoc:'AOC',gwbush:'W. BUSH',ghwbush:'BUSH ST.',elsayed:'EL-SAYED'}[p.id]||p.name.split(' ').pop().toUpperCase());
-const CW=64,CH=66,GAP=4;
+const shortName=p=>({bill:'BILL',hillary:'HILLARY',troosevelt:'TEDDY',froosevelt:'FDR',aoc:'AOC',gwbush:'W. BUSH',ghwbush:'BUSH SR.',elsayed:'EL-SAYED'}[p.id]||p.name.split(' ').pop().toUpperCase());
+const CW=80,CH=100,GAP=4;
 function drawPres(){
   menuBg();X.fillStyle='#12162bcc';X.fillRect(0,0,LW,LH);
-  txt('VYBER POSTAVU',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
+  txt('CHOOSE A CHARACTER',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
   const wide=LW>=330&&LW>=LH*1.1,top=26,bot=LH-30;
   let lx=6,ly=top,lw,lh,dx,dy,dw,dh;
   if(wide){dw=Math.min(190,Math.round(LW*.4));lw=LW-dw-18;lh=bot-top;dx=LW-dw-6;dy=top;dh=lh;}
@@ -1181,27 +1207,26 @@ function drawPres(){
     const rc=rarCol(p);panel(cx,cy,CW,CH,sel?C.red:hov?C.navyL:C.navy,sel?C.white:rc);X.fillStyle=rc;X.fillRect(cx+1,cy+1,CW-2,2);
     if(p.rar==='legendary'){for(let k=0;k<4;k++){const ph=(menuT*1.3+k*.25+i*.1)%1;X.fillStyle=k%2?'#fff':C.gold;X.fillRect(cx+2+Math.round(ph*(CW-6)),cy+2+((k*37)%(CH-6)),2,2);}}
     if(sel){X.fillStyle=C.redL;X.fillRect(cx+1,cy+1,CW-2,1);}
-    X.save();X.beginPath();X.rect(cx+1,cy+1,CW-2,CH-2);X.clip();X.drawImage(BUSTS[p.id],cx+Math.round((CW-40)/2),cy+34,40,24);X.restore();
-    X.drawImage(HEADS[p.id],cx+Math.round((CW-28)/2),cy+3,28,36);
+    X.save();X.beginPath();X.rect(cx+1,cy+1,CW-2,CH-2);X.clip();X.drawImage(BUSTS[p.id],cx+Math.round((CW-66)/2),cy+58,66,36);X.restore();
+    const hd=HEADS[p.id];X.drawImage(hd,cx+Math.round((CW-hd.width*2)/2),cy+4,hd.width*2,hd.height*2);
     txt(shortName(p),cx+CW/2,cy+CH-12,sel?C.gold:C.white,{al:'c',ol:C.ink});
     X.fillStyle=p.car;X.fillRect(cx+8,cy+CH-4,CW-16,2);
   });
   scrollEnd(sc);
   /* detail */
   const p=PRES[CFG.pres];panel(dx,dy,dw,dh,C.navyD,C.gold);
-  X.drawImage(BUSTS[p.id],dx+4,dy+27,40,24);X.drawImage(HEADS[p.id],dx+10,dy+4,28,36);
-  const cf=p.frames[0];X.drawImage(cf,0,0,cf.width,cf.height,dx+48,dy+5,Math.round(cf.width*.9),Math.round(cf.height*.9));
-  let ty=dy+6;const tx=dx+48+24;
+  X.drawImage(BUSTS[p.id],dx+4,dy+27,40,24);X.drawImage(HEADS[p.id],dx+11,dy+3);
+  let ty=dy+6;const tx=dx+46;
   wrapText(p.name,dw-(tx-dx)-4).forEach(l=>{txt(l,tx,ty,C.gold);ty+=9;});
   wrapText(p.sub,dw-(tx-dx)-4).forEach(l=>{txt(l,tx,ty,C.gray);ty+=9;});txt(RAR[p.rar].n,tx,ty,rarCol(p));
-  let y=Math.max(dy+56,ty+13);const labs=['RYCHLOST','ZRYCHLENÍ','OVLÁDÁNÍ'];
+  let y=Math.max(dy+56,ty+13);const labs=['SPEED','ACCEL.','HANDLING'];
   for(let i=0;i<3;i++){txt(labs[i],dx+5,y,C.cream);for(let k=0;k<5;k++){X.fillStyle=k<p.st[i]?C.gold:C.grayD;X.fillRect(dx+dw-5-(5-k)*9,y-1,7,7);}y+=10;}
   y+=3;txt('★ '+p.sn,dx+5,y,C.redL);y+=10;
   for(const l of wrapText(SPEC[p.spec].d+' ('+SPEC[p.spec].cd+' S)',dw-10)){if(y+8>dy+dh)break;txt(l,dx+5,y,C.cream);y+=9;}
   y+=3;for(const l of wrapText('„'+p.joke+'“',dw-10)){if(y+8>dy+dh-2)break;txt(l,dx+5,y,C.gray);y+=9;}
   X.fillStyle=C.ink;X.fillRect(0,LH-30,LW,30);
-  btn('ZPĚT',6,LH-26,70,22,()=>{sfx('click');go('menu');});
-  btn('DÁL ▶',LW-76,LH-26,70,22,()=>{sfx('ok');go('trat');},{on:true});
+  btn('BACK',6,LH-26,70,22,()=>{sfx('click');go('menu');});
+  btn('NEXT ▶',LW-76,LH-26,70,22,()=>{sfx('ok');go('trat');},{on:true});
   if(LW>=200)txt(shortName(p),LW/2,LH-19,C.white,{al:'c'});
 }
 /* --- trať a obtížnost --- */
@@ -1209,7 +1234,7 @@ const TS={sc:{y:0,max:0}};
 const TRPREV=TRACKS.map(T=>({dc:()=>SPR.whiteHouse,rush:()=>SPR.rushmore,nyc:()=>SPR.towers[1],vegas:()=>SPR.cacti[2],beach:()=>SPR.palms[0],state:()=>SPR.desks[0],mars:()=>SPR.bigRocket[0]})[T.id]);
 function drawTrat(){
   menuBg();X.fillStyle='#12162bdd';X.fillRect(0,0,LW,LH);
-  txt('VYBER TRAŤ',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
+  txt('CHOOSE A TRACK',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
   const top=26,bot=LH-70,lw=LW-12,cols=LW>=330?2:1,cw=Math.floor((lw-14-(cols-1)*6)/cols),ch=62,rows=Math.ceil(TRACKS.length/cols);
   const sc=TS.sc;if(TS.need){TS.need=false;sc.y=Math.max(0,6+Math.floor(CFG.track/cols)*(ch+6)-6);}
   scrollBegin(sc,6,top,lw,bot-top,rows*(ch+6)+6);
@@ -1224,45 +1249,46 @@ function drawTrat(){
     const tx=x+pw+9;
     txt(T.n.toUpperCase(),tx,y+8,sel?C.gold:C.white);
     wrapText(T.sub,cw-pw-14).forEach((l,k)=>txt(l,tx,y+20+k*9,C.cream));
-    const rc=CFG.rec[T.id];txt(rc&&rc.race!=null?'REKORD '+fmt(rc.race):'BEZ REKORDU',tx,y+ch-14,C.gray);
+    const rc=CFG.rec[T.id];txt(rc&&rc.race!=null?'RECORD '+fmt(rc.race):'NO RECORD YET',tx,y+ch-14,C.gray);
   });
   scrollEnd(sc);
   const dy=LH-62;
-  txt('OBTÍŽNOST SOUPEŘŮ',LW/2,dy+2,C.cream,{al:'c'});
+  txt('RIVAL DIFFICULTY',LW/2,dy+2,C.cream,{al:'c'});
   const bw=Math.min(100,Math.floor((LW-24)/3)),gx=Math.round((LW-bw*3-8)/2);
   OBT.forEach((o,i)=>btn(o.n,gx+i*(bw+4),dy+14,bw,20,()=>{CFG.diff=i;sfx('click');},{on:CFG.diff===i}));
-  btn('ZPĚT',6,LH-26,70,22,()=>{sfx('click');go('pres');});
-  btn('ZÁVOD!',LW-90,LH-26,84,22,()=>{save();sfx('ok');startRace();},{on:true});
+  btn('BACK',6,LH-26,70,22,()=>{sfx('click');go('pres');});
+  btn('RACE!',LW-90,LH-26,84,22,()=>{save();sfx('ok');startRace();},{on:true});
   if(LW>=260)txt(shortName(PRES[CFG.pres]),LW/2,LH-19,C.white,{al:'c'});
 }
 /* --- nápověda --- */
 const HS={sc:{y:0,max:0}};
 function helpLines(w){
   const L=[];const H=t=>L.push({t,c:C.gold,g:4}),P=t=>wrapText(t,w).forEach(l=>L.push({t:l,c:C.white}));
-  H('OVLÁDÁNÍ');P('JEDEŠ VŽDY PŘÍMO VPŘED. GAS JE AUTOMATICKÝ, TY JEN ZATÁČÍŠ.');
-  P('A NEBO ←: DOLEVA. D NEBO →: DOPRAVA. SILNICE JE ROVNÁ, ŽÁDNÉ ZATÁČKY.');P('↓ NEBO S: BRZDA');P('MEZERNÍK: SPECIÁLNÍ ÚTOK TVÉ POSTAVY');P('E: POUŽÍT PŘEDMĚT Z BEDNY');P('P NEBO ESC: PAUZA. M: ZVUK.');
-  P('NA TELEFONU POUŽIJ TLAČÍTKA NA OBRAZOVCE.');
-  H('ZÁVOD');P('JEĎ TŘI KOLA A PORAZ 9 SOUPEŘŮ. KAŽDÝ NÁRAZ DO JINÉHO AUTA NABÍJÍ SPECIÁLNÍ ÚTOK: PO PĚTI NÁRAZECH JE HNED PŘIPRAVENÝ. SBÍREJ BEDNY S OTAZNÍKEM: NITRO, ŠTÍT, RAKETA, OLEJ, MINA NEBO OREL.');
-  H('PŘEKÁŽKY');P('KUŽEL: ZPOMALÍ. OLEJ: SMYK. BLÁTO: ZPOMALÍ. KÁMEN: NÁRAZ. MINA: VÝBUCH. TRÁVA: JEDEŠ POMALEJC.');
-  H('SPECIÁLNÍ ÚTOKY');P('VŠECHNY ÚTOKY S POPISEM NAJDEŠ V MENU POD TLAČÍTKEM ÚTOKY POSTAV.');
+  H('CONTROLS');P('YOU ALWAYS DRIVE STRAIGHT AHEAD. THE GAS IS AUTOMATIC, YOU JUST STEER.');
+  P('A OR ←: LEFT. D OR →: RIGHT. THE ROAD IS STRAIGHT, NO CORNERS.');P('↓ OR S: BRAKE');P('SPACE: YOUR CHARACTER SPECIAL ATTACK');P('E: USE AN ITEM FROM A BOX');P('P OR ESC: PAUSE. M: SOUND.');
+  P('ON A PHONE, USE THE ON-SCREEN BUTTONS.');
+  H('RACE');P('DRIVE THREE LAPS AND BEAT 9 RIVALS. EVERY CRASH INTO ANOTHER CAR CHARGES YOUR SPECIAL ATTACK: AFTER FIVE CRASHES IT IS READY AT ONCE. GRAB THE QUESTION MARK BOXES: NITRO, SHIELD, ROCKET, OIL, MINE OR EAGLE.');
+  H('OBSTACLES');P('CONE: SLOWS YOU. OIL: SPIN. MUD: SLOWS YOU. ROCK: CRASH. MINE: BOOM. GRASS: YOU DRIVE SLOWER.');
+  H('SPECIAL ATTACKS');P('ALL ATTACKS ARE EXPLAINED IN THE MENU UNDER CHARACTER ATTACKS.');
   for(const p of PRES){L.push({t:shortName(p)+': '+p.sn.toUpperCase(),c:C.redL,g:3});wrapText(SPEC[p.spec].d,w).forEach(l=>L.push({t:l,c:C.cream}));}
   return L;
 }
 function drawHelp(){
   menuBg();X.fillStyle='#12162bdd';X.fillRect(0,0,LW,LH);
-  txt('JAK HRÁT',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
+  txt('HOW TO PLAY',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
   const x=8,y=26,w=Math.min(LW-16,420),h=LH-26-34,L=helpLines(w-22);let ch=6;L.forEach(l=>ch+=9+(l.g||0));
   const sc=HS.sc;scrollBegin(sc,Math.round((LW-w)/2),y,w,h,ch);
   let yy=y+4;L.forEach(l=>{yy+=l.g||0;txt(l.t,Math.round((LW-w)/2)+6,yy,l.c);yy+=9;});
   scrollEnd(sc);
-  btn('ZPĚT',Math.round(LW/2-40),LH-27,80,22,()=>{sfx('click');go('menu');});
+  btn('BACK',Math.round(LW/2-40),LH-27,80,22,()=>{sfx('click');go('menu');});
 }
 /* --- výsledky --- */
 const RS={sc:{y:0,max:0}};
+const ordn=n=>n+((n%100>=11&&n%100<=13)?'TH':['TH','ST','ND','RD','TH','TH','TH','TH','TH','TH'][n%10]);
 function drawResult(){
   menuBg();X.fillStyle='#12162bcc';X.fillRect(0,0,LW,LH);
   const r=RES;
-  txt(r.place===1?'VÍTĚZSTVÍ!':r.place+'. MÍSTO Z '+r.rows.length,LW/2,8,r.place===1?C.gold:C.white,{al:'c',s:LW>260?3:2,ol:C.ink,sh:C.redD});
+  txt(r.place===1?'VICTORY!':ordn(r.place)+' PLACE OF '+r.rows.length,LW/2,8,r.place===1?C.gold:C.white,{al:'c',s:LW>260?3:2,ol:C.ink,sh:C.redD});
   const rh=22,y0=36,w=Math.min(LW-12,320),x0=Math.round((LW-w)/2),lh=LH-y0-56;
   const sc=RS.sc;scrollBegin(sc,x0,y0,w,lh,r.rows.length*(rh+3)+3);
   const iw=w-(sc.max>0?16:0);
@@ -1270,26 +1296,26 @@ function drawResult(){
     const y=y0+3+i*(rh+3),me=q.c.pl;
     panel(x0,y,iw,rh,me?C.red:C.navy,me?C.gold:rarCol(q.c.p));
     txt(String(i+1),x0+16,y+rh/2-3,C.gold,{al:'r'});
-    X.drawImage(HEADS[q.c.p.id],x0+21,y+2,14,18);
+    X.drawImage(HEADS[q.c.p.id],x0+21,y+2,13,17);
     txt(shortName(q.c.p),x0+40,y+rh/2-3,C.white);
     txt((q.fin?'':'~')+fmt(q.t),x0+iw-6,y+rh/2-3,q.fin?C.white:C.gray,{al:'r'});
   });
   scrollEnd(sc);
   let y=LH-50;
-  txt('NEJLEPŠÍ KOLO: '+fmt(r.lap)+(r.nl?'  REKORD!':''),LW/2,y,r.nl?C.gold:C.cream,{al:'c',ol:C.ink});y+=11;
-  if(r.nr)txt('NOVÝ REKORD TRATĚ!',LW/2,y,C.gold,{al:'c',ol:C.ink});
+  txt('BEST LAP: '+fmt(r.lap)+(r.nl?'  RECORD!':''),LW/2,y,r.nl?C.gold:C.cream,{al:'c',ol:C.ink});y+=11;
+  if(r.nr)txt('NEW TRACK RECORD!',LW/2,y,C.gold,{al:'c',ol:C.ink});
   const by=LH-26,bw=Math.min(96,Math.floor((LW-24)/3));
-  btn('ZNOVU',6,by,bw,22,()=>{sfx('ok');startRace();},{on:true});
-  btn('VÝBĚR',Math.round(LW/2-bw/2),by,bw,22,()=>{sfx('click');go('pres');});
+  btn('AGAIN',6,by,bw,22,()=>{sfx('ok');startRace();},{on:true});
+  btn('SELECT',Math.round(LW/2-bw/2),by,bw,22,()=>{sfx('click');go('pres');});
   btn('MENU',LW-bw-6,by,bw,22,()=>{sfx('click');go('menu');});
 }
 function drawPause(){
   X.fillStyle='#12162bcc';X.fillRect(0,0,LW,LH);
   const w=Math.min(170,LW-24),x=Math.round((LW-w)/2);let y=Math.round(LH*.2);
-  txt('PAUZA',LW/2,y,C.gold,{al:'c',s:3,ol:C.ink,sh:C.redD});y+=34;
-  btn('POKRAČOVAT',x,y,w,22,()=>{G.paused=false;sfx('click');},{on:true});y+=28;
-  btn('ZNOVU',x,y,w,22,()=>{G.paused=false;startRace();sfx('click');});y+=28;
-  btn('ZVUK: '+(CFG.sound?'ZAP':'VYP'),x,y,w,22,()=>{CFG.sound=!CFG.sound;save();});y+=28;
+  txt('PAUSE',LW/2,y,C.gold,{al:'c',s:3,ol:C.ink,sh:C.redD});y+=34;
+  btn('RESUME',x,y,w,22,()=>{G.paused=false;sfx('click');},{on:true});y+=28;
+  btn('AGAIN',x,y,w,22,()=>{G.paused=false;startRace();sfx('click');});y+=28;
+  btn('SOUND: '+(CFG.sound?'ON':'OFF'),x,y,w,22,()=>{CFG.sound=!CFG.sound;save();});y+=28;
   btn('MENU',x,y,w,22,()=>{go('menu');sfx('click');});
 }
 /* ===================== 9. OVLÁDÁNÍ A SMYČKA ===================== */
