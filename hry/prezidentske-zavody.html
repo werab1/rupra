@@ -2,8 +2,8 @@
 <html lang="cs"><head><meta charset="utf-8"><title>Prezidentské závody</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<style>html,body{margin:0;height:100%;background:#12162b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}</style></head>
-<body><canvas id="c"></canvas>
+<style>html,body{margin:0;height:100%;background:#12162b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}canvas{display:block;outline:none;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}</style></head>
+<body><canvas id="c" tabindex="0"></canvas>
 <script>
 'use strict';
 /* =====================================================================
@@ -147,6 +147,10 @@ const LAYER={
   bald:{z:1,f:(R,P,a)=>{R(3,4,6,1,a.skin);R(4,3,4,1,a.skin);P(5,3,'#fff1de');P(5,4,'#fff1de');R(1,6,1,3,a.hair);R(10,6,1,3,a.hair);P(2,6,a.hair);P(9,6,a.hair);}},
   swoop:{z:1,f:(R,P,a)=>{R(3,2,8,1,a.hair);R(2,3,9,1,a.hair);R(1,4,10,1,a.hair);R(1,5,10,1,a.hair);R(1,6,2,1,a.hair);R(9,6,2,1,a.hair);P(0,7,a.hair);P(11,7,a.hair);P(10,3,a.hair2);P(8,2,a.hair2);P(5,3,a.hair2);P(3,4,a.hair2);}},
   curly:{z:1,f:(R,P,a)=>{R(3,0,6,1,a.hair);R(1,1,10,1,a.hair);R(0,2,12,1,a.hair);R(0,3,12,1,a.hair);R(0,4,12,1,a.hair);R(0,5,12,1,a.hair);R(0,6,3,1,a.hair);R(9,6,3,1,a.hair);R(0,7,2,3,a.hair);R(10,7,2,3,a.hair);P(2,2,a.hair2);P(5,1,a.hair2);P(8,3,a.hair2);P(3,4,a.hair2);P(9,5,a.hair2);P(0,8,a.hair2);P(11,9,a.hair2);}},
+  receding:{z:1,f:(R,P,a)=>{R(4,3,4,1,a.hair);R(3,4,6,1,a.hair);R(2,5,2,1,a.hair);R(8,5,2,1,a.hair);R(1,6,1,3,a.hair);R(10,6,1,3,a.hair);P(2,6,a.hair);P(9,6,a.hair);P(5,4,a.hair2);}},
+  stubble:{z:3,f:(R,P)=>{const d='#6a5a4a';for(const[x,y]of[[2,11],[3,12],[8,12],[9,11],[4,13],[5,12],[7,13],[6,13],[2,10],[9,10],[7,12]])P(x,y,d);}},
+  nose:{z:3,f:(R,P)=>{R(5,9,2,3,'#e8a08a');P(5,11,'#c9806a');P(6,11,'#c9806a');}},
+  rgl:{z:3,f:(R,P)=>{const d='#1a1a22';R(1,8,10,1,d);R(1,8,1,3,d);R(10,8,1,3,d);R(1,10,10,1,d);R(5,8,2,3,d);P(3,9,'#1a1a22');P(8,9,'#1a1a22');}},
   bob:{z:1,f:(R,P,a)=>{R(3,3,6,1,a.hair);R(2,4,8,1,a.hair);R(1,5,10,1,a.hair);R(1,6,2,1,a.hair);R(9,6,2,1,a.hair);for(let y=7;y<=12;y++){R(0,y,2,1,a.hair);R(10,y,2,1,a.hair);}P(1,13,a.hair);P(10,13,a.hair);P(0,11,a.hair2);P(11,11,a.hair2);P(4,3,a.hair2);P(3,4,a.hair2);}},
   mutton:{z:1,f:(R,P,a)=>{R(3,4,6,1,a.hair);R(2,5,8,1,a.hair);P(2,6,a.hair);P(9,6,a.hair);R(0,7,3,1,a.hair);R(9,7,3,1,a.hair);for(let y=8;y<=10;y++){R(0,y,3,1,a.hair);R(9,y,3,1,a.hair);}R(0,11,3,1,a.hair);R(9,11,3,1,a.hair);R(1,12,2,1,a.hair);R(9,12,2,1,a.hair);P(1,9,a.hair2);P(10,9,a.hair2);P(2,10,a.hair2);P(9,10,a.hair2);P(4,4,a.hair2);}},
   hat:{z:3,f:(R,P,a)=>{R(3,0,6,4,'#1b1b24');R(3,3,6,1,'#4a4f66');P(4,1,'#3a3a4c');R(1,4,10,1,'#1b1b24');R(2,5,1,2,a.hair);R(9,5,1,2,a.hair);}},
@@ -175,6 +179,22 @@ function makeHead(look,pal){
   return outl(c,pal.line||'#2a1812');
 }
 
+/* ---- Tělo (ramena, oblek, kravata) – vykukuje z auta pod hlavou ---- */
+const BUSTS={};
+function makeBust(p){
+  const cl=p.cl,[c,g]=mk(20,12),su=cl.suit,sl=shade(su,.22),sd=shade(su,-.3),sh=cl.shirt||'#f6f2e4',sk=p.pal.skin2,k=cl.kind||'suit';
+  R(g,5,0,10,1,su);R(g,3,1,14,1,su);R(g,0,2,20,10,su);R(g,0,2,3,10,sl);R(g,17,3,3,9,sd);
+  if(k==='tee'){R(g,7,0,6,3,sk);R(g,8,3,4,1,sk);}
+  else if(k==='blouse'){R(g,7,0,6,3,sk);R(g,8,3,4,1,sk);R(g,6,0,1,5,'#f6f2e4');R(g,13,0,1,5,'#f6f2e4');for(let i=0;i<5;i++)R(g,7+i,4+(i%2),1,1,'#fff');}
+  else{R(g,7,0,6,7,sh);R(g,8,7,4,1,sh);R(g,6,1,1,7,sd);R(g,13,1,1,7,sd);}
+  if(cl.tie&&k!=='tee'&&k!=='blouse'){
+    if(k==='bow'){R(g,6,3,3,3,cl.tie);R(g,11,3,3,3,cl.tie);R(g,9,3,2,3,cl.tie);}
+    else{R(g,9,2,2,3,cl.tie);R(g,9,5,2,7,cl.tie);R(g,10,5,1,7,shade(cl.tie,-.3));}
+  }
+  if(cl.trim){R(g,1,2,3,3,cl.trim);R(g,16,2,3,3,cl.trim);}
+  if(k==='sweater')for(let y=4;y<12;y+=3)R(g,9,y,2,1,'#6a5030');
+  return outl(c,'#0c0c14');
+}
 /* ---- Auto shora (22×34, +obrys); 4 otočení po 90° pro smyk ---- */
 function makeCar(body,stripe){
   const[c,g]=mk(22,34);const bl=shade(body,.28),bd=shade(body,-.3);
@@ -312,7 +332,7 @@ function buildSprites(){
   SPR.i_olej=ic(g=>{disc(g,8,9,5,'#0f1118');R(g,7,1,2,3,'#0f1118');R(g,5,7,2,1,'#6a6fa0');});
   SPR.i_mina=ic(g=>{disc(g,8,8,5,'#2a2a38');R(g,7,1,2,2,'#2a2a38');R(g,7,13,2,2,'#2a2a38');R(g,1,7,2,2,'#2a2a38');R(g,13,7,2,2,'#2a2a38');R(g,7,7,2,2,'#ff3b3b');});
   SPR.i_orel=ic(g=>{R(g,7,2,2,11,'#6b4a2a');R(g,7,0,3,3,'#f6f2e4');R(g,0,4,7,3,'#7a5632');R(g,9,4,7,3,'#7a5632');R(g,7,12,2,3,'#f6f2e4');});
-  for(const p of PRES){HEADS[p.id]=makeHead(p.look,p.pal);p.frames=makeCar(p.car,p.car2);}
+  for(const p of PRES){HEADS[p.id]=makeHead(p.look,p.pal);BUSTS[p.id]=makeBust(p);p.frames=makeCar(p.car,p.car2);}
   SPR.tribune=sprTribune();SPR.whiteHouse=sprWhiteHouse();SPR.capitol=sprCapitol();SPR.obelisk=[sprObelisk(0),sprObelisk(1)];
   SPR.lincolnM=sprLincoln();SPR.pool=sprPool();SPR.rushmore=sprRushmore();
   SPR.flag=[sprFlag(0),sprFlag(1)];SPR.bush=sprBush();
@@ -405,6 +425,33 @@ const PRES=[
 ];
 PRES.find(p=>p.id==='reagan').st=[3,3,3];
 PRES.find(p=>p.id==='reagan').st=[2,3,4];
+const CL={
+ washington:{suit:'#2a4a8a',shirt:'#f6f2e4',tie:'#ffffff',kind:'coat',trim:'#ffd23f'},
+ jefferson:{suit:'#5a4a34',shirt:'#f6f2e4',tie:'#f6f2e4',kind:'coat'},
+ lincoln:{suit:'#1b1b24',shirt:'#f6f2e4',tie:'#1b1b24',kind:'bow'},
+ arthur:{suit:'#2a2a3a',shirt:'#f6f2e4',tie:'#9a4ab8',kind:'suit'},
+ troosevelt:{suit:'#b09a5a',shirt:'#e8dcb0',tie:'#2a4a8a',kind:'coat'},
+ froosevelt:{suit:'#4a4f66',shirt:'#f6f2e4',tie:'#1d3a8f',kind:'suit'},
+ eisenhower:{suit:'#6a7a4a',shirt:'#e8dcb0',tie:'#4a5a34',kind:'coat',trim:'#ffd23f'},
+ kennedy:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#1b1b24',kind:'suit'},
+ grant:{suit:'#2a4a8a',shirt:'#f6f2e4',tie:null,kind:'coat',trim:'#ffd23f'},
+ carter:{suit:'#c8b48a',shirt:'#e0e0f0',tie:null,kind:'sweater'},
+ reagan:{suit:'#4a5a6a',shirt:'#f6f2e4',tie:'#d8363a',kind:'suit'},
+ bill:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#9a2a7a',kind:'suit'},
+ hillary:{suit:'#2a6ac8',shirt:'#f6f2e4',tie:null,kind:'blouse'},
+ trump:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#e02a2a',kind:'suit'},
+ biden:{suit:'#1d2a5a',shirt:'#f6f2e4',tie:'#2a6ac8',kind:'suit'},
+ obama:{suit:'#1b1b24',shirt:'#f6f2e4',tie:'#2a8ae0',kind:'suit'},
+ musk:{suit:'#1b1b24',shirt:'#f6f2e4',tie:null,kind:'tee'},
+ karp:{suit:'#3a3f4a',shirt:'#f6f2e4',tie:null,kind:'suit'},
+ thiel:{suit:'#1b1b24',shirt:'#2a2a38',tie:null,kind:'suit'}
+};
+PRES.forEach(p=>p.cl=CL[p.id]);
+(()=>{const f=id=>PRES.find(p=>p.id===id);
+ f('karp').look=['curly','rgl'];f('karp').pal.mouth='grin';
+ f('thiel').look=['receding','stubble'];f('thiel').pal=Object.assign({},f('thiel').pal,{skin:'#f6d8c4',skin2:'#dfb8a0',hair:'#5a4630',hair2:'#3a2c1c',mouth:'flat'});
+ f('bill').look=['silver','nose'];f('trump').pal.mouth='flat';
+ f('trump').look=['swoop'];f('hillary').look=['bob','blush'];})();
 const PRES_BY={};PRES.forEach(p=>PRES_BY[p.id]=p);
 
 const SPEC={
@@ -804,9 +851,18 @@ function drawCar(c){
   if(c.star>0&&(Math.floor(G.t*14)&1)){X.globalAlpha=.55;X.fillStyle=C.gold;X.fillRect(x-f.width/2-1,y-f.height/2-lift-1,f.width+2,f.height+2);X.globalAlpha=1;}
   if(c.rock>0){const rf=SPR.bigRocket[(Math.floor(G.t*14))&1];X.drawImage(rf,Math.round(x-rf.width/2),Math.round(y-rf.height/2+4));}
   else X.drawImage(f,Math.round(x-f.width/2),Math.round(y-f.height/2-lift));
+  if(c.rock<=0){
+    const bu=BUSTS[c.p.id],hd=HEADS[c.p.id];
+    const ph=(G.t*.4+c.wob)%5;let lean=Math.sin(G.t*1.7+c.wob)*1.5+c.steer*2.5;
+    if(ph<1.1)lean+=Math.sin(ph/1.1*Math.PI)*7*(Math.sin(c.wob*13)>0?1:-1);
+    let hy=Math.round(Math.sin(G.t*5+c.wob)*.8);if(c.boost>0)hy+=2;
+    if(c.spin>0)lean=Math.sin(c.ang/18)*7;
+    X.drawImage(bu,Math.round(x-bu.width/2),Math.round(y-lift+1));
+    X.drawImage(hd,0,0,hd.width,hd.height,Math.round(x-hd.width*.75+lean),Math.round(y-lift-21+hy),Math.round(hd.width*1.5),Math.round(hd.height*1.5));
+  }
   if(c.shield>0&&(c.shield>1||(Math.floor(G.t*10)&1))){ring(X,x,y-lift,21,'#9fe0ff');ring(X,x,y-lift,20,'#e6faff');}
   if(c.charge>0){X.fillStyle='#ff7a1a';X.fillRect(x-12,y-20-lift,3,3);X.fillRect(x+10,y-20-lift,3,3);}
-  if(c.pl){const b=Math.round(Math.sin(G.t*6)*2);txt('▼',x,y-30+b-lift,C.gold,{al:'c',ol:C.ink});}
+  if(c.pl){const b=Math.round(Math.sin(G.t*6)*2);txt('▼',x,y-38+b-lift,C.gold,{al:'c',ol:C.ink});}
 }
 /* ---- HUD ---- */
 function panel(x,y,w,h,bg,bd){X.fillStyle=C.ink;X.fillRect(x-1,y-1,w+2,h+2);X.fillStyle=bd||C.gold;X.fillRect(x,y,w,h);X.fillStyle=bg||C.navyD;X.fillRect(x+1,y+1,w-2,h-2);}
@@ -862,8 +918,8 @@ const inR=(x,y,rx_,ry,w,h)=>x>=rx_&&y>=ry&&x<rx_+w&&y<ry+h;
 function go(n){if(n==='pres')PS.need=true;if(n==='trat')TS.need=true;SCR=n;UI.focus=0;PT.down=false;}
 function reg(x,y,w,h,fn,clip){UI.items.push({x,y,w,h,fn,clip});return UI.items.length-1;}
 function btn(label,x,y,w,h,fn,o){
-  o=o||{};const i=reg(x,y,w,h,fn,o.clip);
-  const foc=UI.kbd&&UI.focus===i,hov=!UI.kbd&&inR(UI.mx,UI.my,x,y,w,h);
+  o=o||{};const dy=o.dy||0,i=reg(x,y-dy,w,h,fn,o.clip);
+  const foc=UI.kbd&&UI.focus===i,hov=!UI.kbd&&inR(UI.mx,UI.my,x,y-dy,w,h)&&(!o.clip||inR(UI.mx,UI.my,o.clip.x,o.clip.y,o.clip.w,o.clip.h));
   panel(x,y,w,h,o.on?C.red:(hov||foc)?C.navyL:C.navy,foc?C.white:C.gold);
   txt(label,x+w/2,y+h/2-3,o.col||C.white,{al:'c',s:o.s||1});
 }
@@ -877,22 +933,28 @@ function menuBg(){
   for(let i=0;i<3;i++){const p=PRES[(i*4+1)%PRES.length],x=((t*(70+i*25)+i*90)%(LW+80))-40;const f=p.frames[1];X.drawImage(f,Math.round(x),ry+(i%2?19:3)-1);}
 }
 function title(y){
-  const s=Math.max(2,Math.min(4,Math.floor((LW-12)/71)));
+  const s=Math.max(2,Math.min(4,Math.floor((LW-12)/71),LH<260?3:4));
   txt('PREZIDENTSKÉ',LW/2,y,C.gold,{al:'c',s,ol:C.ink,sh:C.redD});
   txt('ZÁVODY',LW/2,y+s*9+3,C.white,{al:'c',s:s+1,ol:C.ink,sh:C.navy});
   return y+s*9+3+(s+1)*9;
 }
+const MS={sc:{y:0,max:0}};
 function drawMenu(){
   menuBg();
-  const y0=title(Math.round(LH*.1)),bw=Math.min(170,LW-24),bx=Math.round((LW-bw)/2);
-  txt('PIXELOVÁ ZÁVODNÍ HRA',LW/2,y0+6,C.cream,{al:'c',ol:C.ink});
-  let y=Math.max(y0+26,Math.round(LH*.4));
-  btn('HRÁT',bx,y,bw,24,()=>{sfx('ok');go('pres');},{s:2});y+=30;
-  btn('JAK HRÁT',bx,y,bw,22,()=>{sfx('click');go('help');});y+=28;
-  btn('ZVUK: '+(CFG.sound?'ZAP':'VYP'),bx,y,bw,22,()=>{CFG.sound=!CFG.sound;save();sfx('click');});y+=30;
-  const r=CFG.rec;let ln=[];
+  const y0=title(Math.max(12,Math.round(LH*.04)));
+  txt('PIXELOVÁ ZÁVODNÍ HRA',LW/2,y0+3,C.cream,{al:'c',ol:C.ink});
+  const ry=y0+16,rh=LH-ry-3,sc=MS.sc,rw=Math.min(LW-8,300),rx0=Math.round((LW-rw)/2);
+  const bw=Math.min(170,rw-24),bx=rx0+Math.round((rw-14-bw)/2);
+  const r=CFG.rec,ln=[];
   for(const T of TRACKS){const q=r[T.id];if(q&&q.race!=null)ln.push(T.n.split(',')[0].toUpperCase()+': '+fmt(q.race));}
-  if(ln.length){txt('REKORDY',LW/2,y,C.gold,{al:'c',ol:C.ink});ln.forEach((l,i)=>txt(l,LW/2,y+11+i*10,C.white,{al:'c',ol:C.ink}));}
+  const ch=100+(ln.length?14+ln.length*10:0);
+  scrollBegin(sc,rx0,ry,rw,rh,ch);
+  const o={clip:sc.rect,dy:Math.round(sc.y)};let y=ry+4;
+  btn('HRÁT',bx,y,bw,26,()=>{sfx('ok');go('pres');},Object.assign({s:2},o));y+=32;
+  btn('JAK HRÁT',bx,y,bw,22,()=>{sfx('click');go('help');},o);y+=28;
+  btn('ZVUK: '+(CFG.sound?'ZAP':'VYP'),bx,y,bw,22,()=>{CFG.sound=!CFG.sound;save();sfx('click');},o);y+=32;
+  if(ln.length){txt('REKORDY',bx+bw/2,y,C.gold,{al:'c',ol:C.ink});ln.forEach((l,i)=>txt(l,bx+bw/2,y+12+i*10,C.white,{al:'c',ol:C.ink}));}
+  scrollEnd(sc);
 }
 /* --- posuvný seznam s viditelnou lištou --- */
 function scrollBegin(sc,x,y,w,h,ch){
@@ -917,7 +979,7 @@ function scrollVis(sc,top,bot){if(top<sc.y)sc.y=top;else if(bot>sc.y+sc.rect.h)s
 /* --- výběr prezidenta --- */
 const PS={sc:{y:0,max:0},cols:2};
 const shortName=p=>({bill:'BILL',hillary:'HILLARY',troosevelt:'TEDDY',froosevelt:'FDR'}[p.id]||p.name.split(' ').pop().toUpperCase());
-const CW=64,CH=56,GAP=4;
+const CW=64,CH=66,GAP=4;
 function drawPres(){
   menuBg();X.fillStyle='#12162bcc';X.fillRect(0,0,LW,LH);
   txt('VYBER PREZIDENTA',LW/2,8,C.gold,{al:'c',s:LW>260?2:1,ol:C.ink});
@@ -936,19 +998,20 @@ function drawPres(){
     const hov=!UI.kbd&&inR(UI.mx,UI.my,cx,cy-Math.round(sc.y),CW,CH)&&inR(UI.mx,UI.my,lx,ly,lw,lh);
     panel(cx,cy,CW,CH,sel?C.red:hov?C.navyL:C.navy,sel?C.white:C.gold);
     if(sel){X.fillStyle=C.redL;X.fillRect(cx+1,cy+1,CW-2,1);}
-    X.drawImage(HEADS[p.id],cx+Math.round((CW-28)/2),cy+4,28,36);
-    txt(shortName(p),cx+CW/2,cy+CH-14,sel?C.gold:C.white,{al:'c'});
-    X.fillStyle=p.car;X.fillRect(cx+8,cy+CH-5,CW-16,2);
+    X.save();X.beginPath();X.rect(cx+1,cy+1,CW-2,CH-2);X.clip();X.drawImage(BUSTS[p.id],cx+Math.round((CW-40)/2),cy+34,40,24);X.restore();
+    X.drawImage(HEADS[p.id],cx+Math.round((CW-28)/2),cy+3,28,36);
+    txt(shortName(p),cx+CW/2,cy+CH-12,sel?C.gold:C.white,{al:'c',ol:C.ink});
+    X.fillStyle=p.car;X.fillRect(cx+8,cy+CH-4,CW-16,2);
   });
   scrollEnd(sc);
   /* detail */
   const p=PRES[CFG.pres];panel(dx,dy,dw,dh,C.navyD,C.gold);
-  X.drawImage(HEADS[p.id],dx+5,dy+5,28,36);
-  const cf=p.frames[0];X.drawImage(cf,0,0,cf.width,cf.height,dx+36,dy+5,Math.round(cf.width*.9),Math.round(cf.height*.9));
-  let ty=dy+6;const tx=dx+36+24;
+  X.drawImage(BUSTS[p.id],dx+4,dy+27,40,24);X.drawImage(HEADS[p.id],dx+10,dy+4,28,36);
+  const cf=p.frames[0];X.drawImage(cf,0,0,cf.width,cf.height,dx+48,dy+5,Math.round(cf.width*.9),Math.round(cf.height*.9));
+  let ty=dy+6;const tx=dx+48+24;
   wrapText(p.name,dw-(tx-dx)-4).forEach(l=>{txt(l,tx,ty,C.gold);ty+=9;});
-  txt(p.sub,tx,ty,C.gray);
-  let y=dy+46;const labs=['RYCHLOST','ZRYCHLENÍ','OVLÁDÁNÍ'];
+  wrapText(p.sub,dw-(tx-dx)-4).forEach(l=>{txt(l,tx,ty,C.gray);ty+=9;});
+  let y=dy+56;const labs=['RYCHLOST','ZRYCHLENÍ','OVLÁDÁNÍ'];
   for(let i=0;i<3;i++){txt(labs[i],dx+5,y,C.cream);for(let k=0;k<5;k++){X.fillStyle=k<p.st[i]?C.gold:C.grayD;X.fillRect(dx+dw-5-(5-k)*9,y-1,7,7);}y+=10;}
   y+=3;txt('★ '+p.sn,dx+5,y,C.redL);y+=10;
   for(const l of wrapText(SPEC[p.spec].d+' ('+SPEC[p.spec].cd+' S)',dw-10)){if(y+8>dy+dh)break;txt(l,dx+5,y,C.cream);y+=9;}
@@ -1051,7 +1114,7 @@ function raceKey(down,code){
   if(code==='Space'||code==='KeyZ')useItem();
   if(code==='ShiftLeft'||code==='ShiftRight'||code==='KeyX')useSpec();
 }
-addEventListener('keydown',e=>{
+function onKeyDown(e){
   audioInit();const c=e.code;
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(c))e.preventDefault();
   if(e.repeat&&SCR==='race')return;
@@ -1059,7 +1122,8 @@ addEventListener('keydown',e=>{
   if(c==='KeyM'){CFG.sound=!CFG.sound;save();return;}
   if(SCR==='race'&&G&&!(G.paused&&!['Escape','KeyP'].includes(c)&&c!=='Enter'&&c!=='ArrowUp'&&c!=='ArrowDown')){raceKey(true,c);return;}
   menuKey(c);
-});
+}
+addEventListener('keydown',onKeyDown);
 addEventListener('keyup',e=>{KEYS[e.code]=false;});
 function menuKey(c){
   const n=UI.items.length;
@@ -1079,7 +1143,7 @@ function menuKey(c){
   else if(c==='Enter'||c==='Space'){const it=UI.items[UI.focus];if(it)it.fn();}
 }
 cv.addEventListener('pointerdown',e=>{
-  audioInit();e.preventDefault();const[x,y]=lp(e);UI.mx=x;UI.my=y;UI.kbd=false;
+  audioInit();try{window.focus();cv.focus();}catch(_){}const[x,y]=lp(e);UI.mx=x;UI.my=y;UI.kbd=false;
   try{cv.setPointerCapture(e.pointerId);}catch(_){}
   if(e.pointerType==='touch')TOUCHUI=true;
   if(SCR==='race'&&G&&!G.paused){
