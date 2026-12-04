@@ -516,7 +516,8 @@ const RAR={common:{n:'BĚŽNÁ',c:'#a0a4b8'},rare:{n:'VZÁCNÁ',c:'#4fa0ff'},epi
 (()=>{const r={legendary:['hillary'],epic:['washington','lincoln','arthur','kennedy','trump','musk','huang','rubio','hegseth','cheney','gwbush'],rare:['troosevelt','froosevelt','reagan','obama','bill','karp','luckey','taft','aoc','gore','ghwbush','ossoff','elsayed','garfield']};
  PRES.forEach(p=>{p.rar='common';for(const k in r)if(r[k].includes(p.id))p.rar=k;});
  const order=['washington','jefferson','lincoln','grant','garfield','arthur','troosevelt','taft','froosevelt','eisenhower','kennedy','carter','reagan','ghwbush','bill','gwbush','cheney','gore','obama','trump','biden','hillary','rubio','hegseth','aoc','elsayed','ossoff','musk','karp','luckey','huang'];
- PRES.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));})();
+ const rr={legendary:0,epic:1,rare:2,common:3};
+ PRES.sort((a,b)=>(rr[a.rar]-rr[b.rar])||(order.indexOf(a.id)-order.indexOf(b.id)));})();
 const PRES_BY={};PRES.forEach(p=>PRES_BY[p.id]=p);
 
 const SPEC={
