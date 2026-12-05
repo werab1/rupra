@@ -29,7 +29,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-se
 .brand span{color:var(--dim);font-weight:300}
 .read{display:flex;gap:18px;color:var(--dim)}
 .read b{color:var(--ink);font-weight:400}
-.who{position:fixed;left:max(16px,2.6vw);bottom:max(22px,3.4vh);max-width:min(380px,30vw);pointer-events:none}
+.who{position:fixed;left:max(16px,2.6vw);bottom:max(112px,13vh);max-width:min(380px,30vw);pointer-events:none}
 .idx{color:var(--ice)}
 .who h1{margin:6px 0 2px;font-weight:300;font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.02em}
 .lat{color:var(--dim);font-style:italic;font-weight:300}
@@ -46,16 +46,19 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-se
 .ctl button:hover{background:rgba(159,216,255,.08);color:#fff}
 .ctl .play{background:rgba(159,216,255,.14);color:#fff}
 .ctl svg{width:16px;height:16px;fill:currentColor}
+.ctl .zl{min-width:62px;padding:0 4px}
 .ctl .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
 .sw4{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
 body.bare .top,body.bare .who,body.bare .bar,body.bare #ring,body.bare .dock{opacity:0;pointer-events:none}
 .err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--dim)}
+@media(max-width:480px){#lPlay{display:none}}
 @media(max-width:900px){
  .read{display:none}
  .who{top:48px;bottom:auto;max-width:calc(100vw - 32px)}
  .who h1{font-size:30px}
  .note{display:none}
- .ctl button{padding:0 10px}
+ .ctl button{padding:0 8px;min-width:40px}
+ .ctl .zl{display:none}
  .ctl .lbl{display:none}
 }
 </style>
@@ -81,6 +84,10 @@ body.bare .top,body.bare .who,body.bare .bar,body.bare #ring,body.bare .dock{opa
   <button id="bPrev" aria-label="Předchozí květina"><svg viewBox="0 0 16 16"><path d="M10.5 2 4.5 8l6 6 1.1-1.1L6.7 8l4.9-4.9z"/></svg></button>
   <button id="bPlay" class="play"><svg viewBox="0 0 16 16" id="iPlay"></svg><span id="lPlay">Postupně</span></button>
   <button id="bNext" aria-label="Další květina"><svg viewBox="0 0 16 16"><path d="M5.5 2 4.4 3.1 9.3 8l-4.9 4.9L5.5 14l6-6z"/></svg></button>
+  <span class="sep"></span>
+  <button id="bOut" aria-label="Oddálit"><svg viewBox="0 0 16 16"><path d="M3 7.25h10v1.5H3z"/></svg></button>
+  <button id="bZ" title="Původní velikost" class="zl"><span id="lZoom" class="mono">100 %</span></button>
+  <button id="bIn" aria-label="Přiblížit"><svg viewBox="0 0 16 16"><path d="M7.25 3h1.5v4.25H13v1.5H8.75V13h-1.5V8.75H3v-1.5h4.25z"/></svg></button>
   <span class="sep"></span>
   <button id="bMode" title="Kytice, nebo jedna květina"><span id="lMode">Kytice</span></button>
   <button id="bPal" title="Barvy"><span class="sw4" id="sPal"></span><span class="lbl" id="lPal">Přírodní</span></button>
@@ -242,7 +249,7 @@ function bind(b1,b2,br){gl.bindBuffer(gl.ARRAY_BUFFER,b1);gl.vertexAttribPointer
 ['a0','a1','c0','c1','rn'].forEach(n=>gl.enableVertexAttribArray(L[n]));
 
 /* ---------- smyčka ---------- */
-let rot=.4,tilt=.16,zoom=.9,vel=0,drag=null,paused=false,timer=0,last=performance.now(),fc=0,ft=0;
+let rot=.4,tilt=.16,zoom=.9,zoomT=.9,vel=0,drag=null,paused=false,timer=0,last=performance.now(),fc=0,ft=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ring=document.getElementById('ring'),bar=document.getElementById('bar'),rA=document.getElementById('rA'),rF=document.getElementById('rF');
 function drawRing(){const w=innerWidth,h=innerHeight,r=Math.min(w,h)*.43,cx=w/2,cy=h*.47;let t='';for(let i=0;i<72;i++){const a=i*5*PI/180,l=i%6?6:14;t+=`<line x1="${cx+Math.cos(a)*r}" y1="${cy+Math.sin(a)*r}" x2="${cx+Math.cos(a)*(r-l)}" y2="${cy+Math.sin(a)*(r-l)}"/>`}
@@ -253,7 +260,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;resize();
  if(!drag){rot+=(paused?0:S.spin*(reduce?.3:1))*dt+vel;vel*=.94}
  if(!paused){timer+=dt;if(timer>S.every)show(S.f+1)}
  mT=Math.min(1,(now-m0)/1000/MORPH);const e=ease(mT),T=now/1000;
- const asp=cv.width/cv.height,F0=2.9*Math.min(1,asp*1.35),Dd=2.9/zoom;
+ zoom+=(zoomT-zoom)*Math.min(1,dt*10);const zl=document.getElementById('lZoom');if(zl)zl.textContent=Math.round(zoom/.9*100)+' %';const asp=cv.width/cv.height,F0=2.9*Math.min(1,asp*1.35),Dd=2.9/zoom;
  gl.clearColor(.024,.031,.043,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
  const pal=PAL[S.pal]||PAL.nature;
  gl.uniform1f(U.uT,T);gl.uniform1f(U.uTilt,tilt);gl.uniform1f(U.uD,Dd);gl.uniform1f(U.uF,F0);gl.uniform1f(U.uAsp,asp);gl.uniform1f(U.uPx,cv.height);gl.uniform1f(U.uYo,S.mode==='single'?.05:-.1);gl.uniform3fv(U.uTint,pal[0]);gl.uniform1f(U.uPal,pal[1]);
@@ -267,10 +274,16 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;resize();
  fc++;ft+=dt;if(ft>.5){rF.textContent=Math.round(fc/ft);fc=0;ft=0}
  requestAnimationFrame(loop)}
 
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};rot+=dx*.008;vel=dx*.0006;tilt=Math.max(-.5,Math.min(.8,tilt+dy*.005))});
-const up=()=>{drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.6,Math.min(2.4,zoom*Math.exp(-e.deltaY*.0012)))},{passive:false});
+const ZMIN=.5,ZMAX=3.2,setZoom=z=>{zoomT=Math.max(ZMIN,Math.min(ZMAX,z))};
+const pts=new Map();let pinch=0;
+const pd=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);if(pts.size===2){pinch=pd();drag=null}else drag={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===2){const d=pd();if(pinch)setZoom(zoomT*d/pinch);pinch=d;return}
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};rot+=dx*.008;vel=dx*.0006;tilt=Math.max(-.5,Math.min(.8,tilt+dy*.005))});
+const up=e=>{pts.delete(e.pointerId);pinch=0;drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoomT*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false});
+cv.addEventListener('dblclick',()=>setZoom(.9));
 
 /* ---------- rozhraní ---------- */
 const $=id=>document.getElementById(id);
@@ -288,7 +301,8 @@ const setPause=p=>{paused=p;S.auto=!p;save();$('iPlay').innerHTML=p?IP:IS;$('lPl
 $('bPlay').addEventListener('click',()=>setPause(!paused));
 $('bPrev').addEventListener('click',()=>show(S.f-1));$('bNext').addEventListener('click',()=>show(S.f+1));
 syncPal();syncMode();setPause(!S.auto);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(S.f+1);else if(e.key==='ArrowLeft')show(S.f-1);else if(e.key===' '){e.preventDefault();setPause(!paused)}else if(e.key==='h'||e.key==='H')document.body.classList.toggle('bare')});
+$('bIn').addEventListener('click',()=>setZoom(zoomT*1.25));$('bOut').addEventListener('click',()=>setZoom(zoomT/1.25));$('bZ').addEventListener('click',()=>setZoom(.9));
+addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')setZoom(zoomT*1.25);else if(e.key==='-')setZoom(zoomT/1.25);else if(e.key==='0')setZoom(.9);else if(e.key==='ArrowRight')show(S.f+1);else if(e.key==='ArrowLeft')show(S.f-1);else if(e.key===' '){e.preventDefault();setPause(!paused)}else if(e.key==='h'||e.key==='H')document.body.classList.toggle('bare')});
 
 show(S.f);requestAnimationFrame(loop);
 }
