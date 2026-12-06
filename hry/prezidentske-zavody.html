@@ -1040,10 +1040,13 @@ function drawCar(c){
 /* ---- HUD ---- */
 function panel(x,y,w,h,bg,bd){X.fillStyle=C.ink;X.fillRect(x-1,y-1,w+2,h+2);X.fillStyle=bd||C.gold;X.fillRect(x,y,w,h);X.fillStyle=bg||C.navyD;X.fillRect(x+1,y+1,w-2,h-2);}
 function tbtns(){
-  const b=44,h=40,y=LH-h-6;
-  return[{id:'left',x:4,y,w:b,h,t:'◀'},{id:'right',x:4+b+4,y,w:b,h,t:'▶'},{id:'spec',x:LW-b*2-8,y,w:b,h,t:'★'},{id:'item',x:LW-b-4,y,w:b,h,t:'▲'},{id:'brake',x:LW-b-4,y:y-h-4,w:b,h:34,t:'▼'},{id:'pause',x:LW-20,y:3,w:17,h:15,t:'II'}];
+  const b=Math.round(clamp((LW-20)/4,40,60)),h=Math.round(clamp(LH*.13,36,48)),y=LH-h-4;
+  return[{id:'left',x:4,y,w:b,h,t:'◀'},{id:'right',x:8+b,y,w:b,h,t:'▶'},{id:'spec',x:LW-b*2-8,y,w:b,h,t:'★'},{id:'item',x:LW-b-4,y,w:b,h,t:'▲'},{id:'pause',x:LW-22,y:3,w:19,h:17,t:'II'}];
 }
-const TP={};
+const TP={},STEER={};
+/* dotyk: tlačítko ◀/▶, jinak levá/pravá polovina obrazovky */
+function steerAt(x,y){for(const b of tbtns())if(inR(x,y,b.x,b.y,b.w,b.h)){if(b.id==='left')return -1;if(b.id==='right')return 1;return 0;}return x<LW/2?-1:1;}
+function touchSteer(){let l=0,r=0;for(const k in STEER){if(STEER[k]<0)l=1;else if(STEER[k]>0)r=1;}return{steer:r-l,brake:!!(l&&r)};}
 function drawHud(){
   const pl=G.pl,rk=rankCars();
   txt('LAP '+clamp(pl.lap,1,G.laps)+'/'+G.laps,4,6,C.white,{ol:C.ink});
@@ -1060,7 +1063,7 @@ function drawHud(){
   for(let k=0;k<5;k++){X.fillStyle=C.ink;X.fillRect(4+k*9,51,8,6);X.fillStyle=(pl.charged&&(Math.floor(G.t*6)&1))?C.white:(k<pl.hits?C.redL:C.grayD);X.fillRect(5+k*9,52,6,4);}
   txt('RAMS',4+5*9+2,51,C.gray);
   /* postup */
-  const bx=LW-8,y0=26,y1=LH-(TOUCHUI?120:20);
+  const bx=LW-8,y0=26,y1=LH-(TOUCHUI?Math.round(clamp(LH*.13,36,48))+16:20);
   X.fillStyle=C.ink;X.fillRect(bx-1,y0-2,6,y1-y0+4);X.fillStyle=C.grayD;X.fillRect(bx,y0,4,y1-y0);
   for(const c of rk.slice().reverse()){const p=clamp(c.s/(G.laps*G.L),0,1),yy=Math.round(y1-p*(y1-y0))-3;X.fillStyle=c.pl?C.gold:C.ink;X.fillRect(bx-2,yy-1,8,8);X.fillStyle=c.p.car;X.fillRect(bx-1,yy,6,6);}
   if(!TOUCHUI&&G.state!=='intro'){if(rdy&&!pl.fin)txt('SPACE = ATTACK!',4,61,(Math.floor(G.t*3)&1)?C.gold:C.white,{ol:C.ink});if(pl.item)txt('E = '+ITEM_NAME[pl.item],4,71,C.white,{ol:C.ink});}
@@ -1073,13 +1076,13 @@ function drawHud(){
   if(pl.blind>0){const a=Math.min(1,pl.blind)*.85,rg=mulberry(7);X.globalAlpha=a;X.fillStyle=pl.paintCol||'#ff6b5e';for(let i=0;i<7;i++){disc(X,Math.round(rg()*LW),Math.round(30+rg()*(LH-60)),Math.round(14+rg()*26),pl.paintCol||'#ff6b5e');}X.globalAlpha=1;}
   if(G.state==='intro')drawIntro();
   if(pl.fin)txt('FINISH!',LW/2,LH*.4,C.gold,{al:'c',s:5,ol:C.ink,sh:C.redD});
-  if(TOUCHUI){for(const b of tbtns()){const on=TP[b.id];panel(b.x,b.y,b.w,b.h,on?C.navyL:'#1d3a8f99',on?C.white:C.gold);txt(b.t,b.x+b.w/2,b.y+b.h/2-3,C.white,{al:'c',s:b.id==='pause'?1:2});}}
+  if(TOUCHUI){for(const b of tbtns()){const on=TP[b.id];panel(b.x,b.y,b.w,b.h,on?C.navyL:'#1d3a8f99',on?C.white:C.gold);const on2=on||(b.id==='left'&&touchSteer().steer<0)||(b.id==='right'&&touchSteer().steer>0);if(on2&&!on)panel(b.x,b.y,b.w,b.h,C.navyL,C.white);const sz=b.id==='pause'?1:3;txt(b.t,b.x+b.w/2,b.y+Math.round(b.h/2-sz*3.5),C.white,{al:'c',s:sz});}}
   else txt('II',LW-12,6,C.gray,{al:'c'});
 }
 function drawIntro(){
   X.fillStyle='#12162bcc';X.fillRect(0,0,LW,LH);
   const p=G.pl.p,w=Math.min(LW-16,300),x=Math.round((LW-w)/2);
-  const L=TOUCHUI?[['◀ ▶','STEER LEFT / RIGHT'],['★','SPECIAL ATTACK'],['▲','ITEM FROM A BOX'],['▼','BRAKE'],['II','PAUSE']]
+  const L=TOUCHUI?[['◀ ▶','HOLD TO STEER'],['','OR HOLD A SCREEN SIDE'],['★','SPECIAL ATTACK'],['▲','USE ITEM'],['◀+▶','BRAKE'],['II','PAUSE']]
     :[['A / ←','LEFT'],['D / →','RIGHT'],['S / ↓','BRAKE'],['SPACE','SPECIAL ATTACK'],['E','ITEM FROM A BOX'],['P / ESC','PAUSE']];
   const dl=wrapText(SPEC[p.spec].d,w-16),h=34+L.length*11+14+dl.length*9+30;
   let y=Math.max(4,Math.round((LH-h)/2));panel(x,y,w,h,C.navyD,C.gold);
@@ -1087,11 +1090,11 @@ function drawIntro(){
   const kx=x+8+Math.max(...L.map(l=>tw(clean(l[0]))))+10;
   L.forEach(l=>{txt(l[0],x+8,y,C.gold);txt(l[1],kx,y,C.white);y+=11;});
   y+=4;txt('YOUR ATTACK: '+p.sn,x+8,y,C.redL);y+=10;dl.forEach(l=>{txt(l,x+8,y,C.cream);y+=9;});
-  txt('5 CAR CRASHES = ATTACK CHARGED',x+8,y+2,C.gray);
+  wrapText('5 CAR CRASHES = ATTACK CHARGED',w-16).forEach(l=>{txt(l,x+8,y+2,C.gray);y+=9;});y-=9;
   if(Math.floor(menuT*2)&1)txt(TOUCHUI?'TAP TO START':'SPACE = START',LW/2,y+14,C.white,{al:'c'});
 }
 function renderRace(){
-  carY=Math.round(LH*.72);
+  carY=Math.round(TOUCHUI?Math.min(LH*.72,LH-clamp(LH*.13,36,48)-34):LH*.72);
   const sh=G.shake>0?Math.round(rnd(-1,1)):0;
   if(sh){X.save();X.translate(sh,sh);}
   drawRoad();drawWorld();
@@ -1147,9 +1150,10 @@ function drawMenu(){
   btn('CHARACTER ATTACKS',bx,y,bw,22,()=>{sfx('click');go('utoky');},o);y+=28;
   btn('HOW TO PLAY',bx,y,bw,22,()=>{sfx('click');go('help');},o);y+=28;
   btn('SOUND: '+(CFG.sound?'ON':'OFF'),bx,y,bw,22,()=>{CFG.sound=!CFG.sound;save();sfx('click');},o);y+=32;
-  txt('A D / ← →  STEER',cx,y,C.white,{al:'c',ol:C.ink});y+=11;
+  if(TOUCHUI){txt('◀ ▶  HOLD TO STEER',cx,y,C.white,{al:'c',ol:C.ink});y+=11;txt('★  ATTACK   ▲  ITEM',cx,y,C.gold,{al:'c',ol:C.ink});y+=18;}
+  else{txt('A D / ← →  STEER',cx,y,C.white,{al:'c',ol:C.ink});y+=11;
   txt('SPACE  ATTACK',cx,y,C.gold,{al:'c',ol:C.ink});y+=11;
-  txt('E  ITEM   S / ↓  BRAKE',cx,y,C.white,{al:'c',ol:C.ink});y+=18;
+  txt('E  ITEM   S / ↓  BRAKE',cx,y,C.white,{al:'c',ol:C.ink});y+=18;}
   if(ln.length){txt('RECORDS',cx,y,C.gold,{al:'c',ol:C.ink});ln.forEach((l,i)=>txt(l,cx,y+12+i*10,C.white,{al:'c',ol:C.ink}));}
   scrollEnd(sc);
 }
@@ -1278,7 +1282,7 @@ function helpLines(w){
   const L=[];const H=t=>L.push({t,c:C.gold,g:4}),P=t=>wrapText(t,w).forEach(l=>L.push({t:l,c:C.white}));
   H('CONTROLS');P('YOU ALWAYS DRIVE STRAIGHT AHEAD. THE GAS IS AUTOMATIC, YOU JUST STEER.');
   P('A OR ←: LEFT. D OR →: RIGHT. THE ROAD IS STRAIGHT, NO CORNERS.');P('↓ OR S: BRAKE');P('SPACE: YOUR CHARACTER SPECIAL ATTACK');P('E: USE AN ITEM FROM A BOX');P('P OR ESC: PAUSE. M: SOUND.');
-  P('ON A PHONE, USE THE ON-SCREEN BUTTONS.');
+  P('ON A PHONE OR TABLET: HOLD ◀ OR ▶ (OR JUST THE LEFT OR RIGHT HALF OF THE SCREEN) TO STEER, SLIDE YOUR FINGER TO SWITCH. ★ = ATTACK, ▲ = ITEM. HOLD BOTH SIDES TO BRAKE. II = PAUSE.');
   H('RACE');P('DRIVE THREE LAPS AND BEAT 9 RIVALS. EVERY CRASH INTO ANOTHER CAR CHARGES YOUR SPECIAL ATTACK: AFTER FIVE CRASHES IT IS READY AT ONCE. GRAB THE QUESTION MARK BOXES: NITRO, SHIELD, ROCKET, OIL, MINE OR EAGLE.');
   H('OBSTACLES');P('CONE: SLOWS YOU. OIL: SPIN. MUD: SLOWS YOU. ROCK: CRASH. MINE: BOOM. GRASS: YOU DRIVE SLOWER.');
   H('SPECIAL ATTACKS');P('ALL ATTACKS ARE EXPLAINED IN THE MENU UNDER CHARACTER ATTACKS.');
@@ -1375,10 +1379,12 @@ cv.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch')TOUCHUI=true;
   if(SCR==='race'&&G&&!G.paused){
     if(G.state==='intro'){introGo();return;}
-    for(const b of tbtns()){if(inR(x,y,b.x,b.y,b.w,b.h)){
-      TP[b.id]=e.pointerId;
+    let hit=false;
+    for(const b of tbtns()){if(b.id!=='left'&&b.id!=='right'&&inR(x,y,b.x,b.y,b.w,b.h)){
+      hit=true;TP[b.id]=e.pointerId;
       if(b.id==='pause')G.paused=true;else if(b.id==='item')useItem();else if(b.id==='spec')useSpec();
       break;}}
+    if(!hit)STEER[e.pointerId]=steerAt(x,y);
     return;
   }
   PT.down=true;PT.x=PT.sx=x;PT.y=PT.sy=y;PT.moved=false;PT.mode=null;
@@ -1389,12 +1395,14 @@ cv.addEventListener('pointerdown',e=>{
   }
 });
 cv.addEventListener('pointermove',e=>{
-  const[x,y]=lp(e);UI.mx=x;UI.my=y;if(!PT.down)return;const sc=UI.sc;
+  const[x,y]=lp(e);UI.mx=x;UI.my=y;
+  if(STEER[e.pointerId]!=null){const d=steerAt(x,y);if(d)STEER[e.pointerId]=d;}
+  if(!PT.down)return;const sc=UI.sc;
   if(PT.mode==='bar'&&sc){scrollSet(sc,y);PT.moved=true;}
   else if(PT.mode==='list'&&sc){if(Math.abs(y-PT.sy)>4)PT.moved=true;if(PT.moved)sc.y=clamp(PT.scy-(y-PT.sy),0,sc.max);}
 });
 function release(e){
-  for(const k in TP)if(TP[k]===e.pointerId)delete TP[k];
+  for(const k in TP)if(TP[k]===e.pointerId)delete TP[k];delete STEER[e.pointerId];
   if(!PT.down)return;PT.down=false;
   if(PT.moved||PT.mode==='bar')return;
   const[x,y]=lp(e);
@@ -1403,7 +1411,7 @@ function release(e){
 }
 cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
 cv.addEventListener('wheel',e=>{const sc=UI.sc;if(sc){e.preventDefault();sc.y=clamp(sc.y+e.deltaY/S*1.2,0,sc.max);}},{passive:false});
-addEventListener('blur',()=>{if(SCR==='race'&&G&&G.state==='race')G.paused=true;for(const k in KEYS)KEYS[k]=false;});
+addEventListener('blur',()=>{if(SCR==='race'&&G&&G.state==='race')G.paused=true;for(const k in KEYS)KEYS[k]=false;for(const k in STEER)delete STEER[k];for(const k in TP)delete TP[k];});
 addEventListener('resize',resize);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 
@@ -1415,7 +1423,7 @@ function frame(ts){
   if(SCR==='race'&&G){
     const pl=G.pl;
     if(!G.paused){
-      if(!pl.auto){pl.steer=((KEYS.ArrowRight||KEYS.KeyD||TP.right!=null)?1:0)-((KEYS.ArrowLeft||KEYS.KeyA||TP.left!=null)?1:0);pl.brake=!!(KEYS.ArrowDown||KEYS.KeyS||TP.brake!=null);}
+      if(!pl.auto){const ts=touchSteer();pl.steer=clamp(((KEYS.ArrowRight||KEYS.KeyD)?1:0)-((KEYS.ArrowLeft||KEYS.KeyA)?1:0)+ts.steer,-1,1);pl.brake=!!(KEYS.ArrowDown||KEYS.KeyS||ts.brake);}
       acc+=dt;while(acc>=1/60&&SCR==='race'){stepRace(1/60);acc-=1/60;}
     }
     if(SCR==='race')renderRace();
@@ -1427,6 +1435,6 @@ function frame(ts){
   if(AC&&engG){const on=SCR==='race'&&G&&!G.paused&&G.go&&CFG.sound;engG.gain.setTargetAtTime(on?.018:0,AC.currentTime,.05);if(on)engO.frequency.setTargetAtTime(48+G.pl.v*.8,AC.currentTime,.05);}
 }
 resize();buildSprites();buildSprites2();
-window.__dbg={HEADS,BUSTS};window.__g={get G(){return G},get SCR(){return SCR},set SCR(v){SCR=v},CFG,PRES,TRACKS,startRace,UI,get RES(){return RES},KEYS,TP,finishRace,stepRace,go,PS,rankCars};
+window.__dbg={HEADS,BUSTS};window.__g={get G(){return G},get SCR(){return SCR},set SCR(v){SCR=v},CFG,PRES,TRACKS,startRace,UI,get RES(){return RES},KEYS,TP,STEER,finishRace,stepRace,go,PS,rankCars};
 requestAnimationFrame(frame);
 </script></body></html>
