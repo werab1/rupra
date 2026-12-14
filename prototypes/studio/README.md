@@ -18,6 +18,22 @@ Katalog všech 159 událostí je vložený přímo ve stránce a pochází z `ru
 - Nastavení soutěže v přípravě zápasu: patnáctky/sedmičky, délky, dvě žluté, 20min červená, prodloužení, tabulka s bonusy. Na konci zápasu se spočítají body do tabulky.
 - Statistiky (29 událostí) se zapisují, ale nejdou na výstup do vysílání.
 - Chybí: rugby league (potřebuje vlastní sadu událostí) a poloha na hřišti (x, y).
+- V nabídce zůstává 84 běžných událostí. 29 statistik a 40 vzácných událostí je skrytých (konstanta `RARE` v kódu), v katalogu zůstávají.
+
+### Zvýraznění
+
+- Tlačítka, která podle pravidel následují (po pětce kop, po kopu výkop soupeře, po vypršení žluté návrat hráče), svítí modře se štítkem „DALŠÍ“. Záložka, na které se takové tlačítko skrývá, má modrou značku.
+- V režii je nad ovládáním panel „Nové od zapisovatele“ s nejstarším čekajícím zápisem (Schválit / Zamítnout / Změnit hráče). Ve frontě je nejstarší zápis označený „DALŠÍ“.
+
+### Statistiky
+
+- Záložka Statistiky u zapisovatele: přepínače držení míče a polovina hřiště (časovače běží jen při běžícím čase) a počítadla bez výběru hráče a bez schvalování (skládky, turnover, mlýny, auty, trestný kop proti). Pětky a úspěšnost kopů se počítají z bodování.
+- Grafika „Statistiky“ ve vysílání (záložka Grafiky v režii) s devíti řádky.
+- Trestné kopy proti: „Trestný kop udělen“ soupeře plus přestupky s trestným kopem, ke kterým udělení nezapsali (nepočítá se dvakrát).
+
+### Stará data
+
+Zápisy uložené staršími verzemi (jiné názvy událostí) se při načtení přeloží, co nejde přeložit, se přeskočí. Stav hodin starší šesti hodin se ignoruje.
 
 ## Vzhled (provozní styl Palantir / Lockheed Martin)
 

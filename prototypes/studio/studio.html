@@ -69,7 +69,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #vA>.bar{order:0}#vA>#pend{order:1}#vA>#nextCard{order:2}#vA>#cardsCard{order:3}#vA>.card:has(#clkbtn){order:4}#vA>.card:has(#tabs){order:5}#vA>#waitCard{order:6}#vA>#tableCard{order:7}#vA>#editSetup{order:8}
 
 /* Záložky a bodová mřížka */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
 .tabs button{min-height:40px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--tx2);font:500 13px var(--ui)}
 .tabs button:hover{color:var(--tx)}
 .tabs button[aria-pressed=true]{color:var(--tx);border-bottom-color:var(--acc)}
@@ -200,6 +200,40 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .qrow button.ok{background:var(--acc-fill);border-color:var(--acc-fill);color:#fff}
 
 /* ── Rozložení: vedle sebe, mobil ── */
+
+/* ── Další v pořadí ── */
+.zb,.pb{position:relative}
+.zb.nx,.pb.nx{background:var(--acc-tint);border-color:var(--acc);border-top-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.zb.nx::after,.pb.nx::after{content:"DALŠÍ";position:absolute;top:3px;right:4px;font:600 8px var(--mono);letter-spacing:.1em;color:var(--acc-hi)}
+.zb.nx.sm::after,.zb.mi.nx::after,.vrb .pb.nx::after{display:none}
+.tabs button.nxd,.ftab.nxd{position:relative}
+.tabs button.nxd::after,.ftab.nxd::after{content:"";position:absolute;top:6px;left:6px;width:6px;height:6px;background:var(--acc)}
+.ftab.pulse.nxd::after{left:6px;right:auto}
+.nxb .chip{border-color:var(--acc);color:var(--acc-hi);background:var(--acc-tint)}
+.nxb .chip:hover{background:var(--acc-fill);color:#fff}
+/* ── Nové od zapisovatele (režie) ── */
+.ibx{border:1px solid var(--acc);border-radius:var(--r);background:var(--acc-tint)}
+.ibx-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3x);padding:var(--s1x) var(--s3x);background:var(--acc-fill);color:#fff;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ibx-b{display:flex;justify-content:space-between;align-items:center;gap:var(--s3x);padding:var(--s2x) var(--s3x);border-left:4px solid var(--c)}
+.ibx-t{min-width:0}.ibx-t b{display:block;font:600 16px var(--ui)}.ibx-t span{display:block;font-size:12px;color:var(--tx2)}
+.ibx-t .warn{color:var(--warn);font-weight:500}
+.ibx .ws{display:flex;gap:var(--s2x);flex:none}
+.ibx .ws button{min-height:38px;padding:0 var(--s4x);border:1px solid var(--line2);border-radius:var(--r);background:var(--p1);color:var(--tx);font:500 13px var(--ui);white-space:nowrap}
+.ibx .ws button:hover{background:var(--p3)}
+.ibx .ws button.ok{background:var(--acc-fill);border-color:var(--acc-fill);color:#fff;font-weight:600}
+.tagn{display:inline-block;margin-bottom:2px;padding:1px 6px;background:var(--acc-fill);color:#fff;font:600 9px var(--mono);letter-spacing:.1em}
+@media(max-width:700px){.ibx-b{flex-direction:column;align-items:stretch}.ibx .ws{justify-content:flex-end}}
+
+/* ── Statistiky ── */
+.stt{display:flex;flex-direction:column;gap:var(--s2x);margin-bottom:var(--s3x)}
+.seg3{display:grid;grid-template-columns:1fr 56px 1fr;border:1px solid var(--line2);border-radius:var(--r)}
+.seg3 button{min-height:48px;border:0;border-top:3px solid var(--c);border-radius:0;background:var(--p2);color:var(--tx2);font:600 14px var(--mono);letter-spacing:.1em}
+.seg3 button+button{border-left:1px solid var(--line2)}
+.seg3 button:hover{background:var(--p3)}
+.seg3 button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 30%,var(--p2));color:var(--tx);box-shadow:inset 0 -2px 0 var(--tx)}
+.zb.cnt{gap:var(--s2x)}.zb.cnt span{font-size:14px;color:var(--tx3)}.zb.cnt b{font:600 22px var(--ui);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.tabs button{font-size:11px}}
+.pad3+.note{margin-top:var(--s3x)}
 @media(max-width:1099px){#swS{display:none}.sw{grid-template-columns:1fr 1fr;min-width:min(100%,320px)}}
 @media(min-width:1100px){
  .split #vB{left:440px}
@@ -267,6 +301,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
  <div id="vB" hidden>
   <div id="wrap"><div id="stg"><div class="bgc"></div><div id="host"></div></div></div>
   <div class="fbar" id="fbar">
+   <div class="ibx" id="inbox" hidden></div>
    <div class="ftabs" id="ftabs"></div>
    <div class="fpad" id="fpad"></div>
   </div>
@@ -306,8 +341,13 @@ const BLAB={try:'PĚTKA',conversion_made:'KOP ✓',conversion_missed:'KOP ✗',p
  substitution:'STŘÍDÁNÍ',injury_substitution:'ZRANĚNÍ',blood_replacement:'KRVÁCENÍ',blood_return:'NÁVRAT',hia:'HIA',hia_return:'HIA NÁVRAT',hia_fail:'HIA ✗',injury:'ZRANĚNÍ'};
 RULES.udalosti.forEach(e=>{EV[e.id]=e;const two=TWO.has(e.id);
  KINDS[e.id]={id:e.id,pts:e.body||0,label:e.cs,short:e.cs.toUpperCase(),b:BLAB[e.id]||e.cs.toUpperCase(),two:two?1:0,noP:(!e.hrac&&!two)?1:0,cat:e.cat,stat:!!e.stat}});
+/* zjednodušení: statistiky a zřídka zapisované události se v rozhraní nenabízejí (zůstávají v katalogu a v JSONu) */
+const RARE=new Set(["water_break", "referee_stoppage", "team_warning", "player_warning", "kickoff_not_10m", "kickoff_direct_touch", "kickoff_dead_in_goal", "kick_out_on_full", "quick_throw", "dead_ball", "touch_in_goal", "penalty_kick_to_touch", "penalty_advanced_10m", "advantage_over", "advantage_recalled", "tackle_no_arms", "early_tackle", "player_in_air", "tackler_not_rolling_away", "off_feet_tackle", "ruck_hands", "ruck_off_feet", "ruck_playing_player_ground", "maul_obstruction", "scrum_delay", "scrum_wheel_deliberate", "scrum_uncontested", "scrum_angle", "lineout_closing_gap", "lineout_early_lift", "lineout_numbers", "lineout_delay", "grounded_own_in_goal", "offside_interfering", "verbal_abuse", "repeated_infringement", "eye_gouging", "biting", "spitting", "headbutt"]);
+const hiddenEv=k=>KINDS[k].stat||RARE.has(k);
+let NX=new Set(); /* tlačítka „další v pořadí“ (strana:událost) */
 /* podmíněné události (podminka v JSONu) */
 function available(k){
+ if(hiddenEv(k))return false;
  if(k==='red_card_20')return S.red20;
  if(k==='red_card_20_replacement')return S.red20||S.twoYellow==='cervena_20min';
  if(k==='extra_time_start'||k==='sudden_death_start')return S.et;
@@ -329,9 +369,18 @@ const PARAMS={
  kick_in_play:{t:'Typ kopu',opts:()=>['box_kick','grubber','chip','cross_field','up_and_under','long','kick_to_touch']},
  carry:{t:'Kolik metrů?',opts:()=>['2 m','5 m','10 m','15 m','20 m','30 m','40+ m']},
  advantage_called:{t:'Původní přestupek',opts:()=>['Knock-on','Přihrávka dopředu','Ofsajd','Skládka','Ruck / maul','Mlýn / aut','Jiný']}};
+/* zápisy uložené staršími verzemi (jiné názvy událostí) se přeloží; co nejde přeložit, se přeskočí, aby nic nespadlo */
+const LEGACY={yellow:'yellow_card',red:'red_card',pen:'penalty_goal_made',penx:'penalty_goal_missed',conv:'conversion_made',convx:'conversion_missed',
+ drop:'drop_goal_made',dropx:'drop_goal_missed',ptry:'penalty_try',sub:'substitution',blood:'blood_replacement',inj:'injury',foul:'penalty_awarded',lineout:'ball_in_touch',tmo:'tmo_review'};
+function normEntry(e){
+ if(!e||typeof e!=='object')return null;
+ if(e.type==='event'){const k=LEGACY[e.kind]||e.kind;if(!KINDS[k]||(e.side!=='home'&&e.side!=='away'))return null;if(k!==e.kind)e={...e,kind:k}}
+ return e}
 const hms=()=>new Date().toTimeString().slice(0,8);
-const M={clockMs:0,t0:0,running:false,period:'Před zápasem',askPlayer:true};
-const OUT={period:'1. poločas',on:{scorebug:true,intro:false,rosterHome:false,rosterAway:false,scorers:false,halftime:false,fulltime:false},strip:null};
+const M={clockMs:0,t0:0,running:false,period:'Před zápasem',askPlayer:true,
+ poss:{side:null,acc:{home:0,away:0},since:0},   /* držení míče: kdo má míč */
+ terr:{side:null,acc:{home:0,away:0},since:0}};  /* územní převaha: na čí polovině je míč */
+const OUT={period:'1. poločas',on:{scorebug:true,intro:false,rosterHome:false,rosterAway:false,scorers:false,stats:false,halftime:false,fulltime:false},strip:null};
 const now=()=>M.clockMs+(M.running?Date.now()-M.t0:0);
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -349,9 +398,38 @@ const BASE=`.rp{position:relative;width:1920px;height:1080px;overflow:hidden;fon
 .rp *{box-sizing:border-box}
 @keyframes rp-in{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
 @keyframes rp-fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-.still .sb{animation:none}`;
+.still .sb,.still .st,.still .sc,.still .lu,.still .rs,.still .ic{animation:none}`;
 function build(type,D){
  const H=D.T.home,A=D.T.away;
+
+ if(type==='statistiky'){
+  const st=D.stats,c=st.c,pc=(o,k)=>o.ok?o[k]+' %':'–',pr=(m,t)=>t?Math.round(100*m/t)+' %':'–';
+  const R=[
+   ['Držení míče',pc(st.poss,'home'),pc(st.poss,'away'),'','',st.poss.ok?st.poss.home:0,st.poss.ok?st.poss.away:0],
+   ['Územní převaha',pc(st.terr,'home'),pc(st.terr,'away'),'','',st.terr.ok?st.terr.home:0,st.terr.ok?st.terr.away:0],
+   ['Pětky',c.home.tries,c.away.tries,'','',c.home.tries,c.away.tries],
+   ['Úspěšnost kopů',c.home.kTot?c.home.kMade+'/'+c.home.kTot:'–',c.away.kTot?c.away.kMade+'/'+c.away.kTot:'–',pr(c.home.kMade,c.home.kTot),pr(c.away.kMade,c.away.kTot),c.home.kMade,c.away.kMade],
+   ['Vlastní auty',c.home.loT?c.home.loW+'/'+c.home.loT:'–',c.away.loT?c.away.loW+'/'+c.away.loT:'–','','',c.home.loW,c.away.loW],
+   ['Vlastní mlýny',c.home.scT?c.home.scW+'/'+c.home.scT:'–',c.away.scT?c.away.scW+'/'+c.away.scT:'–','','',c.home.scW,c.away.scW],
+   ['Trestné kopy proti',c.home.pen,c.away.pen,'','',c.home.pen,c.away.pen],
+   ['Skládky',c.home.tkM,c.away.tkM,c.home.tkM+c.home.tkX?'minuto '+c.home.tkX+' · '+pr(c.home.tkM,c.home.tkM+c.home.tkX):'',c.away.tkM+c.away.tkX?'minuto '+c.away.tkX+' · '+pr(c.away.tkM,c.away.tkM+c.away.tkX):'',c.home.tkM,c.away.tkM],
+   ['Získané míče',c.home.to,c.away.to,'','',c.home.to,c.away.to]];
+  const rows=R.map(([l,h,a,hs,as,hv,av])=>{const t=hv+av,p=t?Math.round(100*hv/t):50;
+   return `<div class="r"><div class="v"><b>${esc(h)}</b>${hs?`<small>${esc(hs)}</small>`:''}</div><div class="m"><span>${esc(l)}</span><i><u style="width:${p}%;background:${esc(H.color)}"></u><u style="width:${100-p}%;background:${esc(A.color)}"></u></i></div><div class="v rr"><b>${esc(a)}</b>${as?`<small>${esc(as)}</small>`:''}</div></div>`}).join('');
+  return{css:`
+.st{position:absolute;left:50%;top:120px;width:1240px;margin-left:-620px;background:rgba(14,16,20,.95);padding:26px 48px 30px;animation:rp-fade .7s cubic-bezier(.2,.8,.2,1) both}
+.st .h{display:flex;justify-content:space-between;align-items:flex-end;font-size:64px;font-weight:800;line-height:1}
+.st .h span{padding:0 6px 6px;border-bottom:8px solid var(--c)}
+.st .h em{font-style:normal;font-size:26px;letter-spacing:.2em;color:#aab2bd;font-weight:600;padding-bottom:12px}
+.st .r{display:grid;grid-template-columns:260px 1fr 260px;align-items:center;margin-top:14px}
+.st .v{display:flex;flex-direction:column;line-height:1}
+.st .v b{font-size:52px;font-weight:700}
+.st .v small{font-size:22px;color:#aab2bd;font-weight:500;letter-spacing:.06em;margin-top:2px}
+.st .rr{text-align:right;align-items:flex-end}
+.st .m{text-align:center;font-size:27px;letter-spacing:.14em;color:#c3cad4;font-weight:600}
+.st .m i{display:flex;height:10px;margin-top:6px;gap:4px}.st .m u{display:block}`,
+  body:`<div class="st"><div class="h"><span style="--c:${esc(H.color)}">${esc(H.short)}</span><em>STATISTIKY ZÁPASU</em><span style="--c:${esc(A.color)}">${esc(A.short)}</span></div>${rows}</div>`};
+ }
  if(type==='skore')return{css:`
 .sb{position:absolute;left:96px;top:54px;display:flex;height:64px;animation:rp-in .6s cubic-bezier(.2,.8,.2,1) both}
 .sb>div{display:flex;align-items:center;background:rgba(20,22,26,.94);font-weight:500;font-size:38px;letter-spacing:.04em}
@@ -397,22 +475,23 @@ function build(type,D){
 .sc ul{list-style:none;margin:16px 0 0;padding:0;font-size:38px;font-weight:500;display:flex;flex-direction:column;gap:8px}`,
  body:`<div class="sc"><div style="--c:${esc(H.color)}"><div class="t">${esc(H.name)} ${D.hs}</div><ul>${li('home')}</ul></div><div style="--c:${esc(A.color)}"><div class="t">${esc(A.name)} ${D.as}</div><ul>${li('away')}</ul></div></div>`};
 }
-function outData(){const ev=oEv();return{T,R:{home:roster('home'),away:roster('away')},hs:sc(ev,'home'),as:sc(ev,'away'),clock:fmt(now()),period:OUT.period,events:ev}}
+function outData(){const ev=oEv();return{T,R:{home:roster('home'),away:roster('away')},hs:sc(ev,'home'),as:sc(ev,'away'),clock:fmt(now()),period:OUT.period,events:ev,stats:statsOf(ev)}}
 /* ============ výstup (shadow DOM) ============ */
 const host=$('#host'),root=host.attachShadow({mode:'open'});
 let cache=['','',''];
 function initOut(){const D=outData();D.strip={side:'home',color:'#fff',tag:'',who:'',min:0,team:''};
- const css=BASE+['skore','strip','intro','halftime','rosterHome','strelci'].map(t=>build(t,D).css).join('');
+ const css=BASE+['skore','strip','intro','halftime','rosterHome','strelci','statistiky'].map(t=>build(t,D).css).join('');
  root.innerHTML=`<style>${css}</style><div class="rp"><div id="s1"></div><div id="s2"></div><div id="s3"></div></div>`}
-function setSlot(i,html){if(cache[i]===html)return;const el=root.getElementById('s'+(i+1));
+function setSlot(i,html,key){if(cache[i]===html)return;const el=root.getElementById('s'+(i+1));
  if(i===0){el.classList.toggle('still',!!cache[0]&&!!html)}
+ if(i===2){el.classList.toggle('still',!!cache[2]&&!!html&&cache.k2===key);cache.k2=key}
  el.innerHTML=html;cache[i]=html}
 function outputRender(){const D=outData();
  setSlot(0,OUT.on.scorebug?build('skore',D).body:'');
  setSlot(1,OUT.strip?build('strip',{...D,strip:OUT.strip}).body:'');
  const c=CENTER.find(k=>OUT.on[k]);
- setSlot(2,c?build(c==='scorers'?'strelci':c,D).body:'')}
-const CENTER=['intro','rosterHome','rosterAway','scorers','halftime','fulltime'];
+ setSlot(2,c?build(c==='scorers'?'strelci':c==='stats'?'statistiky':c,D).body:'',c)}
+const CENTER=['intro','rosterHome','rosterAway','scorers','stats','halftime','fulltime'];
 /* ============ synchronizace mezi zařízeními (db capability) ============ */
 let DB=null,UID=null,ME=null,U=null;const NAMES={};
 function setSync(k,t){const c=$('#sync');c.className='syncchip '+(k||'');$('#synct').textContent=t}
@@ -425,14 +504,14 @@ function mkEntry(o){return{id:newId(),ts:Date.now(),t:hms(),by:UID,...o}}
 let saving=false,dirty={state:false,out:false},timers={};
 function queueSave(kind,delay=0){clearTimeout(timers[kind]);timers[kind]=setTimeout(()=>flush(kind),delay)}
 async function flush(kind){if(!DB)return;if(saving){dirty[kind]=true;return}saving=true;
- try{if(kind==='state')await DB.doc('match/state').set(clean({home:T.home,away:T.away,rt:RT,rules:S,clockMs:M.clockMs,running:M.running,t0:M.t0,period:M.period,by:UID,at:Date.now()}));
+ try{if(kind==='state')await DB.doc('match/state').set(clean({home:T.home,away:T.away,rt:RT,rules:S,poss:M.poss,terr:M.terr,clockMs:M.clockMs,running:M.running,t0:M.t0,period:M.period,by:UID,at:Date.now()}));
   else await DB.doc('match/out').set(clean({on:OUT.on,period:OUT.period,strip:OUT.strip,by:UID,at:Date.now()}))}catch(e){dbErr(e)}
  saving=false;for(const k of['state','out'])if(dirty[k]){dirty[k]=false;flush(k);break}}
 let stateBy=null,gotAny=false;
 function applyState(d){if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#setupForm'))return;   // nepřepisovat text, který právě píšeš
  if(!gotAny){gotAny=true;if(d.period&&d.period!=='Před zápasem'){inSetup=false;applyViews()}}
- if(d.home)Object.assign(T.home,d.home);if(d.away)Object.assign(T.away,d.away);if(d.rt){RT.home=d.rt.home;RT.away=d.rt.away};if(d.rules)Object.assign(S,d.rules)
- M.clockMs=d.clockMs??0;M.running=!!d.running;M.t0=d.t0||0;M.period=d.period||M.period;stateBy=d.by||null;applyTeams();renderScoreCols()}
+ if(d.home)Object.assign(T.home,d.home);if(d.away)Object.assign(T.away,d.away);if(d.rt){RT.home=d.rt.home;RT.away=d.rt.away};if(d.rules)Object.assign(S,d.rules);if(d.poss)M.poss=d.poss;if(d.terr)M.terr=d.terr
+ M.clockMs=d.clockMs??0;M.running=!!d.running&&(Date.now()-(d.t0||0))<6*3600*1000;M.t0=d.t0||0; /* zapomenuté běžící hodiny starší 6 h = zápas dávno skončil */M.period=d.period||M.period;stateBy=d.by||null;applyTeams();renderScoreCols()}
 async function initDb(){
  try{DB=window.claude?.use?await window.claude.use('db'):null}catch{DB=null}
  if(!DB){seedLocal();setSync('','Jen toto zařízení');refresh();return}
@@ -440,7 +519,7 @@ async function initDb(){
  setSync('ok','Sdíleno'+(ME&&ME.name?' · '+ME.name:''));
  const t=setTimeout(()=>setSync('err','Spojení se nedaří'),10000);
  const first=()=>{clearTimeout(t);setSync('ok','Sdíleno'+(ME&&ME.name?' · '+ME.name:''))};
- DB.collection('entries').onSnapshot(s=>{if(!s.metadata.fromCache)first();entries=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.ts||0)-(b.ts||0));refresh()},dbErr);
+ DB.collection('entries').onSnapshot(s=>{if(!s.metadata.fromCache)first();entries=s.docs.map(d=>normEntry({...d.data(),id:d.id})).filter(Boolean).sort((a,b)=>(a.ts||0)-(b.ts||0));refresh()},dbErr);
  DB.doc('match/state').onSnapshot(s=>{if(s.exists)applyState(s.data());refresh()},dbErr);
  DB.doc('match/out').onSnapshot(s=>{if(s.exists){const d=s.data();Object.assign(OUT.on,d.on||{});OUT.period=d.period||OUT.period;OUT.strip=d.strip||null}refresh()},dbErr)}
 function seedLocal(){[['home','try','Novák',4],['home','conversion_made','Dvořák',5],['away','penalty_goal_made','Svoboda',9],['away','yellow_card','Doležal',15],['home','try','Fiala',17],['away','try','Černý',22]].forEach(([side,kind,pl,min],i)=>entries.push({id:'s'+i,ts:i,type:'event',side,kind,pl,pl2:'',param:'',min,at:(min-1)*60000+30000,per:'1. poločas',state:'approved',t:'—'}));
@@ -510,6 +589,15 @@ function nextInfo(){
   if(ev.sankce==='PENALTY_TRY'&&!btn.length)btn.push([team,'penalty_try'])}
  if(!text&&!btn.length)return null;
  return{text,btn,from:desc(e)}}
+function nextSet(){
+ const set=new Set(),n=nextInfo();if(n)n.btn.forEach(([sd,k])=>{if(available(k))set.add(sd+':'+k)});
+ const R=derive(zEv());
+ ['home','away'].forEach(sd=>{
+  if(R[sd].bin.some(b=>!b.done&&binLeft(b)<=0))set.add(sd+':sin_bin_return');
+  if(S.red20&&R[sd].red20.some(r=>!r.done&&now()-r.at>=S.red20Min*60000))set.add(sd+':red_card_20_replacement')});
+ return set}
+function tabNx(id){if(!NX.size)return false;const ks=[...NX].map(x=>x.split(':')[1]);
+ if(id==='vse')return ks.some(k=>!CURATED.has(k));return !!RKINDS[id]&&ks.some(k=>RKINDS[id].includes(k))}
 function tablePts(){
  const z=zEv(),hs=sc(z,'home'),as=sc(z,'away'),r={};
  const tries=s=>z.filter(e=>e.side===s&&(e.kind==='try'||e.kind==='penalty_try')).length;
@@ -521,9 +609,48 @@ function tablePts(){
  return{hs,as,r}}
 
 /* ============ Zapisovatel: symetrický pad ============ */
-const TABS=[['body','Body'],['karty','Karty'],['stridani','Střídání'],['vse','Vše']];
+/* ============ Statistiky: držení míče, územní převaha, počítadla ============ */
+const tval=(P,sd)=>P.acc[sd]+(M.running&&P.side===sd?Date.now()-P.since:0);
+function tbank(P){if(M.running&&P.side)P.acc[P.side]+=Date.now()-P.since;P.since=Date.now()}
+function runStart(){M.t0=Date.now();M.running=true;M.poss.since=M.t0;M.terr.since=M.t0}
+function setTimer(P,side){tbank(P);P.side=side||null;P.since=Date.now();queueSave('state');refresh()}
+/* územní převaha týmu = čas, kdy se hrálo na polovině soupeře */
+function pctPair(P,terr){const h=tval(P,terr?'away':'home'),a=tval(P,terr?'home':'away'),t=h+a;if(!t)return[0,0,false];const ph=Math.round(h*100/t);return[ph,100-ph,true]}
+/* trestné kopy proti: „Trestný kop udělen“ soupeře + přestupky s trestným kopem, ke kterým udělení nezapsali */
+function conceded(list,s){const o=opp(s),pa=list.filter(e=>e.kind==='penalty_awarded');let n=pa.filter(e=>e.side===o).length;
+ list.filter(e=>e.side===s&&EV[e.kind].sankce==='PK'&&OFFENCE.has(EV[e.kind].cat)).forEach(e=>{if(!pa.some(p=>p.side===o&&p.ts>=e.ts&&p.ts-e.ts<=90000))n++});return n}
+function statCounts(list){const o={};
+ ['home','away'].forEach(s=>{const c=k=>list.filter(e=>e.side===s&&e.kind===k).length;
+  const kd=c('conversion_made')+c('penalty_goal_made'),kt=kd+c('conversion_missed')+c('penalty_goal_missed');
+  o[s]={tries:c('try')+c('penalty_try'),kMade:kd,kTot:kt,loW:c('lineout_won'),loT:c('lineout_won')+c('lineout_lost'),scW:c('scrum_won'),scT:c('scrum_won')+c('scrum_lost'),
+   pen:conceded(list,s),tkM:c('tackle_made'),tkX:c('tackle_missed'),to:c('turnover_won')+c('ruck_turnover')}});
+ return o}
+function statsOf(list){const pp=pctPair(M.poss,false),tp=pctPair(M.terr,true);
+ return{c:statCounts(list),poss:{home:pp[0],away:pp[1],ok:pp[2]},terr:{home:tp[0],away:tp[1],ok:tp[2]}}}
+const SROWS=['tackle_made','tackle_missed','turnover_won','scrum_won','scrum_lost','lineout_won','lineout_lost','penalty_conceded'];
+const SLAB={penalty_conceded:'Trestný kop proti',tackle_made:'Skládka',tackle_missed:'Minutá skládka',turnover_won:'Získaný míč (turnover)',scrum_won:'Mlýn vyhrán (vlastní)',scrum_lost:'Mlýn ztracen (vlastní)',lineout_won:'Aut vyhrán (vlastní)',lineout_lost:'Aut ztracen (vlastní)'};
+function scount(list,side,k){return k==='penalty_conceded'?conceded(list,side):list.filter(e=>e.side===side&&e.kind===k).length}
+function scell(list,side,k){const n=scount(list,side,k),c=T[side].color;
+ const main=`<button class="zb cnt" style="--c:${c}" data-st="${side}:${k}" type="button" aria-label="${esc(T[side].short+' '+SLAB[k]+': '+n)}"><span>＋</span><b>${n}</b></button>`;
+ const mi=`<button class="zb mi" style="--c:${c}" data-sm="${side}:${k}" type="button" aria-label="Odebrat poslední: ${esc(T[side].short+' '+SLAB[k])}">−</button>`;
+ return side==='home'?`<div class="cell two">${main}${mi}</div>`:`<div class="cell two away">${mi}${main}</div>`}
+function statTab(){const L=zEv();
+ const tm=(id,title,P)=>`<div class="stt"><div class="hd"><span>${title}</span><span data-pct="${id}"></span></div><div class="seg3">`+
+  [['home',T.home.short],['','—'],['away',T.away.short]].map(([v,n])=>`<button type="button" data-tm="${id}:${v}" style="--c:${v?T[v].color:'var(--line2)'}" aria-pressed="${(P.side||'')===v}">${esc(n)}</button>`).join('')+'</div></div>';
+ return tm('poss','Držení míče',M.poss)+tm('terr','Hraje se na polovině',M.terr)+
+  `<div class="pad3" style="margin-top:8px">${teamHead()}`+SROWS.map(k=>`<div class="r3">${scell(L,'home',k)}<div class="lab">${esc(SLAB[k])}</div>${scell(L,'away',k)}</div>`).join('')+'</div>'+
+  '<p class="note">Čítače se počítají hned, bez schvalování. Tlačítko − odebere poslední záznam. Časovače běží jen při běžícím čase zápasu.</p>'}
+function tickStats(){const p=pctPair(M.poss,false),t=pctPair(M.terr,true);
+ const f=(a)=>a[2]?`${T.home.short} ${a[0]} % · ${T.away.short} ${a[1]} %`:'zatím bez údaje';
+ const a=document.querySelector('[data-pct="poss"]'),b=document.querySelector('[data-pct="terr"]');if(a)a.textContent=f(p);if(b)b.textContent=f(t)}
+function statTap(side,kind){if(kind==='penalty_conceded')createApproved(opp(side),'penalty_awarded','','','',true);else createApproved(side,kind,'','','',true)}
+function statMinus(side,kind){const sd=kind==='penalty_conceded'?opp(side):side,k=kind==='penalty_conceded'?'penalty_awarded':kind;
+ const e=entries.filter(x=>x.type==='event'&&x.side===sd&&x.kind===k&&(x.state==='approved'||x.state==='pending')).pop();
+ if(e){patchEntry(e.id,{state:'withdrawn'});refresh()}else toast('Není co odebrat.')}
+
+const TABS=[['body','Body'],['karty','Karty'],['stridani','Střídání'],['stat','Statistiky'],['vse','Vše']];
 const ROWS={body:[['try'],['conversion_made','conversion_missed'],['penalty_goal_made','penalty_goal_missed'],['drop_goal_made','drop_goal_missed'],['penalty_try']],
- karty:[['yellow_card'],['red_card'],['red_card_20'],['player_warning'],['team_warning']],
+ karty:[['yellow_card'],['red_card'],['red_card_20']],
  stridani:[['substitution'],['injury_substitution'],['blood_replacement'],['blood_return'],['hia'],['hia_return'],['hia_fail'],['injury']]};
 const ROWLAB={conversion_made:'Kop po pětce',penalty_goal_made:'Trestný kop',drop_goal_made:'Drop kop',try:'Pětka'};
 const RKINDS={body:ROWS.body.flat(),karty:ROWS.karty.flat(),stridani:ROWS.stridani.flat()};
@@ -531,17 +658,19 @@ const CURATED=new Set(Object.values(RKINDS).flat());
 const card=c=>`<span style="display:inline-block;width:13px;height:18px;border-radius:2px;border:1.5px solid #fff;background:${c};box-shadow:0 1px 3px rgba(0,0,0,.5)"></span>`;
 const GLYPH={yellow_card:card('#ffd60a'),red_card:card('#e8262c'),red_card_20:card('#e8262c')};
 const zlabel=k=>KINDS[k].pts?'+'+KINDS[k].pts:(GLYPH[k]||'＋');
-function zb(side,k,cls=''){return `<button class="zb ${k==='try'?'fill':''} ${cls}" style="--c:${T[side].color}" data-s="${side}:${k}" type="button" aria-label="${esc(T[side].short+' '+lab(k))}">${zlabel(k)}</button>`}
+function zb(side,k,cls=''){return `<button class="zb ${k==='try'?'fill':''} ${NX.has(side+':'+k)?'nx':''} ${cls}" style="--c:${T[side].color}" data-s="${side}:${k}" type="button" aria-label="${esc(T[side].short+' '+lab(k))}">${zlabel(k)}</button>`}
 function zcell(side,k,kx){const main=zb(side,k);
  if(!kx)return `<div class="cell">${main}</div>`;
- const mi=`<button class="zb mi" style="--c:${T[side].color}" data-s="${side}:${kx}" type="button" aria-label="${esc(T[side].short+' '+lab(kx))}">✗</button>`;
+ const mi=`<button class="zb mi ${NX.has(side+':'+kx)?'nx':''}" style="--c:${T[side].color}" data-s="${side}:${kx}" type="button" aria-label="${esc(T[side].short+' '+lab(kx))}">✗</button>`;
  return side==='home'?`<div class="cell two">${main}${mi}</div>`:`<div class="cell two away">${mi}${main}</div>`}
 const teamHead=(c='')=>`<div class="r3 ${c}"><div class="tn" style="--c:${T.home.color}">${esc(T.home.short)}</div><div></div><div class="tn" style="--c:${T.away.color}">${esc(T.away.short)}</div></div>`;
 /* seznam všech událostí: kategorie + hledání */
 function listEvents(){const nq=norm(q.trim());
  return RULES.udalosti.filter(e=>available(e.id)&&!CONTROL.has(e.id)&&(nq?norm(e.cs+' '+e.en+' '+CAT[e.cat]).includes(nq):e.cat===cat))}
-function catChips(id){return `<div class="cats" id="cats${id}">${RULES.kategorie.map(c=>`<button type="button" data-cat="${c.id}" aria-pressed="${!q.trim()&&c.id===cat}">${esc(c.cs)}</button>`).join('')}</div>
- <input class="srch" id="srch${id}" type="search" placeholder="Hledat mezi ${RULES.udalosti.length} událostmi…" value="${esc(q)}" autocomplete="off">`}
+const visibleN=()=>RULES.udalosti.filter(e=>available(e.id)&&!CONTROL.has(e.id)).length;
+const visibleCats=()=>RULES.kategorie.filter(c=>RULES.udalosti.some(e=>e.cat===c.id&&available(e.id)&&!CONTROL.has(e.id)));
+function catChips(id){return `<div class="cats" id="cats${id}">${visibleCats().map(c=>`<button type="button" data-cat="${c.id}" aria-pressed="${!q.trim()&&c.id===cat}">${esc(c.cs)}</button>`).join('')}</div>
+ <input class="srch" id="srch${id}" type="search" placeholder="Hledat mezi ${visibleN()} událostmi…" value="${esc(q)}" autocomplete="off">`}
 function renderVlist(){
  const L=listEvents(),nq=q.trim();
  const note=nq?`${L.length} nalezeno ve všech kategoriích`:(cat==='prubeh'?'Čas, začátek a konec poločasů ovládají tlačítka Start/Stop a Konec poločasu.':`${L.length} událostí v kategorii ${CAT[cat]}`);
@@ -551,15 +680,16 @@ function renderVlist(){
  const b=$('#vlB');if(b)b.innerHTML=L.length?L.map(e=>`<div class="vrb">${pb('home',e.id,1)}<div class="lab">${esc(lab(e.id))}${sub(e)?`<small>${esc(sub(e))}</small>`:''}</div>${pb('away',e.id,1)}</div>`).join(''):'<p class="note">Nic nenalezeno.</p>';
  const nb=$('#vnoteB');if(nb)nb.textContent=note}
 function renderScoreCols(){
- const k=[tab,JSON.stringify(T),M.askPlayer,S.variant,S.red20,S.et,S.kicks,cat,q.trim()?1:0].join('|');
+ const k=[tab,JSON.stringify(T),M.askPlayer,S.variant,S.red20,S.et,S.kicks,cat,q.trim()?1:0,[...NX].join(),tab==='stat'?JSON.stringify([statCounts(zEv()),M.poss.side,M.terr.side]):''].join('|');
  if(k===sig)return;sig=k;
- $('#tabs').innerHTML=TABS.map(([id,n])=>`<button type="button" data-tab="${id}" aria-pressed="${id===tab}">${n}</button>`).join('');
+ $('#tabs').innerHTML=TABS.map(([id,n])=>`<button type="button" data-tab="${id}" class="${tabNx(id)?'nxd':''}" aria-pressed="${id===tab}">${n}</button>`).join('');
  $('#tabhd').innerHTML=`<span>${TABS.find(t=>t[0]===tab)[1]}</span>${tab==='body'?`<button class="chip" id="askp" type="button">Výběr hráče: ${M.askPlayer?'ANO':'NE'}</button>`:''}`;
- if(tab==='vse'){$('#tabc').innerHTML=catChips('A')+'<div class="pad3" id="vlA"></div><p class="note" id="vnoteA"></p>';renderVlist()}
+ if(tab==='stat'){$('#tabc').innerHTML=statTab();tickStats()}
+ else if(tab==='vse'){$('#tabc').innerHTML=catChips('A')+'<div class="pad3" id="vlA"></div><p class="note" id="vnoteA"></p>';renderVlist()}
  else $('#tabc').innerHTML=`<div class="pad3">${teamHead()}`+ROWS[tab].filter(r=>available(r[0])).map(([k,kx])=>`<div class="r3">${zcell('home',k,kx)}<div class="lab">${esc(ROWLAB[k]||lab(k))}${cardHint(k)?`<small>${cardHint(k)}</small>`:''}</div>${zcell('away',k,kx)}</div>`).join('')+'</div>'}
 function renderWait(){const w=waiting();$('#waitCard').hidden=!w.length;
  $('#waitList').innerHTML=w.map(e=>{
-  if(e.type==='period')return `<div class="wr" style="--c:var(--edge2)"><div><b>Část zápasu</b><span>${esc(e.label)}</span></div><div class="ws"><button data-wx="${e.id}" type="button" aria-label="Stáhnout">✕</button></div></div>`;
+  if(e.type==='period')return `<div class="wr" style="--c:var(--line2)"><div><b>Část zápasu</b><span>${esc(e.label)}</span></div><div class="ws"><button data-wx="${e.id}" type="button" aria-label="Stáhnout">✕</button></div></div>`;
   const K=KINDS[e.kind],ww=warnings(e),hint=cardHint(e.kind);
   const gc=(hint&&e.pl&&!['yellow_card','red_card','red_card_20','second_yellow'].includes(e.kind))?`<button data-gc="${e.id}:yellow_card" type="button">+ Žlutá</button><button data-gc="${e.id}:red_card" type="button">+ Červená</button>`:'';
   return `<div class="wr" style="--c:${T[e.side].color}"><div><b>${esc(lab(e.kind))}${K.pts?' +'+K.pts:''}</b><span>${esc(T[e.side].short+(who(e)?' · '+who(e):'')+(e.param?' · '+optcs(e.param):'')+' · '+e.min+"'")}${hint?' · '+hint:''}</span>${ww.map(x=>`<span class="warn">${esc(x)}</span>`).join('')}</div>
@@ -588,6 +718,7 @@ function renderTable(){const show=M.period==='Konec';$('#tableCard').hidden=!sho
 const NEXTP={'1. poločas':'Poločas','Poločas':'2. poločas','2. poločas':'Konec','Prodloužení':'Konec','Náhlá smrt':'Konec','Rozstřel':'Konec'};
 const NEXT={'1. poločas':'Konec 1. poločasu','Poločas':'Začátek 2. poločasu','2. poločas':'Konec zápasu','Prodloužení':'Konec zápasu','Náhlá smrt':'Konec zápasu','Rozstřel':'Konec zápasu'};
 function render(){
+ NX=nextSet();
  const z=zEv(),w=waiting().length;
  $('#hsc').textContent=sc(z,'home');$('#asc').textContent=sc(z,'away');$('#clk').textContent=fmt(now());$('#per').textContent=M.period;
  $('#perl').textContent=M.period==='Poločas'?'Poločas · přestávka '+S.breakMin+' min':M.period;
@@ -595,8 +726,10 @@ function render(){
  const b=$('#clkbtn');b.className='big '+(M.running?'stop':'go');b.innerHTML=M.running?'Stop':(M.period==='Před zápasem'?'Výkop':'Start');
  const nx=NEXT[M.period];$('#perbtn').hidden=!nx;$('#perbtn').textContent=nx||'';
  const bg=$('#bdg');bg.hidden=!w;bg.textContent=w;
- renderScoreCols();renderWait();renderNext();renderCards();renderTable()}
-function refresh(){render();if(!$('#vB').hidden){renderBar();outputRender();layoutB()}}
+ [renderScoreCols,renderWait,renderNext,renderCards,renderTable].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}})}
+function refresh(){
+ try{render()}catch(e){console.error('render',e)}
+ if(!$('#vB').hidden){for(const f of [renderBar,outputRender,layoutB]){try{f()}catch(e){console.error(f.name,e)}}}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3200)}
 /* ============ výběr hráče a parametrů ============ */
 function pickList(p){
@@ -621,21 +754,21 @@ function openParam(p){pick={...p,param:true};const P=PARAMS[p.kind];
 function closePick(){pick=null;$('#sheet').hidden=true}
 const minNow=()=>Math.floor(now()/60000)+1;
 function periodEffect(kind){const l=PERIODIC[kind];if(!l)return;
- M.clockMs=now();M.running=false;
- if(kind==='extra_time_start'){M.clockMs=Math.max(M.clockMs,2*S.halfMin*60000);M.t0=Date.now();M.running=true}
- else if(kind==='sudden_death_start'){M.t0=Date.now();M.running=true}
+ tbank(M.poss);tbank(M.terr);M.clockMs=now();M.running=false;
+ if(kind==='extra_time_start'){M.clockMs=Math.max(M.clockMs,2*S.halfMin*60000);runStart()}
+ else if(kind==='sudden_death_start'){runStart()}
  M.period=l;queueSave('state')}
 function commit(side,kind,pl,pl2,param){let k=kind,extra='';
  if(k==='yellow_card'&&pl&&(derive(zEv())[side].yc[pl]||0)>0){k='second_yellow';extra=' Druhá žlutá karta → '+(S.twoYellow==='cervena'?'červená.':'20minutová červená.')}
  const e=mkEntry({type:'event',side,kind:k,pl:pl||'',pl2:pl2||'',param:param||'',min:minNow(),at:now(),per:M.period,state:'pending'});
  putEntry(e);periodEffect(k);const ww=warnings(e);
  toast('Odesláno režii: '+desc(e)+extra+(ww.length?' · Pozor: '+ww[0]:''));refresh()}
-function createApproved(side,kind,pl,pl2,param){
+function createApproved(side,kind,pl,pl2,param,silent){
  const e=mkEntry({type:'event',side,kind,pl:pl||'',pl2:pl2||'',param:param||'',min:minNow(),at:now(),per:M.period,state:'approved'});
  putEntry(e);periodEffect(kind);
  if(PERIODIC[kind]){OUT.period=PERIODIC[kind];queueSave('out')}
- else if(!KINDS[kind].stat){OUT.strip=stripOf(e);queueSave('out')}
- const ww=warnings(e);if(ww.length)toast('Pozor: '+ww[0]);refresh()}
+ else if(!silent&&!KINDS[kind].stat){OUT.strip=stripOf(e);queueSave('out')}
+ const ww=silent?[]:warnings(e);if(ww.length)toast('Pozor: '+ww[0]);refresh()}
 function submit(p,a,b,param){if(p.m==='rnew')createApproved(p.side,p.kind,a,b,param);else commit(p.side,p.kind,a,b,param)}
 function afterPlayers(p,a,b){if(PARAMS[p.kind])openParam({side:p.side,kind:p.kind,m:p.m,a,b});else submit(p,a,b,'')}
 function picked(name){const p=pick;if(!p||p.param)return;const k=KINDS[p.kind];
@@ -668,6 +801,9 @@ document.addEventListener('click',e=>{
  else if(t.id==='askp'){M.askPlayer=!M.askPlayer;sig='';renderScoreCols()}
  else if(d.s){const[side,kind]=d.s.split(':');tapZ(side,kind)}
  else if(d.nx){const[side,kind]=d.nx.split(':');tapZ(side,kind)}
+ else if(d.tm){const[kd,v]=d.tm.split(':');setTimer(kd==='poss'?M.poss:M.terr,v||null)}
+ else if(d.st){const[side,kind]=d.st.split(':');statTap(side,kind)}
+ else if(d.sm){const[side,kind]=d.sm.split(':');statMinus(side,kind)}
  else if(d.pl!==undefined)picked(d.pl);
  else if(d.pv!==undefined){const p=pick;if(!p||!p.param)return;closePick();submit(p,p.a,p.b,d.pv)}
  else if(d.wch){const en=entries.find(x=>x.id===d.wch);if(en)openPick({side:en.side,kind:en.kind,step:1,m:'edit',id:en.id})}
@@ -691,40 +827,37 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.pb[data-p
 ['pointerup','pointercancel','pointermove'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(lp)}));
 $('#nop').onclick=()=>{const p=pick;closePick();if(!p)return;if(p.param)submit(p,p.a,p.b,'');else afterPlayers(p,'','')};
 $('#cancel').onclick=closePick;
-function toggleClock(){if(M.running){M.clockMs=now();M.running=false;toast('Čas zastaven')}
- else{M.t0=Date.now();M.running=true;if(M.period==='Před zápasem'){M.period=OUT.period='1. poločas';queueSave('out')}toast('Čas spuštěn')}queueSave('state');refresh()}
+function toggleClock(){if(M.running){tbank(M.poss);tbank(M.terr);M.clockMs=now();M.running=false;toast('Čas zastaven')}
+ else{runStart();if(M.period==='Před zápasem'){M.period=OUT.period='1. poločas';queueSave('out')}toast('Čas spuštěn')}queueSave('state');refresh()}
 $('#clkbtn').onclick=toggleClock;
-function nextPeriod(){M.clockMs=now();M.running=false;const n=NEXTP[M.period];
- if(n==='2. poločas'){M.clockMs=Math.max(M.clockMs,S.halfMin*60000);M.t0=Date.now();M.running=true}M.period=n;return n}
+function nextPeriod(){tbank(M.poss);tbank(M.terr);M.clockMs=now();M.running=false;const n=NEXTP[M.period];
+ if(n==='2. poločas'){M.clockMs=Math.max(M.clockMs,S.halfMin*60000);runStart()}M.period=n;return n}
 $('#perbtn').onclick=()=>{const n=nextPeriod();putEntry(mkEntry({type:'period',label:n,state:'pending'}));queueSave('state');toast('Změna části zápasu čeká na schválení');refresh()};
 function advancePeriod(){const n=nextPeriod();OUT.period=n;queueSave('state');queueSave('out');refresh()}
 let lastSec=-1;
 setInterval(()=>{if(M.running)$('#clk').textContent=fmt(now());if(OUT.strip&&Date.now()>OUT.strip.until)OUT.strip=null;
  if(!$('#vB').hidden){outputRender();const c=$('#fclkb');if(c)c.textContent=(M.running?'❚❚ ':'▶ ')+fmt(now())}
- const sec=Math.floor(now()/1000);if(sec!==lastSec){lastSec=sec;if(!$('#vA').hidden)renderCards()}},250);
+ const sec=Math.floor(now()/1000);if(sec!==lastSec){lastSec=sec;if(!$('#vA').hidden){renderCards();if(tab==='stat')tickStats()}}},250);
 /* ============ Příprava zápasu + pravidla soutěže ============ */
 function applyTeams(){const r=document.documentElement.style;r.setProperty('--home',T.home.color);r.setProperty('--away',T.away.color);$('#hs').textContent=T.home.short;$('#as').textContent=T.away.short}
 function rulesCard(){
  const num=(k,l)=>`<label class="fld">${l}<input data-k="${k}" type="number" inputmode="numeric" min="0" value="${S[k]}"></label>`;
  const chk=(k,l)=>`<label class="chk"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}> ${l}</label>`;
  const sel=(k,l,o)=>`<label class="fld">${l}<select data-k="${k}">${o.map(([v,t])=>`<option value="${v}" ${S[k]===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
- return `<div class="card"><div class="hd"><span>Pravidla soutěže</span><span>${RULES.udalosti.length} událostí</span></div>
+ return `<div class="card"><div class="hd"><span>Pravidla soutěže</span><span>${visibleN()} událostí</span></div>
   <div class="seg"><button type="button" data-var="union15" aria-pressed="${S.variant==='union15'}">Patnáctky<small>15 + 8 hráčů</small></button><button type="button" data-var="sevens" aria-pressed="${S.variant==='sevens'}">Sedmičky<small>7 + 5 hráčů</small></button></div>
   <p class="note">Rugby league má jiný systém hry (6 tacklů, bez rucků a maulů) a potřebuje vlastní sadu událostí, proto tu zatím není.</p>
   <div class="tr3">${num('halfMin','Poločas (min)')}${num('breakMin','Přestávka (min)')}${num('yellowMin','Žlutá karta (min)')}</div>
   ${sel('twoYellow','Dvě žluté karty',[['cervena','Červená karta'],['cervena_20min','20minutová červená']])}
   ${chk('red20','Povolit 20minutovou červenou (hráče po 20 min smí nahradit jiný)')}
-  ${num('red20Min','Náhrada po 20min červené (min)')}
-  ${chk('fkScrum','Volný kop: tým smí zvolit mlýn')}
   ${chk('et','Prodloužení')}
   <div class="tr3">${num('etMin','Prodloužení – poločas (min)')}${num('sdMin','Náhlá smrt (min)')}<div></div></div>
   ${chk('kicks','Kopy na branku (rozstřel) po prodloužení')}
   <div class="hd" style="margin-top:8px"><span>Tabulka</span></div>
-  <div class="tr3">${num('pWin','Výhra')}${num('pDraw','Remíza')}${num('pLose','Prohra')}</div>
   ${chk('bonusAtk','Útočný bonus')}
   ${sel('bonusAtkType','Útočný bonus za',[['4_petky','4 a více pětek'],['o_3_petky_vic_nez_souper','o 3 pětky více než soupeř']])}
   ${chk('bonusLose','Bonus za těsnou prohru')}
-  ${num('loseMax','Těsná prohra: nejvýše rozdíl (body)')}</div>`}
+  </div>`}
 function renderSetup(){
  $('#setupNote').textContent=`Jeden hráč na řádek: číslo a příjmení. Prvních ${S.starters} řádků je základní sestava, dalších ${S.bench} náhradníci. Týmy a soupisky jdou na výstup hned, schvaluje se až průběh zápasu.`;
  $('#setupForm').innerHTML=['home','away'].map(k=>`<div class="card tcard" style="--c:${T[k].color}"><div class="hd"><span>${k==='home'?'Domácí':'Hosté'}</span></div>
@@ -748,30 +881,41 @@ function approve(id){const e=entries.find(x=>x.id===id);if(!e||e.state!=='pendin
  queueSave('out');refresh()}
 function reject(id){const e=entries.find(x=>x.id===id);if(!e||e.state!=='pending')return;
  patchEntry(id,{state:'rejected'});if(e.type==='period'||PERIODIC[e.kind]){M.period=OUT.period;queueSave('state')}toast('Zamítnuto: '+desc(e));refresh()}
-const gdb=()=>[['scorebug','Scorebug'],['intro','Úvodní karta'],['rosterHome','Soupiska '+T.home.short],['rosterAway','Soupiska '+T.away.short],['scorers','Střelci'],['halftime','Poločas'],['fulltime','Konec zápasu']];
+const gdb=()=>[['scorebug','Scorebug'],['intro','Úvodní karta'],['rosterHome','Soupiska '+T.home.short],['rosterAway','Soupiska '+T.away.short],['scorers','Střelci'],['stats','Statistiky'],['halftime','Poločas'],['fulltime','Konec zápasu']];
 function toggleG(id){if(id==='scorebug')OUT.on.scorebug=!OUT.on.scorebug;else{const v=!OUT.on[id];CENTER.forEach(k=>OUT.on[k]=false);OUT.on[id]=v}queueSave('out');refresh()}
 const RTABS=[['body','Body'],['karty','Karty'],['stridani','Střídání'],['vse','Vše'],['fronta','Fronta'],['graf','Grafiky']];
 function copyUrl(b){navigator.clipboard.writeText('https://rupra.example/vystup').then(()=>{b.textContent='Zkopírováno ✓ (zatím zástupná)'}).catch(()=>{b.textContent='https://rupra.example/vystup'});setTimeout(()=>b.textContent='⧉ Adresa pro vMix',2600)}
 function pb(side,k,compact){
  const K=KINDS[k],pe=pendOf(side,k),lit=pe.length>0,sub=lit?(who(pe[0])||'—'):(K.pts?'+'+K.pts:'');
  const bl=compact?(K.pts?'+'+K.pts:'＋'):bLab(k);
- return `<button class="pb ${lit?'lit':''} ${bl.length>11?'sm':''}" style="--c:${T[side].color}" data-pk="${side}:${k}" type="button" title="${esc(lab(k))}${lit?' · klik = na výstup, pravé tlačítko = změnit hráče':' · klik = zapsat a poslat na výstup'}">${pe.length>1?`<span class="n">${pe.length}</span>`:''}${lit?'<span class="x" data-rj="1" aria-label="Zamítnout">✕</span>':''}<b>${esc(bl)}</b>${compact&&!lit?'':`<span class="s">${esc(sub)}</span>`}</button>`}
+ return `<button class="pb ${lit?'lit':''} ${!lit&&NX.has(side+':'+k)?'nx':''} ${bl.length>11?'sm':''}" style="--c:${T[side].color}" data-pk="${side}:${k}" type="button" title="${esc(lab(k))}${lit?' · klik = na výstup, pravé tlačítko = změnit hráče':' · klik = zapsat a poslat na výstup'}">${pe.length>1?`<span class="n">${pe.length}</span>`:''}${lit?'<span class="x" data-rj="1" aria-label="Zamítnout">✕</span>':''}<b>${esc(bl)}</b>${compact&&!lit?'':`<span class="s">${esc(sub)}</span>`}</button>`}
+function renderInbox(){
+ const el=$('#inbox'),pend=waiting().slice().sort((a,b)=>(a.ts||0)-(b.ts||0));
+ el.hidden=!pend.length||rtab==='fronta';if(el.hidden)return;
+ const e=pend[0],ev=e.type==='event',c=ev?T[e.side].color:'var(--line2)',ww=ev?warnings(e):[];
+ const title=ev?lab(e.kind)+(KINDS[e.kind].pts?' +'+KINDS[e.kind].pts:''):'Část zápasu';
+ const sub=ev?T[e.side].short+(who(e)?' · '+who(e):'')+(e.param?' · '+optcs(e.param):'')+' · '+e.min+"'":e.label;
+ el.innerHTML=`<div class="ibx-h"><span class="ibx-tag">Nové od zapisovatele</span><span class="ibx-n">${pend.length>1?'1 z '+pend.length:'čeká na schválení'}</span></div>
+  <div class="ibx-b" style="--c:${c}"><div class="ibx-t"><b>${esc(title)}</b><span>${esc(sub)}</span>${ww.map(x=>`<span class="warn">${esc(x)}</span>`).join('')}</div>
+  <div class="ws">${ev&&!KINDS[e.kind].noP?`<button data-wch="${e.id}" type="button">Změnit hráče</button>`:''}<button data-rj="${e.id}" type="button">Zamítnout</button><button class="ok" data-ap="${e.id}" type="button">Schválit</button></div></div>`}
 function renderBar(){
+ NX=nextSet();renderInbox();
  const act=document.activeElement,keep=act&&act.id==='srchB'?{v:act.value,s:act.selectionStart}:null;
  const pend=waiting(),pp=pend.find(e=>e.type==='period');
  const has=ks=>ks.some(k=>pend.some(e=>e.type==='event'&&e.kind===k));
  const other=pend.some(e=>e.type==='event'&&!CURATED.has(e.kind));
  const pulse=id=>id==='graf'?false:id==='fronta'?pend.length>0:id==='vse'?other:has(RKINDS[id]);
  const next=NEXT[OUT.period]||'';
- $('#ftabs').innerHTML=RTABS.map(([id,n])=>`<button class="ftab ${pulse(id)?'pulse':''}" type="button" data-rtab="${id}" aria-pressed="${id===rtab}">${n}${id==='fronta'&&pend.length?' '+pend.length:''}</button>`).join('')+'<span class="fsp"></span>'+
+ $('#ftabs').innerHTML=RTABS.map(([id,n])=>`<button class="ftab ${pulse(id)?'pulse':''} ${tabNx(id)?'nxd':''}" type="button" data-rtab="${id}" aria-pressed="${id===rtab}">${n}${id==='fronta'&&pend.length?' '+pend.length:''}</button>`).join('')+'<span class="fsp"></span>'+
   (pp?`<button class="ctl lit" type="button" data-ap="${pp.id}">Ukázat: ${esc(pp.label)}</button>`:(next?`<button class="ctl" type="button" data-adv>${esc(next)}</button>`:''))+
   `<button class="ctl" type="button" data-clk id="fclkb">${M.running?'❚❚ ':'▶ '}${fmt(now())}</button>`;
  let h='';
  if(rtab==='graf')h=`<div class="gwrap">${gdb().map(([id,n])=>`<button class="gbtn ${OUT.on[id]?'on':''}" data-g="${id}" type="button">${esc(n)}</button>`).join('')}<span class="fsp"></span><button class="chipx" data-cpu type="button">⧉ Adresa pro vMix</button></div>`;
  else if(rtab==='vse')h=catChips('B')+`<div class="vsc"><div class="r3 vh"><div class="tn" style="--c:${T.home.color}">${esc(T.home.short)}</div><div></div><div class="tn" style="--c:${T.away.color}">${esc(T.away.short)}</div></div><div id="vlB"></div></div><p class="note" id="vnoteB"></p>`;
- else if(rtab==='fronta')h=pend.length?`<div class="fq">${pend.map(e=>{
-   if(e.type==='period')return `<div class="qrow" style="--c:var(--edge2)"><div><b>Část zápasu</b><span>${esc(e.label)}</span></div><div class="ws"><button data-ap="${e.id}" type="button">Schválit</button><button data-rj="${e.id}" type="button">Zamítnout</button></div></div>`;
-   const ww=warnings(e);return `<div class="qrow" style="--c:${T[e.side].color}"><div><b>${esc(lab(e.kind))}${KINDS[e.kind].pts?' +'+KINDS[e.kind].pts:''}</b><span>${esc(T[e.side].short+(who(e)?' · '+who(e):'')+(e.param?' · '+optcs(e.param):'')+' · '+e.min+"'")}${cardHint(e.kind)?' · '+cardHint(e.kind):''}</span>${ww.map(x=>`<span class="warn">${esc(x)}</span>`).join('')}</div>
+ else if(rtab==='fronta')h=pend.length?`<div class="fq">${pend.map((e,i)=>{
+   const tg=i===0?'<span class="tagn">DALŠÍ</span>':'';
+   if(e.type==='period')return `<div class="qrow" style="--c:var(--line2)"><div>${tg}<b>Část zápasu</b><span>${esc(e.label)}</span></div><div class="ws"><button data-ap="${e.id}" type="button">Schválit</button><button data-rj="${e.id}" type="button">Zamítnout</button></div></div>`;
+   const ww=warnings(e);return `<div class="qrow" style="--c:${T[e.side].color}"><div>${tg}<b>${esc(lab(e.kind))}${KINDS[e.kind].pts?' +'+KINDS[e.kind].pts:''}</b><span>${esc(T[e.side].short+(who(e)?' · '+who(e):'')+(e.param?' · '+optcs(e.param):'')+' · '+e.min+"'")}${cardHint(e.kind)?' · '+cardHint(e.kind):''}</span>${ww.map(x=>`<span class="warn">${esc(x)}</span>`).join('')}</div>
    <div class="ws"><button class="ok" data-ap="${e.id}" type="button">Schválit</button>${KINDS[e.kind].noP?'':`<button data-wch="${e.id}" type="button">Změnit hráče</button>`}<button data-rj="${e.id}" type="button">Zamítnout</button></div></div>`}).join('')}</div>`:'<p class="note">Nic nečeká na schválení.</p>';
  else h=['home','away'].map(side=>`<div class="trow"><div class="tchip" style="--c:${T[side].color}">${esc(T[side].short)}</div><div class="tbs">`+RKINDS[rtab].filter(available).map(k=>pb(side,k)).join('')+'</div></div>').join('');
  $('#fpad').innerHTML=h;
