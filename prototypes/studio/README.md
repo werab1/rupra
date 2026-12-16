@@ -1,6 +1,8 @@
-# Rupra Studio – prototyp rozhraní
+# Rupra Studio – prototyp rozhraní (verze cool-pascal)
 
-Stránka je v [`site/studio.html`](../../site/studio.html) (statický web pro Cloudflare, viz [`site/README.md`](../../site/README.md)). Tři pohledy:
+> Tento popis patří k verzi `24b5730` na větvi `claude/cool-pascal-z8r1u7` (stránka je v historii gitu). Web v [`site/`](../../site/README.md) z ní převzal jen statistiky, vzhled a logika zůstaly původní.
+
+Jednosouborová ukázka pro Artifact (bez `<html>`/`<head>`). Tři pohledy:
 
 - **Zapisovatel**: příprava týmů a soupisek, potom symetrická tlačítka (body, karty, střídání, ostatní). Zápisy jdou ke schválení, jen start/stop času jde rovnou.
 - **Režie**: průhledný výstup na celou obrazovku a pod ním plovoucí pruh se stejnými tlačítky. Tlačítko se rozsvítí, když zapisovatel něco zadá. Klik pošle akci na výstup, pravé tlačítko (dlouhý stisk) změní hráče. Režie umí zapisovat i sama.

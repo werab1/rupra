@@ -6,3 +6,4 @@ screenshots-tmp
 dist-demo
 *.tsbuildinfo
 .wrangler
+*.zip

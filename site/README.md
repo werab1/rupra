@@ -11,7 +11,23 @@ Složka `site/` je hotový web bez buildu:
 
 `/zapis` a `/rezie` jsou přes `_redirects` přepsané na `studio.html`, který roli pozná podle adresy. Lokálně bez Cloudflare jde totéž přes `studio.html?role=zapis` nebo `?role=rezie`.
 
+## Statistiky
+
+Převzaté z verze cool-pascal (`24b5730`), ve vzhledu původní verze:
+
+- Zapisovatel, záložka **Statistiky**: přepínače *Držení míče* a *Hraje se na polovině* (časovače běží jen při běžícím čase) a počítadla skládky, minuté skládky, získané míče, vlastní mlýny a auty (vyhrané/ztracené) a trestné kopy proti. Počítadla se zapisují hned bez schvalování, tlačítko − odebere poslední záznam.
+- Pětky a úspěšnost kopů (konverze a trestné kopy) se počítají ze zápisu bodů.
+- Režie, záložka **Grafiky**: grafika *Statistiky* s devíti řádky do vysílání.
+
 ## Nasazení
+
+Nejjednodušší je zip: Cloudflare → Workers & Pages → Create → Pages → *Upload assets* a nahrát `rupra-cloudflare.zip` (obsah složky `site/` bez README). Zip vytvoříte:
+
+```bash
+cd site && zip -r ../rupra-cloudflare.zip index.html studio.html _redirects favicon.svg
+```
+
+Další možnosti:
 
 Z kořene repozitáře (konfigurace je ve `wrangler.jsonc`):
 
@@ -27,6 +43,10 @@ Lokální vyzkoušení: `npx wrangler dev`, pak <http://localhost:8787>.
 
 Mimo Claude běží sdílený stav nad `localStorage`, takže se synchronizují **jen záložky jednoho prohlížeče**. Zapisovatel na mobilu a režie na počítači se zatím nespojí – na to je potřeba backend (např. Durable Object nebo Supabase). Tlačítko „Vymazat uložený zápas“ na rozcestníku smaže uložený zápas v daném prohlížeči.
 
-## Popis stránky
+## Pohledy
 
-Pohledy, pravidla rugby, statistiky a vzhled popisuje [`prototypes/studio/README.md`](../prototypes/studio/README.md), kde je i katalog `rugby_pravidla.json`.
+- **Zapisovatel**: příprava týmů a soupisek, potom symetrická tlačítka (body, karty, střídání, ostatní). Zápisy jdou ke schválení, jen start/stop času jde rovnou.
+- **Režie**: průhledný výstup na celou obrazovku a pod ním plovoucí pruh se stejnými tlačítky. Tlačítko se rozsvítí, když zapisovatel něco zadá. Klik pošle akci na výstup, pravé tlačítko (dlouhý stisk) změní hráče. Režie umí zapisovat i sama.
+- **Vedle sebe**: oba pohledy najednou (od šířky 1100 px).
+
+V Claude artifactu se stav sdílí přes capability `db` (kolekce `entries`, dokumenty `match/state` a `match/out`), bez ní běží jen lokálně. Čas se počítá z hodin zapisovatelova zařízení. Adresa pro vMix je zástupná, cílový program zatím není vybraný.
