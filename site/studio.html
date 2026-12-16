@@ -1,4 +1,10 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rupra Studio</title>
+<link rel="icon" href="/favicon.svg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -159,6 +165,8 @@ b,strong{font-weight:500}
 .syncchip{font:500 12px var(--ui);color:var(--tx2);border:1px solid var(--bd2);border-radius:999px;padding:5px 11px;display:flex;gap:6px;align-items:center}
 .syncchip i{width:8px;height:8px;border-radius:50%;background:var(--tx3)}.syncchip.ok i{background:var(--ok)}.syncchip.err i{background:var(--brand)}
 .who{margin-left:auto;font-size:12px;color:var(--tx2);white-space:nowrap}
+.homeln{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--bd2);border-radius:12px;background:var(--s2);color:var(--tx);text-decoration:none;font:500 17px var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.homeln small{font:500 12px var(--ui);letter-spacing:0;text-transform:none;color:var(--tx2)}
 
 /* ---------- telefon a tablet ---------- */
 button,input,select,textarea{touch-action:manipulation}
@@ -227,6 +235,8 @@ button,input,select,textarea{touch-action:manipulation}
 .gwrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media(max-width:700px){.r3{grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr);gap:6px}.tabs button{font-size:12px}.ftab{padding:0 10px}.pb{flex-basis:70px}.tchip{width:44px}}
 </style>
+</head>
+<body>
 <div class="top"><div class="in pad">
   <div class="brand">RUPRA <em>GAMA</em></div>
   <span class="syncchip" id="sync"><i></i><span id="synct">Lokálně</span></span>
@@ -235,6 +245,7 @@ button,input,select,textarea{touch-action:manipulation}
     <button type="button" id="swB" aria-pressed="false"><span>Režie<small>schvaluje a vysílá</small></span><span class="badge" id="bdg" hidden>0</span></button>
     <button type="button" id="swS" aria-pressed="false"><span>Vedle sebe<small>ukázka propojení</small></span></button>
   </div>
+  <a class="homeln" id="homeln" href="/" hidden><span id="rolen"></span><small>← rozcestník</small></a>
 </div></div>
 
 <main class="view pad">
@@ -399,14 +410,31 @@ let stateBy=null,gotAny=false;
 function applyState(d){if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#setupForm'))return;   // nepřepisovat text, který právě píšeš
  if(!gotAny){gotAny=true;if(d.period&&d.period!=='Před zápasem'){inSetup=false;applyViews()}}
  if(d.home)Object.assign(T.home,d.home);if(d.away)Object.assign(T.away,d.away);if(d.rt){RT.home=d.rt.home;RT.away=d.rt.away}
- M.clockMs=d.clockMs??0;M.running=!!d.running;M.t0=d.t0||0;M.period=d.period||M.period;stateBy=d.by||null;applyTeams();renderScoreCols()}
+ M.clockMs=d.clockMs??0;M.running=!!d.running;M.t0=d.t0||0;M.period=d.period||M.period;stateBy=d.by||null;applyTeams();if(inSetup)renderSetup();renderScoreCols()}
+/* Mimo Claude (např. Cloudflare): stejné rozhraní nad localStorage. Synchronizuje záložky
+   jednoho prohlížeče (událost storage). Mezi zařízeními zatím ne – na to bude potřeba backend. */
+function localDb(){
+ const P='rupra:db:',subs=[];
+ const read=p=>{try{const v=localStorage.getItem(P+p);return v?JSON.parse(v):null}catch{return null}};
+ const fire=()=>subs.forEach(f=>f());
+ const write=(p,v)=>{localStorage.setItem(P+p,JSON.stringify(v));setTimeout(fire,0)};
+ const colSnap=c=>{const docs=[],pre=P+c+'/';
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(pre))continue;const id=k.slice(pre.length);if(id.includes('/'))continue;const d=read(c+'/'+id);if(d)docs.push({id,data:()=>d})}
+  return{docs,metadata:{fromCache:false}}};
+ const sub=(snap,cb)=>{const f=()=>cb(snap());subs.push(f);setTimeout(f,0);return()=>subs.splice(subs.indexOf(f),1)};
+ addEventListener('storage',e=>{if(!e.key||e.key.startsWith(P))fire()});
+ return{local:true,
+  doc:p=>({set:async v=>write(p,v),update:async v=>write(p,{...(read(p)||{}),...v}),onSnapshot:cb=>sub(()=>{const d=read(p);return{exists:!!d,data:()=>d}},cb)}),
+  collection:c=>({onSnapshot:cb=>sub(()=>colSnap(c),cb)})}}
+function localDbOk(){try{localStorage.setItem('rupra:t','1');localStorage.removeItem('rupra:t');return true}catch{return false}}
 async function initDb(){
  try{DB=window.claude?.use?await window.claude.use('db'):null}catch{DB=null}
+ if(!DB&&!window.claude&&localDbOk()){DB=localDb();setSync('ok','Lokálně · záložky tohoto prohlížeče')}
  if(!DB){seedLocal();setSync('','Lokálně (bez synchronizace)');refresh();return}
- try{U=await window.claude.use('user');if(U){ME=await U.me();UID=ME.id}}catch{}
- setSync('ok','Sdíleno'+(ME&&ME.name?' · '+ME.name:''));
+ if(!DB.local){try{U=await window.claude.use('user');if(U){ME=await U.me();UID=ME.id}}catch{}
+ setSync('ok','Sdíleno'+(ME&&ME.name?' · '+ME.name:''))}
  const t=setTimeout(()=>setSync('err','Spojení se nedaří'),10000);
- const first=()=>{clearTimeout(t);setSync('ok','Sdíleno'+(ME&&ME.name?' · '+ME.name:''))};
+ const first=()=>{clearTimeout(t);setSync('ok',DB.local?'Lokálně · záložky tohoto prohlížeče':'Sdíleno'+(ME&&ME.name?' · '+ME.name:''))};
  DB.collection('entries').onSnapshot(s=>{if(!s.metadata.fromCache)first();entries=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.ts||0)-(b.ts||0));refresh()},dbErr);
  DB.doc('match/state').onSnapshot(s=>{if(s.exists)applyState(s.data());refresh()},dbErr);
  DB.doc('match/out').onSnapshot(s=>{if(s.exists){const d=s.data();Object.assign(OUT.on,d.on||{});OUT.period=d.period||OUT.period;OUT.strip=d.strip||null}refresh()},dbErr)}
@@ -551,10 +579,16 @@ addEventListener('resize',()=>{if(mode==='S'&&innerWidth<1100)show('A');layoutB(
 function applyViews(){$('#vS').hidden=mode==='B'||!inSetup;$('#vA').hidden=mode==='B'||inSetup;$('#vB').hidden=mode==='A'}
 function show(m){mode=m;document.body.classList.toggle('split',m==='S');
  $('#swA').setAttribute('aria-pressed',m==='A');$('#swB').setAttribute('aria-pressed',m==='B');$('#swS').setAttribute('aria-pressed',m==='S');
- applyViews();refresh();layoutB();window.scrollTo(0,0);try{localStorage.setItem('rupra:mode',m)}catch{}}
+ applyViews();refresh();layoutB();window.scrollTo(0,0);if(!ROLE)try{localStorage.setItem('rupra:mode',m)}catch{}}
 $('#swA').onclick=()=>show('A');$('#swB').onclick=()=>show('B');$('#swS').onclick=()=>show('S');
 /* ============ start ============ */
 initOut();applyTeams();renderSetup();render();
-(async()=>{await initDb();let m='A';try{m=localStorage.getItem('rupra:mode')||'A'}catch{}
+/* Role podle adresy: /zapis = jen zapisovatel, /rezie = jen režie (?role=zapis|rezie pro lokální test) */
+const ROLE=(()=>{const p=location.pathname.replace(/\/+$/,'').split('/').pop(),q=new URLSearchParams(location.search).get('role');
+ const r=['zapis','rezie'].includes(p)?p:q;return r==='zapis'?'A':r==='rezie'?'B':null})();
+if(ROLE){$('.sw').hidden=true;$('#homeln').hidden=false;$('#rolen').textContent=ROLE==='A'?'Zapisovatel':'Režie';document.title='Rupra · '+(ROLE==='A'?'Zapisovatel':'Režie')}
+(async()=>{await initDb();let m='A';if(ROLE)m=ROLE;else try{m=localStorage.getItem('rupra:mode')||'A'}catch{}
  if(m!=='A'){inSetup=false;show(m)}})();
 </script>
+</body>
+</html>

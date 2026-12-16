@@ -5,3 +5,4 @@ dist
 screenshots-tmp
 dist-demo
 *.tsbuildinfo
+.wrangler
