@@ -1,6 +1,6 @@
 # Rupra Studio – prototyp rozhraní (verze cool-pascal)
 
-> Tento popis patří k verzi `24b5730` na větvi `claude/cool-pascal-z8r1u7` (stránka je v historii gitu). Web v [`site/`](../../site/README.md) z ní převzal jen statistiky, vzhled a logika zůstaly původní.
+> Tento popis patří k verzi `24b5730` na větvi `claude/cool-pascal-z8r1u7` (stránka je v historii gitu). Web v [`site/`](../../site/README.md) vychází z finální verze z artifactu „Rupra“ (`625b7fd`, větev `claude/awesome-galileo-d80ufj`) a z téhle verze převzal jen statistiky.
 
 Jednosouborová ukázka pro Artifact (bez `<html>`/`<head>`). Tři pohledy:
 

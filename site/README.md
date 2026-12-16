@@ -13,7 +13,7 @@ Složka `site/` je hotový web bez buildu:
 
 ## Statistiky
 
-Převzaté z verze cool-pascal (`24b5730`), ve vzhledu původní verze:
+Základ je finální verze z artifactu „Rupra“ (větev `claude/awesome-galileo-d80ufj`, `625b7fd`): Fira Sans, černá, logo s ragbyovým míčem. Převzaté z verze cool-pascal (`24b5730`):
 
 - Zapisovatel, záložka **Statistiky**: přepínače *Držení míče* a *Hraje se na polovině* (časovače běží jen při běžícím čase) a počítadla skládky, minuté skládky, získané míče, vlastní mlýny a auty (vyhrané/ztracené) a trestné kopy proti. Počítadla se zapisují hned bez schvalování, tlačítko − odebere poslední záznam.
 - Pětky a úspěšnost kopů (konverze a trestné kopy) se počítají ze zápisu bodů.
