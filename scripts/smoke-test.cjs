@@ -142,7 +142,9 @@ async function waitText(page, sel, expected, timeout = 1000) {
   await sleep(1600);
   const c2 = await panel.locator('.pn-cards-time').first().textContent();
   console.log('yellow countdown while stopped (should equal):', c1, c2);
-  await zapis.getByRole('button', { name: /Konec 1. poločasu/ }).click();
+  // potvrzení druhým klepnutím
+  await zapis.locator('.zp-clock-next').click();
+  await zapis.locator('.zp-clock-next').click();
   await sleep(400);
   console.log('HT overlay clock:', await overlay.locator('.sb-time').textContent());
   await zapis.getByRole('button', { name: /START 2. POL/ }).click();

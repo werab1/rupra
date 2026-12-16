@@ -1,4 +1,5 @@
-/* Demo: všechny tři obrazovky Rupry v jedné stránce (artefakt). Jednotný tmavý vzhled. */
+/* Demo: všechny obrazovky Rupry v jedné stránce (artefakt).
+   Černý pás s pohledy, telefon jako černý rám bez zaoblení. */
 
 html,
 body,
@@ -6,14 +7,14 @@ body,
   height: 100%;
 }
 body {
-  background: var(--c-bg);
+  background: var(--paper);
   overflow: hidden;
 }
 
 .dm {
   height: 100%;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -21,123 +22,120 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px 18px;
-  padding-block: 10px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  background: var(--c-surface-1);
-  border-bottom: 1px solid var(--c-border);
+  gap: var(--s-2) var(--s-5);
+  padding-block: var(--s-2);
+  padding-left: max(var(--s-4), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--s-4), env(safe-area-inset-right, 0px));
+  background: var(--ink);
+  color: var(--paper);
 }
 .dm-brand {
   display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: 0.08em;
+  align-items: baseline;
+  gap: var(--s-2);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: var(--fs-5);
+  line-height: 1;
+  text-transform: uppercase;
 }
 .dm-brand svg {
-  width: 22px;
-  height: 22px;
-  color: var(--c-brand);
+  width: 20px;
+  height: 20px;
+  align-self: center;
+  color: var(--ultra-tint);
 }
 .dm-brand em {
   font-style: normal;
-  font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: var(--r-sm);
-  background: rgba(255, 59, 48, 0.14);
-  color: var(--c-brand);
+  color: var(--paper-3);
 }
 .dm-tabs {
-  display: inline-flex;
-  padding: 3px;
-  gap: 2px;
-  border-radius: var(--r-md);
-  background: var(--c-bg);
-  border: 1px solid var(--c-border);
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .dm-tabs button {
-  height: 32px;
-  padding: 0 12px;
+  flex: none;
+  height: var(--ctl-sm);
+  padding: 0 var(--s-3);
   border: 0;
-  border-radius: 6px;
   background: transparent;
-  color: var(--c-text-2);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--paper-3);
+  font-size: var(--fs-2);
+  font-weight: var(--w-strong);
   white-space: nowrap;
+  box-shadow: inset 0 -4px 0 transparent;
 }
 .dm-tabs button:hover {
-  color: var(--c-text);
+  color: var(--paper);
 }
 .dm-tabs button.is-active {
-  background: var(--c-surface-3);
-  color: var(--c-text);
-  box-shadow: var(--shadow-1);
+  color: #fff;
+  box-shadow: inset 0 -4px 0 var(--ultra-tint);
 }
 .dm-hint {
   flex: 1;
   min-width: 220px;
   margin: 0;
-  font-size: 13px;
-  color: var(--c-text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  color: var(--paper-3);
 }
 .dm-restart {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
+  height: var(--ctl-sm);
+  padding: 0 var(--s-3);
+  border: 2px solid var(--paper);
   background: transparent;
-  color: var(--c-text-2);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--paper);
+  font-size: var(--fs-2);
+  font-weight: var(--w-strong);
   white-space: nowrap;
 }
 .dm-restart:hover {
-  color: var(--c-text);
+  background: var(--paper);
+  color: var(--ink);
 }
 .dm-restart.is-armed {
-  border-color: var(--c-warn);
-  color: var(--c-warn);
+  border-color: var(--card-yellow);
+  color: var(--card-yellow);
+  background: transparent;
 }
 
 .dm-stage {
-  min-height: 0;
   position: relative;
+  min-height: 0;
 }
 
-/* ── Vše vedle sebe ── */
+/* ── Vedle sebe ── */
 .dm-split {
   height: 100%;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
 }
 .dm-split > .dm-phone {
-  margin: 16px;
+  margin: var(--s-4);
   align-self: center;
 }
 .dm-split .dm-panel {
-  border-left: 1px solid var(--c-border);
+  border-left: var(--rule);
 }
 
-/* ── Telefon ── */
+/* ── Telefon: transform = obal pro position:fixed uvnitř ── */
 .dm-phone {
-  /* transform = obal pro position:fixed uvnitř zápisu */
   transform: translateZ(0);
   width: 390px;
-  height: min(820px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  border-radius: 42px;
-  border: 10px solid #000;
-  box-shadow: 0 0 0 1px var(--c-border-strong), 0 24px 60px rgba(0, 0, 0, 0.6);
+  height: calc(100% - var(--s-6));
+  max-height: 844px;
+  border: 8px solid var(--ink);
   overflow: hidden;
-  background: var(--c-bg);
+  background: var(--paper);
 }
 .dm-phone-screen {
   height: 100%;
@@ -148,13 +146,11 @@ body {
 .dm-phone-screen::-webkit-scrollbar {
   display: none;
 }
-.dm-phone .zp {
+.dm-phone .zp,
+.dm-phone .hr {
   min-height: 100%;
   max-width: none;
   border: 0;
-}
-.dm-split .dm-phone {
-  height: calc(100% - 32px);
 }
 
 .dm-center {
@@ -162,19 +158,16 @@ body {
   display: grid;
   place-items: center;
 }
-.dm-center .dm-phone {
-  height: calc(100% - 32px);
-}
-
 .dm-plain {
   height: 100%;
   overflow-y: auto;
 }
-.dm-plain .zp {
+.dm-plain .zp,
+.dm-plain .hr {
   min-height: 100%;
 }
 
-/* ── Režie ── */
+/* ── Režie / kontrola ── */
 .dm-panel {
   height: 100%;
   overflow: auto;
@@ -190,84 +183,81 @@ body {
   overflow: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-block: 16px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  padding-left: max(var(--s-4), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--s-4), env(safe-area-inset-right, 0px));
 }
 .dm-ov-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--s-3);
   justify-content: space-between;
   align-items: center;
 }
 .dm-ov-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--s-2);
 }
 .dm-ov-buttons button,
 .dm-ov-bg button {
-  height: 34px;
-  padding: 0 10px;
+  height: var(--ctl-sm);
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
-  background: var(--c-surface-2);
-  color: var(--c-text);
-  font-size: 13px;
-  font-weight: 600;
+  gap: var(--s-2);
+  padding: 0 var(--s-3);
+  border: var(--rule);
+  background: transparent;
+  font-size: var(--fs-2);
+  font-weight: var(--w-strong);
+}
+.dm-ov-buttons button:hover {
+  background: var(--paper-2);
 }
 .dm-ov-buttons button.is-on {
-  background: var(--c-onair);
-  border-color: var(--c-onair);
+  background: var(--live);
+  border-color: var(--live);
   color: #fff;
 }
 .dm-ov-buttons kbd {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  padding: 0 5px;
-  border-radius: 3px;
-  border: 1px solid currentColor;
-  opacity: 0.7;
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
 }
 .dm-ov-bg {
   display: inline-flex;
-  gap: 4px;
+  border: var(--rule);
 }
 .dm-ov-bg button {
-  background: transparent;
-  color: var(--c-text-2);
+  border: 0;
+}
+.dm-ov-bg button + button {
+  border-left: var(--rule);
 }
 .dm-ov-bg button.is-active {
-  background: var(--c-surface-3);
-  color: var(--c-text);
+  background: var(--ink);
+  color: var(--paper);
 }
 .dm-ov-frame {
   position: relative;
+  flex: none;
   width: 100%;
   max-width: 100%;
   aspect-ratio: 16 / 9;
-  flex: none;
   overflow: hidden;
-  border-radius: var(--r-md);
-  border: 1px solid var(--c-border-strong);
+  border: var(--rule);
 }
 .dm-ov-frame.bg-pitch {
-  background:
-    radial-gradient(ellipse at 50% 120%, transparent 30%, rgba(0, 0, 0, 0.45) 100%),
-    repeating-linear-gradient(90deg, #3c7a3a 0 8.33%, #367035 8.33% 16.66%);
+  background: repeating-linear-gradient(90deg, #3c6b3e 0 8.33%, #376339 8.33% 16.66%);
 }
 .dm-ov-frame.bg-checker {
-  background-color: #1b1e23;
+  background-color: #cfcec6;
   background-image:
-    linear-gradient(45deg, #24282e 25%, transparent 25%),
-    linear-gradient(-45deg, #24282e 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #24282e 75%),
-    linear-gradient(-45deg, transparent 75%, #24282e 75%);
+    linear-gradient(45deg, #bdbcb4 25%, transparent 25%),
+    linear-gradient(-45deg, #bdbcb4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #bdbcb4 75%),
+    linear-gradient(-45deg, transparent 75%, #bdbcb4 75%);
   background-size: 24px 24px;
   background-position: 0 0, 0 12px, 12px -12px, -12px 0;
 }
@@ -290,24 +280,8 @@ body {
   .dm-tabs {
     order: 3;
     width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .dm-tabs button {
-    flex: 1;
   }
   .dm-restart {
     margin-left: auto;
   }
-}
-
-/* Hřiště v rámečku telefonu */
-.dm-phone .hr {
-  min-height: 100%;
-  max-width: none;
-}
-.dm-plain .hr {
-  min-height: 100%;
 }

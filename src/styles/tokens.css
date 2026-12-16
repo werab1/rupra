@@ -1,84 +1,107 @@
-/* ═══════════════════════════════════════════════════════════════════
-   RUPRA – designový systém
-   Jeden zdroj pravdy pro barvy, typografii, rádiusy, stíny a pohyb.
-   Sdílí ho /zapis (mobil), /panel (režie) i /overlay (vysílání).
-   ═══════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   RUPRA – designový systém „Klein na betonu“
+   Švýcarský plakát (Müller-Brockmann): mřížka, velký grotesk, ploché pole barvy.
+   Jediný akcent je Kleinova ultramarínová. Žlutou a červenou si drží karty
+   a signál ON AIR, ostatní barvy přinášejí týmy jako velké ploché pole.
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── Plochy (grafitová škála) ── */
-  --c-bg: #0a0c0f;
-  --c-surface-1: #111419;
-  --c-surface-2: #171b21;
-  --c-surface-3: #1f242c;
-  --c-surface-4: #2a303a;
-  --c-border: #252b34;
-  --c-border-strong: #353d49;
+  /* ── Podklad: studený beton, ne krém ── */
+  --paper: #ecebe6;
+  --paper-2: #e0dfd8; /* zapuštěná pole, hover */
+  --paper-3: #d2d1c9; /* tenké linky, vypnuté prvky */
 
-  /* ── Text ── */
-  --c-text: #f3f5f8;
-  --c-text-2: #aab2bf;
-  --c-text-3: #6d7684;
-  --c-text-inverse: #0a0c0f;
+  /* ── Inkoust ── */
+  --ink: #111111; /* 15,8 : 1 na paper */
+  --ink-2: #3a3a36; /* 9,6 : 1 – doprovodný text */
+  --ink-3: #5c5b55; /* 5,7 : 1 – popisky; nikdy na paper-3 */
 
-  /* ── Značka a stavy ── */
-  --c-brand: #ff3b30;
-  --c-onair: #ff2a2a;
-  --c-onair-glow: rgba(255, 42, 42, 0.45);
-  --c-ok: #2bd46a;
-  --c-warn: #ffad1f;
-  --c-danger: #ff4d4f;
-  --c-card-yellow: #ffd60a;
-  --c-card-red: #e8262c;
-  --c-focus: #5aa9ff;
+  /* ── Akcent: Kleinova modř ── */
+  --ultra: #2233c9; /* 7,4 : 1 na paper, bílá na ní 8,8 : 1 */
+  --ultra-deep: #1a2799; /* stisk / hover akcentu */
+  --ultra-tint: #d9dcf5; /* vybraný řádek; ultra text na ní 6,5 : 1 */
 
-  /* ── Barvy týmů (přepisují se inline podle nastavení zápasu) ── */
+  /* ── Významové barvy (nejsou akcent, nesou pravidla hry) ── */
+  --live: #d7261e; /* ON AIR / tally, jen jako plocha s bílým textem (5,0 : 1) */
+  --live-text: #b81f18; /* červený text na paper */
+  --card-yellow: #f2c200;
+  --card-red: #d7261e;
+  --ok: #0e7a43; /* plocha s bílým textem 5,4 : 1 */
+  --ok-text: #0b6537;
+  --ok-tint: #d3ebdd;
+  --warn: #9c4f00; /* text na paper 5,0 : 1 */
+  --warn-tint: #f6e3c9;
+
+  /* ── Barvy týmů – přepisují se inline (--tc / --tc-text) ── */
   --team-home: #e0312b;
   --team-away: #13a8c4;
 
-  /* ── Overlay (vysílání) ── */
-  --ov-panel: rgba(9, 10, 13, 0.9);
-  --ov-panel-2: rgba(20, 22, 28, 0.92);
-  --ov-panel-3: rgba(32, 35, 43, 0.94);
-  --ov-line: rgba(255, 255, 255, 0.08);
+  /* ── Overlay (vysílání nad obrazem) ── */
+  --ov-ink: rgba(17, 17, 17, 0.94);
+  --ov-ink-2: rgba(38, 38, 36, 0.95);
+  --ov-paper: #ecebe6;
   --ov-text: #ffffff;
-  --ov-text-2: rgba(255, 255, 255, 0.68);
-  --ov-safe-x: 96px;   /* 5 % z 1920 */
-  --ov-safe-y: 54px;   /* 5 % z 1080 */
-  --ov-cut: 22px;      /* šikmý řez hran panelů */
+  --ov-text-2: #b8b7b0; /* 9 : 1 na ov-ink */
+  --ov-line: rgba(255, 255, 255, 0.14);
+  --ov-safe-x: 96px; /* 5 % z 1920 */
+  --ov-safe-y: 54px; /* 5 % z 1080 */
 
-  /* ── Typografie ── */
-  --font-display: 'Barlow Condensed', 'Oswald', 'Arial Narrow', system-ui, sans-serif;
-  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --fw-display: 700;
-  --fw-display-heavy: 800;
-  --tracking-caps: 0.04em;
+  /* ── Písmo: dvě rodiny ── */
+  --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif; /* grotesk s osou šířky */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; /* čas, minuty, kódy */
+  /* Archivo má proměnnou šířku: nadpisy a čísla úzké a těžké, text normální */
+  --stretch-display: 68%;
+  --stretch-text: 100%;
+  --w-display: 850;
+  --w-strong: 650;
+  --w-text: 420;
 
-  /* ── Rádiusy ── */
-  --r-xs: 2px;
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 12px;
-  --r-xl: 18px;
-  --r-pill: 999px;
+  /* Typografická stupnice (≈ 1,333) */
+  --fs-1: 12px;
+  --fs-2: 14px;
+  --fs-3: 16px;
+  --fs-4: 20px;
+  --fs-5: 24px;
+  --fs-6: 32px;
+  --fs-7: 48px;
+  --fs-8: 64px;
+  --fs-9: 96px;
+  --lh-display: 0.9;
+  --lh-tight: 1.15;
+  --lh-text: 1.45;
+  --track-caps: 0.08em;
 
-  /* ── Stíny ── */
-  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-ov: 0 12px 40px rgba(0, 0, 0, 0.35);
+  /* ── Mezery: násobky 4 ── */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* ── Linky místo stínů a karet ── */
+  --rule: 2px solid var(--ink);
+  --rule-heavy: 6px solid var(--ink);
+  --hair: 1px solid var(--paper-3);
+  --radius: 0; /* jediné zaoblení v systému: žádné */
+
+  /* ── Ovládání ── */
+  --tap: 56px;
+  --tap-lg: 72px;
+  --ctl-sm: 40px;
+  --focus-ring: 0 0 0 3px var(--paper), 0 0 0 6px var(--ultra);
 
   /* ── Pohyb ── */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in: cubic-bezier(0.6, 0, 0.8, 0.2);
-  --dur-fast: 140ms;
-  --dur-ui: 220ms;
+  --dur-fast: 120ms;
+  --dur-ui: 200ms;
   --dur-in: 550ms;
   --dur-out: 420ms;
 
-  /* ── Rozměry ovládání ── */
-  --tap-min: 56px;
-  --tap-lg: 72px;
-
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -94,21 +117,23 @@ body {
 }
 
 body {
-  background: var(--c-bg);
-  color: var(--c-text);
-  font-family: var(--font-ui);
-  font-size: 15px;
-  line-height: 1.4;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-stretch: var(--stretch-text);
+  font-weight: var(--w-text);
+  font-size: var(--fs-3);
+  line-height: var(--lh-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* Overlay musí být úplně průhledný a bez posuvníků. */
+/* Overlay je průhledný a bez posuvníků. Světlé schéma, aby prohlížeč (CEF ve vMixu,
+   iframe v režii) pod stránku nekreslil tmavé plátno. */
 html[data-route='overlay'],
 html[data-route='overlay'] body {
   background: transparent !important;
-  /* Světlé schéma = prohlížeč (CEF ve vMixu, iframe v režii) nepodkládá stránku tmavým plátnem. */
   color-scheme: light;
   overflow: hidden;
   width: 1920px;
@@ -120,20 +145,28 @@ input,
 select,
 textarea {
   font: inherit;
+  font-stretch: inherit;
   color: inherit;
 }
 
 button {
   cursor: pointer;
+  border-radius: var(--radius);
   -webkit-tap-highlight-color: transparent;
 }
+button:disabled {
+  cursor: not-allowed;
+}
 
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--c-focus);
-  outline-offset: 2px;
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 .tabular {
@@ -141,11 +174,14 @@ a:focus-visible {
   font-feature-settings: 'tnum' 1;
 }
 
-.display {
-  font-family: var(--font-display);
-  font-weight: var(--fw-display);
+/* Popisek v duchu katalogu: mono, verzálky, prostrkané */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-1);
+  font-weight: 500;
+  letter-spacing: var(--track-caps);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-caps);
+  color: var(--ink-3);
 }
 
 .sr-only {
@@ -157,7 +193,6 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-/* Sdílené ikony */
 .ico {
   width: 1em;
   height: 1em;
@@ -166,32 +201,44 @@ a:focus-visible {
   flex: none;
 }
 
-/* Karta (žlutá/červená) jako malý obdélník */
+/* Karta (žlutá/červená): rovný obdélník 2 : 3 */
 .card-chip {
   display: inline-block;
-  width: 0.62em;
-  height: 0.86em;
-  border-radius: 2px;
-  transform: rotate(8deg);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  width: 0.6em;
+  height: 0.9em;
+  flex: none;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
-.card-chip.yellow { background: var(--c-card-yellow); }
-.card-chip.red { background: var(--c-card-red); }
+.card-chip.yellow {
+  background: var(--card-yellow);
+}
+.card-chip.red {
+  background: var(--card-red);
+}
 
-/* Indikátor připojení */
+/* Indikátor spojení: čtverec, ne tečka */
 .conn-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 12px;
+  height: 12px;
   display: inline-block;
   flex: none;
+  background: var(--ink-3);
 }
-.conn-dot.online { background: var(--c-ok); box-shadow: 0 0 0 3px rgba(43, 212, 106, 0.2); }
-.conn-dot.degraded { background: var(--c-warn); box-shadow: 0 0 0 3px rgba(255, 173, 31, 0.2); }
-.conn-dot.offline { background: var(--c-danger); box-shadow: 0 0 0 3px rgba(255, 77, 79, 0.2); animation: pulse 1.2s infinite; }
+.conn-dot.online {
+  background: var(--ok);
+}
+.conn-dot.degraded {
+  background: var(--warn);
+}
+.conn-dot.offline {
+  background: var(--live);
+  animation: pulse 1.2s steps(2, jump-none) infinite;
+}
 
 @keyframes pulse {
-  50% { opacity: 0.35; }
+  50% {
+    opacity: 0.25;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
