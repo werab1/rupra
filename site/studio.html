@@ -364,6 +364,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media(max-width:700px){.tabs button{font-size:11px}}
 /* ── Cloudflare: odkaz zpět na rozcestník místo přepínače ── */
 .homeln{margin-left:auto;display:flex;align-items:center;gap:var(--s2x);min-height:38px;padding:0 var(--s3x);border-radius:var(--r-pill);border:1px solid var(--edge2);background:rgba(255,255,255,.07);color:var(--tx);text-decoration:none;font:600 15px var(--ui)}
+.rolesw{background:#fff;color:#0b0b0c;border-color:#fff;font:700 14px var(--ui)}.rolesw:hover{background:#e6e6e6}.rolesw+.homeln{margin-left:var(--s2x)}
+/* /vystup: jen průhledný výstup 1920×1080 pro vMix */
+html.outmode{color-scheme:normal}html.outmode,html.outmode body{background:transparent!important}
+@media(max-width:560px){.homeln #rolen{display:none}.homeln .hl{display:none}.homeln small{font-size:18px;color:var(--tx)}.rolesw+.homeln{padding:0 var(--s2x)}}
+.outmode .top,.outmode .fbar,.outmode .bgc,.outmode .toast,.outmode main>:not(#vB){display:none!important}
+.outmode #vB{top:0}.outmode #wrap{inset:0;border:0;border-radius:0;box-shadow:none}
 .homeln:hover{background:rgba(255,255,255,.12)}.homeln small{font:600 12px var(--ui);color:var(--tx3)}
 </style>
 </head>
@@ -376,7 +382,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button type="button" id="swB" aria-pressed="false"><span>Režie<small>schvaluje a vysílá</small></span><span class="badge" id="bdg" hidden>0</span></button>
     <button type="button" id="swS" aria-pressed="false"><span>Vedle sebe<small>ukázka propojení</small></span></button>
   </div>
-  <a class="homeln" id="homeln" href="/" hidden><span id="rolen"></span><small>← rozcestník</small></a>
+  <a class="homeln rolesw" id="rolesw" href="/" hidden>⇄ <span id="rolesn"></span></a>
+  <a class="homeln" id="homeln" href="/" hidden><span id="rolen"></span><small>←<span class="hl"> rozcestník</span></small></a>
 </div></div>
 
 <main class="view pad">
@@ -992,7 +999,7 @@ function reject(id){const e=entries.find(x=>x.id===id);if(!e||e.state!=='pending
 const gdb=()=>[['scorebug','Scorebug'],['intro','Úvodní karta'],['rosterHome','Soupiska '+T.home.short],['rosterAway','Soupiska '+T.away.short],['scorers','Střelci'],['stats','Statistiky'],['halftime','Poločas'],['fulltime','Konec zápasu']];
 function toggleG(id){if(id==='scorebug')OUT.on.scorebug=!OUT.on.scorebug;else{const v=!OUT.on[id];CENTER.forEach(k=>OUT.on[k]=false);OUT.on[id]=v}queueSave('out');refresh()}
 const RTABS=[['body','Body'],['karty','Karty'],['stridani','Střídání'],['vse','Vše'],['fronta','Fronta'],['graf','Grafiky']];
-function copyUrl(b){navigator.clipboard.writeText('https://rupra.example/vystup').then(()=>{b.textContent='Zkopírováno ✓ (zatím zástupná)'}).catch(()=>{b.textContent='https://rupra.example/vystup'});setTimeout(()=>b.textContent='⧉ Adresa pro vMix',2600)}
+function copyUrl(b){const u=location.origin+'/vystup';navigator.clipboard.writeText(u).then(()=>{b.textContent='Zkopírováno ✓ vlož do vMix → Web Browser'}).catch(()=>{b.textContent=u});setTimeout(()=>b.textContent='⧉ Adresa pro vMix',2600)}
 function pb(side,k,compact){
  const K=KINDS[k],pe=pendOf(side,k),lit=pe.length>0,num=!!K.pts&&!compact;
  const sub=lit?(who(pe[0])||'—'):(num?bLab(k):'');
@@ -1018,10 +1025,10 @@ function renderBar(){
  else h=['home','away'].map(side=>`<div class="trow"><div class="tchip" style="--c:${T[side].color}">${esc(T[side].short)}</div><div class="tbs">`+RKINDS[rtab].filter(available).map(k=>pb(side,k)).join('')+'</div></div>').join('');
  $('#fpad').innerHTML=h;
  if(rtab==='vse'){renderVlist();if(keep){const i=$('#srchB');if(i){i.focus();i.setSelectionRange(keep.s,keep.s)}}}}
-function layoutB(){if($('#vB').hidden)return;
+function layoutB(){if($('#vB').hidden)return;if(ROLE==='O'){const w=$('#wrap'),k=Math.min(w.clientWidth/1920,w.clientHeight/1080);$('#stg').style.transform=`scale(${k})`;return}
  document.documentElement.style.setProperty('--topH',document.querySelector('.top').offsetHeight+'px');
  const w=$('#wrap');w.style.bottom=($('#fbar').offsetHeight+28)+'px';
- const W=w.clientWidth,H=w.clientHeight,k=Math.min(W/1920,H/1080)*0.98;
+ const W=w.clientWidth,H=w.clientHeight,k=Math.min(W/1920,H/1080)*(ROLE==='O'?1:0.98);
  $('#stg').style.transform=`translate(${(W-1920*k)/2}px,${(H-1080*k)/2}px) scale(${k})`}
 addEventListener('resize',()=>{if(mode==='S'&&innerWidth<1100)show('A');layoutB()});
 function applyViews(){$('#vS').hidden=mode==='B'||!inSetup;$('#vA').hidden=mode==='B'||inSetup;$('#vB').hidden=mode==='A'}
@@ -1033,9 +1040,10 @@ $('#swA').onclick=()=>show('A');$('#swB').onclick=()=>show('B');$('#swS').onclic
 initOut();applyTeams();renderSetup();render();
 /* Role podle adresy: /zapis = jen zapisovatel, /rezie = jen režie (?role=zapis|rezie pro lokální test) */
 const ROLE=(()=>{const p=location.pathname.replace(/\/+$/,'').split('/').pop(),q=new URLSearchParams(location.search).get('role');
- const r=['zapis','rezie'].includes(p)?p:q;return r==='zapis'?'A':r==='rezie'?'B':null})();
-if(ROLE){$('.sw').hidden=true;$('#homeln').hidden=false;$('#rolen').textContent=ROLE==='A'?'Zapisovatel':'Režie';document.title='Rupra · '+(ROLE==='A'?'Zapisovatel':'Režie')}
-(async()=>{await initDb();let m='A';if(ROLE)m=ROLE;else try{m=localStorage.getItem('rupra:mode')||'A'}catch{}
+ const r=['zapis','rezie','vystup'].includes(p)?p:q;return r==='zapis'?'A':r==='rezie'?'B':r==='vystup'?'O':null})();
+if(ROLE==='O'){document.documentElement.classList.add('outmode');document.title='Rupra · Výstup'}
+else if(ROLE){$('#rolesw').hidden=false;$('#rolesw').href=ROLE==='A'?'/rezie':'/zapis';$('#rolesn').textContent=ROLE==='A'?'Režie':'Zapisovatel';$('#rolesw').title='Přepnout na '+(ROLE==='A'?'režii':'zapisovatele');$('#homeln').title='Zpět na rozcestník';$('.sw').hidden=true;$('#homeln').hidden=false;$('#rolen').textContent=ROLE==='A'?'Zapisovatel':'Režie';document.title='Rupra · '+(ROLE==='A'?'Zapisovatel':'Režie')}
+(async()=>{await initDb();let m='A';if(ROLE)m=ROLE==='O'?'B':ROLE;else try{m=localStorage.getItem('rupra:mode')||'A'}catch{}
  if(m!=='A'){inSetup=false;show(m)}})();
 </script>
 </body>

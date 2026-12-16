@@ -7,9 +7,12 @@ Složka `site/` je hotový web bez buildu:
 | `/` | rozcestník se dvěma tlačítky: Zapisovatel a Režie |
 | `/zapis` | jen pohled zapisovatele |
 | `/rezie` | jen pohled režie |
+| `/vystup` | jen průhledný výstup 1920×1080 pro vMix (Web Browser input) |
 | `/studio` | oba pohledy s přepínačem (i „Vedle sebe“) |
 
-`/zapis` a `/rezie` jsou přes `_redirects` přepsané na `studio.html`, který roli pozná podle adresy. Lokálně bez Cloudflare jde totéž přes `studio.html?role=zapis` nebo `?role=rezie`.
+Zapisovatel i režie mají vpravo nahoře tlačítko ⇄, které přepne na druhou roli. V režii tlačítko „⧉ Adresa pro vMix“ zkopíruje adresu `/vystup`.
+
+`/zapis`, `/rezie` a `/vystup` jsou přes `_redirects` přepsané na `studio.html`, který roli pozná podle adresy. Lokálně bez Cloudflare jde totéž přes `studio.html?role=zapis` nebo `?role=rezie`.
 
 ## Statistiky
 
