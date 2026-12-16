@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rupra</title>
-<link rel="icon" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;600;700&display=swap">
 <style>
 :root{--bg:#0b0b0c;--edge:rgba(255,255,255,.08);--edge2:rgba(255,255,255,.28);--tx:#fff;--tx2:#d0d0d4;--tx3:#9a9aa0;
@@ -50,14 +50,18 @@ main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justi
     </a>
   </div>
   <div class="foot">
-    <span>Zatím se synchronizují jen záložky jednoho prohlížeče.</span>
+    <span id="syncnote">Zatím se synchronizují jen záložky jednoho prohlížeče.</span>
     <button type="button" id="reset">Vymazat uložený zápas</button>
   </div>
 </main>
 <script>
-document.getElementById('reset').onclick=function(){
-  if(!confirm('Smazat uložený zápas v tomto prohlížeči (týmy, soupisky i všechny zápisy)?'))return;
-  try{Object.keys(localStorage).filter(function(k){return k.indexOf('rupra:')===0}).forEach(function(k){localStorage.removeItem(k)});this.textContent='Smazáno ✓'}catch(e){this.textContent='Nepodařilo se smazat'}
+var b=document.getElementById('reset'),srv=false;
+fetch('/api/sync',{method:'HEAD'}).then(function(r){if(r.status===426||r.status===405||r.ok){srv=true;document.getElementById('syncnote').textContent='Zápis, režie i výstup pro vMix se propojují přes server, na všech zařízeních.'}}).catch(function(){});
+b.onclick=function(){
+  if(!confirm(srv?'Smazat uložený zápas pro všechna zařízení (týmy, soupisky i všechny zápisy)?':'Smazat uložený zápas v tomto prohlížeči (týmy, soupisky i všechny zápisy)?'))return;
+  try{Object.keys(localStorage).filter(function(k){return k.indexOf('rupra:')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  if(!srv){b.textContent='Smazáno ✓';return}
+  fetch('/api/sync',{method:'DELETE'}).then(function(r){b.textContent=r.ok?'Smazáno ✓':'Nepodařilo se smazat'}).catch(function(){b.textContent='Nepodařilo se smazat'});
 };
 </script>
 </body>

@@ -1,9 +1,12 @@
-// Cloudflare Workers – statický web ze složky site/ (bez buildu).
+// Cloudflare Workers – web ze složky site/, synchronizace zápasu mezi zařízeními
+// (Durable Object „Room“) a zprostředkování API asociace. Kód serveru: site/_worker.js
 // Nasazení: npx wrangler deploy
+// Klíč k IS: npx wrangler secret put IS_KEY   (a v nastavení proměnná IS_BASE)
 {
   "name": "rupra",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./site"
-  }
+  "main": "./site/_worker.js",
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
 }

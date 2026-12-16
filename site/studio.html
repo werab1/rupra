@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rupra</title>
-<link rel="icon" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
 <style>
@@ -440,7 +440,7 @@ const ROSTER0={home:['Novák','Dvořák','Král','Beneš','Marek','Pokorný','Ho
  away:['Svoboda','Černý','Procházka','Veselý','Blažek','Doležal','Kučera','Němec','Růžička','Šebesta','Vlček','Kadlec','Tichý','Polák','Havlík']};
 const BENCH={home:['Holub','Straka','Bartoš','Vávra','Matoušek','Kříž','Doubek','Soukup'],away:['Hrubý','Pospíšil','Konečný','Mach','Sýkora','Jirák','Burian','Lukáš']};
 const RT={};['home','away'].forEach(k=>RT[k]=[...ROSTER0[k],...BENCH[k]].map((n,i)=>(i+1)+' '+n).join('\n'));
-function roster(side){return RT[side].split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{const m=l.match(/^(\d+)\s+(.+)$/);return m?{n:+m[1],name:m[2],bench:i>=S.starters}:{n:i+1,name:l,bench:i>=S.starters}})}
+function roster(side){return RT[side].split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{const m=l.match(/^(\d+)\s+(.+?)(?:\s*\[([^\]]+)\])?$/);return m?{n:+m[1],name:m[2],id:m[3]||'',bench:i>=S.starters}:{n:i+1,name:l,id:'',bench:i>=S.starters}})}
 /* ============ pravidla: katalog událostí z rugby_pravidla.json (159 událostí, 17 kategorií) ============ */
 const RULES={"meta":{"nazev":"Rugby Union – pravidla a události pro zápis zápasu","varianta":"rugby_union_15","verze":"1.0","jazyk":"cs","poznamka":"Každá událost existuje jen jednou. Místo (ruck, maul, scrum…) je vlastnost události, ne samostatná položka. Pravidla, která se liší podle soutěže, jsou v sekci 'nastaveni_souteze'."},"nastaveni_souteze":{"pocet_hracu_na_hristi":15,"pocet_nahradniku":8,"polocasy":2,"delka_polocasu_min":40,"prestavka_min":15,"prodlouzeni":{"povoleno":false,"delka_polocasu_min":10,"nahla_smrt_min":10,"kopy_na_branku":true},"zluta_karta_min":10,"cervena_20min":{"povoleno":false,"nahrada_po_min":20,"poznamka":"Zkušební pravidlo World Rugby pro elitní soutěže. Hráč se nevrací, po 20 min ho smí nahradit jiný hráč."},"dve_zlute":"cervena","dve_zlute_moznosti":["cervena","cervena_20min"],"volny_kop_volba_mlyn":false,"tabulka":{"vyhra":4,"remiza":2,"prohra":0,"bonus_utocny":{"povoleno":true,"typ":"4_petky","moznosti":["4_petky","o_3_petky_vic_nez_souper"]},"bonus_tesna_prohra":{"povoleno":true,"max_rozdil":7}}},"varianty":{"rugby_sevens":{"pocet_hracu_na_hristi":7,"pocet_nahradniku":5,"delka_polocasu_min":7,"prestavka_min":2,"zluta_karta_min":2,"kop_po_petce":"drop_kop","bodovani_stejne_jako_union":true},"rugby_league":{"pocet_hracu_na_hristi":13,"body":{"petka":4,"kop_po_petce":2,"trestny_kop_na_branku":2,"drop_goal":1},"poznamka":"Jiný systém hry (6 tacklů, bez rucků a maulů). Pro League by byl potřeba samostatný soubor událostí."}},"sankce":{"PK":{"cs":"Trestný kop","en":"Penalty Kick","volby":["kop_na_branku","kop_do_autu","mlyn","rychle_rozehrani"],"poznamka":"Po kopu do autu vhazuje tým, který kopal."},"FK":{"cs":"Volný kop","en":"Free Kick","volby":["kop","rychle_rozehrani","mlyn_pokud_povoleno"],"poznamka":"Z volného kopu nelze skórovat kopem na branku."},"SCRUM":{"cs":"Mlýn pro soupeře","en":"Scrum"},"LINEOUT":{"cs":"Aut","en":"Lineout"},"LINEOUT_OR_SCRUM":{"cs":"Volba soupeře: aut nebo mlýn","en":"Lineout or scrum (opponent's choice)"},"KICKOFF_OPTIONS":{"cs":"Volba soupeře: opakovaný výkop, mlýn uprostřed, nebo hrát dál","en":"Re-kick, scrum or play on"},"DROPOUT_22":{"cs":"Výkop z 22 m","en":"22m Drop-out"},"DROPOUT_GOAL_LINE":{"cs":"Výkop z brankové čáry","en":"Goal-line Drop-out"},"PENALTY_TRY":{"cs":"Trestná pětka (7 bodů)","en":"Penalty Try"},"ADVANCE_10M":{"cs":"Posunutí trestu o 10 m dopředu","en":"Penalty advanced 10 m"},"RESET":{"cs":"Opakování","en":"Reset"},"NONE":{"cs":"Bez sankce","en":"None"}},"karty_uroven":{"zadna":"Karta se neuděluje","mozna":"Karta podle závažnosti (rozhoduje rozhodčí)","pravdepodobna":"Obvykle karta","vzdy":"Vždy karta"},"kategorie":[{"id":"body","cs":"Bodování"},{"id":"karty","cs":"Karty a disciplína"},{"id":"prubeh","cs":"Průběh zápasu"},{"id":"obnoveni","cs":"Obnovení hry"},{"id":"vyhoda","cs":"Výhoda"},{"id":"skladka","cs":"Skládka (tackle)"},{"id":"ruck","cs":"Ruck"},{"id":"maul","cs":"Maul"},{"id":"mlyn","cs":"Mlýn (scrum)"},{"id":"aut","cs":"Aut (lineout)"},{"id":"manipulace","cs":"Manipulace s míčem"},{"id":"ofsajd","cs":"Ofsajd"},{"id":"faul","cs":"Nebezpečná a nesportovní hra"},{"id":"stridani","cs":"Střídání a zranění"},{"id":"stat_utok","cs":"Statistika – útok"},{"id":"stat_obrana","cs":"Statistika – obrana"},{"id":"stat_kop","cs":"Statistika – kopy"}],"udalosti":[{"id":"try","cat":"body","cs":"Pětka","en":"Try","body":5,"sankce":"NONE","karta":"zadna","nasleduje":"conversion","hrac":true,"grafika":true},{"id":"conversion_made","cat":"body","cs":"Proměněný kop po pětce","en":"Conversion","body":2,"sankce":"NONE","karta":"zadna","nasleduje":"kick_off","hrac":true,"podminka":"Jen po pětce (ne po trestné pětce)","grafika":true},{"id":"conversion_missed","cat":"body","cs":"Neproměněný kop po pětce","en":"Conversion Missed","body":0,"sankce":"NONE","karta":"zadna","nasleduje":"kick_off","hrac":true,"grafika":true},{"id":"penalty_try","cat":"body","cs":"Trestná pětka","en":"Penalty Try","body":7,"sankce":"NONE","karta":"pravdepodobna","nasleduje":"kick_off","hrac":false,"poznamka":"Bez kopu po pětce. Hráč, který faulem zabránil pětce, obvykle dostane žlutou kartu.","grafika":true},{"id":"penalty_goal_made","cat":"body","cs":"Proměněný trestný kop","en":"Penalty Goal","body":3,"sankce":"NONE","karta":"zadna","nasleduje":"kick_off","hrac":true,"grafika":true},{"id":"penalty_goal_missed","cat":"body","cs":"Neproměněný trestný kop","en":"Penalty Goal Missed","body":0,"sankce":"NONE","karta":"zadna","hrac":true,"poznamka":"Pokud míč skončí v brankovém území obránců a ti ho položí, následuje výkop z 22 m.","grafika":true},{"id":"drop_goal_made","cat":"body","cs":"Proměněný drop kop","en":"Drop Goal","body":3,"sankce":"NONE","karta":"zadna","nasleduje":"kick_off","hrac":true,"grafika":true},{"id":"drop_goal_missed","cat":"body","cs":"Neproměněný drop kop","en":"Drop Goal Missed","body":0,"sankce":"NONE","karta":"zadna","hrac":true,"grafika":true},{"id":"yellow_card","cat":"karty","cs":"Žlutá karta","en":"Yellow Card","body":0,"efekt":"hrac_mimo_hru_min=nastaveni.zluta_karta_min; tym_v_oslabeni","hrac":true,"grafika":true},{"id":"sin_bin_return","cat":"karty","cs":"Návrat ze sin binu","en":"Sin Bin Return","body":0,"efekt":"konec_oslabeni","hrac":true,"grafika":true},{"id":"second_yellow","cat":"karty","cs":"Druhá žlutá karta","en":"Second Yellow Card","body":0,"efekt":"podle nastaveni.dve_zlute","hrac":true,"grafika":true},{"id":"red_card","cat":"karty","cs":"Červená karta","en":"Red Card","body":0,"efekt":"hrac_vyloucen_do_konce; nelze_nahradit; tym_v_oslabeni_do_konce","hrac":true,"grafika":true},{"id":"red_card_20","cat":"karty","cs":"20minutová červená karta","en":"20-minute Red Card","body":0,"efekt":"hrac_vyloucen_do_konce; po_20_min_lze_nahradit","hrac":true,"podminka":"nastaveni.cervena_20min.povoleno","grafika":true},{"id":"red_card_20_replacement","cat":"karty","cs":"Nahrazení hráče po 20min červené","en":"20-min Red Card Replacement","body":0,"efekt":"konec_oslabeni","hrac":true,"grafika":true},{"id":"player_warning","cat":"karty","cs":"Napomenutí hráče","en":"Player Warning","body":0,"hrac":true,"grafika":false},{"id":"team_warning","cat":"karty","cs":"Napomenutí týmu (opakované přestupky)","en":"Team Warning","body":0,"hrac":false,"poznamka":"Další přestupek stejného typu obvykle znamená žlutou kartu.","grafika":false},{"id":"match_start","cat":"prubeh","cs":"Začátek zápasu","en":"Match Start","grafika":true},{"id":"half_start","cat":"prubeh","cs":"Začátek poločasu","en":"Half Start","parametr":"cislo_polocasu","grafika":false},{"id":"half_time","cat":"prubeh","cs":"Poločas","en":"Half Time","grafika":true},{"id":"full_time","cat":"prubeh","cs":"Konec zápasu","en":"Full Time","grafika":true},{"id":"extra_time_start","cat":"prubeh","cs":"Začátek prodloužení","en":"Extra Time Start","podminka":"nastaveni.prodlouzeni.povoleno","grafika":true},{"id":"sudden_death_start","cat":"prubeh","cs":"Náhlá smrt","en":"Sudden Death","podminka":"nastaveni.prodlouzeni.povoleno","grafika":true},{"id":"kicking_competition","cat":"prubeh","cs":"Kopy na branku (rozstřel)","en":"Kicking Competition","podminka":"nastaveni.prodlouzeni.kopy_na_branku","grafika":true},{"id":"time_off","cat":"prubeh","cs":"Zastavení času","en":"Time Off","grafika":false},{"id":"time_on","cat":"prubeh","cs":"Spuštění času","en":"Time On","grafika":false},{"id":"referee_stoppage","cat":"prubeh","cs":"Přerušení rozhodčím","en":"Referee Stoppage","grafika":false},{"id":"water_break","cat":"prubeh","cs":"Přestávka na pití","en":"Water Break","grafika":false},{"id":"tmo_review","cat":"prubeh","cs":"Kontrola videem (TMO)","en":"TMO Review","vysledky":["potvrzeno","zamitnuto","karta_udelena","karta_zmenena","bez_sankce"],"grafika":true},{"id":"kick_off","cat":"obnoveni","cs":"Výkop","en":"Kick-off","hrac":true,"poznamka":"Na začátku poločasu a po bodech. Po bodech vykopává tým, který inkasoval.","grafika":false},{"id":"kickoff_not_10m","cat":"obnoveni","cs":"Výkop neuletěl 10 m","en":"Kick-off Not 10m","sankce":"KICKOFF_OPTIONS","grafika":false},{"id":"kickoff_direct_touch","cat":"obnoveni","cs":"Výkop přímo do autu","en":"Kick-off Directly into Touch","sankce":"KICKOFF_OPTIONS","poznamka":"Volby: opakovaný výkop, mlýn uprostřed, nebo aut.","grafika":false},{"id":"kickoff_dead_in_goal","cat":"obnoveni","cs":"Výkop do mrtvého míče v brankovém území","en":"Kick-off Dead in Goal","sankce":"KICKOFF_OPTIONS","grafika":false},{"id":"dropout_22","cat":"obnoveni","cs":"Výkop z 22 m","en":"22m Drop-out","hrac":true,"poznamka":"Když útočící tým dostane míč do brankového území soupeře a obránci ho položí / míč zemře.","grafika":false},{"id":"dropout_goal_line","cat":"obnoveni","cs":"Výkop z brankové čáry","en":"Goal-line Drop-out","hrac":true,"poznamka":"Po held up, po knock-onu útočníka v brankovém území, nebo když obránce položí míč, který sám do brankového území dostal.","grafika":false},{"id":"ball_in_touch","cat":"obnoveni","cs":"Míč v autu","en":"Ball in Touch","sankce":"LINEOUT","grafika":false},{"id":"kick_out_on_full","cat":"obnoveni","cs":"Kop přímo do autu zpoza 22 m","en":"Kick Out on the Full","sankce":"LINEOUT","poznamka":"Aut na úrovni místa, odkud se kopalo.","grafika":false},{"id":"fifty_22","cat":"obnoveni","cs":"50:22","en":"50:22","sankce":"LINEOUT","poznamka":"Kop z vlastní poloviny, míč se odrazí do autu v soupeřově 22 m. Vhazuje kopající tým.","grafika":true},{"id":"quick_throw","cat":"obnoveni","cs":"Rychlé vhazování","en":"Quick Throw-in","hrac":true,"grafika":false},{"id":"dead_ball","cat":"obnoveni","cs":"Mrtvý míč","en":"Dead Ball","grafika":false},{"id":"touch_in_goal","cat":"obnoveni","cs":"Míč za postranní čárou brankového území","en":"Touch in Goal","grafika":false},{"id":"mark","cat":"obnoveni","cs":"Mark (chycení kopu ve vlastní 22 m)","en":"Mark","sankce":"FK","hrac":true,"poznamka":"Ne z výkopu. Hráč musí zvolat 'mark'.","grafika":false},{"id":"penalty_awarded","cat":"obnoveni","cs":"Trestný kop udělen","en":"Penalty Awarded","sankce":"PK","parametr":"volba (kop_na_branku / kop_do_autu / mlyn / rychle_rozehrani)","grafika":false},{"id":"free_kick_awarded","cat":"obnoveni","cs":"Volný kop udělen","en":"Free Kick Awarded","sankce":"FK","parametr":"volba","grafika":false},{"id":"penalty_kick_to_touch","cat":"obnoveni","cs":"Trestný kop do autu","en":"Penalty Kick to Touch","sankce":"LINEOUT","poznamka":"Vhazuje tým, který kopal.","grafika":false},{"id":"penalty_advanced_10m","cat":"obnoveni","cs":"Trest posunut o 10 m","en":"Penalty Advanced 10m","sankce":"ADVANCE_10M","poznamka":"Za hádání, nevrácení míče, zdržování po odpískání.","grafika":false},{"id":"advantage_called","cat":"vyhoda","cs":"Výhoda nařízena","en":"Advantage","parametr":"puvodni_prestupek","grafika":false},{"id":"advantage_over","cat":"vyhoda","cs":"Výhoda skončila","en":"Advantage Over","grafika":false},{"id":"advantage_recalled","cat":"vyhoda","cs":"Návrat k původnímu přestupku","en":"Advantage Recalled","poznamka":"Použije se sankce původního přestupku.","grafika":false},{"id":"high_tackle","cat":"skladka","cs":"Vysoká skládka","en":"High Tackle","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"head_contact","cat":"skladka","cs":"Kontakt s hlavou","en":"Head Contact","sankce":"PK","karta":"pravdepodobna","hrac":true,"grafika":false},{"id":"tip_tackle","cat":"skladka","cs":"Zvednutí a shození hlavou dolů","en":"Tip / Spear Tackle","sankce":"PK","karta":"pravdepodobna","hrac":true,"grafika":false},{"id":"shoulder_charge","cat":"skladka","cs":"Náraz ramenem bez rukou","en":"Shoulder Charge","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"tackle_no_arms","cat":"skladka","cs":"Skládka bez rukou","en":"Tackle Without Arms","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"late_tackle","cat":"skladka","cs":"Pozdní skládka","en":"Late Tackle","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"early_tackle","cat":"skladka","cs":"Skládka hráče bez míče","en":"Early Tackle / Tackle Without Ball","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"player_in_air","cat":"skladka","cs":"Atak na hráče ve vzduchu","en":"Taking Player in the Air","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"tackler_not_releasing","cat":"skladka","cs":"Skládající nepustil hráče","en":"Tackler Not Releasing","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"tackler_not_rolling_away","cat":"skladka","cs":"Skládající neodkulil","en":"Tackler Not Rolling Away","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"holding_on","cat":"skladka","cs":"Nesložený hráč drží míč (nepouštění míče)","en":"Holding On / Not Releasing Ball","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"off_feet_tackle","cat":"skladka","cs":"Hraní míčem na zemi (ne na nohou)","en":"Playing Ball Off Feet","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"ruck_offside","cat":"ruck","cs":"Ofsajd v rucku","en":"Offside at Ruck","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"ruck_side_entry","cat":"ruck","cs":"Vstup do rucku ze strany","en":"Side Entry at Ruck","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"ruck_hands","cat":"ruck","cs":"Ruce v rucku","en":"Hands in Ruck","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"ruck_collapse","cat":"ruck","cs":"Shození rucku","en":"Collapsing Ruck","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"ruck_off_feet","cat":"ruck","cs":"Nedržení váhy na nohou","en":"Off Feet at Ruck","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"ruck_playing_player_ground","cat":"ruck","cs":"Hraní proti hráči na zemi","en":"Playing Player on Ground","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"ruck_use_it","cat":"ruck","cs":"Míč nevyšel z rucku včas","en":"Ruck Use It","sankce":"SCRUM","grafika":false},{"id":"ruck_won","cat":"ruck","cs":"Ruck vyhrán","en":"Ruck Won","stat":true,"grafika":false},{"id":"ruck_turnover","cat":"ruck","cs":"Zisk míče v rucku","en":"Ruck Turnover","stat":true,"hrac":true,"grafika":false},{"id":"maul_collapse","cat":"maul","cs":"Shození maulu","en":"Collapsing Maul","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"maul_side_entry","cat":"maul","cs":"Vstup do maulu ze strany","en":"Side Entry at Maul","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"maul_offside","cat":"maul","cs":"Ofsajd v maulu","en":"Offside at Maul","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"maul_obstruction","cat":"maul","cs":"Obstrukce v maulu (nositel míče odtržen dopředu)","en":"Maul Obstruction","sankce":"PK","karta":"zadna","grafika":false},{"id":"maul_use_it","cat":"maul","cs":"Zastavený maul – míč nevyšel včas","en":"Maul Use It","sankce":"SCRUM","grafika":false},{"id":"maul_won","cat":"maul","cs":"Maul vyhrán","en":"Maul Won","stat":true,"grafika":false},{"id":"maul_turnover","cat":"maul","cs":"Zisk míče v maulu","en":"Maul Turnover","stat":true,"grafika":false},{"id":"scrum_early_engage","cat":"mlyn","cs":"Předčasné zapojení","en":"Early Engagement","sankce":"FK","karta":"zadna","grafika":false},{"id":"scrum_crooked_feed","cat":"mlyn","cs":"Nerovné vložení míče","en":"Crooked Feed","sankce":"FK","karta":"zadna","hrac":true,"grafika":false},{"id":"scrum_early_push","cat":"mlyn","cs":"Tlačení před vložením míče","en":"Early Push","sankce":"FK","karta":"zadna","grafika":false},{"id":"scrum_foot_up","cat":"mlyn","cs":"Předčasné zvednutí nohy (hooker)","en":"Foot Up","sankce":"FK","karta":"zadna","hrac":true,"grafika":false},{"id":"scrum_delay","cat":"mlyn","cs":"Zdržování při sestavení mlýna","en":"Scrum Delay","sankce":"FK","karta":"zadna","grafika":false},{"id":"scrum_binding","cat":"mlyn","cs":"Špatné svázání","en":"Incorrect Binding","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"scrum_collapse","cat":"mlyn","cs":"Shození mlýna","en":"Collapsing Scrum","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"scrum_angle","cat":"mlyn","cs":"Tlačení do strany / pod úhlem","en":"Pushing on Angle","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"scrum_wheel_deliberate","cat":"mlyn","cs":"Úmyslné otočení mlýna","en":"Deliberate Wheel","sankce":"PK","karta":"zadna","grafika":false},{"id":"scrum_offside","cat":"mlyn","cs":"Ofsajd u mlýna","en":"Offside at Scrum","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"scrum_reset","cat":"mlyn","cs":"Opakování mlýna","en":"Scrum Reset","sankce":"RESET","grafika":false},{"id":"scrum_uncontested","cat":"mlyn","cs":"Nesoutěžní mlýny (chybí první řada)","en":"Uncontested Scrums","grafika":false},{"id":"scrum_won","cat":"mlyn","cs":"Mlýn vyhrán (vlastní vložení)","en":"Scrum Won","stat":true,"grafika":false},{"id":"scrum_lost","cat":"mlyn","cs":"Mlýn ztracen (vlastní vložení)","en":"Scrum Lost","stat":true,"grafika":false},{"id":"scrum_penalty_won","cat":"mlyn","cs":"Trestný kop vybojovaný v mlýnu","en":"Scrum Penalty Won","stat":true,"grafika":false},{"id":"lineout_not_straight","cat":"aut","cs":"Nerovné vhazování","en":"Not Straight","sankce":"LINEOUT_OR_SCRUM","karta":"zadna","hrac":true,"grafika":false},{"id":"lineout_not_5m","cat":"aut","cs":"Míč neletěl 5 m","en":"Throw Not 5m","sankce":"LINEOUT_OR_SCRUM","karta":"zadna","hrac":true,"grafika":false},{"id":"lineout_closing_gap","cat":"aut","cs":"Zavření mezery mezi řadami","en":"Closing the Gap","sankce":"FK","karta":"zadna","grafika":false},{"id":"lineout_early_lift","cat":"aut","cs":"Zvednutí před vhozením","en":"Early Lifting","sankce":"FK","karta":"zadna","grafika":false},{"id":"lineout_numbers","cat":"aut","cs":"Chybný počet hráčů v autu","en":"Incorrect Numbers","sankce":"FK","karta":"zadna","grafika":false},{"id":"lineout_delay","cat":"aut","cs":"Zdržování autu","en":"Lineout Delay","sankce":"FK","karta":"zadna","grafika":false},{"id":"lineout_offside","cat":"aut","cs":"Ofsajd v autu","en":"Offside at Lineout","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"lineout_obstruction","cat":"aut","cs":"Blokování / strkání soupeře v autu","en":"Lineout Obstruction","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"lineout_jumper_in_air","cat":"aut","cs":"Atak na skákajícího hráče ve vzduchu","en":"Interfering with Jumper","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"lineout_won","cat":"aut","cs":"Aut vyhrán (vlastní vhazování)","en":"Lineout Won","stat":true,"grafika":false},{"id":"lineout_lost","cat":"aut","cs":"Aut ztracen (vlastní vhazování)","en":"Lineout Lost","stat":true,"grafika":false},{"id":"lineout_steal","cat":"aut","cs":"Ukradený aut","en":"Lineout Steal","stat":true,"hrac":true,"grafika":false},{"id":"knock_on","cat":"manipulace","cs":"Vyražení míče dopředu","en":"Knock-on","sankce":"SCRUM","karta":"zadna","hrac":true,"grafika":false},{"id":"forward_pass","cat":"manipulace","cs":"Přihrávka dopředu","en":"Forward Pass","sankce":"SCRUM","karta":"zadna","hrac":true,"grafika":false},{"id":"deliberate_knock_on","cat":"manipulace","cs":"Úmyslné vyražení míče","en":"Deliberate Knock-on","sankce":"PK","karta":"mozna","hrac":true,"poznamka":"Pokud zabránil pravděpodobné pětce → trestná pětka + žlutá.","grafika":false},{"id":"deliberate_into_touch","cat":"manipulace","cs":"Úmyslné vyhození míče do autu","en":"Deliberate Throw into Touch","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"accidental_offside","cat":"manipulace","cs":"Náhodný ofsajd","en":"Accidental Offside","sankce":"SCRUM","karta":"zadna","hrac":true,"grafika":false},{"id":"held_up","cat":"manipulace","cs":"Pětka zadržena nad zemí","en":"Held Up","sankce":"DROPOUT_GOAL_LINE","hrac":true,"grafika":false},{"id":"grounded_own_in_goal","cat":"manipulace","cs":"Položení ve vlastním brankovém území","en":"Grounded in Own In-goal","sankce":"NONE","poznamka":"Pokud míč do brankového území dostal soupeř → výkop z 22 m. Pokud obránci sami → výkop z brankové čáry.","grafika":false},{"id":"offside_open_play","cat":"ofsajd","cs":"Ofsajd ve hře","en":"Offside in Open Play","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"offside_kick","cat":"ofsajd","cs":"Ofsajd při kopu (před kopajícím)","en":"Offside at Kick","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"offside_not_10m","cat":"ofsajd","cs":"Neustoupení 10 m od trestného kopu","en":"Not Retreating 10m","sankce":"ADVANCE_10M","karta":"zadna","hrac":true,"grafika":false},{"id":"offside_interfering","cat":"ofsajd","cs":"Zasahování do hry z ofsajdu","en":"Interfering from Offside","sankce":"PK","karta":"zadna","hrac":true,"grafika":false},{"id":"offside_kickoff","cat":"ofsajd","cs":"Ofsajd při výkopu (hráči před kopajícím)","en":"Offside at Kick-off","sankce":"SCRUM","karta":"zadna","poznamka":"Mlýn uprostřed pro soupeře.","grafika":false},{"id":"punching","cat":"faul","cs":"Úder pěstí","en":"Punching","sankce":"PK","karta":"vzdy","hrac":true,"grafika":false},{"id":"elbowing","cat":"faul","cs":"Úder loktem","en":"Elbowing","sankce":"PK","karta":"vzdy","hrac":true,"grafika":false},{"id":"kicking_player","cat":"faul","cs":"Kopnutí do soupeře","en":"Kicking Opponent","sankce":"PK","karta":"vzdy","hrac":true,"grafika":false},{"id":"tripping","cat":"faul","cs":"Podražení","en":"Tripping","sankce":"PK","karta":"pravdepodobna","hrac":true,"grafika":false},{"id":"stamping","cat":"faul","cs":"Šlapání po hráči","en":"Stamping","sankce":"PK","karta":"vzdy","hrac":true,"grafika":false},{"id":"headbutt","cat":"faul","cs":"Úder hlavou","en":"Headbutting","sankce":"PK","karta":"vzdy","hrac":true,"grafika":false},{"id":"eye_gouging","cat":"faul","cs":"Útok na oči","en":"Eye Gouging","sankce":"PK","karta":"vzdy","hrac":true,"poznamka":"Obvykle přímá červená.","grafika":false},{"id":"biting","cat":"faul","cs":"Kousnutí","en":"Biting","sankce":"PK","karta":"vzdy","hrac":true,"poznamka":"Obvykle přímá červená.","grafika":false},{"id":"spitting","cat":"faul","cs":"Plivnutí","en":"Spitting","sankce":"PK","karta":"vzdy","hrac":true,"grafika":false},{"id":"verbal_abuse","cat":"faul","cs":"Slovní urážka","en":"Verbal Abuse","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"dissent","cat":"faul","cs":"Hádání se s rozhodčím","en":"Dissent","sankce":"ADVANCE_10M","karta":"mozna","hrac":true,"grafika":false},{"id":"obstruction","cat":"faul","cs":"Obstrukce (bránění hráči bez míče)","en":"Obstruction","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"dangerous_play","cat":"faul","cs":"Nebezpečná hra","en":"Dangerous Play","sankce":"PK","karta":"mozna","hrac":true,"grafika":false},{"id":"cynical_foul","cat":"faul","cs":"Úmyslný (cynický) faul","en":"Cynical Foul","sankce":"PK","karta":"pravdepodobna","hrac":true,"grafika":false},{"id":"repeated_infringement","cat":"faul","cs":"Opakované přestupky","en":"Repeated Infringements","sankce":"PK","karta":"mozna","hrac":false,"grafika":false},{"id":"time_wasting","cat":"faul","cs":"Zdržování hry","en":"Time Wasting","sankce":"FK","karta":"mozna","hrac":true,"grafika":false},{"id":"preventing_probable_try","cat":"faul","cs":"Faulem zabráněno pravděpodobné pětce","en":"Preventing a Probable Try","sankce":"PENALTY_TRY","karta":"pravdepodobna","hrac":true,"nasleduje":"penalty_try","grafika":false},{"id":"substitution","cat":"stridani","cs":"Střídání","en":"Substitution","parametr":"hrac_ven, hrac_dovnitr","grafika":true},{"id":"injury","cat":"stridani","cs":"Zranění","en":"Injury","hrac":true,"grafika":false},{"id":"injury_substitution","cat":"stridani","cs":"Střídání kvůli zranění","en":"Injury Substitution","parametr":"hrac_ven, hrac_dovnitr","grafika":true},{"id":"blood_replacement","cat":"stridani","cs":"Dočasná výměna kvůli krvácení","en":"Blood Replacement","parametr":"hrac_ven, hrac_dovnitr","poznamka":"Dočasné, hráč se může vrátit.","grafika":true},{"id":"blood_return","cat":"stridani","cs":"Návrat po krvácení","en":"Blood Return","grafika":true},{"id":"hia","cat":"stridani","cs":"Test na otřes mozku (HIA)","en":"Head Injury Assessment","parametr":"hrac_ven, hrac_dovnitr","poznamka":"Dočasné střídání.","grafika":true},{"id":"hia_return","cat":"stridani","cs":"Návrat po HIA","en":"HIA Return","grafika":true},{"id":"hia_fail","cat":"stridani","cs":"HIA neprošel – hráč nepokračuje","en":"HIA Fail","grafika":true},{"id":"carry","cat":"stat_utok","cs":"Nesení míče","en":"Carry","stat":true,"hrac":true,"parametr":"metry","grafika":false},{"id":"line_break","cat":"stat_utok","cs":"Průnik obrannou linií","en":"Line Break","stat":true,"hrac":true,"grafika":false},{"id":"defender_beaten","cat":"stat_utok","cs":"Překonaný obránce","en":"Defender Beaten","stat":true,"hrac":true,"grafika":false},{"id":"offload","cat":"stat_utok","cs":"Přihrávka v kontaktu (offload)","en":"Offload","stat":true,"hrac":true,"grafika":false},{"id":"pass","cat":"stat_utok","cs":"Přihrávka","en":"Pass","stat":true,"hrac":true,"grafika":false},{"id":"try_assist","cat":"stat_utok","cs":"Asistence na pětku","en":"Try Assist","stat":true,"hrac":true,"grafika":false},{"id":"handling_error","cat":"stat_utok","cs":"Chyba v manipulaci s míčem","en":"Handling Error","stat":true,"hrac":true,"grafika":false},{"id":"tackle_made","cat":"stat_obrana","cs":"Skládka","en":"Tackle Made","stat":true,"hrac":true,"grafika":false},{"id":"tackle_dominant","cat":"stat_obrana","cs":"Dominantní skládka","en":"Dominant Tackle","stat":true,"hrac":true,"grafika":false},{"id":"tackle_missed","cat":"stat_obrana","cs":"Neúspěšná skládka","en":"Missed Tackle","stat":true,"hrac":true,"grafika":false},{"id":"tackle_assist","cat":"stat_obrana","cs":"Asistence při skládce","en":"Tackle Assist","stat":true,"hrac":true,"grafika":false},{"id":"turnover_won","cat":"stat_obrana","cs":"Získání míče (turnover)","en":"Turnover Won","stat":true,"hrac":true,"grafika":false},{"id":"jackal","cat":"stat_obrana","cs":"Ukradení míče na zemi (jackal)","en":"Jackal","stat":true,"hrac":true,"grafika":false},{"id":"interception","cat":"stat_obrana","cs":"Zachycení přihrávky","en":"Interception","stat":true,"hrac":true,"grafika":false},{"id":"try_saver","cat":"stat_obrana","cs":"Zabránění pětce","en":"Try Saver","stat":true,"hrac":true,"grafika":false},{"id":"kick_in_play","cat":"stat_kop","cs":"Kop ze hry","en":"Kick in Play","stat":true,"hrac":true,"parametr":"typ (box_kick / grubber / chip / cross_field / up_and_under / long / kick_to_touch)","grafika":false},{"id":"kick_charged_down","cat":"stat_kop","cs":"Zablokovaný kop","en":"Kick Charged Down","stat":true,"hrac":true,"grafika":false},{"id":"kick_found_touch","cat":"stat_kop","cs":"Kop do autu","en":"Kick Found Touch","stat":true,"hrac":true,"grafika":false},{"id":"kick_not_found_touch","cat":"stat_kop","cs":"Kop z trestného kopu nenašel aut","en":"Penalty Kick Missed Touch","stat":true,"hrac":true,"grafika":false}],"spolecne_parametry_udalosti":{"povinne":["id_udalosti","tym","cas_zapasu","polocas"],"volitelne":["hrac","pozice_na_hristi (x, y nebo pásmo)","misto (open_play / ruck / maul / scrum / lineout / kick)","karta","volba_sankce","poznamka","tmo"]}};
 /* nastavení soutěže (nastaveni_souteze); mění se v přípravě zápasu */
@@ -490,8 +490,11 @@ const hms=()=>new Date().toTimeString().slice(0,8);
 const M={clockMs:0,t0:0,running:false,period:'Před zápasem',askPlayer:true,
  poss:{side:null,acc:{home:0,away:0},since:0},   /* držení míče: kdo má míč */
  terr:{side:null,acc:{home:0,away:0},since:0}};  /* územní převaha: na čí polovině je míč */
-const OUT={period:'1. poločas',on:{scorebug:true,intro:false,rosterHome:false,rosterAway:false,scorers:false,stats:false,halftime:false,fulltime:false},strip:null};
-const now=()=>M.clockMs+(M.running?Date.now()-M.t0:0);
+const OUT={period:'1. poločas',on:{scorebug:true,intro:false,rosterHome:false,rosterAway:false,scorers:false,stats:false,player:false,halftime:false,fulltime:false},strip:null,player:null};
+/* sezónní statistiky z IS asociace: season[id hráče] = čísla před zápasem, info[id] = pozice, foto */
+const IS={zapas:'',sezona:String(new Date().getFullYear()),vykop:'',season:{},info:{},statsAt:0,mock:false};
+let SKEW=0;const tnow=()=>Date.now()+SKEW;   /* čas serveru, ať hodiny ukazují stejně na všech zařízeních */
+const now=()=>M.clockMs+(M.running?tnow()-M.t0:0);
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -508,9 +511,12 @@ const BASE=`.rp{position:relative;width:1920px;height:1080px;overflow:hidden;fon
 .rp *{box-sizing:border-box}
 @keyframes rp-in{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
 @keyframes rp-fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-.still .sb,.still .st{animation:none}`;
+.still .sb,.still .st,.still .hp{animation:none}`;
 function build(type,D){
  const H=D.T.home,A=D.T.away;
+ if(type==='hrac'){const P=D.player;if(!P)return{css:HP_CSS,body:''};
+  const tile=([l,v,t])=>`<div class="t"><span>${esc(l)}</span><b>${esc(v)}</b><small>${t?esc(t):'&nbsp;'}</small></div>`;
+  return{css:HP_CSS,body:`<div class="hp" style="--c:${esc(P.color)}"><div class="ph">${P.foto?`<img src="${esc(P.foto)}" alt="">`:`<b>${P.n}</b>`}</div><div class="in"><div class="tt"><em>${esc(P.team)} · ${P.n}${P.pozice?' · '+esc(P.pozice):''}${P.kapitan?' · kapitán':''}</em><h2>${esc(P.name)}</h2><i>${P.has?'Sezóna '+esc(P.sezona)+(P.today?' · včetně dnešního zápasu':''):'Tento zápas'}</i></div><div class="ts">${P.tiles.map(tile).join('')}</div></div></div>`}}
  if(type==='statistiky'){
   const st=D.stats,c=st.c,pc=(o,k)=>o.ok?o[k]+' %':'–',pr=(m,t)=>t?Math.round(100*m/t)+' %':'–';
   const R=[
@@ -584,12 +590,37 @@ function build(type,D){
 .sc ul{list-style:none;margin:16px 0 0;padding:0;font-size:38px;font-weight:500;display:flex;flex-direction:column;gap:8px}`,
  body:`<div class="sc"><div style="--c:${esc(H.color)}"><div class="t">${esc(H.name)} ${D.hs}</div><ul>${li('home')}</ul></div><div style="--c:${esc(A.color)}"><div class="t">${esc(A.name)} ${D.as}</div><ul>${li('away')}</ul></div></div>`};
 }
-function outData(){const ev=oEv();return{T,R:{home:roster('home'),away:roster('away')},hs:sc(ev,'home'),as:sc(ev,'away'),clock:fmt(now()),period:OUT.period,events:ev,stats:statsOf(ev)}}
+const HP_CSS=`
+.hp{position:absolute;left:50%;bottom:110px;width:1320px;margin-left:-660px;display:grid;grid-template-columns:280px 1fr;background:rgba(14,16,20,.95);border-left:12px solid var(--c);animation:rp-fade .7s cubic-bezier(.2,.8,.2,1) both}
+.hp .ph{height:320px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hp .ph img{width:100%;height:100%;object-fit:cover}.hp .ph b{font-size:180px;font-weight:800;color:var(--c);filter:brightness(1.3)}
+.hp .in{padding:26px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.hp .tt em{font-style:normal;font-size:26px;letter-spacing:.16em;color:#aab2bd;font-weight:600}
+.hp .tt h2{margin:4px 0 0;font-size:84px;line-height:.95;font-weight:800}
+.hp .tt i{display:block;margin-top:6px;font-style:normal;font-size:22px;letter-spacing:.18em;color:#8b95a3}
+.hp .ts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.hp .t{display:flex;flex-direction:column;padding:10px 14px;background:rgba(255,255,255,.06);border-top:4px solid var(--c)}
+.hp .t span{font-size:20px;letter-spacing:.14em;color:#aab2bd;font-weight:600}.hp .t b{font-size:58px;line-height:1;font-weight:700}
+.hp .t small{font-size:20px;letter-spacing:.1em;color:#8b95a3;font-weight:600}`;
+/* Statistiky hráče: sezóna (z IS, stav před zápasem) + to, co se zapíše v tomto zápase */
+const KMADE=['conversion_made','penalty_goal_made','drop_goal_made'],KMISS=['conversion_missed','penalty_goal_missed','drop_goal_missed'];
+function todayOf(ev,side,name){const L=ev.filter(e=>e.side===side&&e.pl===name),c=k=>L.filter(e=>k.includes(e.kind)).length;
+ const r=roster(side).find(x=>x.name===name),cameOn=ev.some(e=>e.side===side&&e.pl2===name&&KINDS[e.kind].two);
+ return{zapasy:r&&(!r.bench||cameOn)?1:0,zakladni:r&&!r.bench?1:0,body:L.reduce((a,e)=>a+KINDS[e.kind].pts,0),petky:c(['try']),
+  kopy_promenene:c(KMADE),kopy_celkem:c(KMADE)+c(KMISS),zlute:c(['yellow_card','second_yellow']),cervene:c(['red_card','red_card_20'])}}
+function playerCard(ev){const P=OUT.player;if(!P||!T[P.side])return null;const r=roster(P.side).find(x=>x.name===P.name);if(!r)return null;
+ const s=r.id&&IS.season[r.id],d=todayOf(ev,P.side,P.name),inf=(r.id&&IS.info[r.id])||{};
+ const v=k=>(s&&s[k]!=null?+s[k]:0)+d[k],plus=k=>d[k]?'dnes +'+d[k]:'';
+ const tiles=[['Zápasy',v('zapasy'),''],['Body',v('body'),plus('body')],['Pětky',v('petky'),plus('petky')],
+  ['Kopy',v('kopy_celkem')?v('kopy_promenene')+'/'+v('kopy_celkem'):'–',d.kopy_celkem?'dnes '+d.kopy_promenene+'/'+d.kopy_celkem:''],
+  ['Karty',v('zlute')+v('cervene')?v('zlute')+' Ž · '+v('cervene')+' Č':'0',d.zlute+d.cervene?'dnes':'']];
+ return{name:P.name,n:r.n,team:T[P.side].short,color:T[P.side].color,pozice:inf.pozice||'',foto:inf.foto||'',kapitan:!!inf.kapitan,has:!!s,sezona:IS.sezona,today:Object.values(d).some(x=>x),tiles}}
+function outData(){const ev=oEv();return{T,R:{home:roster('home'),away:roster('away')},hs:sc(ev,'home'),as:sc(ev,'away'),clock:fmt(now()),period:OUT.period,events:ev,stats:statsOf(ev),player:playerCard(ev)}}
 /* ============ výstup (shadow DOM) ============ */
 const host=$('#host'),root=host.attachShadow({mode:'open'});
 let cache=['','',''];
 function initOut(){const D=outData();D.strip={side:'home',color:'#fff',tag:'',who:'',min:0,team:''};
- const css=BASE+['skore','strip','intro','halftime','rosterHome','strelci','statistiky'].map(t=>build(t,D).css).join('');
+ const css=BASE+['skore','strip','intro','halftime','rosterHome','strelci','statistiky','hrac'].map(t=>build(t,D).css).join('');
  root.innerHTML=`<style>${css}</style><div class="rp"><div id="s1"></div><div id="s2"></div><div id="s3"></div></div>`}
 function setSlot(i,html,key){if(cache[i]===html)return;const el=root.getElementById('s'+(i+1));
  if(i===2){el.classList.toggle('still',!!cache[2]&&!!html&&cache.k2===key);cache.k2=key}   /* stejná grafika se jen aktualizuje */
@@ -599,8 +630,8 @@ function outputRender(){const D=outData();
  setSlot(0,OUT.on.scorebug?build('skore',D).body:'');
  setSlot(1,OUT.strip?build('strip',{...D,strip:OUT.strip}).body:'');
  const c=CENTER.find(k=>OUT.on[k]);
- setSlot(2,c?build(c==='scorers'?'strelci':c==='stats'?'statistiky':c,D).body:'',c)}
-const CENTER=['intro','rosterHome','rosterAway','scorers','stats','halftime','fulltime'];
+ setSlot(2,c&&!(c==='player'&&!D.player)?build(c==='scorers'?'strelci':c==='stats'?'statistiky':c==='player'?'hrac':c,D).body:'',c==='player'&&OUT.player?'p:'+OUT.player.side+OUT.player.name:c)}
+const CENTER=['intro','rosterHome','rosterAway','scorers','stats','player','halftime','fulltime'];
 /* ============ synchronizace mezi zařízeními (db capability) ============ */
 let DB=null,UID=null,ME=null,U=null;const NAMES={};
 function setSync(k,t){const c=$('#sync');c.className='syncchip '+(k||'');$('#synct').textContent=t}
@@ -613,13 +644,13 @@ function mkEntry(o){return{id:newId(),ts:Date.now(),t:hms(),by:UID,...o}}
 let saving=false,dirty={state:false,out:false},timers={};
 function queueSave(kind,delay=0){clearTimeout(timers[kind]);timers[kind]=setTimeout(()=>flush(kind),delay)}
 async function flush(kind){if(!DB)return;if(saving){dirty[kind]=true;return}saving=true;
- try{if(kind==='state')await DB.doc('match/state').set(clean({home:T.home,away:T.away,rt:RT,rules:S,poss:M.poss,terr:M.terr,clockMs:M.clockMs,running:M.running,t0:M.t0,period:M.period,by:UID,at:Date.now()}));
-  else await DB.doc('match/out').set(clean({on:OUT.on,period:OUT.period,strip:OUT.strip,by:UID,at:Date.now()}))}catch(e){dbErr(e)}
+ try{if(kind==='state')await DB.doc('match/state').set(clean({home:T.home,away:T.away,rt:RT,rules:S,is:IS,poss:M.poss,terr:M.terr,clockMs:M.clockMs,running:M.running,t0:M.t0,period:M.period,by:UID,at:Date.now()}));
+  else await DB.doc('match/out').set(clean({on:OUT.on,period:OUT.period,strip:OUT.strip,player:OUT.player,by:UID,at:Date.now()}))}catch(e){dbErr(e)}
  saving=false;for(const k of['state','out'])if(dirty[k]){dirty[k]=false;flush(k);break}}
 let stateBy=null,gotAny=false;
 function applyState(d){if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#setupForm'))return;   // nepřepisovat text, který právě píšeš
  if(!gotAny){gotAny=true;if(d.period&&d.period!=='Před zápasem'){inSetup=false;applyViews()}}
- if(d.home)Object.assign(T.home,d.home);if(d.away)Object.assign(T.away,d.away);if(d.rt){RT.home=d.rt.home;RT.away=d.rt.away};if(d.rules)Object.assign(S,d.rules);if(d.poss)M.poss=d.poss;if(d.terr)M.terr=d.terr
+ if(d.home)Object.assign(T.home,d.home);if(d.away)Object.assign(T.away,d.away);if(d.rt){RT.home=d.rt.home;RT.away=d.rt.away};if(d.rules)Object.assign(S,d.rules);if(d.is)Object.assign(IS,d.is);if(d.poss)M.poss=d.poss;if(d.terr)M.terr=d.terr
  M.clockMs=d.clockMs??0;M.running=!!d.running;M.t0=d.t0||0;M.period=d.period||M.period;stateBy=d.by||null;applyTeams();if(inSetup)renderSetup();renderScoreCols()}
 /* Mimo Claude (např. Cloudflare): stejné rozhraní nad localStorage. Synchronizuje záložky
    jednoho prohlížeče (událost storage). Mezi zařízeními zatím ne – na to bude potřeba backend. */
@@ -627,28 +658,55 @@ const LOCAL_LBL='Záložky tohoto prohlížeče';
 function localDb(){
  const P='rupra:db:',subs=[];
  const read=p=>{try{const v=localStorage.getItem(P+p);return v?JSON.parse(v):null}catch{return null}};
- const fire=()=>subs.forEach(f=>f());
- const write=(p,v)=>{localStorage.setItem(P+p,JSON.stringify(v));setTimeout(fire,0)};
+ const fire=p=>subs.forEach(s=>{if(p==null||s.m(p))s.f()});   /* jen odběratelé dotčené cesty, jinak by se přepsal neuložený stav */
+ const write=(p,v)=>{localStorage.setItem(P+p,JSON.stringify(v));setTimeout(()=>fire(p),0)};
  const colSnap=c=>{const docs=[],pre=P+c+'/';
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(pre))continue;const id=k.slice(pre.length);if(id.includes('/'))continue;const d=read(c+'/'+id);if(d)docs.push({id,data:()=>d})}
   return{docs,metadata:{fromCache:false}}};
- const sub=(snap,cb)=>{const f=()=>cb(snap());subs.push(f);setTimeout(f,0);return()=>subs.splice(subs.indexOf(f),1)};
- addEventListener('storage',e=>{if(!e.key||e.key.startsWith(P))fire()});
+ const sub=(m,snap,cb)=>{const s={m,f:()=>cb(snap())};subs.push(s);setTimeout(s.f,0);return()=>subs.splice(subs.indexOf(s),1)};
+ addEventListener('storage',e=>{if(!e.key)fire();else if(e.key.startsWith(P))fire(e.key.slice(P.length))});
  return{local:true,
-  doc:p=>({set:async v=>write(p,v),update:async v=>write(p,{...(read(p)||{}),...v}),onSnapshot:cb=>sub(()=>{const d=read(p);return{exists:!!d,data:()=>d}},cb)}),
-  collection:c=>({onSnapshot:cb=>sub(()=>colSnap(c),cb)})}}
+  doc:p=>({set:async v=>write(p,v),update:async v=>write(p,{...(read(p)||{}),...v}),onSnapshot:cb=>sub(x=>x===p,()=>{const d=read(p);return{exists:!!d,data:()=>d}},cb)}),
+  collection:c=>({onSnapshot:cb=>sub(x=>x.startsWith(c+'/'),()=>colSnap(c),cb)})}}
+/* Na Cloudflare Workeru: sdílení mezi zařízeními přes WebSocket (Durable Object „Room“ v _worker.js). */
+const REMOTE_LBL='Sdíleno přes server';
+function remoteDb(){return new Promise(res=>{
+ const docs={},subs=new Set(),url=(location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/sync';
+ let ws=null,ok=false,queue=[],tries=0,ping=null;const CID=Math.random().toString(36).slice(2,10),pend={};
+ const fire=p=>subs.forEach(s=>{if(p==null||s.m(p))s.f()});
+ const send=o=>{o.from=CID;pend[o.path]=(pend[o.path]||0)+1;const s=JSON.stringify(o);if(ws&&ws.readyState===1)ws.send(s);else queue.push(s)};
+ const api={remote:true,
+  doc:p=>({set:async v=>{docs[p]=v;fire(p);send({op:'set',path:p,value:v})},
+           update:async v=>{docs[p]={...(docs[p]||{}),...v};fire(p);send({op:'update',path:p,value:v})},
+           onSnapshot:cb=>{const s={m:x=>x===p,f:()=>cb({exists:!!docs[p],data:()=>docs[p]})};subs.add(s);setTimeout(s.f,0);return()=>subs.delete(s)}}),
+  collection:c=>({onSnapshot:cb=>{const s={m:x=>x.startsWith(c+'/'),f:()=>cb({metadata:{fromCache:false},docs:Object.keys(docs).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>docs[k]}))})};subs.add(s);setTimeout(s.f,0);return()=>subs.delete(s)}})};
+ function connect(){
+  try{ws=new WebSocket(url)}catch{res(null);return}
+  const fail=setTimeout(()=>{if(!ok){try{ws.close()}catch{};res(null)}},4000);
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch{return}
+   if(m.op==='snap'){Object.keys(docs).forEach(k=>delete docs[k]);Object.keys(pend).forEach(k=>delete pend[k]);Object.assign(docs,m.docs||{});SKEW=(m.now||Date.now())-Date.now();
+    tries=0;if(!ok){ok=true;clearTimeout(fail);res(api)}else setSync('ok',REMOTE_LBL);
+    queue.splice(0).forEach(s=>ws.send(s));fire()}
+   else if(m.op==='put'){if(pend[m.path]>0){if(m.from===CID)pend[m.path]--;return}   /* čeká můj novější zápis – starší ozvěnu nepouštět */
+    docs[m.path]=m.value;fire(m.path)}
+   else if(m.op==='clear'){Object.keys(docs).forEach(k=>delete docs[k]);location.reload()}};
+  ws.onerror=()=>{if(!ok){clearTimeout(fail);res(null)}};
+  ws.onclose=()=>{clearInterval(ping);if(!ok)return;setSync('err','Spojení přerušeno, zkouším znovu…');setTimeout(connect,Math.min(10000,800*2**tries++))};
+  ping=setInterval(()=>{if(ws.readyState===1)ws.send('{"op":"ping"}')},25000)}
+ connect()})}
 function localDbOk(){try{localStorage.setItem('rupra:t','1');localStorage.removeItem('rupra:t');return true}catch{return false}}
 async function initDb(){
  try{DB=window.claude?.use?await window.claude.use('db'):null}catch{DB=null}
+ if(!DB&&!window.claude&&location.protocol.startsWith('http')){DB=await remoteDb();if(DB)setSync('ok',REMOTE_LBL)}
  if(!DB&&!window.claude&&localDbOk()){DB=localDb();setSync('ok',LOCAL_LBL)}
  if(!DB){seedLocal();setSync('','');refresh();return}
- if(!DB.local){try{U=await window.claude.use('user');if(U){ME=await U.me();UID=ME.id}}catch{}
+ if(!DB.local&&!DB.remote){try{U=await window.claude.use('user');if(U){ME=await U.me();UID=ME.id}}catch{}
  setSync('ok','Sdíleno'+(ME&&ME.name?' · '+ME.name:''))}
  const t=setTimeout(()=>setSync('err','Spojení se nedaří'),10000);
- const first=()=>{clearTimeout(t);setSync('ok',DB.local?LOCAL_LBL:'Sdíleno'+(ME&&ME.name?' · '+ME.name:''))};
+ const first=()=>{clearTimeout(t);setSync('ok',DB.local?LOCAL_LBL:DB.remote?REMOTE_LBL:'Sdíleno'+(ME&&ME.name?' · '+ME.name:''))};
  DB.collection('entries').onSnapshot(s=>{if(!s.metadata.fromCache)first();entries=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.ts||0)-(b.ts||0));refresh()},dbErr);
  DB.doc('match/state').onSnapshot(s=>{if(s.exists)applyState(s.data());refresh()},dbErr);
- DB.doc('match/out').onSnapshot(s=>{if(s.exists){const d=s.data();Object.assign(OUT.on,d.on||{});OUT.period=d.period||OUT.period;OUT.strip=d.strip||null}refresh()},dbErr)}
+ DB.doc('match/out').onSnapshot(s=>{if(s.exists){const d=s.data();Object.assign(OUT.on,d.on||{});OUT.period=d.period||OUT.period;OUT.strip=d.strip||null;OUT.player=d.player||null}refresh()},dbErr)}
 function seedLocal(){[['home','try','Novák',4],['home','conversion_made','Dvořák',5],['away','penalty_goal_made','Svoboda',9],['away','yellow_card','Doležal',15],['home','try','Fiala',17],['away','try','Černý',22]].forEach(([side,kind,pl,min],i)=>entries.push({id:'s'+i,ts:i,type:'event',side,kind,pl,pl2:'',param:'',min,at:(min-1)*60000+30000,per:'1. poločas',state:'approved',t:'—'}));
  M.period='1. poločas';OUT.period='1. poločas';M.clockMs=23*60000+41000}
 async function nameOf(id){if(!id)return '';if(NAMES[id]!==undefined)return NAMES[id];NAMES[id]='';try{if(U){const p=await U.profiles([id]);NAMES[id]=p[id].name||''}}catch{}return NAMES[id]}
@@ -728,10 +786,10 @@ function tablePts(){
 
 /* ============ Zapisovatel: symetrický pad ============ */
 /* ============ Statistiky: držení míče, územní převaha, počítadla ============ */
-const tval=(P,sd)=>P.acc[sd]+(M.running&&P.side===sd?Date.now()-P.since:0);
-function tbank(P){if(M.running&&P.side)P.acc[P.side]+=Date.now()-P.since;P.since=Date.now()}
-function runStart(){M.t0=Date.now();M.running=true;M.poss.since=M.t0;M.terr.since=M.t0}
-function setTimer(P,side){tbank(P);P.side=side||null;P.since=Date.now();queueSave('state');refresh()}
+const tval=(P,sd)=>P.acc[sd]+(M.running&&P.side===sd?tnow()-P.since:0);
+function tbank(P){if(M.running&&P.side)P.acc[P.side]+=tnow()-P.since;P.since=tnow()}
+function runStart(){M.t0=tnow();M.running=true;M.poss.since=M.t0;M.terr.since=M.t0}
+function setTimer(P,side){tbank(P);P.side=side||null;P.since=tnow();queueSave('state');refresh()}
 /* územní převaha týmu = čas, kdy se hrálo na polovině soupeře */
 function pctPair(P,terr){const h=tval(P,terr?'away':'home'),a=tval(P,terr?'home':'away'),t=h+a;if(!t)return[0,0,false];const ph=Math.round(h*100/t);return[ph,100-ph,true]}
 /* trestné kopy proti: „Trestný kop udělen“ soupeře + přestupky s trestným kopem, ke kterým udělení nezapsali */
@@ -865,6 +923,10 @@ function openParam(p){pick={...p,param:true};const P=PARAMS[p.kind];
  $('#pl').innerHTML=P.opts().map(v=>`<button type="button" data-pv="${esc(v)}"><span style="font-size:13px;color:#fff;font-weight:600">${esc(optcs(v))}</span></button>`).join('');
  $('#nop').textContent='Bez údaje';$('#nop').hidden=false;$('#sheet').hidden=false}
 function closePick(){pick=null;$('#sheet').hidden=true}
+function openPlayerPick(){pick={graf:true};$('#sheett').textContent='Grafika hráče – koho ukázat?';
+ $('#pl').innerHTML=['home','away'].map(side=>`<p class="note" style="grid-column:1/-1;margin-top:6px"><b style="color:${esc(T[side].color)}">${esc(T[side].name)}</b></p>`+roster(side).map(x=>`<button type="button" class="${x.id&&IS.season[x.id]?'':'dim'}" data-gp="${side}|${esc(x.name)}"><b>${x.n}</b><span>${esc(x.name)}</span></button>`).join('')).join('');
+ $('#nop').hidden=true;$('#sheet').hidden=false}
+function showPlayer(v){const i=v.indexOf('|');OUT.player={side:v.slice(0,i),name:v.slice(i+1)};CENTER.forEach(k=>OUT.on[k]=false);OUT.on.player=true;closePick();queueSave('out');refresh()}
 const minNow=()=>Math.floor(now()/60000)+1;
 function periodEffect(kind){const l=PERIODIC[kind];if(!l)return;
  tbank(M.poss);tbank(M.terr);M.clockMs=now();M.running=false;
@@ -914,7 +976,10 @@ document.addEventListener('click',e=>{
  
  else if(d.s){const[side,kind]=d.s.split(':');tapZ(side,kind)}
  else if(d.nx){const[side,kind]=d.nx.split(':');tapZ(side,kind)}
+ else if(d.gp!==undefined)showPlayer(d.gp);
  else if(d.pl!==undefined)picked(d.pl);
+ else if(d.isl!==undefined)isLoadMatch();
+ else if(d.iss!==undefined)isLoadStats(false);
  else if(d.pv!==undefined){const p=pick;if(!p||!p.param)return;closePick();submit(p,p.a,p.b,d.pv)}
  else if(d.wch){const en=entries.find(x=>x.id===d.wch);if(en)openPick({side:en.side,kind:en.kind,step:1,m:'edit',id:en.id})}
  else if(d.wx){patchEntry(d.wx,{state:'withdrawn'});toast('Stáhnuto, režie to neuvidí');refresh()}
@@ -948,7 +1013,7 @@ function nextPeriod(){tbank(M.poss);tbank(M.terr);M.clockMs=now();M.running=fals
 $('#perbtn').onclick=()=>{const n=nextPeriod();putEntry(mkEntry({type:'period',label:n,state:'pending'}));queueSave('state');toast('Změna části zápasu čeká na schválení');refresh()};
 function advancePeriod(){const n=nextPeriod();OUT.period=n;queueSave('state');queueSave('out');refresh()}
 let lastSec=-1;
-setInterval(()=>{if(M.running)$('#clk').textContent=fmt(now());if(OUT.strip&&Date.now()>OUT.strip.until)OUT.strip=null;
+setInterval(()=>{if(M.running)$('#clk').textContent=fmt(now());if(OUT.strip&&tnow()>OUT.strip.until)OUT.strip=null;
  if(!$('#vB').hidden){outputRender();const c=$('#fclkb');if(c)c.textContent=(M.running?'❚❚ ':'▶ ')+fmt(now())}
  const sec=Math.floor(now()/1000);if(sec!==lastSec){lastSec=sec;if(!$('#vA').hidden){renderCards();if(tab==='stat')tickStats()}}},250);
 /* ============ Příprava zápasu + pravidla soutěže ============ */
@@ -974,20 +1039,58 @@ function rulesCard(){
   ${sel('bonusAtkType','Útočný bonus za',[['4_petky','4 a více pětek'],['o_3_petky_vic_nez_souper','o 3 pětky více než soupeř']])}
   ${chk('bonusLose','Bonus za těsnou prohru')}
   ${num('loseMax','Těsná prohra: nejvýše rozdíl (body)')}</div>`}
+/* ============ IS asociace: soupisky s ID a sezónní statistiky (přes /api/is v _worker.js) ============ */
+let isBusy=false,isMsg='';
+const isLocked=()=>M.period!=='Před zápasem';
+const isIds=()=>['home','away'].flatMap(sd=>roster(sd).map(x=>x.id)).filter(Boolean);
+function isStatus(){const ids=isIds(),got=ids.filter(id=>IS.season[id]).length;
+ return isMsg||(ids.length?`Hráčů s ID: ${ids.length} · sezónní statistiky: ${got}/${ids.length}`+(IS.statsAt?' · staženo '+new Date(IS.statsAt).toLocaleString('cs-CZ',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'')+(IS.mock?' · ukázková data (IS zatím nepřipojené)':''):'Zatím žádný hráč nemá ID z IS.')}
+function isCard(){const L=isLocked();
+ return `<div class="card"><div class="hd"><span>Data z IS asociace</span></div>
+  <div class="tr3"><label class="fld">ID zápasu v IS<input data-is="zapas" type="text" value="${esc(IS.zapas)}" ${L?'disabled':''}></label><label class="fld">Sezóna<input data-is="sezona" type="text" value="${esc(IS.sezona)}" ${L?'disabled':''}></label><label class="fld">Výkop<input data-is="vykop" type="datetime-local" value="${esc(IS.vykop)}" ${L?'disabled':''}></label></div>
+  <div class="tr" style="grid-template-columns:1fr 1fr"><button class="ghost" data-isl type="button" ${L||isBusy?'disabled':''}>Načíst soupisky z IS</button><button class="ghost" data-iss type="button" ${L||isBusy?'disabled':''}>Stáhnout sezónní statistiky</button></div>
+  <p class="note" id="isst">${esc(isStatus())}</p>
+  <p class="note">${L?'Zápas začal, z IS se už nestahuje. Sezónní čísla jsou stav před zápasem a dnešní body se k nim přičítají.':'Statistiky se stáhnou samy 90 minut před výkopem (pokud je tu stránka otevřená), jednou za zápas, po hráčích, nejvýše 1 dotaz za sekundu.'}</p></div>`}
+function isNote(m){isMsg=m;const e=$('#isst');if(e)e.textContent=isStatus()}
+async function isGet(u){const r=await fetch(u,{headers:{accept:'application/json'}});let d=null;try{d=await r.json()}catch{}
+ if(!r.ok){const e=new Error((d&&d.error)||('Chyba '+r.status));e.status=r.status;e.retry=d&&d.retryAfter;throw e}
+ return{d,mock:r.headers.get('x-rupra-mock')==='1'}}
+async function isLoadMatch(){if(isLocked()||isBusy)return;if(!IS.zapas){toast('Vyplň ID zápasu v IS');return}
+ isBusy=true;renderSetup();isNote('Načítám zápas z IS…');
+ try{const{d,mock}=await isGet('/api/is/zapas/'+encodeURIComponent(IS.zapas));IS.mock=mock;
+  [['home',d.domaci],['away',d.hoste]].forEach(([sd,t])=>{if(!t)return;
+   if(t.nazev)T[sd].name=t.nazev;if(t.zkratka)T[sd].short=String(t.zkratka).toUpperCase().slice(0,4);if(/^#[0-9a-f]{6}$/i.test(t.barva||''))T[sd].color=t.barva;
+   const L=(t.soupiska||[]).slice().sort((a,b)=>(b.zakladni?1:0)-(a.zakladni?1:0)||(a.cislo||0)-(b.cislo||0));
+   if(L.length)RT[sd]=L.map(h=>`${h.cislo||''} ${String(h.jmeno||'').replace(/[\[\]]/g,'')}${h.id?' ['+h.id+']':''}`.trim()).join('\n');
+   L.forEach(h=>{if(h.id)IS.info[h.id]={pozice:h.pozice||'',foto:h.foto||'',kapitan:!!h.kapitan}})});
+  if(d.vykop&&!IS.vykop)IS.vykop=String(d.vykop).slice(0,16);
+  applyTeams();queueSave('state');isMsg='';isBusy=false;renderSetup();sig='';refresh();toast('Soupisky načtené z IS'+(mock?' (ukázka)':''));
+  isLoadStats(false)}
+ catch(e){isBusy=false;isMsg='';renderSetup();isNote('Načtení z IS se nepovedlo: '+e.message+(e.status?'':' (běží stránka na Cloudflare Workeru?)'))}}
+async function isLoadStats(auto){if(isLocked()||isBusy)return;const ids=isIds();if(!ids.length){if(!auto)toast('Hráči zatím nemají ID z IS');return}
+ isBusy=true;renderSetup();let n=0,err='';
+ for(const id of ids){if(isLocked())break;isNote(`Stahuji sezónní statistiky ${++n}/${ids.length}…`);
+  for(let pokus=0;pokus<2;pokus++){try{const{d,mock}=await isGet(`/api/is/hrac/${encodeURIComponent(id)}/statistiky?sezona=${encodeURIComponent(IS.sezona)}`);IS.mock=mock;IS.season[id]=d;break}
+   catch(e){err=e.message;if(e.status===429&&!pokus){await new Promise(r=>setTimeout(r,1000*(+e.retry||10)));continue}break}}
+  if(n%8===0)queueSave('state');await new Promise(r=>setTimeout(r,1000))}
+ IS.statsAt=Date.now();queueSave('state');isBusy=false;isMsg='';renderSetup();if(err)isNote('Některé statistiky se nestáhly: '+err);else if(!auto)toast('Sezónní statistiky stažené')}
+setInterval(()=>{if(ROLE==='O'||isBusy||isLocked()||IS.statsAt||!IS.vykop)return;const k=new Date(IS.vykop).getTime();if(!k)return;
+ const t=Date.now();if(t>=k-90*60000&&t<k)isLoadStats(true)},30000);
 function renderSetup(){
- $('#setupForm').innerHTML=['home','away'].map(k=>`<div class="card tcard" style="--c:${T[k].color}"><div class="hd"><span>${k==='home'?'Domácí':'Hosté'}</span></div>
+ $('#setupForm').innerHTML=isCard()+['home','away'].map(k=>`<div class="card tcard" style="--c:${T[k].color}"><div class="hd"><span>${k==='home'?'Domácí':'Hosté'}</span></div>
   <div class="tr"><label class="fld">Název týmu<input data-t="${k}:name" type="text" value="${esc(T[k].name)}"></label><label class="fld">Zkratka<input data-t="${k}:short" type="text" maxlength="4" value="${esc(T[k].short)}"></label><label class="fld">Barva<input data-t="${k}:color" type="color" value="${T[k].color}"></label></div>
-  <label class="fld">Soupiska (číslo a příjmení)<textarea data-r="${k}" spellcheck="false">${esc(RT[k])}</textarea></label></div>`).join('')+rulesCard()}
+ <label class="fld">Soupiska (číslo a příjmení, případně [ID hráče v IS])<textarea data-r="${k}" spellcheck="false">${esc(RT[k])}</textarea></label></div>`).join('')+rulesCard()}
 $('#setupForm').addEventListener('input',e=>{const t=e.target;
  if(t.dataset.t){const[k,f]=t.dataset.t.split(':');T[k][f]=f==='short'?t.value.toUpperCase():t.value;if(f==='color')t.closest('.tcard').style.setProperty('--c',t.value)}
  else if(t.dataset.r)RT[t.dataset.r]=t.value;
+ else if(t.dataset.is){IS[t.dataset.is]=t.value.trim();queueSave('state',400);return}
  else if(t.dataset.k){const key=t.dataset.k;S[key]=t.type==='checkbox'?t.checked:t.type==='number'?(Number(t.value)||0):t.value}
  applyTeams();sig='';queueSave('state',400);refresh()});
 function goSetup(b){inSetup=b;applyViews();if(b)renderSetup();sig=''}
 $('#startMatch').onclick=()=>{goSetup(false);refresh();window.scrollTo(0,0)};
 $('#editSetup').onclick=()=>{goSetup(true);window.scrollTo(0,0)};
 /* ============ Režie: výstup + plovoucí pruh s týmiž tlačítky ============ */
-const stripOf=e=>{const K=KINDS[e.kind];return{color:T[e.side].color,tag:K.short+(K.pts?' +'+K.pts:''),who:K.two?`${e.pl2} za ${e.pl}`:(e.pl||T[e.side].name),min:e.min,team:T[e.side].short,until:Date.now()+6000}};
+const stripOf=e=>{const K=KINDS[e.kind];return{color:T[e.side].color,tag:K.short+(K.pts?' +'+K.pts:''),who:K.two?`${e.pl2} za ${e.pl}`:(e.pl||T[e.side].name),min:e.min,team:T[e.side].short,until:tnow()+6000}};
 function approve(id){const e=entries.find(x=>x.id===id);if(!e||e.state!=='pending')return;
  patchEntry(id,{state:'approved'});
  if(e.type==='period')OUT.period=e.label;
@@ -996,8 +1099,8 @@ function approve(id){const e=entries.find(x=>x.id===id);if(!e||e.state!=='pendin
  queueSave('out');refresh()}
 function reject(id){const e=entries.find(x=>x.id===id);if(!e||e.state!=='pending')return;
  patchEntry(id,{state:'rejected'});if(e.type==='period'||PERIODIC[e.kind]){M.period=OUT.period;queueSave('state')}toast('Zamítnuto: '+desc(e));refresh()}
-const gdb=()=>[['scorebug','Scorebug'],['intro','Úvodní karta'],['rosterHome','Soupiska '+T.home.short],['rosterAway','Soupiska '+T.away.short],['scorers','Střelci'],['stats','Statistiky'],['halftime','Poločas'],['fulltime','Konec zápasu']];
-function toggleG(id){if(id==='scorebug')OUT.on.scorebug=!OUT.on.scorebug;else{const v=!OUT.on[id];CENTER.forEach(k=>OUT.on[k]=false);OUT.on[id]=v}queueSave('out');refresh()}
+const gdb=()=>[['scorebug','Scorebug'],['intro','Úvodní karta'],['rosterHome','Soupiska '+T.home.short],['rosterAway','Soupiska '+T.away.short],['scorers','Střelci'],['stats','Statistiky'],['player',OUT.on.player&&OUT.player?'Hráč: '+OUT.player.name:'Hráč…'],['halftime','Poločas'],['fulltime','Konec zápasu']];
+function toggleG(id){if(id==='player'&&!OUT.on.player){openPlayerPick();return}if(id==='scorebug')OUT.on.scorebug=!OUT.on.scorebug;else{const v=!OUT.on[id];CENTER.forEach(k=>OUT.on[k]=false);OUT.on[id]=v}queueSave('out');refresh()}
 const RTABS=[['body','Body'],['karty','Karty'],['stridani','Střídání'],['vse','Vše'],['fronta','Fronta'],['graf','Grafiky']];
 function copyUrl(b){const u=location.origin+'/vystup';navigator.clipboard.writeText(u).then(()=>{b.textContent='Zkopírováno ✓ vlož do vMix → Web Browser'}).catch(()=>{b.textContent=u});setTimeout(()=>b.textContent='⧉ Adresa pro vMix',2600)}
 function pb(side,k,compact){
