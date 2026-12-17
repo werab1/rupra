@@ -203,8 +203,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
  background:rgba(255,255,255,.07);}
 .gbtn:hover{border-color:var(--aqua1)}
 .gbtn.on{color:var(--on-aqua);border-color:rgba(255,255,255,.18);background:var(--aqua2);}
-.chipx{min-height:44px;padding:0 var(--s4x);border-radius:var(--r-pill);border:1px solid #fff;background:#fff;color:#000;font:700 15px var(--ui);cursor:pointer;white-space:nowrap}
-.chipx:hover{opacity:.88}
 
 /* ── Pravidla: kategorie, hledání, seznam událostí, fronta ── */
 .cats{display:flex;gap:var(--s1x);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -365,10 +363,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media(max-width:700px){.tabs button{font-size:11px}}
 /* ── Cloudflare: odkaz zpět na rozcestník místo přepínače ── */
 .homeln{margin-left:auto;display:flex;align-items:center;gap:var(--s2x);min-height:38px;padding:0 var(--s3x);border-radius:var(--r-pill);border:1px solid var(--edge2);background:rgba(255,255,255,.07);color:var(--tx);text-decoration:none;font:600 15px var(--ui)}
-.rolesw{background:#fff;color:#0b0b0c;border-color:#fff;font:700 14px var(--ui)}.rolesw:hover{background:#e6e6e6}.rolesw+.homeln{margin-left:var(--s2x)}
+.rolesw{background:#fff;color:#0b0b0c;border-color:#fff;font:700 14px var(--ui)}.rolesw:hover{background:#e6e6e6}.rolesw+.homeln,.vmixb+.homeln{margin-left:var(--s2x)}
+.vmixb{gap:0;white-space:nowrap;background:#fff;color:#0b0b0c;border-color:#fff;font:700 14px var(--ui);cursor:pointer}.vmixb:hover{background:#e6e6e6}
 /* /vystup: jen průhledný výstup 1920×1080 pro vMix */
 html.outmode{color-scheme:normal}html.outmode,html.outmode body{background:transparent!important}
-@media(max-width:560px){.homeln #rolen{display:none}.homeln .hl{display:none}.homeln small{font-size:18px;color:var(--tx)}.rolesw+.homeln{padding:0 var(--s2x)}}
+@media(max-width:560px){.vmixb .vl{display:none}.homeln #rolen{display:none}.homeln .hl{display:none}.homeln small{font-size:18px;color:var(--tx)}.rolesw+.homeln{padding:0 var(--s2x)}}
 .outmode .top,.outmode .fbar,.outmode .bgc,.outmode .toast,.outmode main>:not(#vB){display:none!important}
 .outmode #vB{top:0}.outmode #wrap{inset:0;border:0;border-radius:0;box-shadow:none}
 .homeln:hover{background:rgba(255,255,255,.12)}.homeln small{font:600 12px var(--ui);color:var(--tx3)}
@@ -383,6 +382,7 @@ html.outmode{color-scheme:normal}html.outmode,html.outmode body{background:trans
     <button type="button" id="swB" aria-pressed="false"><span>Režie<small>schvaluje a vysílá</small></span><span class="badge" id="bdg" hidden>0</span></button>
     <button type="button" id="swS" aria-pressed="false"><span>Vedle sebe<small>ukázka propojení</small></span></button>
   </div>
+  <button class="homeln vmixb" id="vmixb" data-cpu type="button" hidden>⧉&nbsp;<span class="vl">Adresa pro&nbsp;</span>vMix</button>
   <a class="homeln rolesw" id="rolesw" href="/" hidden>⇄ <span id="rolesn"></span></a>
   <a class="homeln" id="homeln" href="/" hidden><span id="rolen"></span><small>←<span class="hl"> rozcestník</span></small></a>
 </div></div>
@@ -1103,7 +1103,7 @@ function reject(id){const e=entries.find(x=>x.id===id);if(!e||e.state!=='pending
 const gdb=()=>[['scorebug','Scorebug'],['intro','Úvodní karta'],['rosterHome','Soupiska '+T.home.short],['rosterAway','Soupiska '+T.away.short],['scorers','Střelci'],['stats','Statistiky'],['player',OUT.on.player&&OUT.player?'Hráč: '+OUT.player.name:'Hráč…'],['halftime','Poločas'],['fulltime','Konec zápasu']];
 function toggleG(id){if(id==='player'&&!OUT.on.player){openPlayerPick();return}if(id==='scorebug')OUT.on.scorebug=!OUT.on.scorebug;else{const v=!OUT.on[id];CENTER.forEach(k=>OUT.on[k]=false);OUT.on[id]=v}queueSave('out');refresh()}
 const RTABS=[['body','Body'],['karty','Karty'],['stridani','Střídání'],['vse','Vše'],['fronta','Fronta'],['graf','Grafiky']];
-function copyUrl(b){const u=location.origin+'/vystup';navigator.clipboard.writeText(u).then(()=>{b.textContent='Zkopírováno ✓ vlož do vMix → Web Browser'}).catch(()=>{b.textContent=u});setTimeout(()=>b.textContent='⧉ Adresa pro vMix',2600)}
+function copyUrl(b){const u=location.origin+'/vystup';navigator.clipboard.writeText(u).then(()=>{b.textContent='Zkopírováno ✓'}).catch(()=>{b.textContent=u});setTimeout(()=>b.innerHTML='⧉&nbsp;<span class="vl">Adresa pro&nbsp;</span>vMix',2600)}
 function pb(side,k,compact){
  const K=KINDS[k],pe=pendOf(side,k),lit=pe.length>0,num=!!K.pts&&!compact;
  const sub=lit?(who(pe[0])||'—'):(num?bLab(k):'');
@@ -1120,7 +1120,7 @@ function renderBar(){
   (pp?`<button class="ctl lit" type="button" data-ap="${pp.id}">Ukázat: ${esc(pp.label)}</button>`:(next?`<button class="ctl" type="button" data-adv>${esc(next)}</button>`:''))+
   `<button class="ctl" type="button" data-clk id="fclkb">${M.running?'❚❚ ':'▶ '}${fmt(now())}</button>`;
  let h='';
- if(rtab==='graf')h=`<div class="gwrap">${gdb().map(([id,n])=>`<button class="gbtn ${OUT.on[id]?'on':''}" data-g="${id}" type="button">${esc(n)}</button>`).join('')}<span class="fsp"></span><button class="chipx" data-cpu type="button">⧉ Adresa pro vMix</button></div>`;
+ if(rtab==='graf')h=`<div class="gwrap">${gdb().map(([id,n])=>`<button class="gbtn ${OUT.on[id]?'on':''}" data-g="${id}" type="button">${esc(n)}</button>`).join('')}</div>`;
  else if(rtab==='vse')h=catChips('B')+`<div class="vsc"><div class="r3 vh"><div class="tn" style="--c:${T.home.color}">${esc(T.home.short)}</div><div></div><div class="tn" style="--c:${T.away.color}">${esc(T.away.short)}</div></div><div id="vlB"></div></div><p class="note" id="vnoteB"></p>`;
  else if(rtab==='fronta')h=pend.length?`<div class="fq">${pend.map(e=>{
    if(e.type==='period')return `<div class="qrow" style="--c:var(--edge2)"><div><b>Část zápasu</b><span>${esc(e.label)}</span></div><div class="ws"><button data-ap="${e.id}" type="button">Schválit</button><button data-rj="${e.id}" type="button">Zamítnout</button></div></div>`;
@@ -1135,7 +1135,7 @@ function layoutB(){if($('#vB').hidden)return;if(ROLE==='O'){const w=$('#wrap'),k
  const W=w.clientWidth,H=w.clientHeight,k=Math.min(W/1920,H/1080)*(ROLE==='O'?1:0.98);
  $('#stg').style.transform=`translate(${(W-1920*k)/2}px,${(H-1080*k)/2}px) scale(${k})`}
 addEventListener('resize',()=>{if(mode==='S'&&innerWidth<1100)show('A');layoutB()});
-function applyViews(){$('#vS').hidden=mode==='B'||!inSetup;$('#vA').hidden=mode==='B'||inSetup;$('#vB').hidden=mode==='A'}
+function applyViews(){$('#vmixb').hidden=!(ROLE==='B'||(!ROLE&&mode!=='A'));$('#vS').hidden=mode==='B'||!inSetup;$('#vA').hidden=mode==='B'||inSetup;$('#vB').hidden=mode==='A'}
 function show(m){mode=m;document.body.classList.toggle('split',m==='S');
  $('#swA').setAttribute('aria-pressed',m==='A');$('#swB').setAttribute('aria-pressed',m==='B');$('#swS').setAttribute('aria-pressed',m==='S');
  applyViews();refresh();layoutB();window.scrollTo(0,0);if(!ROLE)try{localStorage.setItem('rupra:mode',m)}catch{}}
