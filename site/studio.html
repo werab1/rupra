@@ -6,7 +6,7 @@
 <title>Rupra</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@400;500;600;700;800&family=Fira+Mono:wght@400;500&display=swap">
 <style>
 /* Rupra – tmavý Frutiger Aero (kolem roku 2002): hluboká modrá obloha, skleněné panely se
    světlým odleskem, lesklá aqua tlačítka, měkké světlo. Jedna akcentní barva (aqua).
@@ -507,7 +507,7 @@ const sc=(l,s)=>l.filter(e=>e.side===s).reduce((a,e)=>a+KINDS[e.kind].pts,0);
 const waiting=()=>entries.filter(e=>e.state==='pending');
 const pendOf=(side,kind)=>entries.filter(e=>e.type==='event'&&e.state==='pending'&&e.side===side&&e.kind===kind).sort((a,b)=>(a.ts||0)-(b.ts||0));
 const desc=e=>e.type==='period'?'část zápasu: '+e.label:`${lab(e.kind)}${KINDS[e.kind].pts?' +'+KINDS[e.kind].pts:''} · ${T[e.side].short}${who(e)?' · '+who(e):''}${e.param?' · '+optcs(e.param):''} · ${e.min}'`;
-const BASE=`.rp{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;color:#fff;text-transform:uppercase}
+const BASE=`.rp{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:'Fira Sans Condensed','Fira Sans',system-ui,sans-serif;color:#fff;text-transform:uppercase}
 .rp *{box-sizing:border-box}
 @keyframes rp-in{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
 @keyframes rp-fade{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
