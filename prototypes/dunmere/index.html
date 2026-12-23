@@ -87,6 +87,7 @@ kbd{font:500 17px/1 var(--sans);border:1px solid #cfd2c8;border-radius:3px;paddi
 #note{padding:8px}#note article{max-height:94vh;padding:18px 26px;font-size:17px}#dead{gap:0}
 #dial{grid-template-columns:auto auto;gap:6px 34px}#dial svg{width:min(90vh,340px);grid-row:1/4;grid-column:1}#dial>div,#dial output,#dial button{grid-column:2}}
 .nofull #full,.nofull [data-k=full]{display:none!important}@media(max-width:480px){#touch [data-k=full]{display:none}}
+claude-share,claude-comment{--claude-color:#dcdccf;--claude-background:#1a1d1d;--claude-radius:4px}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="fade" class="layer"></div>
@@ -106,8 +107,8 @@ kbd{font:500 17px/1 var(--sans);border:1px solid #cfd2c8;border-radius:3px;paddi
 <div id="dial" class="layer" hidden><div>The line is live. Four digits.</div><svg viewBox="-100 -100 200 200"></svg><output></output><button class="menu" id="dialx" style="min-height:44px">Hang up</button></div>
 <div id="dead" class="layer" hidden><h2>You let it ring.</h2><div class="bar"><button id="retry">Pick up again</button><button id="quit2">Title</button></div></div>
 <div id="title" class="layer" hidden><div><h1>Dunmere</h1><p>Your wife called from a town that no longer has a phone line. She says she is still on hold.</p></div>
-<nav class="menu"><button id="new">New game</button><button id="cont" hidden>Continue</button><button id="full">Full screen</button><button id="how">Controls and options</button><small>Headphones, in the dark. Contains horror, violence and grief.</small></nav></div>
-<div id="opts" class="layer panel" hidden><div><h2>Controls and options</h2><ul class="keys" id="keys"></ul><div class="bar"><button id="oq"></button><button id="ob"></button><button id="os"></button><button id="ov"></button><button id="obl"></button></div><div class="bar"><button id="oback">Back</button></div></div></div>
+<nav class="menu"><button id="new">New game</button><button id="cont" hidden>Continue</button><button id="full">Full screen</button><button id="how">Controls and options</button><small id="nofs" hidden>Full screen is not available here. Paste this page’s link into your phone’s browser to get it.</small><small>Headphones, in the dark. Contains horror, violence and grief.</small></nav></div>
+<div id="opts" class="layer panel" hidden><div><h2>Controls and options</h2><ul class="keys" id="keys"></ul><div class="bar"><button id="oq"></button><button id="ob"></button><button id="os"></button><button id="ov"></button><button id="obl"></button></div><div class="bar"><button id="oback">Back</button><claude-share></claude-share><claude-comment></claude-comment></div></div></div>
 <div id="pause" class="layer panel" hidden><div><h2>Paused</h2><div class="cols"><div><h3>Now</h3><p id="jgoal"></p><h3>Condition</h3><p id="jhp"></p><h3>Carrying</h3><p id="jinv"></p></div><div><h3>People</h3><div id="jpeople"></div></div><div><h3>Papers</h3><div id="jnotes"></div></div></div><div class="bar"><button id="resume">Return to Dunmere</button><button id="heal">Use first aid</button><button id="popt">Controls and options</button><button id="quit">Quit to title</button></div></div></div>
 <div id="turn" class="layer" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="20" width="52" height="28" rx="4" fill="none" stroke="#dcdccf" stroke-width="2"/><path d="M22 8a26 26 0 0 1 20 0M42 8l-6-3M42 8l-5 4" fill="none" stroke="#b5553c" stroke-width="2"/></svg><h2>Turn your phone sideways</h2><button id="upright">Play upright anyway</button></div>
 <div id="load" class="layer"><span>Finding the road to Dunmere</span><i><b></b></i></div>
@@ -1065,8 +1066,8 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')setInput(false)},t
 addEventListener('keydown',e=>{if(e.code&&!/Volume|Media|Browser|Power|Launch/.test(e.code+e.key))setInput(false)},true);
 // full screen hides the bar of the app or browser; it may only be asked for from a tap, and may be refused
 const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);let fsT=-1e4,fsNo=!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
-function syncFull(){document.body.classList.toggle('nofull',fsNo||fsOn());clearTimeout(resize.t);resize.t=setTimeout(resize,120);turn()}
-async function goFull(asked){if(fsNo||fsOn())return;fsT=performance.now();const e=document.documentElement;try{await (e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen());fsT=performance.now()}catch{if(asked){fsNo=true;sub('Full screen is not allowed here. Open the link in your phone\u2019s browser instead.',6)}syncFull();return}if(touchDev)try{await screen.orientation.lock('landscape')}catch{}}
+function syncFull(){document.body.classList.toggle('nofull',fsNo||fsOn());show('#nofs',touchDev&&fsNo&&!fsOn());clearTimeout(resize.t);resize.t=setTimeout(resize,120);turn()}
+async function goFull(asked){if(fsNo||fsOn())return;fsT=performance.now();const e=document.documentElement;try{await (e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen());fsT=performance.now();await wait(1.2);if(!fsOn())throw 0}catch{fsNo=true;if(asked&&G.mode!=='title'){sub('Full screen is not allowed here. Open the link in your phone\u2019s browser instead.',6)}syncFull();return}if(touchDev)try{await screen.orientation.lock('landscape')}catch{}}
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{fsT=performance.now();syncFull()});
 $('#full').onclick=()=>goFull(1);$('#touch [data-k=full]').addEventListener('touchend',()=>goFull(1));
 function lock(){if(touchUI||G.mode!=='play')return;try{cv.requestPointerLock()?.catch?.(()=>{noLock=true})}catch{noLock=true}}
