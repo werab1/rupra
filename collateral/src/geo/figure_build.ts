@@ -8,9 +8,9 @@ import { polygonize, type SkinMesh } from './sdf';
 export interface CharGeo { pos: Float32Array; nor: Float32Array; col: Uint8Array; mat: Uint8Array; idx: Uint32Array; ski: Uint8Array; skw: Uint8Array; /** část těla a poloha podél ní (0..255) */ limb: Uint8Array; joints: Float32Array; s: number; h: number; n: number; stance: string; hasCape: boolean; armLen: [number, number]; armLenR: [number, number]; legLen: [number, number]; head: number }
 
 export function buildFigure(g: Figure, q: 0 | 1 | 2 = 0): CharGeo {
-  const s = g.s, mul = [1, 1.55, 2.5][q]!; const parts: { m: SkinMesh; codes: number[] }[] = []; const body = [...g.prims.outer, ...g.prims.body];
-  if (body.length) parts.push({ m: polygonize(body, 0.0128 * Math.max(0.75, Math.min(1.25, s)) * mul), codes: body.map((p) => p.bone) }); if (g.prims.head.length) parts.push({ m: polygonize(g.prims.head, 0.0058 * Math.max(0.8, g.e) * [1, 1.6, 2.8][q]!), codes: g.prims.head.map((p) => p.bone) });
-  if (g.prims.hand.length) for (const L of [1, -1]) { const hp = g.prims.hand.filter((p) => Math.sign(p.a[0]) === L); if (hp.length) parts.push({ m: polygonize(hp, 0.0062 * [1, 1.5, 2.4][q]! * Math.max(0.8, g.p.ha * s)), codes: hp.map((p) => p.bone) }); }
+  const s = g.s, mul = [0.78, 1.45, 2.5][q]!; const parts: { m: SkinMesh; codes: number[] }[] = []; const body = [...g.prims.outer, ...g.prims.body];
+  if (body.length) parts.push({ m: polygonize(body, 0.0128 * Math.max(0.75, Math.min(1.25, s)) * mul), codes: body.map((p) => p.bone) }); if (g.prims.head.length) parts.push({ m: polygonize(g.prims.head, 0.0058 * Math.max(0.8, g.e) * [0.78, 1.5, 2.8][q]!), codes: g.prims.head.map((p) => p.bone) });
+  if (g.prims.hand.length) for (const L of [1, -1]) { const hp = g.prims.hand.filter((p) => Math.sign(p.a[0]) === L); if (hp.length) parts.push({ m: polygonize(hp, 0.0062 * [0.9, 1.5, 2.4][q]! * Math.max(0.8, g.p.ha * s)), codes: hp.map((p) => p.bone) }); }
   const hard = g.hards.map((h) => { const G = new Geo(); h.f(G); return { bone: h.bone, r: G.build() }; });
   const N = parts.reduce((a, p) => a + p.m.n, 0) + hard.reduce((a, h) => a + h.r.pos.length / 3, 0), NI = parts.reduce((a, p) => a + p.m.idx.length, 0) + hard.reduce((a, h) => a + h.r.idx.length, 0);
   const o = { pos: new Float32Array(N * 3), nor: new Float32Array(N * 3), col: new Uint8Array(N * 4), mat: new Uint8Array(N * 4), idx: new Uint32Array(NI), ski: new Uint8Array(N * 4), skw: new Uint8Array(N * 4), limb: new Uint8Array(N * 2) }; let v = 0, ii = 0; const W = weigher(g); const w = new Float32Array(BONES);

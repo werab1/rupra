@@ -8,7 +8,7 @@ export interface BodyP {
   /** tloušťka paží, nohou, krku, velikost hlavy a rukou */ arm: number; leg: number; nk: number; hd: number; ha: number;
   /** nesouměrnost */ armLk: number; armRk: number; armLl: number; armRl: number; /** délka nohou vůči tělu */ ll: number; /** svaly 0..1 */ mu: number;
 }
-export interface FaceP { jaw: number; chin: number; nose: number; noseW: number; hook: number; brow: number; cheek: number; lips: number; eye: number; space: number; ear: number; long: number; fat: number; age: number; iris: number; lip?: number; brows?: number; browC?: number; lid?: number; eyeW?: number; glowEyes?: number }
+export interface FaceP { jaw: number; chin: number; nose: number; noseW: number; hook: number; brow: number; cheek: number; lips: number; eye: number; space: number; ear: number; long: number; fat: number; age: number; iris: number; lip?: number; brows?: number; browC?: number; lid?: number; eyeW?: number; glowEyes?: number; /** klidová poloha horního víčka (menší = unavenější) */ lidR?: number }
 export const BODY: BodyP = { h: 1.78, sh: 0.19, ch: 0.152, cd: 0.112, wa: 0.128, be: 0, hi: 0.142, bu: 0, arm: 1, leg: 1, nk: 1, hd: 1, ha: 1, armLk: 1, armRk: 1, armLl: 1, armRl: 1, ll: 1, mu: 0.3 };
 export const FEM: Partial<BodyP> = { h: 1.67, sh: 0.166, ch: 0.134, cd: 0.1, wa: 0.108, hi: 0.15, bu: 0.55, arm: 0.84, leg: 0.95, nk: 0.8, hd: 0.97, ha: 0.88, mu: 0.05 };
 export const FACE: FaceP = { jaw: 1, chin: 1, nose: 1, noseW: 1, hook: 0, brow: 1, cheek: 0.5, lips: 0.5, eye: 1, space: 1, ear: 1, long: 1, fat: 0, age: 0.2, iris: 0x5a4632 };
@@ -41,7 +41,7 @@ export class Figure {
   /** střed hlavy */
   get hc(): number[] { const j = this.J[B.head]!; return [0, j[1]! + 0.098 * this.s * (0.6 + 0.4 * this.p.hd), 0.012 * this.s]; }
   y(b: number): number { return this.J[b]![1]!; }
-  add(ch: Chunk, sh: Prim['sh'], a: P3, b: P3, r: P3, s: StyleRef, bone: number, o: Opt = {}): this { this.prims[ch].push({ op: o.op ?? 'add', sh, a, b, r, rot: o.rot ?? Z, k: o.k ?? 0.02, bone, st: sty(s), wr: o.wr ?? null, round: o.round ?? 0 }); return this; }
+  add(ch: Chunk, sh: Prim['sh'], a: P3, b: P3, r: P3, s: StyleRef, bone: number, o: Opt = {}): this { this.prims[ch].push({ op: o.op ?? 'add', sh, a, b, r, rot: o.rot ?? Z, k: o.k ?? 0.02, bone, st: sty(s), wr: o.wr ?? null, round: o.round ?? 0, pri: ch === 'outer' ? 0.013 : 0 }); return this; }
   cap(ch: Chunk, a: P3, b: P3, r0: number, r1: number, s: StyleRef, bone: number, o: Opt = {}): this { return this.add(ch, 'cap', a, b, [r0, r1, o.z ?? 1], s, bone, o); }
   ell(ch: Chunk, a: P3, r: P3, s: StyleRef, bone: number, o: Opt = {}): this { return this.add(ch, 'ell', a, a, r, s, bone, o); }
   box(ch: Chunk, a: P3, r: P3, s: StyleRef, bone: number, o: Opt = {}): this { return this.add(ch, 'box', a, a, r, s, bone, { round: 0.008, ...o }); }

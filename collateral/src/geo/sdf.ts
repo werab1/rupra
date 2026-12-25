@@ -7,7 +7,7 @@ export interface Prim {
   op: 'add' | 'sub' | 'paint'; sh: 'cap' | 'ell' | 'box' | 'tor';
   a: P3; b: P3; /** poloměry: cap [r0, r1, zploštění z], ell/box [rx, ry, rz], tor [R, r, výška] */ r: P3;
   /** natočení kolem y, x, z */ rot: P3; k: number; bone: number; st: Style;
-  /** záhyby: amplituda, frekvence, natažení podél y */ wr: P3 | null; round: number;
+  /** záhyby: amplituda, frekvence, natažení podél y */ wr: P3 | null; round: number; /** přednost při barvení (svrchní vrstva oblečení) */ pri?: number;
 }
 export interface SkinMesh { pos: Float32Array; nor: Float32Array; col: Uint8Array; mat: Uint8Array; idx: Uint32Array; bone: Uint8Array; prim: Uint16Array; n: number }
 
@@ -47,9 +47,12 @@ export function polygonize(prims: readonly Prim[], vox: number): SkinMesh {
   for (const p of adds) { const b = prep(p, 0); for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i]!, b.lo[i]!); hi[i] = Math.max(hi[i]!, b.hi[i]!); } }
   lo = lo.map((v) => v - pad); hi = hi.map((v) => v + pad); const nx = Math.ceil((hi[0]! - lo[0]!) / vox) + 1, ny = Math.ceil((hi[1]! - lo[1]!) / vox) + 1, nz = Math.ceil((hi[2]! - lo[2]!) / vox) + 1;
   const D = new Float32Array(nx * ny * nz).fill(1); const nxy = nx * ny; const [x0, y0, z0] = lo as [number, number, number];
-  for (const p of solid) {
-    const q = prep(p, p.k + vox * 2 + (p.wr ? p.wr[0] : 0)); const i0 = Math.max(0, Math.floor((q.lo[0] - x0) / vox)), i1 = Math.min(nx - 1, Math.ceil((q.hi[0] - x0) / vox)), j0 = Math.max(0, Math.floor((q.lo[1] - y0) / vox)), j1 = Math.min(ny - 1, Math.ceil((q.hi[1] - y0) / vox)), k0 = Math.max(0, Math.floor((q.lo[2] - z0) / vox)), k1 = Math.min(nz - 1, Math.ceil((q.hi[2] - z0) / vox));
-    for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) { let n = k * nxy + j * nx + i0; for (let i = i0; i <= i1; i++, n++) { const c = D[n]!; const d = primDist(p, q.m, x0 + i * vox, y0 + j * vox, z0 + k * vox); D[n] = p.op === 'add' ? smin(c, d, p.k) : -smin(-c, d, p.k); } }
+  // výpočet po blocích: bloky daleko od povrchu se přeskočí
+  const BL = 5; const bx = Math.ceil(nx / BL), by = Math.ceil(ny / BL), bz = Math.ceil(nz / BL); const pq = solid.map((p) => prep(p, p.k + vox * 2 + (p.wr ? p.wr[0] : 0))); const R = BL * vox * 0.87; const loc: number[] = [];
+  const sdf = (x: number, y: number, z: number): number => { let d = 1; for (const q of loc) { const p = solid[q]!; const e = primDist(p, pq[q]!.m, x, y, z); d = p.op === 'add' ? smin(d, e, p.k) : -smin(-d, e, p.k); } return d; };
+  for (let c = 0; c < bz; c++) for (let b = 0; b < by; b++) for (let a = 0; a < bx; a++) {
+    const X = x0 + a * BL * vox, Y = y0 + b * BL * vox, Z = z0 + c * BL * vox, E = BL * vox; loc.length = 0; let any = false; for (let q = 0; q < solid.length; q++) { const l = pq[q]!.lo, h = pq[q]!.hi; if (X > h[0] || X + E < l[0] || Y > h[1] || Y + E < l[1] || Z > h[2] || Z + E < l[2]) continue; loc.push(q); if (solid[q]!.op === 'add') any = true; } if (!any) continue;
+    const m = sdf(X + E / 2, Y + E / 2, Z + E / 2); const far = Math.abs(m) > R * 1.9 + 0.012; for (let k = c * BL; k < Math.min(nz, (c + 1) * BL); k++) for (let j = b * BL; j < Math.min(ny, (b + 1) * BL); j++) for (let i = a * BL; i < Math.min(nx, (a + 1) * BL); i++) D[k * nxy + j * nx + i] = far ? m : sdf(x0 + i * vox, y0 + j * vox, z0 + k * vox);
   }
   const vid = new Int32Array(nx * ny * nz).fill(-1); const P: number[] = [];
   const E = [[0, 1], [0, 2], [0, 4], [1, 3], [1, 5], [2, 3], [2, 6], [3, 7], [4, 5], [4, 6], [5, 7], [6, 7]] as const; const off = [0, 1, nx, nx + 1, nxy, nxy + 1, nxy + nx, nxy + nx + 1]; const v = new Float32Array(8);
@@ -72,7 +75,7 @@ export function polygonize(prims: readonly Prim[], vox: number): SkinMesh {
     let occ = 0; for (let h = 1; h <= 4; h++) { const q = h * 0.02; occ += Math.max(0, q - S(x + gx * q, y + gy * q, z + gz * q)) / q / (h * 0.7 + 0.6); } const ao = Math.max(0.28, 1 - occ * 0.42);
     // barva a kost podle nejbližších tvarů
     let best = 1e9, bi = 0; const cand: [number, number][] = [];
-    for (let q = 0; q < prims.length; q++) { const p = prims[q]!; if (p.op !== 'add') continue; const b = pre[q]!; if (x < b.lo[0] || x > b.hi[0] || y < b.lo[1] || y > b.hi[1] || z < b.lo[2] || z > b.hi[2]) continue; const d = primDist(p, b.m, x, y, z); cand.push([d, q]); if (d < best) { best = d; bi = q; } }
+    for (let q = 0; q < prims.length; q++) { const p = prims[q]!; if (p.op === 'paint') continue; const b = pre[q]!; if (x < b.lo[0] || x > b.hi[0] || y < b.lo[1] || y > b.hi[1] || z < b.lo[2] || z > b.hi[2]) continue; const d = primDist(p, b.m, x, y, z); if (p.op === 'sub') { for (const c of cand) c[0] = Math.max(c[0], -d); continue; } cand.push([d - (p.pri ?? 0), q]); } for (const c of cand) if (c[0] < best) { best = c[0]; bi = c[1]; }
     let r = 0, g = 0, b2 = 0, w = 0, ro = 0, me = 0, em = 0; for (const [d, q] of cand) { const k = Math.exp(-(d - best) / 0.0016); if (k < 0.02) continue; const s = prims[q]!.st; r += ((s.c >> 16) & 255) * k; g += ((s.c >> 8) & 255) * k; b2 += (s.c & 255) * k; ro += s.r * k; me += s.m * k; em += s.e * k; w += k; }
     let layer = prims[bi]!.st; if (!w) { r = (layer.c >> 16) & 255; g = (layer.c >> 8) & 255; b2 = layer.c & 255; ro = layer.r; me = layer.m; em = layer.e; w = 1; }
     r /= w; g /= w; b2 /= w; ro /= w; me /= w; em /= w;

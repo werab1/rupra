@@ -35,4 +35,5 @@ export interface LevelData {
   id: string; bounds: [number, number, number, number]; mood: Mood;
   floors: Floor[]; cols: ColDef[]; props: PropPlace[]; lights: LightDef[]; signs: SignDef[]; doors: DoorDef[]; glass: GlassDef[]; decals: DecalDef[];
   marks: Record<string, Mark>; zones: Record<string, Rect>; vis: VisFn[];
+  /** stropy x0,z0,x1,z1,y (stíní světlo a déšť) */ ceils: [number, number, number, number, number][];
 }

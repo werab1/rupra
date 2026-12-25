@@ -15,7 +15,7 @@ export interface PlanOpts { rooms: RoomDef[]; open?: OpenDef[]; h?: number; y?: 
 export class LevelBuilder {
   readonly d: LevelData; readonly rng: Rng;
   constructor(id: string, bounds: [number, number, number, number], mood: Mood) {
-    this.d = { id, bounds, mood, floors: [], cols: [], props: [], lights: [], signs: [], doors: [], glass: [], decals: [], marks: {}, zones: {}, vis: [] };
+    this.d = { id, bounds, mood, floors: [], cols: [], props: [], lights: [], signs: [], doors: [], glass: [], decals: [], marks: {}, zones: {}, vis: [], ceils: [] };
     this.rng = new Rng('lvl:' + id);
   }
   vis(x: number, z: number, f: (g: Geo) => void): this { this.d.vis.push({ x, z, f }); return this; }
@@ -34,7 +34,7 @@ export class LevelBuilder {
     if (s) this.vis((x0 + x1) / 2, (z0 + z1) / 2, (g) => g.quad([[x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0]], s));
     return this;
   }
-  ceil(x0: number, z0: number, x1: number, z1: number, s: StyleRef, y: number): this { return this.vis((x0 + x1) / 2, (z0 + z1) / 2, (g) => g.quad([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], s)); }
+  ceil(x0: number, z0: number, x1: number, z1: number, s: StyleRef, y: number): this { this.d.ceils.push([x0, z0, x1, z1, y]); return this.vis((x0 + x1) / 2, (z0 + z1) / 2, (g) => g.quad([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], s)); }
   /** Schody / rampa: výška roste od y0 (na začátku osy) do y1. */
   stairs(x0: number, z0: number, x1: number, z1: number, y0: number, y1: number, axis: 'x' | 'z', s: StyleRef, ramp = false): this {
     this.d.floors.push({ x0, z0, x1, z1, y: y0, y1, axis, mat: sty(s).l });

@@ -3,7 +3,7 @@ export const LAYERS = [
   'flat', 'noise', 'asphalt', 'concrete', 'brick', 'plaster', 'plank', 'wood', 'tile', 'mosaic',
   'carpet', 'fabric', 'denim', 'leather', 'knit', 'metal', 'rust', 'corrugated', 'grate', 'marble',
   'granite', 'dirt', 'grass', 'snow', 'paper', 'skin', 'flesh', 'bone', 'hair', 'grime',
-  'shingle', 'cobble', 'wallpaper', 'rubber', 'foliage', 'bark', 'felt', 'cardboard', 'feather', 'mold',
+  'shingle', 'cobble', 'wallpaper', 'rubber', 'foliage', 'bark', 'felt', 'cardboard', 'feather', 'mold', 'folds',
 ] as const;
 export type Layer = (typeof LAYERS)[number];
 /** Kolik metrů pokryje jedno opakování textury. */
@@ -11,7 +11,7 @@ export const LAYER_SIZE: Record<Layer, number> = {
   flat: 4, noise: 3, asphalt: 3, concrete: 4, brick: 2, plaster: 3, plank: 2, wood: 1.6, tile: 2, mosaic: 1,
   carpet: 1.2, fabric: 0.35, denim: 0.3, leather: 0.5, knit: 0.3, metal: 1.5, rust: 2, corrugated: 2, grate: 1, marble: 3,
   granite: 1.5, dirt: 3, grass: 2, snow: 4, paper: 0.6, skin: 0.35, flesh: 0.4, bone: 0.4, hair: 0.25, grime: 2,
-  shingle: 2, cobble: 2, wallpaper: 1.6, rubber: 0.8, foliage: 1, bark: 1, felt: 0.8, cardboard: 1, feather: 0.4, mold: 1.4,
+  shingle: 2, cobble: 2, wallpaper: 1.6, rubber: 0.8, foliage: 1, bark: 1, felt: 0.8, cardboard: 1, feather: 0.4, mold: 1.4, folds: 0.75,
 };
 const LIDX: Record<string, number> = Object.fromEntries(LAYERS.map((l, i) => [l, i]));
 export const layerIndex = (l: Layer): number => LIDX[l] ?? 0;
