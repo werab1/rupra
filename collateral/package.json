@@ -1,0 +1,28 @@
+{
+  "name": "collateral",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "COLLATERAL – brutální akční hra pro dospělé. 40 dílů, 45 hrdinů, jeden index.html.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "validate": "vite-node tools/validate.ts",
+    "build": "npm run typecheck && npm run validate && vite build",
+    "test": "vitest run",
+    "bot": "vite-node tools/bot.ts",
+    "obsah": "vite-node tools/obsah.ts",
+    "slova": "vite-node tools/slova.ts"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}
