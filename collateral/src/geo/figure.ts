@@ -82,6 +82,7 @@ export class Figure {
       if (this.botLen > 0.3 && this.botLen < 0.9) this.cap('body', this.leg(L, this.botLen - 0.06), this.leg(L, this.botLen), (0.074 * g + qi) * s, (0.077 * g + qi) * s, Q, th, { k: 0.012 });
       this.foot(L);
     });
+    if (!this.noLegs && !this.hasTail) this.box('body', t(0, 0.41, 0), [0.0055 * s, 0.405 * s, 0.2 * s], Q, to, { op: 'sub', k: 0.02 });
     return this;
   }
   private foot(L: 1 | -1): void {
