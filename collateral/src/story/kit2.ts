@@ -5,6 +5,7 @@ import type { FoeOpt } from '../sim/spawn';
 import type { Gen, Mission, Spot, Task } from '../sim/mission';
 import { hyp } from '../core/math';
 import { revive } from '../sim/uses';
+import { Walker } from '../sim/walker';
 
 export interface BeginOpt { ids?: readonly string[]; w?: Partial<Record<string, WeaponId[]>>; music?: readonly [string, number]; t?: string; sub?: string; talk?: string; wait?: number; cam?: 'auto' | 'keep' | 'free' }
 /** Začátek etapy: parta na místo, roztmívačka, titulek, úvodní rozhovor. */
@@ -33,3 +34,7 @@ export function up(m: Mission): void { for (const c of m.w.crew) if (c.st === 'd
 export const near = (a: Actor, b: Actor | { x: number; z: number }, r: number): boolean => hyp(a.x - b.x, a.z - b.z) < r;
 /** Postava odejde a zmizí. */
 export function leave(m: Mission, a: Actor, to: Spot, run = false): void { m.send(a, to, { run }); m.w.later(run ? 5 : 8, () => { if (a.alive) m.w.remove(a); }); }
+/** Dovede kteroukoli postavu (i hrdinu) na místo. Vlastní mozek jí na tu chvíli vypne. */
+export function* march(m: Mission, a: Actor, to: Spot, o: { run?: boolean; near?: number; max?: number; stop?: () => boolean } = {}): Gen<boolean> { const p = m.at(to), br = a.brain, k = new Walker(), t0 = m.t; a.brain = null; a.still = false; a.it.attack = a.it.heavy = a.it.block = false; let ok = false; while (a.able && m.t - t0 < (o.max ?? 8) && !o.stop?.()) { if (k.go(m.w, a, p.x, p.y, p.z, 1 / 60, { near: o.near ?? 0.6, run: o.run })) { ok = true; break; } yield 0.01; } a.it.mx = a.it.mz = 0; a.brain = br; return ok; }
+/** Skok obloukem na místo (z kamionu na kamion, přes díru, z okna). */
+export function* leap(m: Mission, a: Actor, to: Spot, o: { h?: number; t?: number } = {}): Gen { const p = m.at(to), x = a.x, y = a.y, z = a.z, T = o.t ?? 0.75; a.data.leap = 1; a.clearAct(); a.yaw = a.it.yaw = Math.atan2(p.x - x, p.z - z); a.setAct('vault', 'cine', T); m.sfx('whoosh', a); for (let t = 0; t < T; t += 1 / 60) { const u = t / T; a.x = x + (p.x - x) * u; a.z = z + (p.z - z) * u; a.y = a.gy = y + (p.y - y) * u + Math.sin(u * Math.PI) * (o.h ?? 1.1); a.vx = a.vz = 0; yield 0.01; } a.x = p.x; a.z = p.z; a.y = a.gy = p.y; a.data.leap = 0; m.sfx('land', a); }

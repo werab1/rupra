@@ -1,0 +1,205 @@
+@title = Secret Ingredient
+@ep.t = SECRET INGREDIENT
+@ep.s1 = Primm a synové, masokombinát
+@ep.s2 = GUTSY! ŽIVĚ
+@ep.s3 = GUTSY! PRODLOUŽENÍ
+@name.walt = Walt Krupp
+@h_rot = Hojí se, dokud má co jíst. Vezmi jí jídlo, omáčku nebo teplo.
+@g_reklama = Reklama
+@t_lab = Laboratoř za šatnou
+@t_klec = Klec, ze které to dýchá
+@t_mrazak = Mrazák: pes ví proč
+@t_maso = Shoď maso z háků, než ho sní
+@t_loin = Je bez zásob. Doraz ho.
+@t_porota = Stůl poroty
+@t_ochut = Ochutnej oba soutěžní talíře
+@t_poklop = Podívej se pod stříbrný poklop
+@t_vyhonky = Přežij první chod
+@t_vyhonky2 = Přežij druhý chod
+@t_rot = Dostaň Mother Rot na kolena
+@w_hlad = Spal lednice ve spíži
+@w_omacka = Otrav omáčku
+@w_mraz = Pusť do studia mráz
+@way.maso = Vzít mu všechno maso
+@way.hlad = Vyhladovět
+@way.omacka = Otrávit omáčku
+@way.mraz = Zamrazit studio
+@use.shodit = Shodit půlku do kanálu
+@use.klec = Urazit zámek klece
+@use.ochutnat = Ochutnat
+@use.poklop = Nakouknout pod poklop
+@use.lednice = Polít a zapálit
+@use.omacka = Nalít kyselinu do omáčky
+@use.mraz = Otevřít mrazicí okruh
+@snedl = Snědl půlku krávy a rány se zavřely
+@sledovanost = Sledovanost: {n} %
+@how.libby = Vyhrála
+@how.walt = Vyhrál místo Libby
+
+== base.jo
+JO: Přinesla jsem si zubní kartáček a čtyři občanky. Který pokoj je bez oken?
+JO: Měla bych tip. Televizní soutěž Gutsy!, kuchařka Mother Rot. Sand jí prodával záběry z cizích kuchyní.
+JO: Maso jí vozí masokombinát Primm. V dodávkách s chlazením na devadesát kilo. Žádná kráva nemá devadesát kilo.
+
+== base.ruth
+RUTH: Zvou mě do poroty. Prý mám „důvěryhodný jazyk“. Dvacet let jsem s ním psala úmrtní listy.
+RUTH: Půjdu. Zajímá mě, z čeho ten jejich vývar je.
+
+== dvur
+{here:theo} THEO: Primm a synové. Synové nikde. V rejstříku mají jen Primma.
+{!here:theo} MAGGIE/DANNY/RUTH: Primm a synové. Zajímavé je, že synové přestali chodit do školy v pátek.
+{here:maggie} MAGGIE: Najdeme, co vozí do studia, a jdeme. Nikdo nic neochutnává.
+{!here:maggie} DANNY/RUTH/JO: Najdeme, co vozí do studia, a jdeme. A nic neochutnávat.
+
+== klec
+MAGGIE/RUTH/THEO/DANNY/JO: Dvě klece. V jedné nic. Ve druhé to dýchá a má to jedno oko.
+{here:ruth} RUTH: Číslo na obojku 11-C. Jizva od lžičky na lebce. Někdo ho učil čichat Grafty. A pak ho to odnaučoval.
+
+== pes
+CLAUSE [g_nod]: Vrr. …Haf.
+MAGGIE/RUTH/THEO/DANNY/JO: Kouše to?
+CLAUSE: Haf.
+MAGGIE/RUTH/THEO/DANNY/JO: Na obojku je „Clause“. Doložka. Drobné písmo se zuby.
+
+== pes_tahne
+MAGGIE/RUTH/THEO/DANNY/JO: Pes něco má. Táhne k mrazáku.
+
+== mrazak
+MAGGIE/RUTH/THEO/DANNY/JO: To nejsou krávy.
+{here:theo} THEO: Mají štítky. Dusk Ranger, Brightwing Ltd. Lady Velocity, šedesát dva kilo. Big Tomorrow, zadní.
+{!here:theo} RUTH/MAGGIE/DANNY/JO: Mají štítky. Dusk Ranger. Lady Velocity, šedesát dva kilo. Big Tomorrow, zadní.
+{here:ruth} RUTH: Hrdinové od konkurence. Grafty vyjmuté, zbytek naporcovaný. Čistá práce. To nepochválím nahlas.
+{!here:ruth} DANNY/MAGGIE/THEO/JO: Hrdinové od konkurence. Halcyon nepřetahuje lidi. Halcyon je vaří.
+
+== sirloin
+SIRLOIN [křičí]: Kdo mi pustil psa k náhradním dílům?!
+SIRLOIN: Sir Loin, rytíř řezu, obličej grilovací sezony! Co na mně uříznete, to si z cizího dorostu!
+{here:danny} DANNY: Točil jsem s ním reklamu na klobásy. Ty klobásy byly on.
+{!here:danny} MAGGIE/THEO/RUTH/JO: Hojí se masem. A stojíme v masně. Kdo tenhle plán schválil?
+
+== hlad
+SIRLOIN: Svačinka!
+SIRLOIN: Přidat! Kdo si nepřidá, uráží kuchaře!
+
+== prazdno
+SIRLOIN [křičí]: Kde je maso? KDE JE MOJE MASO?!
+
+== linka
+SIRLOIN: Linka? To nevadí! Já dorostu! Vždycky dorostu!
+
+== sam_sebe
+SIRLOIN: Z čeho… z čeho to teď rostu? …Aha. To jsem já.
+
+== konzerva
+CLAUSE: Haf.
+MAGGIE/RUTH/THEO/DANNY/JO: Hojil se sám sebou, dokud nedošel. Vyšlo to na čtyři konzervy.
+{here:ruth} RUTH: Na dodacím listě je studio Gutsy! A moje pozvánka do poroty. Mám si vzít větší kabelku na skalpel.
+{!here:ruth} THEO/MAGGIE/DANNY/JO: Na dodacím listě je studio Gutsy! Ruth tam má dneska porotcovat.
+
+== foyer
+RUTH: Já hodnotím, ty se culíš z publika. Kdyby ti něco nabízeli, máš alergii.
+MAGGIE/THEO/DANNY/JO: Na co?
+RUTH: Na lidi.
+
+== zive
+HOST: Dobrý večer, Port Hallorane! Jste u Gutsy!, jediné soutěže, kde vařením riskujete krk! Ruth Blackwell, porota!
+HOST: Libby Prout! Vyhrála školu, okres, maratón a rozvod!
+LIBBY: Tohle vyhraju taky. I kdybych měla uvařit vlastní ledvinu. Mám dvě.
+HOST: A proti ní Walt Krupp, vdovec, důchodce, svíčková!
+WALT: Dobrej večer. Vařím to po manželce. Teda podle ní.
+MOTHERROT: Vařte srdcem, zlatíčka. A kdo vyhraje, sní moji vítěznou porci. Dostane všechno, co jsem já.
+
+== ochut0
+LIBBY: Tak co? Řekněte, že je to nejlepší. Řekněte to do kamery. Potřebuju to slyšet. Od koho to je, je mi jedno.
+RUTH: Je to výborné.
+LIBBY [šeptem]: Já vím. Vyhrajte mě. Nic jinýho už doma nemám než poličku na poháry.
+
+== ochut1
+WALT: Je to moc slaný, že jo. Von mi do toho furt kape nos.
+RUTH: Je to svíčková po ženě, která už nemůže namítat.
+
+== reklama
+HOST: A po reklamě zjistíme, kdo dnes večer vyroste! Nepřepínejte!
+MOTHERROT: Přepudrovat, zlatíčka. Pod poklop se nekouká, to je překvapení.
+
+== poklop
+RUTH: Vývar z konkurence. A na tom vajíčka. Nebo výtrusy. Obojí se chce narodit.
+RUTH [šeptem]: Kdo tohle sní, toho to sní. Takže vyhrát tady znamená prohrát.
+
+== hlasovani
+HOST: Jsme zpátky! Porota má slovo! Sleduje vás jedenáct procent lidí, kteří neumí vypnout televizi!
+LIBBY [šeptem]: Prosím. Já to musím vyhrát.
+?12 Vítězí Libby. Je nejlepší. => libby
+?12 Vítězí Walt. => walt
+?12 {v:poklop} Vítězí moderátor. Sama za porotu. => nikdo
+
+== hlasovani/libby
+LIBBY [g_cheer]: Já to věděla! Já to VĚDĚLA!
+
+== hlasovani/walt
+WALT: Já? Jé. To bude mít Boženka radost. …Kdyby to viděla.
+LIBBY [křičí]: Slaný! Bylo to SLANÝ!
+
+== hlasovani/nikdo
+HOST: Tak to je… to je premiéra. Já? Vždyť já ani neumím vařit!
+LIBBY: Prohrát s Krupem bych pochopila. Ale s moderátorem?!
+
+== porce
+MOTHERROT: Gratuluju. Otevři pusu. Mother Rot tě pohostí.
+
+== sledovanost
+MOTHERROT: Slyšíte ten potlesk? Myslí si, že je to trik. Lidi mají rádi, když jídlo vrací úder.
+MOTHERROT: Režie, nestříhat! Jedeme prodloužení!
+
+== prorusta
+RUTH: Studio roste. Doslova. Leze to z kanálů.
+MAGGIE/THEO/DANNY/JO: Běžíme?
+RUTH: Ne. Ona se hojí, když jí. Takže jí ukážeme, co je dieta.
+
+== kuchyne
+MOTHERROT~: Nikdo neodejde hladový, zlatíčka. Nikdo neodejde.
+{saved:libby} LIBBY~ [křičí]: Já byla LEPŠÍ! Řekněte jí to!
+RUTH: Lednice ve spíži, omáčka v kotli, mráz za ocelovýma dveřma. Dvě stačí. Pes jde s náma.
+
+== hlad_rot
+MOTHERROT [křičí]: Moje zásoby! Víte, kolik lidí v tom bylo práce?!
+
+== omacka
+MOTHERROT: Co je v té omáčce?! Pálí to! Ruth, vy jste to… osolila?!
+
+== mraz
+MOTHERROT: Zima. Já zimu nemám ráda. V zimě nic neroste, v zimě se jen počítá.
+
+== odkryta
+MOTHERROT: Já mám… hlad. To je jenom hlad. To přejde, když sníte někoho, koho máte ráda.
+
+== priloha
+MOTHERROT: Přílohy! Pojďte k mamince, přílohy!
+
+== hlad_konec
+MOTHERROT: Vyrostla jsem na Saltmarshi. Osm dětí, sedm talířů. Víte, co se naučíte, když jste osmá?
+RUTH: Uklízet?
+MOTHERROT: Krájet na osm.
+
+== graft
+MOTHERROT: Má to kořeny až do kolen. Když to vytáhnete, nic ze mě nezbude. Jen recept.
+
+== graft.op
+MOTHERROT: Prosím… něco k zakousnutí. Cokoli. Klidně prst.
+RUTH: Lžičku. Mluvte dál, odvádíte mou pozornost od toho, jak pěkně to voní.
+
+== graft.kill
+MOTHERROT [šeptem]: Osm dětí… sedm talířů… to vyjde.
+RUTH: Čas úmrtí dvacet dva čtyřicet. Příčina: podvýživa. To jsem u kuchařky ještě neměla.
+
+== graft.dead
+RUTH: Umřela mi pod rukama. Hladem se to nestalo, ale zapíšeme to tak.
+
+== zaver
+{saved:libby} LIBBY~: Druhá. Druhá! Víte, co je horší než smrt? DRUHÁ!
+{lost:libby} RUTH: Libby Prout vyhrála. Dala jsem jí to, o co prosila. To se dělávalo i u nás na pitevně.
+RUTH: Čtyřicet jedna procent. Nejvyšší sledovanost v dějinách stanice. Příští týden to pustí znovu.
+{here:maggie} MAGGIE: Co s ním?
+{!here:maggie} THEO/DANNY/JO: Co se psem?
+CLAUSE [g_nod]: Haf.
+RUTH: Je jednooký, je zlý a pozná Graft přes zeď. Já bych řekla, že nás zaměstnal.

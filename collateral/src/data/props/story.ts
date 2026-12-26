@@ -32,4 +32,26 @@ export const STORYPROPS = defProps({
   gondola: { size: [9, 1.1, 2], mat: 'metal', cols: [], solid: false, model: (g) => {
     g.box(0, -0.12, 0, 9, 0.24, 2, S.steelDark); g.box(0, 0.012, 0, 8.9, 0.02, 1.9, S.grate); for (const z of [-1, 1]) for (const y of [0.55, 1.05]) g.rod(-4.5, y, z, 4.5, y, z, 0.03, S.plasticYellow, 6); for (let x = -4.5; x <= 4.5; x += 1.5) for (const z of [-1, 1]) g.rod(x, 0, z, x, 1.05, z, 0.03, S.plasticYellow, 6); for (const x of [-4.3, 4.3]) { for (const z of [-0.8, 0.8]) g.rod(x, 1, z, x * 0.98, 24, 0, 0.018, S.steel, 5); g.box(x, 0.8, 0, 0.5, 0.6, 0.7, S.paintYellow, { bevel: 0.05 }); g.cyl(x, 0.8, 0, 0.28, 0.28, 0.9, S.steel, 14, { pitch: Math.PI / 2 }); } g.box(1.2, 0.2, 0.6, 0.36, 0.4, 0.36, S.plasticBlue); g.box(0.6, 0.2, 0.62, 0.36, 0.4, 0.36, S.plasticWhite); g.rod(-1, 0.03, 0.7, -0.2, 0.06, 0.4, 0.02, S.woodPale, 5);
   } },
+  /** Klec na zvíře (nebo na něco jiného). Přední strana míří na +z. */
+  cage: { size: [1.5, 1.35, 1.5], mat: 'metal', dyn: true, see: false, model: (g) => {
+    g.box(0, 0.04, 0, 1.5, 0.08, 1.5, S.steelDark); g.box(0, 1.32, 0, 1.5, 0.06, 1.5, S.steelDark); for (const [ax, az, bx, bz] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]] as const) for (let i = 0; i < 9; i++) { const t = i / 9; g.rod((ax + (bx - ax) * t) * 0.72, 0.06, (az + (bz - az) * t) * 0.72, (ax + (bx - ax) * t) * 0.72, 1.3, (az + (bz - az) * t) * 0.72, i ? 0.014 : 0.03, S.steel, 5); } g.box(0, 0.75, 0.74, 0.24, 0.16, 0.05, S.brass, { bevel: 0.02 }); g.box(0, 1.1, 0.75, 0.5, 0.16, 0.02, S.paper);
+  } },
+  /** Vítězná porce pod stříbrným poklopem. */
+  cloche: { size: [0.6, 1.4, 0.6], mat: 'metal', cols: [[0, 0, 0, 0.6, 1.0, 0.6]], model: (g) => {
+    g.cyl(0, 0, 0, 0.26, 0.2, 0.96, S.corpTeal, 18); g.cyl(0, 0.96, 0, 0.3, 0.3, 0.03, S.chrome, 22); g.lathe(0, 0.99, 0, [[0.24, 0], [0.23, 0.12], [0.16, 0.22], [0.04, 0.26], [0, 0.26]], S.chrome, 22); g.ball(0, 1.28, 0, 0.03, 0.03, 0.03, S.brass, 8);
+  } },
+  /** Kus dálnice: čtyřicet metrů asfaltu se svodidly a lampou. Jede pod kamiony dozadu. */
+  road_strip: { size: [18, 9, 40], mat: 'stone', cols: [], solid: false, dyn: true, model: (g) => {
+    g.box(0, -0.1, 0, 18, 0.2, 40, S.asphalt); for (let i = 0; i < 5; i++) for (const x of [-2.9, 2.9]) g.box(x, 0.012, -17 + i * 8, 0.16, 0.012, 3.6, S.linePaint); for (const x of [-7.4, 7.4]) { g.box(x, 0.012, 0, 0.18, 0.012, 40, S.linePaint); g.box(x * 1.1, 0.62, 0, 0.08, 0.32, 40, S.steel, { bevel: 0.02 }); for (let i = 0; i < 10; i++) g.box(x * 1.115, 0.32, -18 + i * 4, 0.1, 0.64, 0.12, S.steelDark); }
+    for (let i = 0; i < 7; i++) { const x = ((i * 37) % 13) - 6, z = ((i * 53) % 38) - 19; g.box(x, 0.008, z, 0.9 + (i % 3) * 0.5, 0.012, 0.5, S.asphaltDry); } g.rod(-8.8, 0, 4, -8.8, 7.6, 4, 0.09, S.steelDark, 7); g.rod(-8.8, 7.6, 4, -6.4, 8.1, 4, 0.06, S.steelDark, 6); g.box(-6.1, 8.05, 4, 0.8, 0.12, 0.3, glow(0xffb060, 9));
+    for (let i = 0; i < 6; i++) { const x = (i % 2 ? 1 : -1) * (11 + (i * 5) % 4), z = -17 + i * 6.6; g.rod(x, 0, z, x, 2.2, z, 0.12, S.bark, 6); g.cyl(x, 1.4, z, 1.3, 0, 3.8, S.pine, 7); }
+  } },
+  /** Most nízko nad dálnicí. */
+  overpass: { size: [20, 7, 3], mat: 'stone', cols: [], solid: false, dyn: true, model: (g) => {
+    g.box(0, 3.55, 0, 20, 1.5, 3, S.concrete, { bevel: 0.05 }); for (const x of [-8.6, 8.6]) g.box(x, 1.4, 0, 1.1, 2.9, 2.2, S.concreteDark); g.box(0, 2.98, -1.53, 6, 0.44, 0.04, S.paintYellow); for (let i = 0; i < 9; i++) g.box(-2.7 + i * 0.68, 2.98, -1.56, 0.28, 0.44, 0.02, S.plasticBlack, { roll: 0.5 }); for (const x of [-1, 1]) g.box(x * 3.6, 2.98, -1.56, 0.3, 0.3, 0.04, glow(0xff3018, 6)); g.box(0, 4.6, 0, 20, 0.7, 0.12, S.concreteLight);
+  } },
+  /** Vagon silničního vlaku: plošina, nápravy, lucerny. Horní hrana je ve výšce 1.2. */
+  flatbed: { size: [4.6, 1.2, 12], mat: 'metal', cols: [[0, 0, 0, 4.6, 1.15, 12]], top: true, model: (g) => {
+    g.box(0, 1.05, 0, 4.6, 0.26, 12, S.corpDark, { bevel: 0.03 }); g.box(0, 1.185, 0, 4.4, 0.02, 11.8, S.grate); g.box(0, 0.75, 0, 1.2, 0.34, 11.4, S.iron); for (const x of [-1.7, 1.7]) for (const z of [-4.6, -3.4, 3.4, 4.6]) { g.cyl(x, 0.5, z, 0.5, 0.5, 0.42, S.rubber, 16, { roll: (-Math.sign(x) * Math.PI) / 2 }); } for (const x of [-2.31, 2.31]) for (let i = 0; i < 5; i++) g.box(x, 1.05, -5 + i * 2.5, 0.03, 0.09, 0.24, glow(i % 2 ? 0xffa020 : 0x40e0d0, 5)); g.box(0, 0.7, 6.5, 0.24, 0.16, 1.6, S.steel); g.box(0, 0.98, -6.02, 3.8, 0.12, 0.03, glow(0xff2a18, 4));
+  } },
 });
