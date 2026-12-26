@@ -1,0 +1,145 @@
+@title = Black Tie
+@ep.t = BLACK TIE
+@ep.s1 = Hotel Grand Halloran, Noc vděčnosti
+@ep.t2 = NÁHODNÁ KONTROLA STROPU
+@h_pravidla = Pravidla večera platí hned. Nahoře vidíš, které právě běží a jak dlouho.
+@h_strepy = Tři vrátky drží lustr. A tím i toho, kdo na něm visí.
+@rule.nebehat = § NEBĚHAT
+@rule.stat = § PŘI PŘÍPITKU SE STOJÍ
+@rule.nekrcit = § NEKRČIT SE
+@rule.nezbran = § ODLOŽIT ZBRAŇ
+@rule.netocit = § NEOHÁNĚT SE
+@t_artie = Najdi číšníka Artieho
+@t_jed = Bar: kapky do Wrenova šampaňského
+@t_dopis = Psací stolek: dopis od ctitelky
+@t_vytah = Kuchyň: výtah na jídlo do salonku
+@t_wren = Percy Wren, hlavní pojistný matematik
+@t_vratky = Povol tři vrátky lustru
+@t_odvaha = Artie sbírá odvahu
+@t_ven = Odejít, než přijede vedení
+@way.vratek = {n}. vrátek
+@use.kapky = Přidat kapky
+@use.dopis = Napsat dopis
+@use.jidlo = Vlézt do výtahu na jídlo
+@use.vratek = Povolit vrátek
+@how.wren = Pojistný matematik. Spočítal si to špatně.
+@how.artie = Poslední jiskra v hotelu Grand Halloran
+
+== base
+{f:sig_told} THEO: Sam si stěžoval na bělidlo. Že z něj svědí ruce. A teď v něm bydlím.
+{!f:sig_told} THEO: Nemluvím s ní. Řekněte jí, že jí to jméno na dveřích sluší.
+MAGGIE: Switchboard. Místnost, kde určují, na koho to spadne. Klíč nosí hlavní matematik Percy Wren.
+JO/DANNY: A Percy Wren jednou za rok chodí ven. Dneska.
+
+== base.jo
+JO: Hraběnka Varga má dnes na gala večeru vlastní židli. Zdědila jsem ji po sobě.
+JO: Jedno pravidlo. Neříkejte „já jsem ta s tou zbraní“. Minule to řekl Danny.
+
+== prichod
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Smoking půjčovna, zbraně v dodávce. Vypadáme jako lidi, co mají penzi.
+MISSDEMEANOR: Vítejte na Noci vděčnosti! Jsem Miss Demeanor a dohlížím na slušnost. Pravidla visí na tabuli. Mění se bez upozornění, porušení bolí.
+{here:danny} DANNY: Líbí se mi. To je asi špatně.
+
+== p_nebehat
+MISSDEMEANOR~: Od této chvíle se neběhá!
+MISSDEMEANOR~: Paragraf tři: spěch je neúcta!
+
+== p_stat
+MISSDEMEANOR~: Přípitek! Všichni stojí! Nikdo se nehne!
+MISSDEMEANOR~: Vážení hosté, na naše dárce. Stát.
+
+== p_nekrcit
+MISSDEMEANOR~: Krčení je přiznání viny! Narovnat!
+MISSDEMEANOR~: Záda rovně! Fotí se to!
+
+== p_netocit
+MISSDEMEANOR~: Od teď se nikdo neohání! Ani v sebeobraně!
+MISSDEMEANOR~: Rozpřahování zakázáno!
+
+== porusil
+MISSDEMEANOR~: Vidím vás. Křeč je zdarma.
+MISSDEMEANOR~: Zapsáno! Druhý stupeň se účtuje.
+
+== artie
+ARTIE: Chlebíček? Je s kaviárem. Kaviár je z dýně, ale tváří se.
+ARTIE: Vy nejste hosti. Hosti nekoukají na východy. Já taky ne, a to jsem tu desátým rokem.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Vy jste býval Live Wire.
+ARTIE: Osm minut slávy a deset let splátek. Zbyla mi jedna jiskra. Šetřím si ji na důchod.
+ARTIE: Wren sedí u okna. Pije jen to, co mu nalijou, chodí jen za tím, kdo mu napíše, a v salonku telefonuje mamince. Vyberte si.
+
+== jde_t_jed
+WREN: Promiňte. Nějak mi… kde tu máte umývárnu?
+
+== jde_t_dopis
+WREN: „Balkon. Obdivovatelka vašich tabulek.“ …Mých tabulek?
+
+== jde_t_vytah
+WREN~: Ano, mami. Ne, mami. Nejedl jsem. Mami, oni mě tu mají rádi.
+
+== wren
+WREN: Á. Vy budete z té druhé strany rovnice.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Klíč ke Switchboardu.
+WREN: Je na řetízku. Já nikoho nezabíjím, víte. Já jen počítám, aby toho bylo co nejmíň. Průměrně zachráním tři celé dva lidí denně.
+{here:theo} THEO: A kdo platí?
+{!here:theo} MAGGIE/DANNY/RUTH/JO/BISHOP: A kdo to platí?
+WREN: Ti, kdo by platili stejně. Jen později. Matematicky je to skoro soucit.
+?0 Umlčet ho => zabit
+?0 Vzít klíč a zavřít ho => zamknout
+
+== wren/zabit
+WREN: To je… v toleranci.
+
+== wren/zamknout
+WREN: Děkuji. Já budu tedy počítat do sta a pak budu křičet. To je myslím férové.
+
+== kapka
+MISSDEMEANOR: Kapka krve na bílém ubruse. Paragraf osm.
+MISSDEMEANOR: Nikdo neodejde, dokud nezjistím, čí je. Pane Chandelier, buďte tak laskav a posviťte nám.
+
+== nahore
+CHANDELIER~: Dívejte se nahoru! Všichni se dívejte nahoru! Já jsem ten strop!
+CHANDELIER~: Chandelier. Rozsvítím každou společnost. A pak ji uhasím.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Visí na třech lanech. Tři vrátky u zdi.
+ARTIE: Já… já bych měl. Dejte mi minutku. Já to v sobě najdu.
+
+== vratek1
+CHANDELIER~: Kdo mi hýbe s večerem?
+
+== vratek2
+CHANDELIER~: Ne! Tohle je nosné! JÁ jsem nosný!
+
+== jiskra
+ARTIE: Dobře. Mám ji. Je pořád tam. Podívejte, svítí.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Artie, počkejte, ještě vrátek…
+ARTIE: Deset let nosím tácy pod tímhle lustrem. Dovolte.
+
+== odroceno
+MISSDEMEANOR: Večírek je odročen. Tohle je porušení úplně všech pravidel, včetně těch, která jsem ještě nenapsala.
+MISSDEMEANOR: Uvidíme se u voleb.
+
+== artie_zije
+ARTIE: Vy jste to zvládli bez ní. Já ji pořád mám. Pořád je tam!
+ARTIE: Víte co? Já dneska nedonesu ty chlebíčky.
+
+== beige
+BEIGE: Dobrý večer. Promiňte. Já tu stojím celou dobu.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Kdo to řekl?
+BEIGE: Beige. U dveří. U stolu. Vedle toho pána, když… já jsem to všechno viděl. Můžu to dosvědčit. Nikdo se mě nezeptá.
+BEIGE: Nechci peníze. Jen kdybyste… kdyby si mě někdo všiml.
+?0 Podat mu ruku. „Beige. Pamatuju si vás.“ => pustit
+?0 Svědek je svědek => zabit
+
+== beige/pustit
+BEIGE: Vážně? Vy jste… vy se díváte přímo na mě. To je zvláštní. To je hezké.
+
+== beige/zabit
+BEIGE: Aha. No. Aspoň jste se podíval…
+
+== beige_mrtvy
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Kde vlastně leží?
+{here:theo} THEO: Kdo?
+
+== beige_pryc
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Kam šel?
+{here:theo} THEO: Kdo?
+{!here:theo} MAGGIE/DANNY/RUTH/JO/BISHOP: Máme klíč. Jedeme.

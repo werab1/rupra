@@ -1,0 +1,141 @@
+@title = Don't Say Her Name
+@ep.t = DON'T SAY HER NAME
+@ep.s1 = Opera Halloran, odposlouchávací stanice
+@ep.s2 = SÁL TISÍCE CÍVEK
+
+@h_metro = Tenderfoot cítí kroky. Jdi, jen když tiká metronom. Když utichne, stůj. Potichu, nikdo ani slovo.
+@h_hearsay = Slyší každou větu se svým jménem. Přezdívku ne. Ticho nesnese a svůj hlas taky ne.
+@g_jdi = TIKÁ: jdi
+@g_stuj = TICHO: stůj
+@t_jeviste = Dojdi k metronomu
+@t_slade = Kdo to tam popotahuje?
+@t_kapky = Najdi Sladeovi kapky do nosu
+@t_dvere = Dveře do odposlechu
+@w_prezdivka = Přepiš tabuli podnětů
+@w_kabina = Pusť ji do kabiny ticha
+@w_podcast = Pusť jí do reproduktorů Nikkin podcast
+@way.prezdivka = Přezdívky místo jména
+@way.kabina = Kabina ticha
+@way.podcast = Přetížení
+@use.suplik = Prohledat šuplík
+@use.kapky10 = Dát Sladeovi kapky
+@use.propustka = Přiložit Sladeovu propustku
+@use.prezdivky = Přepsat podněty
+@use.kabina = Otevřít kabinu ticha
+@use.podcast = Zapojit telefon do zesilovače
+@suplik_nic0 = Líčidlo, rtěnka, cizí zub.
+@suplik_nic1 = Partitura. Žádné kapky.
+@suplik_kapky = Kapky do nosu, příchuť máta.
+@how.slade = Kýchl v sále Hearsay
+
+== base
+NIKKI~: Jmenuju se Nikki Dane a tohle je Pravda po půlnoci! Dnešní téma: Kdo vás slyší, když…
+MAGGIE [lístek]: VYPNI TO.
+THEO/DANNY/RUTH [lístek]: Co se děje?
+MAGGIE [lístek]: Hearsay slyší každou větu, ve které je její jméno. Celé město. Kdo ho řekne, ten do hodiny zaplatí nebo zmizí.
+JO/DANNY/BISHOP [lístek]: Takže ho neříkat. To jde. Jak se jmenuje?
+MAGGIE [lístek]: …
+
+== base.ruth
+RUTH [lístek]: Konečně mise pro mě.
+RUTH [lístek]: Sluchátko nechávám doma. Vy nikdo nikdy neříkáte nic, co by stálo za baterku.
+
+== base.frankie
+FRANKIE [lístek]: Mám trička „PŠŠT“. Dvacet babek. Pro vás dvacet pět.
+
+== vchod
+MAGGIE/THEO/DANNY/JO/BISHOP [g_hush,lístek]: Od teď ani slovo.
+RUTH/MAGGIE/THEO/DANNY/JO/BISHOP [g_sign1,lístek]: Na jevišti sedí Tenderfoot. Bosá. Cítí každý krok ve městě.
+MAGGIE/THEO/DANNY/JO/BISHOP [g_sign2,lístek]: A co ten metronom?
+RUTH/MAGGIE/THEO/DANNY/JO/BISHOP [g_sign1,lístek]: Asi aby slyšela něco jinýho než nás všechny.
+
+== slysim
+TENDERFOOT [lístek]: Levá noha. Osmdesát kilo. Stůj.
+TENDERFOOT [lístek]: Tohle nebylo v taktu.
+
+== tender
+TENDERFOOT [lístek]: Vím o vás od křižovatky. Jeden z vás kulhá a dělá, že ne.
+TENDERFOOT [lístek]: Šest milionů lidí. Všichni někam jdou. Nohy mě bolí za všechny.
+?0 (sundat si boty) => boty
+?0 (položit zbraň na zem) => zbran
+?0 (ukázat na hodinky) => hodinky
+
+== tender/boty
+TENDERFOOT [lístek]: Zdvořilé. Studí to, co?
+
+== tender/zbran
+TENDERFOOT [lístek]: Děkuji. Železo dělá v podlaze hrozný randál.
+
+== tender/hodinky
+TENDERFOOT [lístek]: Půl jedenácté? Ne. Myslíte „spěcháme“. To tady spěchá každý.
+TENDERFOOT [lístek]: V chodbě jeden hlídač, těžký, levé koleno. A ona ví, že jste tady. Kýchl vám společník.
+
+== slade
+SLADE [lístek]: Slade. Padělám. Tuhle větu jsem nepsal já.
+MAGGIE/THEO/DANNY/JO/BISHOP/RUTH [g_sign1,lístek]: Propustka do odposlechu?
+SLADE [lístek]: Mám. Je krásná. Problém: PRACH. Alergie. Každých deset minut kýchnu jako dělo. Kapky jsou v některé šatně.
+SLADE [g_sign2,lístek]: Prosím. Já tam uvnitř nechci kýchnout.
+
+== ulevilo
+SLADE [lístek]: Cítím mátu. Cítím ŽIVOT.
+
+== propustka
+SLADE [lístek]: Podpis ředitele, razítko, vodoznak. A volný nos.
+
+== svedi
+SLADE [lístek]: Já to vydržím. Já to… vydržím.
+
+== sal
+HEARSAY: Vím, že tu jste. Neříkáte nic. To je tak ohleduplné, že je mi z toho skoro do smíchu.
+HEARSAY: Šest milionů pusinek a každá mě pomlouvá. Říkají moje jméno, když se hádají. Když se modlí. Když se chlubí, že se mě nebojí.
+MAGGIE/THEO/DANNY/JO/BISHOP/RUTH [g_sign1,lístek]: Tabule. Kabina. Zesilovač. Dvě ze tří.
+
+== kychnuti
+SLADE: Hhh… hhhá… HEPČÍ!
+HEARSAY: Na zdraví.
+
+== prezdivky
+MAGGIE/THEO/DANNY/JO/BISHOP/RUTH [lístek]: Od teď jsi „Ta s ušima“.
+HEARSAY: Kdo… kdo je Ta s ušima? O kom to mluví? Mluví o MNĚ?
+
+== kabina
+HEARSAY: Co je to za… tady nic není. Tady NIC NENÍ. Pusťte mě! …Nebo ještě chvilku.
+
+== podcast
+NIKKI~: Hearsay! Hearsay, Hearsay, Hearsay! May Laurenová, bytem Opera, přízemí! HEARSAY! A teď reklama!
+
+== neslysim
+HEARSAY: Neslyším vás! Kde jste? Řekněte něco!
+
+== pul
+HEARSAY [křičí]: MLUVTE!
+
+== klid
+HEARSAY: Oni tam venku mlčí. Všichni?
+RUTH/MAGGIE/THEO/DANNY/JO/BISHOP: Ne. Jen je neslyšíš.
+HEARSAY: První věta, kterou mi dneska někdo řekl do očí.
+
+== graft
+HEARSAY: Až to vytáhnete… bude to potom pořád takhle? Takhle ticho?
+
+== graft.op
+HEARSAY: Slyším kapat vodu. Je to jen voda. Nikdo o mně nic neříká.
+
+== graft.end
+HEARSAY: Jedenáct let jsem nespala. Vím o vašem městě všechno. Kdo koho, za kolik, kdy. Nikomu to neřeknu. Nechci už nikdy nic říct.
+?0 Nechat ji v tichu => spare
+?0 Moc toho ví => kill
+
+== graft.spare
+HEARSAY: Děkuju. Můžete… prosím vás, můžete nic neříkat?
+
+== graft.kill
+MAGGIE/THEO/DANNY/JO/BISHOP/RUTH [lístek]: Ticho má mít každý.
+
+== graft.dead
+MAGGIE/THEO/DANNY/JO/BISHOP/RUTH [lístek]: Přestala poslouchat uprostřed věty.
+
+== konec
+{f:slade_ok} SLADE [lístek]: Mám u vás podpis. Libovolný.
+RUTH/MAGGIE/THEO/DANNY/JO/BISHOP: Můžeme už mluvit?
+MAGGIE/THEO/DANNY/JO/BISHOP/RUTH [g_hush,lístek]: Ještě chvíli ne.
