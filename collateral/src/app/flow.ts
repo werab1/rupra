@@ -8,7 +8,7 @@ import { baseStage } from '../story/base';
 import { episode, EPISODES } from '../story/episodes';
 import type { EpisodeDef } from '../story/episodes/def';
 import { MENU_STAGE } from '../story/menuscene';
-import { alive, newStory, replayState, seasonOf, type StoryState } from '../story/state';
+import { alive, newStory, replayState, seasonOf, type StoryState, joins } from '../story/state';
 import { parseTalk, type Script } from '../story/talk';
 import { armsScreen, barScreen, opScreen, pairScreen, wallScreen } from '../ui/screens/hub';
 import { cardsScreen, confirmScreen, failScreen, menuScreen, savesScreen, textScreen, warnScreen } from '../ui/screens/menu';
@@ -57,7 +57,7 @@ export class Flow {
     const fixed = e.crew?.(s); if (fixed && fixed.length) { const p = fixed.filter((m) => alive(s, m)); if (p.length >= 2) s.pair = [p[0]!, p[1]!]; else if (p.length === 1) s.pair = [p[0]!, s.pair.find((q) => q !== p[0]) ?? 'theo']; }
     while (s.stage <= e.stages.length) { const st = e.stages[s.stage - 1]!; const r = await this.stage(s, e, st, s.stage); if (r !== 'done') return r; s.stage++; await save(); }
     const pay = Math.round(180 + e.n * 14 + (s.stats.kills - (s.flags['t.k'] ?? 0)) * 9 + (s.guests[e.guest] === 'saved' ? 150 : 0)); s.money += pay; s.done = [...new Set([...s.done, e.n])]; s.fame += 1; const q: Tally = { was: { ledger: s.flags['t.l'] ?? 0, money: s.flags['t.m'] ?? 0, coh: s.flags['t.c'] ?? 50, heat: s.flags['t.h'] ?? 0, kills: s.flags['t.k'] ?? 0 }, pay }; a.audio.menu('grave'); await a.ask<number>((d) => billScreen(a, s, e, q, () => d(0)));
-    s.heat = clamp(s.heat - 0.8, 0, 5); for (const m of MEMBERS) { const p = s.party[m]; if (alive(s, m)) p.hp = Math.min(1, p.hp + 0.35); } s.ep++; s.stage = 0; s.season = seasonOf(Math.min(40, s.ep)); const mt = this.meta; mt.maxEp = Math.max(mt.maxEp, s.ep); for (const h of e.heroes) if (!mt.seen.includes(h)) mt.seen.push(h); if (!mt.seen.includes('g_' + e.guest)) mt.seen.push('g_' + e.guest); await saveMeta(mt); if (!o.solo) await save(); return 'done';
+    s.heat = clamp(s.heat - 0.8, 0, 5); for (const m of MEMBERS) { const p = s.party[m]; if (alive(s, m)) p.hp = Math.min(1, p.hp + 0.35); } s.ep++; joins(s); s.stage = 0; s.season = seasonOf(Math.min(40, s.ep)); const mt = this.meta; mt.maxEp = Math.max(mt.maxEp, s.ep); for (const h of e.heroes) if (!mt.seen.includes(h)) mt.seen.push(h); if (!mt.seen.includes('g_' + e.guest)) mt.seen.push('g_' + e.guest); await saveMeta(mt); if (!o.solo) await save(); return 'done';
   }
   /** Jedna etapa, s opakováním po smrti. */
   async stage(s: StoryState, e: EpisodeDef, st: StageDef, i: number): Promise<StageEnd> {

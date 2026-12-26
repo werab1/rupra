@@ -64,8 +64,8 @@ export function* removal(m: Mission, id: HeroId, a: Actor, o: { talk: string; la
 const yawTo = (a: Actor, b: Actor): number => Math.atan2(b.x - a.x, b.z - a.z);
 
 /** Odnese živý náklad na místo. Kdo nese, nebojuje; útokem ho položí a jde ho zvednout znovu. */
-export function* haul(m: Mission, id: string, a: Actor, to: Spot, o: { k?: 0 | 1; r?: number; label?: string; done?: () => boolean; onLift?: (by: Actor) => void } = {}): Gen {
-  const w = m.w, p = m.at(to), R = o.r ?? 2.4; const t = m.task(id, 'go', { a, r: 1.8 }); let n = 0; const u = 'h_' + id; const lift = (): void => { offer(m, u, a, o.label ?? 'use.carry', (by) => { m.bear(by, a, o.k ?? 1); w.dropUse(u); t.a = null; t.x = p.x; t.y = p.y; t.z = p.z; t.r = R; if (!n++) o.onLift?.(by); }, { r: 1.9 }); }; lift(); const was = m.bot;
+export function* haul(m: Mission, id: string, a: Actor, to: Spot, o: { k?: 0 | 1; r?: number; label?: string; opt?: boolean; done?: () => boolean; onLift?: (by: Actor) => void } = {}): Gen {
+  const w = m.w, p = m.at(to), R = o.r ?? 2.4; const t = m.task(id, 'go', { a, r: 1.8, opt: !!o.opt }); let n = 0; const u = 'h_' + id; const lift = (): void => { offer(m, u, a, o.label ?? 'use.carry', (by) => { m.bear(by, a, o.k ?? 1); w.dropUse(u); t.a = null; t.x = p.x; t.y = p.y; t.z = p.z; t.r = R; if (!n++) o.onLift?.(by); }, { r: 1.9 }); }; lift(); const was = m.bot;
   m.bot = () => { const l = m.lead, c = a.rides; if (c) return c === l ? { x: p.x, z: p.z, y: p.y, near: R * 0.6, walk: !w.actors.some((q) => q.alive && w.hostile(l, q) && !q.ignore && w.aware(q) >= 1 && q.st !== 'wounded' && q.dist(l) < 15 && w.site.sp.los(l.x, l.y + 1.3, l.z, q.x, q.y + 1.3, q.z, 4)) } : null; return { x: a.x, z: a.z, y: a.y, use: true, near: 1.1 }; };
   for (;;) { const c = a.rides; if (c && hyp(c.x - p.x, c.z - p.z) < R && Math.abs(c.y - p.y) < 1.5) { m.end(t); w.dropUse(u); m.bot = was; return; } if (o.done?.()) { m.end(t); w.dropUse(u); m.bot = was; return; } if (!c && !w.uses.some((q) => q.id === u && !q.off)) { w.dropUse(u); t.a = a; lift(); } yield 0.05; }
 }

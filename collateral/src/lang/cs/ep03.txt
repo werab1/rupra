@@ -1,0 +1,153 @@
+@title = Stunt Double
+@ep.t = STUNT DOUBLE
+@ep.s1 = Halcyon Pictures, plac č. 9
+@name.asistent = Asistent režie
+@name.komparz1 = Komparzistka
+@t_karavan = Najdi karavan číslo 11
+@t_naloze = Odpoj nálože s cizí páskou
+@t_kaskaderi = Přežij „záběr“
+@t_kaskaderi2 = Druhá klapka
+@t_rozpis = Rozpis natáčení na stole
+@t_klece = Otevři klece Ztrát a nálezů
+@t_otto = Odtáhni Otta od kamery
+@t_brana = Z placu, než to bouchne
+@g_klapka = Do klapky
+@g_naloze = Hlavní odpal
+@use.cizi = Odpojit nálož (bílá páska, čerstvá)
+@use.nase = Nálož (modrá páska D. C.)
+@use.klec = Urazit zámek
+@use.odtahnout = Odtáhnout Otta
+@odpojeno = Ostrá nálož odpojena ({n}/3)
+@atrapa = Atrapa. Danny by z tebe měl radost.
+@mrtvi = Ostrých náloží nechaných na place: {n}
+@klec1 = Klec 1: zuby, prsteny, jedna protéza
+@klec2 = Klec 2: nože z Pomsty v přístavu I až VII
+@klec3 = Klec 3: všechno, co chybělo při inventuře 1986
+@way.klece = Otevřít tři klece, ať má co volat zpátky
+@fail_plac = Plac č. 9 šel do vzduchu i s tebou. Otto to má na filmu.
+@how.otto = Zůstal u kamery. Záběr je ostrý.
+@how.rukavicka = Vrácena rukavička, i s obsahem
+
+== base.ruth
+RUTH: Ruth Blackwell. Pitvala jsem polovinu tohohle města a druhou mám rozepsanou.
+THEO: Maggie říkala, že jste v důchodu.
+RUTH: To jsem taky. Ale v pětapadesáti úmrtních listech jsem našla stejnou minutu. Tak jsem si vzala skalpel a neodevzdala průkazku.
+RUTH: Kdybych se tvářila, že tě neposlouchám, neposlouchám. Vypínám si to.
+
+== base.maggie
+MAGGIE: V Halcyon Pictures točí záchranu, která se ještě nestala. Mají tam dvojníka číslo jedenáct.
+MAGGIE: Zajímá mě, co se stalo číslům jedna až deset.
+
+== komparz
+ASISTENT: Komparz? Jdete pozdě. Umíráte od devíti.
+MAGGIE/RUTH/THEO: Kdo hraje hrdinu?
+ASISTENT: Počítač. My točíme jen lidi kolem. Hrdinu vlepíme, až bude vědět, kde byl.
+
+== role
+ASISTENT: Mám tři role: truchlící, svědek a druhá mrtvola zleva.
+?10 Truchlící => truchlici
+?10 Svědek => svedek
+?10 Druhá mrtvola zleva => mrtvola
+
+== role/truchlici
+ASISTENT: Truchlit začnete až po výbuchu. Minule začali před ním a museli jsme je dotočit z dálky.
+
+== role/svedek
+ASISTENT: Svědek má jednu větu: „Přiletěl jako anděl.“ Prosím bez ironie.
+
+== role/mrtvola
+ASISTENT: Výborně. Lehněte si, kam padnete.
+
+== vana
+DANNY: Jestli jste z pojišťovny, tak je mi líp. Jestli z výroby, tak hůř.
+{here:maggie} MAGGIE: Danny Cade. Dvojník číslo jedenáct.
+{!here:maggie} RUTH/THEO: Danny Cade? Dvojník číslo jedenáct?
+DANNY: Kvůli tomu číslu sem lidi moc nechodí. Prvních deset umřelo při práci. Já umírám taky, ale mám to rozložený na splátky.
+{here:ruth} RUTH: Ta vana je plná ledu.
+{!here:ruth} THEO/MAGGIE: Ležíš v ledu.
+DANNY: V ledu, v ibuprofenu a v pětadvacátým přesčasu.
+
+== pasky
+DANNY: Poslouchejte. Na place je šest náloží. Moje jsou atrapy: prach, konfety, trocha bengálu. Lepím je modrou páskou a podepisuju.
+DANNY: Dneska ráno jsem je přepočítával. Tři mají bílou. Bílou já nemám. Bílou maj na skladě s nápisem „neotvírat“.
+{here:theo} THEO: Někdo chce, aby komparz opravdu umřel.
+{!here:theo} MAGGIE/RUTH: Někdo chce, aby komparz opravdu umřel.
+DANNY: Říkají tomu autenticita. Do klapky je minuta a kousek. Já se zvednu, jen co najdu nohy.
+
+== klapka_brzy
+OTTO [křičí]: Minuta do klapky! Kdo se podívá do kamery, bude z něj asfalt!
+
+== akce
+OTTO [křičí]: Tramvaj! Déšť! Matka s kočárem! A… AKCE!
+
+== zle
+DANNY [křičí]: Tohle nebyly moje! Tohle nebyly moje!
+
+== dobre
+OTTO [křičí]: Kde mám výbuchy?! Kdo mi ukradl výbuchy?! Pošlete tam ty druhý kaskadéry!
+
+== kdo
+DANNY: Tyhle chlapy neznám. Kaskadér se učí padat. Tihle se učili, aby padali ostatní.
+
+== rozpis
+{here:theo} THEO: Tohle není scénář. To je jízdní řád.
+{!here:theo} RUTH/MAGGIE: Tohle není scénář. To je jízdní řád.
+{here:maggie} MAGGIE: Čti.
+{here:theo} THEO: „Mirror Square, zkouška tři z pěti. Tramvaj číslo devět, 14:40. Plánované ztráty: třicet jedna.“
+{!here:theo} RUTH/MAGGIE: „Mirror Square, zkouška tři z pěti. Tramvaj číslo devět, 14:40. Plánované ztráty: třicet jedna.“
+DANNY: Je to kopie jedna ku jedný. Lavičky, koše, i ta cedule, co jí chybí šroub. Říkal jsem si, že na film je to zbytečně pečlivý.
+{here:ruth} RUTH: Oni tu nenatáčejí záchranu. Oni ji zkoušejí.
+{!here:ruth} MAGGIE/THEO: Oni tu nenatáčejí záchranu. Oni ji zkoušejí.
+OTTO~: Konec přestávky! Sežeňte mi někoho, kdo tu po sobě uklidí ty důkazy!
+
+== ztratila
+LOSTFOUND: Slečno! Něco jste tu ztratila. Rukavičku, že ano? Levou.
+KOMPARZ1: Já… já žádnou rukavičku…
+LOSTFOUND: Ale máte ji doma v zásuvce. Já ji cítím. Hned bude tady. I s cestou, kudy poletí.
+
+== predstaveni
+LOSTFOUND: Lost and Found, vrácení do vlastních rukou. Ztratili jste tu dneska spoustu kulek. Všechny mají svoje majitele. Jen v nich ještě nejsou.
+DANNY: Točil jsem s ním dvojku. Vrátil číslu sedm zub. Zezadu.
+DANNY: Maj tu tři klece, kde se čtyřicet let hromadí, co se na place poztrácelo. Kdyby je někdo otevřel a on si to zavolal všechno naráz…
+
+== vraci1
+LOSTFOUND: Tohle vám upadlo!
+
+== vraci2
+LOSTFOUND: Nálezné neberu. Beru jen nálezy.
+
+== nasel
+LOSTFOUND: Au. Tu krev bych prosil zpátky. Děkuji.
+
+== klec1
+DANNY: Jedna! Ježíši, to jsou moje zuby!
+
+== klec2
+DANNY: Dvě! Ještě tu poslední a bude mít plný ruce!
+
+== vsechno
+DANNY [křičí]: Hej, Nálezy! Tvoje sbírka je otevřená! Každej si bere!
+LOSTFOUND [křičí]: Nikdo si nic nebere! To je všechno moje! Všechno, co se tu kdy ztratilo… ke mně!
+
+== prichazi
+LOSTFOUND: Tak. A teď hezky po jedno…
+
+== nalezeno
+DANNY: Třicet dva snubních prstenů. Sedm nožů. Jedna tramvajenka.
+MAGGIE/RUTH/THEO: Aspoň se to našlo.
+
+== otto_konec
+OTTO [křičí]: To! Byl! ON! Ten záběr! Osmatřicet let na něj čekám!
+OTTO [křičí]: A teď celý náměstí! Všechno do vzduchu! Kamery běží, já běžím, nikdo neuhýbá!
+DANNY: Je napojenej na hlavní odpal. Ten chlap si sedl na vlastní poslední scénu. Odtáhni ho, nebo zůstane u kamery!
+
+== otto_nese
+OTTO: Pusť mě! Ještě není ostro! ...Nesmíš jít do záběru zády!
+
+== jedenacty
+{saved:otto} OTTO: Vy jste mi zničili film. …Je mi zima. Je tu někdo z kostýmů?
+{lost:otto} DANNY: Zůstal u kamery. Víte, co je nejhorší? Že to bude vypadat krásně.
+DANNY: Deset kluků přede mnou odešlo z týhle brány nohama napřed. Já jsem jedenáctej a jdu po svých.
+MAGGIE/RUTH/THEO: Můžeš jít s náma. Neplatíme. Občas to bolí.
+DANNY: To neříkej dvakrát, začnu se těšit.
+DANNY: Jenom jednu věc. To náměstí. Skutečný Mirror Square. Než tam něco spadne doopravdy, chci vědět, kdo je tam bude obsazovat.
