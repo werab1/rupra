@@ -5,8 +5,10 @@ import { FOES, type FoeId } from '../data/foes';
 import { KITS, MEMBERS, type HeroId, type KitId, type MemberId } from '../data/kits';
 import type { WeaponId } from '../data/weapons';
 import { alive, killMember, pick, type GuestId, type StoryState } from '../story/state';
+import { FEMF, personName, STRANGERS } from '../story/people';
 import { speaker, test, type Ctx, type Line, type Script } from '../story/talk';
 import type { Actor, Slot } from './actor';
+import type { Dmg } from './events';
 import { heroKill } from './herokill';
 import type { LevelData, Mark } from './leveldata';
 import { Civ, Mate } from './mate';
@@ -28,15 +30,21 @@ export const noMini = (): MiniIn => ({ x: 0, y: 0, dx: 0, dy: 0, a: false, b: fa
 export type MsgKind = 'title' | 'hint' | 'toast' | 'debt' | 'cut' | 'fail' | 'save' | 'graft' | 'card';
 export interface Msg { k: MsgKind; text: string; sub?: string; t?: number; data?: Record<string, string | number> }
 export interface StageDef { id: string; level: () => LevelData; run: (m: Mission) => Gen; /** hudební téma */ music?: string; room?: string }
+/** Jedno měřidlo pro libovolný stav scény. Od lo do hi je v pořádku. */
+export interface Gauge { text: string; v: number; lo: number; hi: number; bad?: boolean }
 interface Thread { g: Gen; w: Wait; t: number; end: boolean; name: string }
 
 /** Běh jedné etapy dílu: skript, úkoly, rozhovory, kamera. */
 export class Mission {
-  readonly w: World; readonly rng: Rng; readonly tasks: Task[] = []; line: Speech | null = null; picks: Picks | null = null; shot: Shot | null = null; bars = false; mini: Mini | null = null; mus = { id: '', lv: 0 }; msgs: Msg[] = []; failed = ''; done = false; next = false; auto = false; choose: ((o: { text: string; key: string }[]) => number) | null = null; readonly vars: Record<string, number | boolean> = {}; private threads: Thread[] = []; private cur: Thread | null = null; readonly npcs = new Map<string, Actor>(); fade = 0; fadeTo = 0; black = false; miniIn: MiniIn = noMini(); t = 0; private barkT = 0; private lastPick = ''; noFail = false; spotted = false; slowmo = 1; free = true; onlyLead = false; talkCam: { a: Actor; b: Actor | null; k: number } | null = null; seenStr = new Set<string>(); dead = false;
+  readonly w: World; readonly rng: Rng; readonly tasks: Task[] = []; line: Speech | null = null; picks: Picks | null = null; shot: Shot | null = null; bars = false; mini: Mini | null = null; mus = { id: '', lv: 0 }; msgs: Msg[] = []; failed = ''; done = false; next = false; auto = false; choose: ((o: { text: string; key: string }[]) => number) | null = null; readonly vars: Record<string, number | boolean> = {}; private threads: Thread[] = []; private cur: Thread | null = null; readonly npcs = new Map<string, Actor>(); fade = 0; fadeTo = 0; black = false; miniIn: MiniIn = noMini(); t = 0; private barkT = 0; private lastPick = ''; noFail = false; spotted = false; slowmo = 1; free = true; onlyLead = false; talkCam: { a: Actor; b: Actor | null; k: number } | null = null; /** souboj v rozhraní */ boss: { a: Actor; steps: { text: string; on: boolean }[] } | null = null; /** žádost o obrazovku: základna, volby */ panel: { id: string; data?: unknown; res: string | null } | null = null; skipGraft = false; seenStr = new Set<string>(); dead = false; /** běží střih na cizího člověka */ cutting = false; /** náklon kamery: předozadní, stranový */ sway: [number, number] = [0, 0]; /** násobek vzdálenosti kamery */ camK = 1; /** měřidlo v rozhraní */ gauge: Gauge | null = null;
   constructor(readonly s: StoryState, readonly level: LevelData, readonly script: Script, readonly strs: (k: string) => string, seed: number) {
-    this.rng = new Rng(seed); this.w = new World(level, DIFFS[s.diff], seed ^ 0x5bd1); wireSummons(this.w); const w = this.w; w.on.heroHit = (h, src, d) => { if (src.team !== 'crew' || this.noFail) return false; this.direct(h, src); void d; return true; }; w.on.down.push((a) => this.fell(a));
+    this.rng = new Rng(seed); this.w = new World(level, DIFFS[s.diff], seed ^ 0x5bd1); wireSummons(this.w); const w = this.w; w.on.heroHit = (h, src, d) => { if (src.team !== 'crew' || this.noFail) return false; this.direct(h, src); void d; return true; }; w.on.down.push((a) => this.fell(a)); w.on.death.push((a, d) => this.bookKill(a, d)); w.on.skill = (a, i) => { if (i === 2 && a.data.graft && a.team === 'crew') this.payGraft(a); };
   }
   t9(k: string, v?: Record<string, string | number>): string { this.seenStr.add(k); let q = this.script.str.get(k) ?? this.strs(k); if (v) for (const [a, b] of Object.entries(v)) q = q.replaceAll('{' + a + '}', String(b)); return q; }
+  /** Zapíše každého, koho zabila parta, se jménem. */
+  private bookKill(a: Actor, d: Dmg | null): void { if (a.drone || a.dog || a.team === 'crew' || a.hero || !d?.src || (d.src.team !== 'crew' && d.src.ctl < 0) || a.data.unnamed) return; const civ = a.team === 'civ'; const name = a.name && !a.name.startsWith('name.') ? a.name : personName(this.rng, /_(2|4|6|8|10|12)$/.test(a.look) || FEMF.has(a.kind)); this.s.ledger.push({ name, ep: this.s.ep, how: civ ? this.t9('hand.civ') : this.t9(d.fin ? 'hand.fin' : 'hand.' + d.type), via: 'hand' }); if (civ) { this.s.cruelty += 0.34; this.heat(0.25); } }
+  /** Ukradený Graft: bere život nositeli a hned i někomu cizímu. */
+  private payGraft(a: Actor): void { const g = this.s.graft; a.hp = Math.max(8, a.hp - a.maxHp * 0.2); a.data.graftHurt = this.t; this.w.emit({ k: 'fx', id: 'graftpay', x: a.x, y: a.y + 1.2, z: a.z, a }); const n = 1 + (this.rng.chance(0.4) ? 1 : 0); for (let i = 0; i < n; i++) this.debt(personName(this.rng), this.t9('str.' + this.rng.int(0, STRANGERS - 1)), 'offset'); const q = this.s.grafts.find((x) => x.id === g); if (q) { q.uses--; if (q.uses <= 0) { this.s.graft = null; a.data.graft = 0; a.skills[2] = null; this.toast('graft_dead'); } } }
   // ── běh skriptu ──
   start(run: (m: Mission) => Gen): void { this.threads.push({ g: run(this), w: 0, t: 0, end: false, name: 'main' }); }
   /** Spustí souběžnou větev. */
@@ -121,6 +129,8 @@ export class Mission {
   *dark(on: boolean, sec = 0.6): Gen { this.fadeTo = on ? 1 : 0; yield sec; }
   sfx(id: string, at?: Spot | Actor, v = 1): void { const p = at ? (typeof at === 'object' && 'hp' in at ? at : this.at(at as Spot)) : this.lead; this.w.emit({ k: 'sfx', id, x: p.x, y: p.y + 1, z: p.z, v }); }
   fx(id: string, at: Spot, r = 1, t = 1, y = 0): void { const p = this.at(at); this.w.emit({ k: 'power', a: this.lead, id, x: p.x, y: p.y + y, z: p.z, r, t }); }
+  /** Otevře obrazovku nad hrou a počká na odpověď. Bot dostane výchozí. */
+  *open(id: string, data?: unknown, def = 'ok'): Gen<string> { if (this.auto) { yield 0.02; return def; } const p = (this.panel = { id, data, res: null as string | null }); yield () => p.res !== null; this.panel = null; return p.res ?? def; }
   // ── následky ──
   flag(k: string, v = 1): void { this.s.flags[k] = v; } get(k: string): number { return this.s.flags[k] ?? 0; }
   coh(d: number): void { this.s.coh = clamp(this.s.coh + d, 0, 100); if (Math.abs(d) >= 3) this.msgs.push({ k: 'toast', text: this.t9(d > 0 ? 'coh_up' : 'coh_down') }); }
@@ -130,9 +140,9 @@ export class Mission {
   /** Zápis do účtu mrtvých. */
   debt(name: string, how: string, via: 'hand' | 'offset'): void { this.s.ledger.push({ name, ep: this.s.ep, how, via }); if (via === 'offset') this.msgs.push({ k: 'debt', text: name, sub: how }); }
   /** Střih na cizího člověka, na kterého dopadl následek. */
-  *offset(k: string, o: { look?: string; snd?: string; pose?: ClipId; prop?: string } = {}): Gen { const name = this.t9(k + '.n'), how = this.t9(k + '.t'); this.s.ledger.push({ name, ep: this.s.ep, how, via: 'offset' }); const was = this.bars; this.bars = true; this.msgs.push({ k: 'cut', text: name, sub: how, t: 5.2, data: { look: o.look ?? 'civ1', snd: o.snd ?? 'thud', pose: o.pose ?? '', prop: o.prop ?? '' } }); if (!this.auto) yield 5.2; else yield 0.05; this.bars = was; }
+  *offset(k: string, o: { look?: string; snd?: string; pose?: ClipId; prop?: string } = {}): Gen { const name = this.t9(k + '.n'), how = this.t9(k + '.t'); this.s.ledger.push({ name, ep: this.s.ep, how, via: 'offset' }); const was = this.bars; this.bars = true; this.msgs.push({ k: 'cut', text: name, sub: how, t: 5.2, data: { look: o.look ?? 'civ1', snd: o.snd ?? 'thud', pose: o.pose ?? '', prop: o.prop ?? '' } }); if (this.auto) yield 0.05; else { this.cutting = true; const t0 = this.t; yield () => !this.cutting || this.t - t0 > 6; this.cutting = false; } this.bars = was; }
   fail(k: string): void { if (this.failed || this.done || this.noFail) return; this.failed = k; this.s.stats.deaths++; }
-  private fell(a: Actor): void { if (a.team !== 'crew') return; this.w.st.downs++; if (a.ctl >= 0) this.handOver(a); if (this.w.crew.every((c) => c.st === 'down' || !c.alive)) this.w.later(1.6, () => { if (this.w.crew.every((c) => c.st === 'down' || !c.alive)) this.fail('fail_party'); }); }
+  private fell(a: Actor): void { if (a.team !== 'crew') return; this.w.st.downs++; a.data.downs = (a.data.downs ?? 0) + 1; if (a.ctl >= 0) this.handOver(a); if (this.w.crew.every((c) => c.st === 'down' || !c.alive)) this.w.later(1.6, () => { if (this.w.crew.every((c) => c.st === 'down' || !c.alive)) this.fail('fail_party'); }); }
   /** Předá řízení stojícímu parťákovi. */
   handOver(a: Actor): boolean { const o = this.w.crew.find((c) => c !== a && c.able && c.ctl < 0); if (!o || this.onlyLead) return false; const i = a.ctl; a.ctl = -1; o.ctl = i; o.it = { ...o.it, mx: 0, mz: 0 }; this.w.players[i] = o; this.w.order.k = 'follow'; this.w.emit({ k: 'swap', from: a, to: o }); return true; }
   /** Vykrvácení: do 16. dílu konec etapy, potom trvalá smrt. */

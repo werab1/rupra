@@ -1,0 +1,53 @@
+import type { Actor } from '../sim/actor';
+import type { HeroId, KitId } from '../data/kits';
+import { GraftMini } from './minis/graft';
+import type { FoeId } from '../data/foes';
+import type { Gen, Mission, Spot } from '../sim/mission';
+import { wake } from '../sim/spawn';
+import { hyp } from '../core/math';
+
+/** Skupina obyčejných lidí. Vzhledů je málo, ať se rychle načtou; rozestavení určují body nebo zóna. */
+export function crowd(m: Mission, tag: string, kind: string, n: number, where: readonly Spot[] | string, o: { mode?: 'stand' | 'wander' | 'cower' | 'flee'; loop?: Actor['loop']; variety?: number; yaw?: number; first?: number; look?: Spot } = {}): Actor[] {
+  const out: Actor[] = []; const v = o.variety ?? 5; for (let i = 0; i < n; i++) { let p: Spot; if (typeof where === 'string') { const z = m.level.zones[where]; if (!z) throw new Error(`${m.level.id}: chybí zóna ${where}`); let x = 0, y = 0; for (let k = 0; k < 14; k++) { x = m.rng.range(z.x0, z.x1); y = m.rng.range(z.z0, z.z1); if (out.every((a) => hyp(a.x - x, a.z - y) > 0.75) && m.w.site.sp.free(x, y, Math.max(0, z.y0 + 1), 0.35)) break; } p = { x, z: y, y: Math.max(0, z.y0 + 1), yaw: o.yaw ?? m.rng.range(-3, 3) }; } else { const q = m.at(where[i % where.length]!); p = { ...q, yaw: o.yaw ?? q.yaw }; }
+    const a = m.npc(`${tag}${i}`, `${kind}_${(o.first ?? 1) + (i % v)}`, p, { mode: o.mode, loop: o.loop }); if (o.look) m.lookAt(a, o.look); out.push(a); } return out;
+}
+export interface Way { id: string; gen: () => Gen }
+/** Velký cíl má několik postupů. Stačí splnit need z nich, pak je hrdina zranitelný. */
+export function* ways(m: Mission, a: Actor, l: readonly Way[], need = l.length): Gen<string[]> {
+  const done: string[] = []; const steps = l.map((w) => ({ text: m.t9('way.' + w.id), on: false })); m.boss = { a, steps }; const th = l.map((w, i) => m.fork((function* (): Gen { yield* w.gen(); steps[i]!.on = true; done.push(w.id); m.vars['way_' + w.id] = true; m.sfx('taskdone'); })(), 'way')); yield () => done.length >= need; for (const t of th) if (!t.end) { t.end = true; t.g.return(undefined); } for (const t of m.tasks) if (!t.done && l.some((w) => t.id.startsWith('w_' + w.id))) m.end(t); a.exposed = true; m.toast('hero_open'); m.sfx('crack', a); return done;
+}
+/** Boj s hrdinou, který už jde zranit. Skončí, když klesne na kolena. */
+export function* beat(m: Mission, a: Actor, o: { id?: string; at?: number; phases?: [number, () => Gen | void][] } = {}): Gen {
+  if (!m.boss || m.boss.a !== a) m.boss = { a, steps: m.boss?.steps ?? [] }; a.exposed = true; a.essential = true; wake(m.w, a); const t = m.task(o.id ?? 't_beat', 'kill', { a, mark: true }); const ph = [...(o.phases ?? [])]; const lim = o.at ?? 0.08;
+  while (a.hp > a.maxHp * lim && a.st === 'ok') { const p = ph[0]; if (p && a.hp <= a.maxHp * p[0]) { ph.shift(); const g = p[1](); if (g) yield* g; } yield 0.05; }
+  for (const p of ph) { const g = p[1](); if (g) yield* g; } m.end(t); a.noHurt = true; a.hp = Math.max(1, a.maxHp * 0.05); if (a.brain) a.brain = null; a.st = 'ok'; a.guard = false; a.it.mx = a.it.mz = 0; a.it.attack = a.it.heavy = false; a.vx = a.vz = 0; a.float = 0; a.team = 'none'; a.loop = 'kneel_hands'; a.still = true; m.boss = null; m.sfx('exhale', a);
+}
+/** Nechá nepřátele jít domů: odejdou a zmizí. */
+export function dismiss(m: Mission, tag: string): void { for (const a of m.w.group(tag)) if (a.alive) m.w.remove(a); }
+/** Vlny z několika míst, další přijde, když jich zbývá málo. */
+export function* waves(m: Mission, id: string, l: readonly (readonly FoeId[])[], from: readonly Spot[], o: { left?: number; gap?: number; onWave?: (i: number) => void } = {}): Gen {
+  const all = l.reduce((n, q) => n + q.length, 0); let born = 0; const tag = id + '_w'; const live = () => m.w.actors.filter((a) => a.tag === tag && a.alive && a.st !== 'wounded').length; const t = m.task(id, 'survive', { of: all, mark: false }); t.kind = 'free';
+  for (let i = 0; i < l.length; i++) { o.onWave?.(i); for (let k = 0; k < l[i]!.length; k++) { const p = m.at(from[(k + i) % from.length]!); m.foe(l[i]![k]!, { ...p, x: p.x + m.rng.range(-0.7, 0.7), z: p.z + m.rng.range(-0.7, 0.7) }, { tag, alert: true }); born++; yield o.gap ?? 0.5; } const left = i === l.length - 1 ? 0 : (o.left ?? 1); yield () => { const n = live(); t.n = born - n; return n <= left; }; } m.end(t);
+}
+/** Počká, až hráč dojde do zóny. */
+export const inside = (m: Mission, z: string, who?: Actor): (() => boolean) => () => { const a = who ?? m.lead; return m.w.site.inZone(z, a.x, a.y + 0.2, a.z); };
+/** Rozhovor v klidu: postavy se otočí k sobě, kamera střihá. */
+export function face2(m: Mission, a: Actor, b: Actor): void { m.lookAt(a, b); m.lookAt(b, a); }
+/** Květiny od Sovereigna: zůstanou na místě, mluví za něj. */
+export function* flowers(m: Mission, talk: string): Gen { m.sfx('hum2'); yield 0.4; yield* m.say(talk); }
+/** Podrží hráče v krátkém záběru. */
+export function* shot(m: Mission, sec: number, p: [number, number, number], l: [number, number, number], fov = 45, o: Parameters<Mission['cut']>[3] = {}): Gen { const was = m.bars; m.bars = true; m.cut(p, l, fov, o); yield sec; m.uncut(); m.bars = was; }
+/** Hráč drží E a něco se děje; vrací false, když nestihne. */
+export function* mash(m: Mission, id: string, at: Spot, hold: number, limit = 0): Gen<boolean> { const t0 = m.t; let ok = false; const g = m.fork((function* (): Gen { yield* m.use(id, at, { hold }); ok = true; })(), 'mash'); yield () => ok || (limit > 0 && m.t - t0 > limit); if (!g.end) { g.end = true; g.g.return(undefined); m.w.dropUse(id); for (const t of m.tasks) if (t.id === id) m.end(t); } return ok; }
+/** Nastaví hrdinu do scény: nehýbe se a nedá se zranit. */
+export function prop(a: Actor, loop: Actor['loop'] = ''): Actor { a.loop = loop; a.still = true; a.ignore = true; a.noHurt = true; return a; }
+export const isHero = (id: string): id is KitId => id.length > 0;
+
+/** Odebrání Graftu: rozhovor nad stolem, operace, volba. Texty: <talk>, <talk>.op při práci, <talk>.end s volbou spare/kill, <talk>.spare, <talk>.kill, <talk>.dead. */
+export function* removal(m: Mission, id: HeroId, a: Actor, o: { talk: string; label?: string; last?: boolean; noChoice?: 'spared' | 'dead'; lie?: boolean } = { talk: 'graft' }): Gen<'dead' | 'spared'> {
+  const T = m.script.talk; a.essential = true; a.noHurt = true; const by = yield* m.use('t_graft', { x: a.x, y: a.y, z: a.z }, { r: 1.9, hold: 0.5, clip: 'plant', label: o.label ?? 'use.graft' }); if (o.lie !== false) { a.loop = 'lie'; a.still = true; } const sg = m.w.crew.find((c) => c.kind === 'maggie' && c.able) ?? by; if (sg !== by) m.tele(sg, { x: a.x + Math.cos(a.yaw) * 0.8, z: a.z - Math.sin(a.yaw) * 0.8, y: a.y }, yawTo(sg, a)); sg.it.yaw = yawTo(sg, a); sg.loop = 'plant'; if (T.has(o.talk)) yield* m.say(o.talk);
+  let ok = true; if (!m.skipGraft) { const g = new GraftMini(id, m.rng.int(1, 9999), m.w.diff.timing > 1.2 ? 1.35 : 1); if (T.has(o.talk + '.op')) m.fork((function* (): Gen { yield 1.2; yield* m.say(o.talk + '.op', { cam: 'free' }); })(), 'op'); m.sfx('equip', a); ok = yield* m.play1(g); while (m.line) { m.line = null; yield 0; } }
+  let f: 'dead' | 'spared' = ok ? (o.noChoice ?? 'spared') : 'dead'; m.w.emit({ k: 'fx', id: 'graftout', x: a.x, y: a.y + 0.5, z: a.z, a }); m.sfx('squelch', a); if (ok && !o.noChoice && T.has(o.talk + '.end')) f = (yield* m.say(o.talk + '.end')) === 'kill' ? 'dead' : 'spared';
+  sg.loop = ''; m.fate(id, f); if (!m.s.grafts.some((q) => q.id === id)) m.s.grafts.push({ id, uses: 3 }); m.toast('graft_got', { n: m.t9('name.' + id) }); const after = !ok ? '.dead' : f === 'dead' ? '.kill' : '.spare'; if (f === 'dead') { m.w.kill(a, { type: ok ? 'cut' : 'bleed', src: null, force: 6, x: a.x, y: a.y + 0.4, z: a.z }); m.debt(m.t9('name.' + id), m.t9(ok ? 'how.graft' : 'how.table'), 'hand'); if (ok) m.cruel(0.5); } else { a.team = 'none'; a.essential = true; } if (T.has(o.talk + after)) yield* m.say(o.talk + after); return f;
+}
+const yawTo = (a: Actor, b: Actor): number => Math.atan2(b.x - a.x, b.z - a.z);

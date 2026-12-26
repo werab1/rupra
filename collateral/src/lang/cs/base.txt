@@ -1,0 +1,126 @@
+// Řeči v základně. Podmínky podle dílu, ztrát a nálady.
+== chat.theo
+THEO {ep<5}: Pořád mi chodí esemesky, že mám vyzvednout Samovy věci. „Ohořelé osobní předměty, jeden kus.“
+THEO {ep<5}: Volal jsem tam, který kus. Paní řekla, ať si vyberu.
+THEO {ep>4 ep<9 coh>=50}: Naučil jsem dron poznat hrdinu podle chůze. Chodí, jako by je někdo natáčel.
+THEO {ep>4 ep<9 coh<50}: Nemluv na mě, když počítám. Počítám, komu věřím.
+THEO {ep>8 ep<17 f:sig_told}: Přečetl jsem ten formulář asi stokrát. Vždycky u podpisu doufám, že se trefím do jiného jména.
+THEO {ep>8 ep<17 !f:sig_told}: Ty mi něco neříkáš, Maggie. Poznám to. Uklízíš.
+THEO {ep>16 ep<25 cruelty<5}: V noci si říkám jejich jména. Usínám kolem osmdesátého.
+THEO {ep>16 ep<25 cruelty>=5}: Víš, co je divný? Dneska jsem se u toho smál. A nikdo jinej v místnosti ne.
+THEO {ep>24 ep<33}: Kessler o mně ví něco, co já ne. Měl v očích výraz, jako když najdeš starou bankovku v kabátě.
+THEO {ep>32}: Až tohle skončí, chci zase opravovat kopírky. Kopírky tě nenávidí upřímně.
+== chat.ruth
+RUTH {ep<9}: Mluv zprava. Zleva mám vypnuto. Nejde o sluch, jde o lidi.
+RUTH {ep<9}: Dvacet let jsem psala „nešťastná náhoda“. Víš, kolik náhod začíná přesně v celou?
+RUTH {ep>8 ep<17}: Apple mi vrátila sluchadlo z pračky. Prý je teď konečně čisté, co slyším.
+RUTH {ep>16 ep<22}: Pitevní protokol má kolonku „doba smrti“. Nikdy tam nebyla kolonka „na čí účet“.
+RUTH {ep>21}: V novinách psali mé jméno správně. S dvěma l. Po smrti si člověk konečně zaslouží korekturu.
+RUTH {ep>24}: Měla jsem být pod zemí. Místo toho skládám ručníky. Jsou horší prohry.
+== chat.danny
+DANNY {ep<9}: Deset kluků přede mnou. Jedenáct smluv, jedna rakev, vždycky stejná velikost. Já jsem na ni moc vysokej.
+DANNY {ep>8 ep<17 coh>=45}: Jsem čistej devět dní. Neboj, neslavím to. Slavil jsem posledně.
+DANNY {ep>8 ep<17 coh<45}: Jo, vzal jsem si. Jednu. Koukej se na mě jako na člověka, nebo se nekoukej vůbec.
+DANNY {ep>16 ep<25}: Když skáčeš z třetího patra na matrace, celou cestu věříš, že je tam někdo nechal. To je celý moje náboženství.
+DANNY {ep>24}: Žebra mám číslovaný. Čtyřka chybí. Kdybys ji našla, je moje.
+== chat.jo
+JO {ep<9}: Dneska jsem Joanna. Zítra Josephine. V pátek mám volno a nejsem nikdo.
+JO {ep>8 ep<17}: Nejlepší převlek je člověk, na kterého se nikdo nechce dívat. Uklízečka, servírka, matka.
+JO {ep>16 ep<25}: Někdo tu nosí ven, co se řekne u stolu. Kdybych to byla já, řekla bych to přesně takhle.
+JO {ep>24 f:jo_forgiven}: Mohli jste mě tam nechat ležet. Pořád čekám, kdy mi to někdo naúčtuje.
+JO {ep>24 !f:jo_forgiven}: Vím, že mi nevěříte. Taky bych si nevěřila. Podala bys mi tu vodku?
+== chat.bishop
+BISHOP {ep<17}: Zeptej se na cokoli, dostaneš ne. Šetří to čas.
+BISHOP {ep<17}: Ta věc ve mně ještě sní. Někdy se probudím a nábytek je u stropu.
+BISHOP {ep>16 ep<29}: Třicet jedna. Tolik mají na zdi u Ruska. Já jich napočítal víc.
+BISHOP {ep>28}: Jasmine mi napsala. Jeden řádek. „Ještě ne.“ To není ne.
+BISHOP {ep>24}: Neděkuj. Dlužím to někomu jinému. Ty jsi jen nejblíž.
+== chat.velma
+VELMA {ep<9}: Brokovnice, dva zákusky a pytlík hřebíků. Vypadá to jako kabelka mojí babičky.
+VELMA {ep<9}: Prodávala jsem oběma stranám, zlato. Ale jen vám dávám větší kousek.
+VELMA {ep>8 ep<17}: Třešňový. Kdo řekne, že je kyselej, dostane pistoli bez zásobníku.
+VELMA {ep>16 ep<25}: Slyšela jsem ten projev. Moc hezkej. Můj první muž taky krásně mluvil. Pochovala jsem ho v květnu.
+VELMA {ep>24}: Dřív jsem se ptala, na co to potřebujete. Teď se ptám, jestli to stačí.
+== chat.apple
+APPLE {ep<9}: Dvě stě za ránu, tři sta za ránu s komentářem.
+APPLE {ep>8 ep<17}: Program na šedesát, extra máchání, a krev je pryč. Kdyby to šlo s lidmi, mám nobelovku.
+APPLE {ep>16 ep<25}: Neptám se, čí je to krev. Ptám se, jaká skupina, abych věděla, jestli jí máte nahradit.
+APPLE {ep>24}: Mám tu nitě na dalších osm zranění. Pak vás budu lepit izolepou.
+== chat.nikki
+NIKKI {ep<17}: Mám sedmnáct tisíc posluchačů a patnáct tisíc z nich čeká, až řeknu ještěři.
+NIKKI {ep>16 ep<33}: Odvysílala jsem jim pravdu a lidi si z ní udělali hrnky. HRNKY, chápeš to?
+NIKKI {ep>32}: Teď mě poslouchají všichni. Nic jinýho nehraje. Nejhorší způsob, jak vyhrát.
+== chat.frankie
+FRANKIE {ep<17}: Mám originál rukáv Monumenta. Dva. Plus třetí. Kdo by si stěžoval, že měl tři ruce?
+FRANKIE {ep>16 ep<33}: Trička s Ruth jdou nejlíp. Jo, vím. Desetina pro vás. Jo, vím.
+FRANKIE {ep>32}: Peníze skončily. Vyměním funkční tranzistorák za něco, čemu se dá věřit.
+== bar.any
+{here:maggie} MAGGIE: Na co?
+LEAD/THEO: Na to, že se ještě neptáme, kdo příště.
+== bar.maggie.theo
+MAGGIE {ep<8}: Tvůj bratr. Co pil?
+THEO {ep<8}: Limonádu. Do všeho si dával limonádu. I do piva.
+MAGGIE {ep<8}: To je zločin.
+THEO {ep<8}: To mu říkali všichni.
+MAGGIE {ep>=8 f:sig_told}: Nemusíš se mnou pít.
+THEO {ep>=8 f:sig_told}: Nepiju s tebou. Sedím vedle tebe a piju. Je v tom rozdíl.
+MAGGIE {ep>=8 f:sig_told}: Jaký?
+THEO {ep>=8 f:sig_told}: Zatím žádnej.
+MAGGIE {ep>=8 !f:sig_told}: Kdybych ti jednou řekla něco, co nejde vzít zpátky...
+THEO {ep>=8 !f:sig_told}: Tak bych dopil. A pak se uvidí.
+== bar.maggie.ruth
+RUTH: Pamatuješ na starou partu? Jedenáct lidí a jeden funkční otvírák.
+MAGGIE: Měl ho Dutch.
+RUTH: Identifikovala jsem ho podle něj.
+== bar.maggie.danny
+DANNY: Já s tebou piju vodu. Abys viděla.
+MAGGIE: Vidím.
+DANNY: Je hnusná.
+MAGGIE: Voda taková je. Proto se do ní dává led a do ledu whisky.
+== bar.maggie.jo
+JO: Tvoje dcera má tvoje ruce. Všimla sis?
+MAGGIE: Všimla jsem si, že je pořád někomu podává.
+== bar.maggie.bishop
+MAGGIE: Bolelo to? Když sis ho řezal sám?
+BISHOP: Ne tolik jako ho nosit.
+MAGGIE: To říkají všichni rozvedení.
+== bar.theo.danny
+DANNY: Skočíš někdy? Jen tak, ze střechy na matrace?
+THEO: Já? Já mám závrať ze židle.
+DANNY: Přesně takový skáčou nejlíp. Bojíš se správně.
+== bar.theo.ruth
+THEO: Jak dlouho hořel? Ty to poznáš.
+RUTH: Poznám. A řeknu ti jen tohle: spal.
+THEO: To říkáte všem.
+RUTH: Ne. Ostatním neříkám nic.
+== bar.theo.jo
+JO: Hádej, co ze mě je pravda.
+THEO: To ucho. Levý. Hýbe se, když lžeš.
+JO: ...To si budu muset nechat vyoperovat.
+== bar.theo.bishop
+THEO: Jaký to bylo? Zachraňovat?
+BISHOP: Jako držet dveře. A slyšet, jak za tebou někomu zavírají jiné.
+== bar.danny.jo
+DANNY: Kdybys měla hrát mě, jak bys začala?
+JO: Pajdala bych na levou a dělala si legraci, než ji udělá někdo jiný.
+DANNY: Au.
+== bar.danny.bishop
+BISHOP: Prášky mi podej.
+DANNY: Vždyť ty nic nebereš.
+BISHOP: Právě. Podej mi je.
+== bar.danny.ruth
+RUTH: Máš srdce padesátníka.
+DANNY: Díky.
+RUTH: To nebyl kompliment. Toho padesátníka jsem pitvala.
+== bar.jo.bishop
+JO: Tebe bych nezahrála. Moc málo textu.
+BISHOP: Hm.
+JO: Vidíš? A teď jsi improvizoval.
+== bar.jo.ruth
+JO: Mrtví ti nikdy nelhali?
+RUTH: Pořád. Jenom si to neumějí zapamatovat, tak je nachytáš.
+== bar.ruth.bishop
+RUTH: To, co ti zbylo v zádech, by mělo bolet.
+BISHOP: Mělo.
+RUTH: Proč neřekneš, že bolí?
+BISHOP: Neptala ses.

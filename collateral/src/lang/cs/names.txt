@@ -47,8 +47,8 @@
 @name.otto = Otto Blaze
 @name.riley = Riley Munk
 @name.libby = Libby Prout
-@name.finch = Father Finch
-@name.viola = Viola Marsh
+@name.finch = Notář Finch
+@name.viola = Viola Sparks
 @name.eddie = Eddie Klee
 @name.artie = Artie Bloom
 @name.slade = Slade Rourke
@@ -75,12 +75,12 @@
 @name.boyd = Boyd Tanner
 @name.eulalie = Eulalie Frost
 @name.lou = Lou Kaminski
-@name.caroline = Caroline Pike
+@name.caroline = Caroline Crane
 @name.minnie = Minnie Watts
 @name.oswald = Oswald Penn
-@name.wendy = Wendy Marrow
+@name.wendy = Wendy Lisle
 @name.pam = Pam Decker
-@name.hollis = Hollis Grey
+@name.hollis = Mrs. Hollis
 @name.june = June Abbott
 // hrdinové
 @name.sovereign = Sovereign

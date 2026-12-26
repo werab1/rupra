@@ -7,6 +7,7 @@ import type { DoorDef, GlassDef, LevelData, PropPlace } from './leveldata';
 
 export interface Door { i: number; d: DoorDef; open: number; to: number; dir: number; locked: boolean; broken: boolean; hp: number; col: Col }
 export interface Glass { i: number; d: GlassDef; hp: number; broken: boolean; /** 0 čisté .. 1 zašpiněné */ dirt: number; col: Col }
+export interface Mover { x: number; y: number; z: number; yaw: number; pitch: number; roll: number; off: boolean }
 export interface PropState { i: number; p: PropPlace; def: PropDef; hp: number; broken: boolean; gone: boolean; cols: Col[] }
 export interface Cover { x: number; y: number; z: number; /** směr od krytu ven */ nx: number; nz: number; low: boolean }
 export interface SiteEv { k: 'door' | 'glass' | 'prop'; i: number; x: number; y: number; z: number; dx: number; dz: number; what: string }
@@ -44,6 +45,9 @@ export class Site {
   breakGlass(i: number, dx = 0, dz = 1): void { const g = this.glass[i]!; if (g.broken) return; g.broken = true; g.col.on = false; if (g.d.y0 < 0.45) this.renav(g.col); this.onEv({ k: 'glass', i, x: g.d.x, y: g.d.y0 + g.d.h / 2, z: g.d.z, dx, dz, what: 'break' }); }
   breakProp(i: number, dx = 0, dz = 1): void { const s = this.props[i]!; if (s.broken || s.gone) return; s.broken = true; for (const c of s.cols) c.on = false; for (const c of s.cols) this.renav(c); this.onEv({ k: 'prop', i, x: s.p.x, y: s.p.y + s.def.size[1] / 2, z: s.p.z, dx, dz, what: 'break' }); }
   /** Odstraní rekvizitu beze zbytku (sebrání, posun). */
+  /** pohyblivé rekvizity: tramvaj, plošina, lustr */ readonly mov = new Map<number, Mover>();
+  /** Udělá z označené rekvizity věc, kterou hýbe skript. Kolize zůstává jen tam, kde stála. */
+  mover(tag: string): Mover { const i = this.props.findIndex((s) => s.p.tag === tag && !s.gone); if (i < 0) throw new Error(`${this.d.id}: chybí rekvizita ${tag}`); let q = this.mov.get(i); if (!q) { const p = this.props[i]!.p; q = { x: p.x, y: p.y, z: p.z, yaw: p.yaw, pitch: 0, roll: 0, off: false }; this.mov.set(i, q); } return q; }
   removeProp(i: number): void { const s = this.props[i]!; if (s.gone) return; s.gone = true; for (const c of s.cols) { c.on = false; this.renav(c); } this.onEv({ k: 'prop', i, x: s.p.x, y: s.p.y, z: s.p.z, dx: 0, dz: 0, what: 'remove' }); }
   /** Poškodí to, do čeho se trefila rána. Vrací materiál dopadu. */
   hitCol(c: Col, dmg: number, dx: number, dz: number): string {

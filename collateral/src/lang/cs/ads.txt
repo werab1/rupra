@@ -1,0 +1,314 @@
+// Falešné reklamy a zprávy před díly. Řádek: > délka obrázek strana | VELKÝ TEXT | hlas a malý text
+== 1 ad sport monument
+p a = monument:pose_hero:bust
+p b = monument:g_salute:full
+> 2.6 a r | PADÁTE? | Všichni jednou padáme.
+> 2.8 a r | MONUMENT CHYTÁ. | Šest set záchran. Šest set různých úhlů kamery.
+> 2.8 b l | MONUMENT PROTEIN | Teď s příchutí žuly.
+> 3 b l | DRŽÍ VÁS. | Dokud svítí červená.
+brand: HALCYON DYNAMICS
+fine: Proteinový nápoj nenahrazuje vyváženou stravu ani záchranu. Účinek mizí, když se nikdo nedívá.
+== 2 ad shop coupon
+p a = coupon:g_wave:bust
+p b = coupon:pose_hero:full
+> 2.2 a r | HEJ, PORT HALLORANE! | Já jsem Captain Coupon!
+> 2.6 a r | FACKA? −40 %! | Každá rána se slevou!
+> 2.6 b l | DVĚ RÁNY ZA CENU JEDNÉ | A tu jednu na splátky!
+> 3 b l | JENOM DNES. ZASE. | Zaplatíš až potom. Potom je krásné slovo.
+brand: HALCYON LITE
+fine: Sleva se nesčítá. Odložené částky se sčítají. Pan Coupon je v prodlení s 11 splátkami za vlastní schopnost.
+== 3 ad cinema monument
+p a = monument:g_look:face
+p b = otto:g_open:bust
+> 2.8 a c | LETOS V LÉTĚ | V městě, kde všechno padá...
+> 2.8 a r | ON STOJÍ. | ...stojí jeden muž.
+> 2.8 b l | FILM OTTY BLAZEHO | „Oheň je skutečný. Slzy jsme dodělali.“
+> 3 - c | MONUMENT 4: PŘÍSAHA KAMENE | Všechny kousky natočil sám.
+fine: Při natáčení nebyl zraněn nikdo, koho bychom museli uvést v titulcích.
+== 4 ad gloss panopticon
+p a = panopticon:g_point:bust
+p b = panopticon:arms:face
+> 2.6 a r | NIC NESKRÝVÁTE? | Tak proč máte závěsy?
+> 2.8 a r | CLEARVIEW HOME | Domácí bezpečnost, která se dívá i dovnitř.
+> 2.8 b l | VIDÍM VÁS. | Myslím to jako kompliment.
+> 2.8 b l | PRVNÍ MĚSÍC ZDARMA | Už běží.
+brand: CLEARVIEW od Panopticonu
+fine: Instalací okna souhlasíte s oknem. Souhlas nelze odvolat zatažením.
+== 5 ad home motherrot
+p a = motherrot:g_open:bust
+p b = motherrot:g_laugh:face
+> 2.6 a r | GUTSY! | Soutěž, kde vaří srdce.
+> 2.8 a r | DNES: RAGÚ „KONKURENCE“ | Dvanáct hodin táhnout. Nechat křičet.
+> 2.6 b l | MAMINKA ROT RADÍ | Nikdy se neptejte, z čeho to je. Zeptejte se, z koho.
+> 2.8 b l | ŽIVĚ OD OSMI | Porota jí. Vy se díváte.
+brand: HN7
+fine: Pořad obsahuje umístění produktu a místy i umístění konkurenta.
+== 6 ad corp sylvia
+p a = sylvia:arms:bust
+> 2.8 a r | ZTRATILI JSTE NĚKOHO? | Je nám líto, že jste si toho všimli.
+> 2.8 a r | HALCYON LIFE | Balíček Pozůstalý: kytice, karta a mlčenlivost.
+> 2.8 a l | KVĚTINY DO 72 HODIN | Někdy o chvilku dřív než ta zpráva.
+> 2.6 - c | S ÚCTOU. | Bez uznání viny.
+brand: HALCYON LIFE
+fine: Přijetím květin se vzdáváte nároku na otázky.
+== 7 news news monument
+p a = host:arms:bust
+> 3 a l | 40 000 MÍST VYPRODÁNO | Halcyon Bowl dnes večer uvítá Monumenta. Fanoušci spí před branami už tři dny.
+> 3 a l | GUMOVÁ RUKA MÁ JEN PALEC | Výrobce vysvětluje: ukazovat na hrdinu je autorsky chráněné.
+> 3 a l | POČASÍ: JASNO. NAD STADIONEM. | Zbytek města má smůlu.
+tick: Monument podepisuje dresy do 19:00 ● Pivo 14 dolarů ● Nouzové východy sponzoruje Halcyon Doors ● Ztraceno: rodinná fotka, Tallow Street ●
+== 8 ad gloss sylvia
+p a = rick:g_open:bust
+> 2.2 a r | PŘEČETLI JSTE SI PODMÍNKY? | Hahaha.
+> 3 - c | SOUHLASÍM | Souhlasím s přesměrováním přesměrovatelných následků na nesouhlasící třetí strany...
+> 2.6 a l | HALCYON SIGN | Podpis jedním prstem. Čímkoli prstem.
+> 2.8 a l | ČTENÍ BOLÍ. | Podepisujte s radostí.
+brand: HALCYON SIGN
+fine: Paragraf 11-C: Podepsaný bere na vědomí, že jinde někdo nebere nic na vědomí. §
+== 9 ad lux karat
+p a = harriet:g_wave:bust
+p b = karat:pose_hero:bust
+> 2.8 a r | NOC VDĚČNOSTI | Chudoba si zaslouží lepší catering.
+> 2.8 b l | STŮL OD 90 000 DOLARŮ | Výtěžek pomůže těm, kdo si o něj řeknou zdvořile.
+> 2.8 a r | DRESS CODE: BÍLÁ | Skvrny odhalují charakter.
+> 2.4 - c | GRAND HALLORAN | Vchod pro personál je vzadu. Východ taky.
+fine: Po odečtení nákladů na večer činí loňský výtěžek mínus dva miliony.
+== 10 ad corp hearsay
+p a = hearsay:g_hush:bust
+> 2.8 a r | MÁTE PODEZŘENÍ? | Zašeptejte ho kamkoli.
+> 2.8 a r | LINKA HEARSAY | Nemusíte volat. Slyšíme vás.
+> 2.8 a l | TICHO JE TAKY ODPOVĚĎ. | A my si je pamatujeme.
+> 2.4 - c | ŠŠŠ. | Hearsay. Rádi posloucháme.
+brand: HALCYON LISTENS
+fine: Neříkejte její jméno. Neříkejte ani tuhle větu.
+== 11 ad lux duet
+p a = duet:arms:bust
+p b = duet2:arms:bust
+> 2.6 a l | JÁ. | Vůně pro ni.
+> 2.6 b r | TAKY JÁ. | Vůně pro tu druhou.
+> 3 a l | DUET | Jeden parfém. Dvě lahvičky. Žádná se neotevře bez té druhé.
+> 2.6 b r | ROZEJDĚTE SE KRÁSNĚ. | V limitovaném rozvodovém balení.
+fine: Kapka na jedno zápěstí voní na dvou. Rána taky.
+== 12 ad gloss sunday
+p a = sunday:g_look:face
+p b = sunday:g_hush:bust
+> 2.6 a r | DEVĚT VTEŘIN DENNĚ | Víc na sebe nemám.
+> 2.8 a r | SUNDAY NIGHT CREAM | Zastaví čas tam, kde ho máte nejvíc.
+> 2.8 b l | VRÁSKY? | Ty má teď někdo jiný.
+> 2.6 b l | VYPADÁTE JAKO VČERA. | Doslova.
+brand: SUNDAY by Halcyon
+fine: Tvář v reklamě je z minulého týdne. Slečně Sunday je třicet jedna. Nebo šedesát. Záleží, kdy se zeptáte.
+== 13 ad casino luckygus
+p a = luckygus:g_cheer:bust
+p b = luckygus:g_point:full
+> 2.4 a r | AHOJ, SMOLAŘI! | Tady Gus!
+> 2.8 a r | U MĚ VYHRÁVÁ KAŽDÝ, KDO JSEM JÁ. | Náhoda je moje zaměstnankyně.
+> 2.6 b l | KASINO LUCKY GUS | Vstup volný. Výstup podle zůstatku.
+> 2.8 b l | HRAJTE ZODPOVĚDNĚ. | Zodpovědnost máte vy.
+fine: Pravděpodobnost výhry je veřejné tajemství. Tajemství je veřejné jen v den, kdy prší do kopce.
+== 14 ad home will
+p a = will:g_open:bust
+p b = sylvia:arms:bust
+> 2.6 a r | VZDUCH. | Bereme ho jako samozřejmost.
+> 2.8 a r | HALCYON AIR | Ventilace, která ví, kam má foukat.
+> 2.8 b l | MY JENOM PŘESMĚROVÁVÁME. | Co přijde vám, nepřijde jinam. A naopak.
+> 2.6 - c | DÝCHEJTE. | Někdo za vás přestal.
+brand: HALCYON AIR
+fine: Operátoři vzduchotechniky prošli školením. Ne tím, které si myslí.
+== 15 ad gloss camille
+p a = camille:g_wave:bust
+p b = camille2:pose_hero:full
+> 2.6 a r | BYLA JSEM NIKDO. | A pak mi někdo zavolal.
+> 2.8 b l | STAŇ SE HRDINOU | První měsíc zdarma. Druhý měsíc jsi naše.
+> 2.8 b l | LIFELINE | Nejmladší tvář značky. Světlo, za které se dá chytit.
+> 2.6 - c | PODEPIŠ. ZÁŘ. SPLÁCEJ. | V tomhle pořadí.
+brand: HALCYON TALENT
+fine: Graft zůstává majetkem společnosti. Nositelka částečně také.
+== 16 news news sylvia
+p a = host:arms:bust
+> 3 a l | HALCYON PŘED VALNOU HROMADOU | Analytici čekají klid. Klid čeká na analytiky.
+> 3 a l | ENCORE ZAHRAJE AKCIONÁŘŮM | Stejnou píseň. Třikrát. Na přání.
+> 3 a l | OBČERSTVENÍ PRO MENŠINOVÉ AKCIONÁŘE | Bude. V jiné budově.
+tick: HAL +0,4 % ● Pohřební služby +2,1 % ● Květiny +6 % ● Pan Quentin Ashby vlastní jednu akcii a má dotaz ●
+== 17 ad gloss encore
+p a = xenia:g_point:bust
+> 2.6 a r | UMŘÍT UMÍ KAŽDÝ. | Vydělat na tom? To chce aplikaci.
+> 2.8 a r | MORTEX | Obchodujte s budoucností lidí, které neznáte.
+> 2.8 a l | „VSADILA JSEM NA SOUSEDA.“ | „Mám novou kuchyň. A klid.“
+> 2.6 - c | MORTEX. DO POSLEDNÍHO DECHU. | Jejich.
+fine: Minulé úmrtí není zárukou budoucích. Investujte jen to, co můžete postrádat, a koho.
+== 18 ad vhs kidcomet
+p a = rudy:g_wave:bust
+> 2.6 - c | MERROW PIER! | Kolotoče! Vata! Moře!
+> 2.8 a r | LÉTO, NA KTERÉ SE NEZAPOMÍNÁ | Zkoušeli jsme to. Zapomenout.
+> 2.8 a r | DĚTI ZDARMA | Do odvolání.
+> 2.8 - c | LETOS ZAVŘENO. | A loni. A předloni. Vstupné se nevrací.
+fine: Bazén hlídá plavčík. Vodu jsme odvezli.
+== 19 ad lux karat
+p a = karat:arms:bust
+p b = karat:g_point:face
+> 2.6 a r | PRAVOST JE POCIT. | A pocit má cenu od osmi tisíc.
+> 2.8 a r | KARAT | Šperky, za které nemusíte platit. Zaplatíte v nich.
+> 2.8 b l | ZLATO NIKDY NELŽE. | Certifikát trochu.
+> 2.4 b l | NEZNIČITELNÝ. | Nečistit vodou. Nedýchat zblízka.
+fine: Karat Holding je v insolvenci od úterka. Dnes je pondělí, takže je všechno v pořádku.
+== 20 ad corp null
+p a = lottie:g_open:bust
+> 2.8 - c | STILLWATER | Nejtišší věznice na světě.
+> 2.8 a r | TADY NIKDO NELÉTÁ. | Null drží všechny schopnosti na nule. Sám. Čtrnáct let.
+> 2.8 a r | EXKURZE KAŽDOU STŘEDU | Suvenýry, kantýna, křik.
+> 2.6 - c | STILLWATER. VRÁTÍME VÁS NA ZEM. | A někdy pod ni.
+fine: Null není vězeň. Null je zařízení. Prosíme nekrmit pečivem.
+== 21 ad pill understudy
+p a = naomi:g_look:face
+p b = understudy:g_hush:bust
+> 2.6 a r | NESPÍTE? | To je v pořádku. My ano.
+> 2.8 b l | DREAMWELL | Osm hodin spánku. Někdo je odpracuje za vás.
+> 2.8 b l | PROBUDÍTE SE JAKO NOVÝ. | Možná jako někdo nový.
+> 2.4 - c | SPĚTE. | On zatím bude vy.
+fine: Nežádoucí účinky: cizí vzpomínky, cizí obličej v zrcadle, úleva.
+== 22 news paper morning
+p a = morning:read:bust
+> 3 a l | ZÍTŘEJŠÍ NOVINY UŽ DNES | Morning Edition. Protože včera už nikoho nezajímá.
+> 3 a l | V SOBOTU UMŘE RUTH BLACKWELLOVÁ | Strana čtyři. Hned vedle horoskopu.
+> 3 a l | OPRAVY A OMLUVY | Neděláme je. Svět se přizpůsobí.
+tick: Zítra: zataženo ● Zítra: remíza ● Zítra: nehoda na Pier Avenue, 3 mrtví ● Předplaťte si zítřek ●
+== 23 ad gov sovereign
+p a = sovereign:g_open:bust
+p b = sovereign:g_look:face
+> 3 b r | ZNÁM VAŠE JMÉNO. | Vážně. Zeptejte se mě.
+> 3 a l | KAŽDÝ MÁ CENU. | Já jediný vám řeknu jakou.
+> 3 a l | CONRAD HALE | Guvernér, který počítá s každým.
+> 2.8 b r | NEBUDU KŘIČET. | Nemusím.
+brand: HALE PRO GUVERNÉRA
+fine: Zaplaceno výborem Lidé za přesné účty. Všem 214 obětem jsme poslali květiny.
+== 24 news news sovereign
+p a = host:arms:bust
+> 3 a l | HALE VEDE O 19 BODŮ | Soupeř odstoupil. Ze třináctého patra.
+> 3 a l | TRAMVAJ 6 MÁ ZPOŽDĚNÍ | Cestující si zatím krátí čas. Zbytkem.
+> 3 a l | DNES VEČER: ZKOUŠKA SIRÉN | Kdyby zněly déle než minutu, zkouška není.
+tick: Volební místnosti otevřeny do 22:00 ● Linka 6: +11 min ● Květinářství v Saltmarshi hlásí rekord ●
+== 25 ad home sylvia
+p a = harriet:g_pray:bust
+> 2.8 a r | NEVÍTE, CO ŘÍCT? | To nikdo. Proto to tiskneme.
+> 2.8 a r | SOUSTRAST PREMIUM | Karty s opravdovou slzou. Dárce je anonymní.
+> 2.8 - c | „BYL TO ČLOVĚK.“ | Univerzální nápis pro každou příležitost.
+> 2.6 a l | K JEDENÁCTÉ KARTĚ RAKEV ZDARMA | Sbírejte.
+brand: HALCYON CARDS
+fine: Karty jsou předem podepsané. Jméno zemřelého doplníme do 72 hodin.
+== 26 ad sport threshold
+p a = threshold:g_point:bust
+p b = threshold:dodge_f:full
+> 2.4 a r | DOMA ZA VTEŘINU. | Cizí doma taky.
+> 2.8 a r | DOORSTEP | Doručíme cokoli odkudkoli. Neklepeme.
+> 2.8 b l | NECHTE DVEŘE ZAVŘENÉ. | Pomůže to jenom vám.
+> 2.6 b l | THRESHOLD UŽ JE UVNITŘ. | Podepište se tady.
+fine: Za věci, které projdou s kurýrem, neručíme. Za části věcí také ne. Za části zákazníků individuálně.
+== 27 ad corp rick
+p a = rick:g_open:bust
+p b = gridlock:g_sign2:bust
+> 2.6 a r | STÁVKA? | Hrdina přece nemá pracovní dobu.
+> 2.8 b l | „MÁM RÁD SVOU PRÁCI.“ | Říká náš hrdina. Dobrovolně. Na třetí pokus.
+> 2.8 a r | ODBORY VÁS NEZACHRÁNÍ. | My taky ne. Ale máme na to video.
+> 2.6 - c | VRAŤTE SE DO PRÁCE. | Láskyplně, vedení.
+brand: HALCYON PEOPLE
+fine: Přestávka na oběd je benefit. Oběd je příplatek.
+== 28 ad sitcom kidcomet
+p a = kidcomet:g_wave:bust
+p b = kidcomet:g_dance:full
+> 2.6 a r | KID COMET A JEHO PRIMA RODINKA! | Hahaha!
+> 2.6 b l | HRAJÍ: KID COMET | Potlesk!
+> 2.6 a r | TÁTA, MÁMA A PES | Každý týden noví! Hahaha!
+> 3 b l | NATOČENO PŘED ŽIVÝM PUBLIKEM | Zatím.
+fine: Kidu Cometovi je dvacet šest let. Dvacet let v řadě.
+== 29 ad vhs bishop
+p a = bishop:pose_hero:bust
+p b = bishop:g_point:bust
+> 2.8 a r | HEJ, KÁMO! | Já jsem Bishop. A tohle je moje ruka.
+> 2.8 b l | BISHOP ŘÍKÁ NE. | Drogám, násilí a otázkám.
+> 2.8 b l | ZACHRÁNIL TISÍC LIDÍ! | O těch druhých natočíme samostatný díl.
+> 2.6 a r | BUĎ JAKO BISHOP. | Na nic se neptej.
+fine: Vysíláno v roce 2009. Halcyon o této osobě nemá žádné záznamy.
+== 30 ad lux wake
+p a = wake:g_open:bust
+p b = wake:g_bow:full
+> 2.8 a r | ODEJDĚTE, JAKO BYSTE NEMUSELI. | Wake & Sons, ústav poslední péče.
+> 2.8 a r | OTEVŘENÁ RAKEV | Otevře se i sama.
+> 2.8 b l | „BABIČKA VYPADALA JAKO ŽIVÁ.“ | „Pak si sedla.“
+> 2.6 b l | WAKE & SONS | U nás se nikdo neloučí naposled.
+fine: Vrácení nebožtíka do 14 dnů. Přijďte si pro něj, než přijde on.
+== 31 news news gridlock
+p a = host:arms:bust
+> 3 a l | DÁLNICE 9 STOJÍ. | Gridlock ji zastavil, aby nedošlo k nehodě. Nehoda čeká.
+> 3 a l | ŘIDIČI JSOU UPROSTŘED | Uprostřed cesty, věty i čelního skla.
+> 3 a l | OBJÍŽĎKA: NENÍ | Doporučujeme se narodit jinde.
+tick: Dálnice 9: 0 km/h ● Dálnice 9: 0 km/h ● Dálnice 9: 0 km/h ● Až se rozjede, bude to najednou ●
+== 32 ad glitch sylvia
+p a = sylvia:arms:bust
+> 3 - c | NOUZOVÉ VYSÍLÁNÍ | Tohle není zkouška. Zkoušku jsme zrušili.
+> 3 a r | ZŮSTAŇTE KLIDNÍ. | Některé smrti se dnes vrátí odesílateli.
+> 3 a r | NEOTVÍREJTE DOPISY OD ZACHRÁNĚNÝCH | Ani dveře.
+> 2.6 - c | HALCYON DĚKUJE ZA VAŠI TRPĚLIVOST. | Čtyřicet let trpělivosti.
+fine: Signál zajišťuje generátor. Generátor zajišťuje dobrovolník.
+== 33 ad pirate nikki
+p a = nikki:mega:bust
+> 3 a r | HALÓ? HÝBE SE TO? | Tady Nikki Dane. Vysíláme z prádelny.
+> 3 a r | MĚSTO NEMÁ HRDINY. | Taky nemá policii, proud ani mléko. Hrdinové chybí nejmíň.
+> 3 a l | KDO MÁ VODU, AŤ NAPÍŠE KDE. | Kdo má zbraň, ať si sedne a dýchá.
+> 2.6 - c | JSME TU. | Zatím.
+fine: Reklamní prostor k mání za konzervy.
+== 34 ad reel jazz
+p a = caroline:g_open:bust
+p b = m31_boss:g_salute:bust
+> 3 - c | PORT HALLORAN, 1931 | Týdeník z města, kde se pije jen mléko.
+> 3 a r | CRANE VITALITY TONIC | Muži, kteří umřeli, ho nedoporučují! Ostatní ano!
+> 3 b l | „VSTAL JSEM. DVAKRÁT.“ | Pan Moretti, podnikatel v nápojích.
+> 2.6 - c | CRANE & SPOL. | Zázrak na splátky už od roku 1931.
+fine: Tonikum obsahuje výtažek z páteře. Čí páteře, je obchodní tajemství.
+== 35 ad corp rick
+p a = rick:g_pray:bust
+> 2.8 a r | JE NÁM TO LÍTO. | [DOPLŇTE CO]
+> 2.8 a r | MYSLÍME NA RODINY. | [DOPLŇTE KOLIK]
+> 2.8 a l | UŽ SE TO NESTANE. | [OVĚŘIT U PRÁVNÍKŮ]
+> 2.8 - c | S ÚCTOU, [JMÉNO FIRMY] | Šablony omluv od Ricka Polea. Hotové ještě před katastrofou.
+fine: Verze 214. Změny proti verzi 213: jiný odstín upřímnosti.
+== 36 ad lux sunday
+p a = sunday:g_look:face
+p b = sunday:arms:full
+> 3 a r | POSLEDNÍ NEDĚLE | Rozlučková edice.
+> 3 a r | DEVĚT VTEŘIN | Které vám už nikdo nevrátí.
+> 3 b l | ČÍSLOVANÉ KUSY | Číslo jedna až devět. Potom nic.
+> 2.4 - c | SUNDAY | Bylo to krátké. Pro ni ne.
+fine: Podobizna použita se svolením. Svolení bylo dáno v čase, který už neexistuje.
+== 37 ad pirate rusk
+p a = rusk:g_look:bust
+> 3.2 a r | MARÍA DELGADOVÁ. | Čtyřicet dva. Pračka v prvním patře.
+> 3 a r | JONAH PRICE. | Devatenáct. Jel domů.
+> 3 a r | SAM OKAFOR. | Dvacet sedm. Hasil sousedům.
+> 3 a l | PŘEČTEME JE VŠECHNY. | A pak si pro jejich hrdiny přijdeme.
+fine: The Remainder. Zbytek jste vy.
+== 38 ad home tuesday
+p a = tuesday:g_open:bust
+p b = tuesday:g_point:face
+> 2.8 a r | DOBRÝ DEN, SOUSEDÉ. | Dneska si ukážeme krev.
+> 2.8 a r | STUDENÁ VODA. NIKDY HORKÁ. | Horká ji uvaří do látky a už s vámi zůstane.
+> 2.8 b l | SŮL NA KOBEREC. | A trpělivost. Většina lidí se vzdá moc brzo.
+> 2.8 b l | ČISTÝ DOMOV, ČISTÁ HLAVA. | Přeje pan Tuesday.
+brand: HN7 HOBBY
+fine: Pilotní díl. Neodvysíláno. Štáb se nenašel.
+== 39 ad ledger sovereign
+p a = sovereign:g_look:face
+> 3.2 a r | DOBRÝ VEČER. | Omlouvám se, že ruším.
+> 3.2 a r | VAŠE CENA JE 11 204 DOLARŮ. | Průměrná. Není to urážka.
+> 3.2 a l | NĚKDO VÁM DLUŽÍ. | Dneska to srovnáme. Všechno.
+> 2.6 - c | PODÍVEJTE SE NAHORU. | Děkuji.
+fine: Přepočteno v 18:04. Děti počítáme dvojnásob. Není to laskavost, je to matematika.
+== 40 ad training june
+p a = june:g_wave:bust
+p b = sylvia:arms:bust
+> 2.6 a r | VÍTEJTE V HALCYONU! | Školicí video číslo jedna.
+> 2.8 a r | PRVNÍ DEN V PRÁCI? | Usmívejte se. Kamery to vidí. Kamer si nevšímejte.
+> 2.8 b l | TLAČÍTKO B7 | Nemačkejte tlačítko B7.
+> 2.8 - c | ZÍTRA VÁS ČEKÁ DRUHÝ DEN! | Statisticky.
+brand: HALCYON PEOPLE
+fine: Tímto videem je školení splněno. Poučený nese následky. Následky nese poučený.
