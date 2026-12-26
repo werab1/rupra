@@ -1,0 +1,195 @@
+@title = Fine Print
+@ep.t = FINE PRINT
+@ep.s1 = Halcyon, archiv odpovědnosti, −3. patro
+@ep.t2 = ÚTERÝ
+@ep.s2 = Strand Pawn & Repo, 16:58
+@ep.s3 = DRUHÝ DEN RÁNO
+@h_papir = Suchý papír řeže. Mokrý se jen trhá. Otoč ventily hasicí vody.
+@g_sest = Do šesti zbývá
+@g_sudy = Dva sudy pod podlahou
+@t_eddie = Kdo to zpívá ve vrátnici?
+@t_karta = Najdi kartičky lokality SALTMARSH
+@t_ventily = Otoč ventily hasicí vody
+@t_papir = Mokrý archivář
+@t_skart = Nepusť ho ke skartovačce
+@t_forma = Vezmi mu z ruky, co zbylo
+@t_pasti = Nachystej krám na návštěvu
+@t_schovej = Schovej Eddieho do trezoru
+@t_obleha = Ubraň zastavárnu
+@t_ven = Zadem ven! Hned!
+@t_tram = Odval trám
+@t_trezor = Trezor
+@way.voda = Namočit papír
+@use.karta = Projet zásuvku
+@use.ventil = Otočit ventilem
+@use.forma = Vzít formulář
+@use.okno = Zatlouct okno prkny
+@use.hreb = Nastražit hřebíkovou nálož
+@use.plyn = Povolit plynovou lahev u zadních dveří
+@use.trezor = Strčit Eddieho do trezoru
+@use.tram = Odvalit trám
+@use.trezor2 = Otevřít trezor
+@use.cepice = Zvednout papírovou čepici
+@fail_sudy = Sudy vybuchly dřív, než jste byli venku.
+@how.eddie = Výbuch zastavárny, vrátil vám kousek dortu
+
+== base
+{f:applause_ran} DANNY: Applause má turné. Ukradl jsem vstupenku. Sedadlo má výborný výhled na únikový východ.
+RUTH: Čtyřicet jedna jmen na pátek. Někdo je napsal. Někdo je podepsal. Já v tom chodila třicet let.
+MAGGIE: Formulář jedenáct C. Souhlas s přesměrováním. Archiv odpovědnosti, minus třetí patro.
+THEO: Jak víš, jak se jmenuje?
+MAGGIE: …Četla jsem ho.
+
+== base.clause
+CLAUSE: Mňf.
+
+== dolu
+THEO: Takže někde tady leží papír, který říká, kdo pustil Offset na Saltmarsh.
+MAGGIE: Leží. Halcyon nic nevyhazuje. Jen to špatně zakládá.
+THEO: Až budu mít to jméno, chci být ten, kdo ho vyškrtne.
+
+== eddie
+EDDIE: …hodně štěstí, milý Eddie… Ježiš. Lidi. Dobrý večer. My… máme zavřeno?
+EDDIE: Mám dneska padesát. Dort jsem si koupil sám, ale svíčku mi půjčili z bezpečnostního.
+THEO: Kde máš gratulanty?
+EDDIE: Na kameře čtyři byla dneska myš.
+?0 Zazpívat mu => zpev
+?0 „Kde jsou karty Saltmarsh?“ => ptat
+?0 Praštit ho => rana
+
+== eddie/zpev
+MAGGIE [g_clap]: Hodně štěstí, zdraví. Rychle.
+THEO: Živijó. Sfoukni to, Eddie.
+EDDIE: To bylo… počkejte, já jen… mám něco v oku. Karty jsou ve třech zásuvkách. A pan archivář dneska krouží. Berte si dort!
+
+== eddie/ptat
+EDDIE: Ve třech zásuvkách, protože jedna by dávala smysl. Pozor na archiváře. A nechte si kousek dortu, prosím vás. Já ho sám nesním.
+
+== eddie/rana
+EDDIE: Au! …Jo. To je tak nějak můj…
+
+== pred
+THEO: Tři karty. Klec Saltmarsh, regál jedna, formulář jedenáct C, jeden podpis.
+MAGGIE: Theo. Počkej.
+THEO: Co je?
+?9 Říct mu, čí je to podpis => rict
+?9 „Nic. Dávej pozor na schod.“ => mlcet
+
+== pred/rict
+MAGGIE: Ten podpis je můj.
+THEO: …To není vtipný.
+MAGGIE: Není. Podepsala jsem to před šesti lety. Vím přesně, co tam stálo. I to malým písmem.
+THEO: Ty jsi…
+PAPERCUT~: PŠŠŠT! Archiv!
+
+== pred/mlcet
+THEO: Tady není žádnej schod.
+PAPERCUT~: PŠŠŠT! Archiv!
+
+== papercut
+PAPERCUT: Paper Cut. Archivář prvního stupně. Každý list v téhle místnosti má svoje místo. A teď i svoji hranu.
+PAPERCUT: Šedesát tisíc stran. Víte, kolik je to řezů? Já ano. Mám to založené.
+
+== kape
+PAPERCUT: Kdo sáhl na ventil? Tady se nesmí ani dýchat vlhce!
+
+== prsi
+PAPERCUT [křičí]: Ne! Ne na originály! Inkoust se rozpíjí! LIDI SE ROZPÍJEJÍ!
+
+== originaly
+PAPERCUT: Jedenáct C se nesmí číst! Raději skartovat! Mám na to razítko!
+
+== skartovat
+PAPERCUT: Tak. Saltmarsh. Řádně založit do… počkat, rukáv. Je mokrý. Drží mě to za ruk…
+{f:sig_told} MAGGIE: Vypněte to!
+{!f:sig_told} THEO: Pusť ten papír!
+PAPERCUT: Já nesmím pustit dokument před konc…
+
+== podpis_vi
+THEO: Půlka formuláře. „Souhlas s přesměrováním odpovědnosti, lokalita Saltmarsh.“ A dole… jo. Strand. Hezky čitelně.
+MAGGIE: Dali mi na výběr. Buď ulice, kterou neznám, nebo adresa mojí holky. Dali mi pero.
+THEO: Tallow Street 17. Tu ulici jsi neznala.
+MAGGIE: Ne. A stejně jsem věděla, že na ní někdo bydlí.
+THEO: Řeklas mi to dřív, než jsem to našel. Já ještě nevím, co to mění. Něco jo.
+
+== podpis_nevi
+THEO: Půlka formuláře. „Souhlas s přesměrováním odpovědnosti, lokalita Saltmarsh.“ Podepsána… M. Strand.
+THEO: Strand. Jako na výloze. Jako na dodávce, co mě vozí.
+MAGGIE: Dali mi na výběr. Ulici, kterou neznám, nebo adresu mojí holky.
+THEO: Držel jsem ho v tý posteli za ruku a ty jsi mi pak uvařila kafe.
+MAGGIE: Ano.
+THEO: Tři patra jsi vedle mě šla. A řekla jsi mi, ať dávám pozor na schod.
+
+== zakaznik
+TUESDAY: Dobrý den. Máte otevřeno? Zvonek vám šidí o půl tónu.
+MAGGIE: Máme zavřeno.
+TUESDAY: Na ceduli je otevřeno. Já ceduli věřím. Hledám dárek pro manželku. Něco, co má příběh, ale nekřičí.
+TUESDAY: Hrací skříňka? Ne. Pam nemá ráda, když něco hraje samo.
+{here:theo} THEO: Maggie, kdo to je?
+MAGGIE: Je úterý. To je pan Tuesday. Před třemi lety mi zabil jedenáct kolegů. Jedno odpoledne, mezi obědem a večeří.
+TUESDAY: Deset. Paní Hoffmannová byla nemocná už předtím. Já si nerad přičítám cizí práci.
+TUESDAY: Našli jste papír. Rozumím. Já bych teď prosil krabičku knoflíků, tamhle vzadu, a pak bych se vrátil v šest. Do té doby se dá všechno rozmyslet.
+MAGGIE: Tady jsou knoflíky.
+TUESDAY: Děkuji. To máte citronové řezy, od Pam. Jsou bez ořechů, nevím, jestli někdo nemá alergii.
+
+== priprava
+THEO: On přinesl ZÁKUSEK?
+MAGGIE: V šest tu bude s četou. Ruth, Danny a Bishop odvážejí zbraně k Apple. Zůstali jsme my, pes a hřebíky.
+{f:sig_told} THEO: Fajn. O tom druhém budeme mluvit potom.
+{!f:sig_told} THEO: Dělám to kvůli Samovi. Ne kvůli tobě. Podej mi kladivo.
+
+== dort
+EDDIE: Dobrý večer, já jen… vy jste si včera zapomněli kousek dortu. Tak jsem ho přinesl. Jel jsem dvěma autobusy.
+THEO/MAGGIE: Eddie. Teď není dobrá chvíle.
+EDDIE: Já vím, vypadáte zaneprázdněně. Já ho jen položím. Mám si zout boty?
+
+== trezor_ok
+EDDIE: Je tu světlo? Není. Dobře. Mám dort. To je dobrý!
+
+== sest
+TUESDAY~: Je šest. Rád bych připomněl, že sousedé večeří. Prosím tedy krátké dávky.
+
+== prkna
+THEO/MAGGIE: Drží. Tudy nikdo nepoleze.
+
+== plyn_bum
+MAGGIE/THEO: Tak zadem už ne.
+
+== tuesday1
+TUESDAY~: To byla první směna. Omlouvám se za tu výlohu, pošlu sklenáře.
+
+== tuesday2
+TUESDAY~: Paní Strandová, máte krásný podpis. Formulář jedenáct C jsem ověřoval já. Rovné linky. Žádné zaváhání.
+
+== sudy
+TUESDAY~: Dobře. Vyhráli jste, a to myslím upřímně. Teď bych prosil, abyste nestáli uprostřed krámu.
+MAGGIE: Proč?
+TUESDAY~: Když jste hledala ty knoflíky, dal jsem pod podlahu dva sudy. Máte dvacet vteřin. Pam říká, že mám dát lidem vždycky aspoň dvacet vteřin.
+
+== pozde
+THEO/MAGGIE: Pozd…
+
+== trosky
+BISHOP: Slyšeli jsme to až u Apple. Praskla jí okna v sušičkách.
+DANNY/RUTH: Čtyřicet let zástav. Polaroidy. Klavír, co na něj nikdo neuměl.
+MAGGIE: Krám je krám.
+{f:eddie_trezor} THEO: Maggie. Trezor.
+{!f:eddie_trezor} THEO: Maggie. Něco tu leží.
+
+== eddie_zije
+EDDIE: Dobré ráno. Už je po těch lidech?
+THEO: Eddie, tys tam seděl jedenáct hodin.
+EDDIE: Snědl jsem ten dort. Omlouvám se. Byla to… víte co? Byla to docela hezká oslava.
+
+== eddie_neni
+THEO: Papírová čepice. „Padesát“.
+MAGGIE: Přijel dvěma autobusy. S dortem.
+{f:sig_told} THEO: Řekni něco.
+{!f:sig_told} THEO: Tohle taky někam zapíšeš?
+
+== pradelna
+RUTH/BISHOP: Apple má vzadu za pračkami místnost. Smrdí bělidlem a otázkami nic.
+{f:sig_told} THEO: Jedu s vámi. Ale řídí někdo jiný než ona.
+{!f:sig_told} THEO: Jedu s vámi. Protože nemám kam. To není totéž co odpuštění.
+MAGGIE: Já vím, co to je. Je to podpis malým písmem.
+CLAUSE: Haf.
