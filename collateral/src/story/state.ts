@@ -25,3 +25,8 @@ export type EndingId = (typeof ENDINGS)[number];
 export function endings(s: StoryState): EndingId[] { const o: EndingId[] = ['everybody']; if (alive(s, 'theo') || s.cruelty >= 6) o.push('return'); o.push('management'); const up = s.up.ripper; if ((up?.[0] && up[1]) || deadHeroes(s) >= 9) o.push('foreclosure'); if (savedGuests(s) >= 30) o.push('signature'); return o; }
 /** Trvalá smrt člena party. */
 export function killMember(s: StoryState, id: MemberId, how: string): boolean { if (id === 'maggie' && s.mode !== 'final') return false; const p = s.party[id]; if (!p.alive || !p.joined) return false; p.alive = false; p.died = s.ep; p.how = how; s.coh = Math.max(0, s.coh - 12); if (s.pair.includes(id)) { const o = (['maggie', 'theo', 'jo', 'danny', 'bishop', 'ruth', 'clause'] as MemberId[]).filter((q) => alive(s, q) && !s.pair.includes(q)); s.pair = s.pair.map((q) => (q === id ? (o.shift() ?? 'maggie') : q)) as [MemberId, MemberId]; } return true; }
+/** Stav pro hraní libovolného dílu: vychází z rozehrané hry, jen se vrátí v čase. Host dílu n je GUESTS[n - 1]. */
+export function replayState(ep: number, from: StoryState | null, seed = (Math.random() * 4e9) >>> 0): StoryState {
+  const s = from ? structuredClone(from) : newStory('pro', 'story', seed); if (from && from.ep === ep) return s; s.ep = ep; s.stage = 0; const J: [MemberId, number][] = [['maggie', 2], ['ruth', 3], ['danny', 4], ['jo', 5], ['clause', 6], ['bishop', 7]];
+  for (const [m, n] of J) { const p = s.party[m]; p.joined = ep >= n; if (p.died >= ep) { p.alive = true; p.died = 0; } } GUESTS.forEach((g, i) => { if (i + 1 >= ep) delete s.guests[g]; }); s.ledger = s.ledger.filter((d) => d.ep < ep); s.done = s.done.filter((d) => d < ep); s.season = seasonOf(ep); return s;
+}

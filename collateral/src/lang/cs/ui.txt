@@ -296,3 +296,23 @@
 @how.graft = Graft vyjmut. Zbytek taky.
 @how.table = Zemřel(a) na stole
 @t_graft = Odeber mu Graft
+// společné úkony a stavy
+@use.ext = Hasit
+@use.takeext = Vzít hasičák
+@use.lead = Vyvést ven
+@use.pry = Vypáčit
+@use.take = Vzít
+@use.open = Otevřít
+@use.cut = Přestřihnout
+@use.pull = Zatáhnout
+@use.hide = Schovat
+@use.free = Osvobodit
+@use.plant = Nastražit
+@use.search = Prohledat
+@use.hack = Připojit se
+@use.push = Shodit
+@use.carry = Odnést
+@use.lever = Přehodit páku
+@ext_empty = Hasičák je prázdný
+@ext_left = Hasičák: zbývá {n}
+@g_air = Dech

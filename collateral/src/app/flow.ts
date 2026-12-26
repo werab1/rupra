@@ -8,7 +8,7 @@ import { baseStage } from '../story/base';
 import { episode, EPISODES } from '../story/episodes';
 import type { EpisodeDef } from '../story/episodes/def';
 import { MENU_STAGE } from '../story/menuscene';
-import { alive, newStory, seasonOf, type StoryState } from '../story/state';
+import { alive, newStory, replayState, seasonOf, type StoryState } from '../story/state';
 import { parseTalk, type Script } from '../story/talk';
 import { armsScreen, barScreen, opScreen, pairScreen, wallScreen } from '../ui/screens/hub';
 import { cardsScreen, confirmScreen, failScreen, menuScreen, savesScreen, textScreen, warnScreen } from '../ui/screens/menu';
@@ -84,6 +84,4 @@ export class Flow {
 }
 /** Texty základny k dílu: konverzace začínající „base“ z jeho souboru. */
 function epBase(id: string): string { const src = epText(id); const out: string[] = []; let on = false; for (const l of src.split('\n')) { if (l.startsWith('== ')) on = /^== base(\.|$|\/)/.test(l.trim()); if (on) out.push(l); } return out.join('\n'); }
-/** Stav pro opakování staršího dílu: vychází z rozehrané hry, jen se vrátí v čase. */
-export function replayState(ep: number, from: StoryState | null): StoryState { const s = from ? structuredClone(from) : newStory('pro', 'story', (Math.random() * 4e9) >>> 0); if (from && from.ep === ep) return s; s.ep = ep; s.stage = 0; const J: [MemberId, number][] = [['maggie', 2], ['ruth', 3], ['danny', 4], ['jo', 5], ['clause', 6], ['bishop', 7]]; for (const [m, n] of J) { const p = s.party[m]; p.joined = ep >= n; if (p.died >= ep) { p.alive = true; p.died = 0; } } for (const g of Object.keys(s.guests)) if (EPISODES.some((e) => e.guest === g && e.n >= ep)) delete s.guests[g as never]; s.ledger = s.ledger.filter((d) => d.ep < ep); s.done = s.done.filter((d) => d < ep); s.season = seasonOf(ep); return s; }
 export const loglineOf = (n: number): string => (hasT('logline.' + n) ? T('logline.' + n) : '');

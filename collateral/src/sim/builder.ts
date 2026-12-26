@@ -14,6 +14,7 @@ export interface PlanOpts { rooms: RoomDef[]; open?: OpenDef[]; h?: number; y?: 
 /** Popisuje úroveň: kolize, rekvizity, světla a (odloženě) viditelnou geometrii. */
 export class LevelBuilder {
   readonly d: LevelData; readonly rng: Rng;
+  /** výška podlaží, na které se právě kladou rekvizity, světla a cedule */ lift = 0;
   constructor(id: string, bounds: [number, number, number, number], mood: Mood) {
     this.d = { id, bounds, mood, floors: [], cols: [], props: [], lights: [], signs: [], doors: [], glass: [], decals: [], marks: {}, zones: {}, vis: [], ceils: [] };
     this.rng = new Rng('lvl:' + id);
@@ -82,15 +83,15 @@ export class LevelBuilder {
   door(x: number, z: number, yaw: number, o: Partial<DoorDef> = {}): this { this.d.doors.push({ x, y: 0, z, yaw, w: 1, h: 2.1, kind: 'swing', locked: false, s: 'woodMid', tag: '', ...o }); return this; }
   pane(x: number, z: number, w: number, h: number, yaw: number, y0 = 0, tag = '', hp = 1): this { this.d.glass.push({ x, z, y0, w, h, yaw, hp, tag, tint: 0x9fc4c8 }); return this; }
   prop(def: PropId, x: number, z: number, yaw = 0, o: PropArgs = {}): this {
-    const { y, tag, s, noCol, ...rest } = o; this.d.props.push({ def, x, y: y ?? 0, z, yaw, tag: tag ?? '', s: s ?? 1, noCol: noCol ?? false, o: { seed: this.rng.int(0, 1e6), ...rest } }); return this;
+    const { y, tag, s, noCol, ...rest } = o; this.d.props.push({ def, x, y: (y ?? 0) + this.lift, z, yaw, tag: tag ?? '', s: s ?? 1, noCol: noCol ?? false, o: { seed: this.rng.int(0, 1e6), ...rest } }); return this;
   }
   /** Řada rekvizit od bodu k bodu. */
   row(def: PropId, n: number, ax: number, az: number, bx: number, bz: number, yaw = 0, o: PropArgs = {}): this { for (let i = 0; i < n; i++) { const t = n > 1 ? i / (n - 1) : 0; this.prop(def, ax + (bx - ax) * t, az + (bz - az) * t, yaw, o); } return this; }
   /** Rozhází drobnosti do obdélníku. */
   scatter(def: PropId, n: number, x0: number, z0: number, x1: number, z1: number, o: PropArgs = {}): this { for (let i = 0; i < n; i++) this.prop(def, this.rng.range(x0, x1), this.rng.range(z0, z1), this.rng.range(-3.1, 3.1), o); return this; }
-  light(x: number, y: number, z: number, c: number, i: number, r: number, o: Partial<LightDef> = {}): this { this.d.lights.push({ x, y, z, c, i, r, flick: 0, tag: '', ...o }); return this; }
-  sign(text: string, x: number, y: number, z: number, yaw: number, w: number, h: number, st: SignStyle, o: Partial<SignDef> = {}): this { this.d.signs.push({ x, y, z, yaw, w, h, text, st, c: 0xffffff, bg: 0x101214, glow: st === 'neon' || st === 'screen' || st === 'marquee' ? 2.2 : 0, tag: '', pitch: 0, ...o }); return this; }
-  decal(kind: DecalDef['kind'], x: number, z: number, w: number, h = w, o: Partial<DecalDef> = {}): this { this.d.decals.push({ x, y: 0.01, z, yaw: this.rng.range(-3, 3), w, h, kind, floor: true, c: 0, ...o }); return this; }
+  light(x: number, y: number, z: number, c: number, i: number, r: number, o: Partial<LightDef> = {}): this { this.d.lights.push({ x, y: y + this.lift, z, c, i, r, flick: 0, tag: '', ...o }); return this; }
+  sign(text: string, x: number, y: number, z: number, yaw: number, w: number, h: number, st: SignStyle, o: Partial<SignDef> = {}): this { this.d.signs.push({ x, y: y + this.lift, z, yaw, w, h, text, st, c: 0xffffff, bg: 0x101214, glow: st === 'neon' || st === 'screen' || st === 'marquee' ? 2.2 : 0, tag: '', pitch: 0, ...o }); return this; }
+  decal(kind: DecalDef['kind'], x: number, z: number, w: number, h = w, o: Partial<DecalDef> = {}): this { this.d.decals.push({ x, y: 0.01 + this.lift, z, yaw: this.rng.range(-3, 3), w, h, kind, floor: true, c: 0, ...o }); return this; }
   stains(n: number, x0: number, z0: number, x1: number, z1: number, kinds: DecalDef['kind'][] = ['stain', 'oil', 'crack'], y = 0.01): this { for (let i = 0; i < n; i++) { const s = this.rng.range(0.5, 2.2); this.decal(this.rng.pick(kinds), this.rng.range(x0, x1), this.rng.range(z0, z1), s, s * this.rng.range(0.7, 1.3), { y }); } return this; }
 
   /** Ulice podél osy: vozovka, obrubníky, chodníky, čáry. (x0,z0)-(x1,z1) je celá šířka včetně chodníků. */

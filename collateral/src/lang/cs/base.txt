@@ -9,7 +9,7 @@ THEO {ep>8 ep<17 !f:sig_told}: Ty mi něco neříkáš, Maggie. Poznám to. Ukl�
 THEO {ep>16 ep<25 cruelty<5}: V noci si říkám jejich jména. Usínám kolem osmdesátého.
 THEO {ep>16 ep<25 cruelty>=5}: Víš, co je divný? Dneska jsem se u toho smál. A nikdo jinej v místnosti ne.
 THEO {ep>24 ep<33}: Kessler o mně ví něco, co já ne. Měl v očích výraz, jako když najdeš starou bankovku v kabátě.
-THEO {ep>32}: Až tohle skončí, chci zase opravovat kopírky. Kopírky tě nenávidí upřímně.
+THEO {ep>32}: Až tohle skončí, chci zase čistit tabulky. Tabulka tě nenávidí upřímně.
 == chat.ruth
 RUTH {ep<9}: Mluv zprava. Zleva mám vypnuto. Nejde o sluch, jde o lidi.
 RUTH {ep<9}: Dvacet let jsem psala „nešťastná náhoda“. Víš, kolik náhod začíná přesně v celou?

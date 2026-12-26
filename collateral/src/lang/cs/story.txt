@@ -5,7 +5,7 @@
 @menu.eps.lock = Nejdřív dohraj ty předchozí.
 @final.over = Kampaň skončila v {n}. dílu. Druhá upomínka se neposílá.
 @logline.1 = Hrdina zachránil autobus. Přes město ve stejnou vteřinu shořel dům.
-@logline.2 = Vymahačka, opravář kopírek a muž, u kterého je bolest ve slevě.
+@logline.2 = Vymahačka, datový analytik a muž, u kterého je bolest ve slevě.
 @logline.3 = Natáčení, na kterém polovina výbuchů není falešná.
 @logline.4 = Vidí každým sklem. A vy jste v mrakodrapu.
 @logline.5 = Soutěž ve vaření. Tajná přísada pracovala u konkurence.

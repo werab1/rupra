@@ -26,7 +26,7 @@ export class Actor implements AnimIn {
   hp: number; maxHp: number; body: Body; bleed = 0; poise: number; maxPoise: number; stam = 100; st: 'ok' | 'wounded' | 'down' | 'dead' = 'ok'; walk: number; run: number; gone = false;
   slots: Slot[]; cur = 0; /** schopnosti Q, F, T */ skills: (SkillDef | null)[] = [null, null, null]; basic: SkillDef | null = null; it: Intent = noIntent(); private pb = 0; act: AnimIn['act'] = ''; a: Act | null = null; ctl = -1; brain: Brain | null = null; combo = 0; comboT = 0; fireT = 0; reloadT = 0;
   // stavy
-  burn = 0; acid = 0; shock = 0; dizzy = 0; slow = 0; blindT = 0; asleep = false; inv = 0; parry = 0; guard = false; hero = false; exposed = false; dog: boolean; drone: boolean; ghost = false; still = false; noHurt = false; essential = false; grav = 1; floatH = 0; adren = 0; numb = 0; bank = 0; hidden = 0; marked = 0; weak = 0; held: Actor | null = null; heldBy: Actor | null = null; downT = 0; revive = 0; bandages = 0; healT = 0; sk1T = 0; sk2T = 0; ultT = 0; ultUses = 0; fallY = 0; grounded = true; gy = 0; stepT = 0; dirt = 0; bloodOn = 0; wantFin: Actor | null = null; carryProp = -1; data: Record<string, number> = {}; lastHurt = -99; lastBy: Actor | null = null; killer = ''; speakT = 0; dmgMul = 1; ignore = false; seat = false; gait = 1;
+  burn = 0; acid = 0; shock = 0; dizzy = 0; slow = 0; blindT = 0; asleep = false; inv = 0; parry = 0; guard = false; hero = false; exposed = false; dog: boolean; drone: boolean; ghost = false; still = false; noHurt = false; essential = false; grav = 1; floatH = 0; adren = 0; numb = 0; bank = 0; hidden = 0; marked = 0; weak = 0; held: Actor | null = null; heldBy: Actor | null = null; /** koho nese (v náručí, na rameni) a kdo nese jeho */ load: Actor | null = null; rides: Actor | null = null; rideK: 0 | 1 = 0; downT = 0; revive = 0; bandages = 0; healT = 0; sk1T = 0; sk2T = 0; ultT = 0; ultUses = 0; fallY = 0; grounded = true; gy = 0; stepT = 0; dirt = 0; bloodOn = 0; wantFin: Actor | null = null; carryProp = -1; data: Record<string, number> = {}; lastHurt = -99; lastBy: Actor | null = null; killer = ''; speakT = 0; dmgMul = 1; ignore = false; seat = false; gait = 1;
   // animace
   hold: AnimIn['hold'] = 'none'; mode: AnimIn['mode'] = 'n'; crouch = 0; air = 0; actT = 0; actD = 0; loop: AnimIn['loop'] = ''; limpL = 0; limpR = 0; tired = 0; float = 0; sway = 0; stiff = 0; lookAt: [number, number, number] | null = null; lookA: Actor | null = null; gaze: [number, number, number] | null = null; talk = 0; brow = 0; recoil = 0; grip: AnimIn['grip'] = null; blind = false; scale = 1; drunk = 0;
   constructor(s: ActorSpec) {
@@ -36,7 +36,7 @@ export class Actor implements AnimIn {
   get slot(): Slot { return this.slots[this.cur] ?? this.slots[0]!; }
   get wpn(): Weapon { return this.slot.w; }
   get alive(): boolean { return this.st !== 'dead' && !this.gone; }
-  get able(): boolean { return (this.st === 'ok' || this.st === 'wounded') && !this.gone && !this.asleep && !this.heldBy; }
+  get able(): boolean { return (this.st === 'ok' || this.st === 'wounded') && !this.gone && !this.asleep && !this.heldBy && !this.rides; }
   get busy(): boolean { return this.a !== null && this.a.t < this.a.d * this.a.cancel; }
   get stunned(): boolean { return this.shock > 0 || this.dizzy > 0; }
   eye(): number { return this.drone ? this.y : this.y + (this.dog ? 0.62 : (1.62 - this.crouch * 0.42) * this.scaleK) * (this.st === 'down' ? 0.6 : 1); }

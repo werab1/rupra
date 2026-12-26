@@ -1,1 +1,236 @@
 @title = Smile for the Bus
+@ep.t = SMILE FOR THE BUS
+@ep.s1 = Linka 17, most Saltmarsh
+@ep.s2 = Tallow Street 17
+@ep.s3 = 18:42:07
+@name.kowal = Paní Kowal
+@name.dunn = Pan Dunn
+@name.kit = Kit
+@name.rosa = Rosa
+@name.burt = Burt
+@name.tess = Tess
+@name.fenn = Pan Fenn
+@name.pell = Slečna Pell
+@name.marta = Marta Pell
+@name.zena = Žena s telefonem
+@name.medik = Záchranář
+@name.g1 = Ochranka
+@h_move = [fwd] [left] [back] [right] chůze, myš rozhled, [use] akce. Volej lidi odpředu.
+@h_crouch = Kouř stoupá. [crouch] při zemi vydržíš déle.
+@h_ext = [use] u plamenů: hasit. Náplň je jen na pár ohňů.
+@h_dodge = [dodge] úhyb. Víc s ním teď nenaděláš.
+@g_bus = Rovnováha autobusu: vzadu / vpředu
+@t_out = Dostaň lidi ven, ale ve správném pořadí
+@t_zed = Uvolni Zedovi nohu (páčidlo je u zadních dveří)
+@t_light = Monument čeká na světlo
+@t_up = Vyběhni do čtvrtého patra
+@t_fenn = Pan Fenn neslyší, vyveď ho
+@t_pell = Někdo kašle za dveřmi. Rozbij je.
+@t_door = Vypač dveře
+@t_sam = Najdi Sama
+@t_carry = Odnes ho k nosítkům
+@t_guards = Dostaň se k němu
+@t_mon = Monument
+@use.callout = Zavolat dozadu
+@use.crowbar = Vzít páčidlo
+@use.pedal = Vypáčit pedál
+@use.help = Požádat o pomoc
+@use.feel = Sáhnout na kliku
+@need_pry = Rukama to nepůjde. Vzadu leží páčidlo.
+@crowbar_back = Páčidlo máš pořád v ruce
+@f_bus = Autobus převážil
+@how.zed = Rozmáčknut u volantu, v záběru nebyl
+@how.sam = Kouř, 4. patro. První hovor 18:42:07
+
+== jizda
+ZED: Linka sedmnáct, směr Saltmarsh. Kdo stojí, ať se drží. Kdo se nedrží, ať si nestěžuje.
+THEO: Za deset minut jsem doma. Koupils mlíko?
+SAM~: Koupil jsem pivo. Mlíko je v procesu.
+THEO: Same.
+SAM~: Ty jsi ten dospělej. Já mám v sobotu zkoušku a právo na hlouposti.
+KOWAL: Mladíku, vypněte to. Chci umřít v tichu, až na to dojde.
+ZED: Paní Kowal, na mojí lince se neumírá. Máme to v přepravním řádu.
+
+== visime
+ZED [křičí]: Nikdo ani hnout! Dýchat smíte. Zlehka.
+DUNN: My… visíme?
+ZED: Půlka visí, půlka ne. Držím brzdu. Pustím ji a jsme ryby.
+THEO: Když lidi zepředu přejdou dozadu, převáží nás to zpátky.
+ZED: Tak pěkně odpředu. Kdo sedí vzadu, sedí nejdýl. Vy jste naše závaží.
+BURT: Konečně je to k něčemu dobrý.
+
+== jde_kowal
+KOWAL: Nesahejte na mě. Chodím pomalu čtyřicet let a dneska to měnit nebudu.
+== dunn1
+DUNN: Počkejte, volám právníkovi. Kdo je tady odpovědná osoba?
+THEO: Gravitace. Jděte.
+== jde_dunn
+DUNN: Jdu! Ale chci číslo případu.
+== jde_kit
+KIT: Točím to. Můžu pak nastoupit a natočit to znova?
+== jde_rosa
+ROSA: Ten dort je pro dceru. Jestli spadne, pečete ho vy.
+== jde_burt
+BURT: První chlap, co zachránil autobus tím, že seděl. Řekněte to mojí ženě.
+== jde_tess
+TESS: Mám otevřený oči? Nemám otevřený oči. Kde jsou ty schody?
+== paka
+THEO: Páčidlo. Proč máš v autobuse páčidlo?
+ZED: Dvaadvacet let linky sedmnáct, hochu.
+
+== zed_noha
+ZED: Teď ta horší část. Mám nohu pod pedálem a pedál pod palubovkou.
+THEO: Vypáčím to.
+ZED: Nech si vzadu závaží, než ke mně půjdeš. Já cestující počítám celej život, tak mi věř.
+== zed_volny
+ZED: Au. Noha je pryč. Ne, tady je. Běž, jdu za tebou. Řidič vystupuje poslední.
+
+== prijel
+RICK [křičí]: Nikdo neskákat! Prosím! Máme tady hrdinu!
+MONUMENT: Dobrý večer, moste.
+RICK: Světlo je bída. Potřebujeme minutu a čtvrt. Vydrží viset?
+ZED: My vás slyšíme!
+== prosba1
+THEO: Chyť ho za nárazník! Uneseš ho jednou rukou!
+MONUMENT: Unesu. Ale zezadu mi nebude vidět do tváře.
+== prosba2
+THEO: Jsou tam lidi!
+MONUMENT: Já vím. Bez nich by to nemělo emoci.
+== svetlo
+RICK: Třicet vteřin! Mraky se trhají!
+
+== chytil
+MONUMENT [křičí]: Mám vás! Můžete začít děkovat.
+REPORTER: Osmnáct čtyřicet dva! Monument drží v rukou celý autobus!
+RICK: Ještě výš. A úsměv. Ne tenhle. Ten lidský.
+== chytil_prazdny
+MONUMENT [křičí]: Mám vás! …Ricku. Je prázdný.
+RICK: To v záběru nepoznají, drž ho. Lidi! Nechtěl by se někdo vrátit dovnitř? Jen na minutku!
+KOWAL: Já zrovna vylezla, chlapče.
+REPORTER: Osmnáct čtyřicet dva! Monument drží v rukou autobus plný životů!
+== zed_mrtvy
+ZED: Hej. Hej! Já jsem ještě pod tou…
+RICK: Tohle vystřihneme.
+== zed_konec
+ZED: Sedm nastoupilo, sedm vystoupilo. Takhle se to dělá.
+THEO: Zachránils je ty. Drželi se tvojí brzdy.
+ZED: V televizi budu ten, co do toho zábradlí vjel. A víš, co mě štve? Dvaadvacet let jsem nepřijel pozdě.
+ZED: Běž, zvoní ti to.
+
+== sam_vola
+SAM~: Theo? Hele, neděs se. Je tady nějakej kouř.
+THEO: Kde tady? Na chodbě?
+SAM~: Klika pálí. Tak jsem ji nechal bejt. Vidíš, že někdy poslouchám.
+THEO: Volals hasiče?
+SAM~: Volal. Prej jsou všichni na mostě.
+THEO: Mokrej ručník pod dveře. Neotvírej. Nezavěšuj. Za pět minut jsem u tebe.
+SAM~: Theo? To mlíko jsem nekoupil.
+
+== vstup
+THEO: Same, jsem dole. Mluv na mě.
+SAM~: Tys běžel? Ty a běh?
+== sam0
+SAM~: Slyším tě dupat. Dupeš jako máma.
+THEO: Co dělá kouř?
+SAM~: Visí. Já ležím pod ním a koukám na most v televizi. Ten chlap je obrovskej.
+== sam1
+SAM~: Pan Fenn z prvního neslyší. Kdybys šel kolem, tak… Já vím. Nejdřív já.
+== sam2
+SAM~: Pamatuješ, jak jsme stavěli bunkr z gauče?
+THEO: Spadl ti na hlavu.
+SAM~: Tobě spadl na moji hlavu. V tom je rozdíl.
+== sam3
+SAM~ [šeptem]: Už ho nevidím. Ten gauč. Theo, ono je to rychlý.
+THEO: K oknu. Při zemi. Ještě dvě patra.
+== sam4
+SAM~: Zapřel jsem dveře skříní, aby to nešlo dovnitř. To bylo blbý, co?
+THEO: To bylo dobře. Já si otevřu.
+== sam5
+SAM~ [šeptem]: Řekni mi něco nudnýho. Něco z práce.
+THEO: Mám tabulku. Tři sta tisíc řádků. Dneska jsem v ní našel chybu. Na řádku čtyři sta dvanáct.
+THEO: Byla to čárka místo tečky. Same? Slyšíš? Jedna čárka.
+== ticho
+THEO: Same? Jsem u dveří.
+THEO: Řekni něco. Klidně blbost.
+== zaval
+THEO: Chodba je zavalená. Musím to vzít přes byt.
+== klika
+THEO: Pálí. Za tímhle hoří. Když otevřu, sežere to i mě. Druhou stranou.
+== backdraft
+THEO [křičí]: Kurva!
+== fenn
+FENN: Nikam nejdu. Narodil jsem se tu a hasičům nevěřím.
+THEO: Já nejsem hasič. Dělám s tabulkami.
+FENN: To je jiná. Podejte mi hůl.
+== pell
+PELL: Máma nemůže dýchat! Klepala jsem na všechny dveře a nikdo…
+MARTA: Nech mladého pána. Jde si pro svoje.
+THEO: Při zemi, po schodech, držte se zdi. Dole je vzduch. Běžte.
+
+== sam_mrtvy
+THEO: Jsem tady. Vidíš? Říkal jsem pět minut.
+REPORTER~: …a znovu ty nádherné záběry z mostu. Dnes večer nikdo nezemřel!
+THEO: Bylo jich jedenáct.
+THEO [šeptem]: Jedenáct minut, Same. Pojď. Jdeme domů.
+
+== zena
+ZENA: Můžete kousek doleva? Stojíte mu v záběru.
+== prikryt
+MEDIK: Položte ho sem. Pane… musíte ho pustit.
+THEO: Je mu zima.
+MEDIK: Já vím. Přikryjeme ho.
+== holt
+HOLT: Detektiv Holt. Vy jste rodina?
+THEO: Bratr. Co se stalo?
+HOLT: Elektrika. Staré dráty, nové nájmy. První hovor přišel v osmnáct čtyřicet dva a sedm vteřin. Zapíšu nešťastnou náhodu.
+THEO: Řekněte mi ten čas ještě jednou.
+HOLT: Osmnáct čtyřicet dva, nula sedm. Proč?
+== cas
+REPORTER~: …přesně v osmnáct čtyřicet dva a sedm vteřin Monument sevřel nárazník! Zapamatujte si ten čas!
+THEO: Nula sedm.
+== monument
+MONUMENT: Upřímnou soustrast. Fotku?
+RICK: Monument tím chce říct, že je mu to líto. Mám to napsané. Od úterka.
+THEO: Stáls na tom mostě a čekals na světlo.
+MONUMENT: Nemůžu být všude, kámo. Můžu být jenom tam, kam na mě svítí.
+? Ta samá vteřina. Cos udělal mému bratrovi? => cas
+? Usměj se. Naposledy. => usmev
+? (mlčet a jít k němu) => ticho
+== monument/cas
+MONUMENT: Já? Já zachránil autobus.
+RICK: To by stačilo. Pánové, doprovoďte pána ze záběru.
+== monument/usmev
+MONUMENT: Vždycky.
+RICK: Pánové, doprovoďte pána ze záběru.
+== monument/ticho
+MONUMENT: Ricku, on nemluví. Co se dělá, když nemluví?
+RICK: Volá se ochranka.
+== strazi
+G1: Pane, pusťte to páčidlo. Jste v záběru.
+== mon_nastup
+MONUMENT: To byli tři dobří kluci.
+RICK: Neotáčej se k nim zády. Zprava máš lepší profil.
+MONUMENT: Tak pojď, malý. Ať to má spád.
+== mon_nastup2
+MONUMENT: Počkejte. Pusťte ho ke mně, kluci. Takhle to nemá spád.
+RICK: Zprava máš lepší profil!
+== mon_hlaska
+MONUMENT: To bylo hezký. Teď to zkus do mramoru.
+MONUMENT: Já nic necítím. Vážně. Ani tohle, ani nic jinýho.
+MONUMENT: Slyšíš je? Dokud se dívají, nejde to.
+== mon_konec
+MONUMENT: Máš srdce, kluku. To už se dneska nevidí.
+RICK: Máme to? Máme. Jedem, tady je zima.
+== kvetiny
+THEO: Kdo to sem dal?
+MAGGIE: Je tam lístek. „Je mi to líto. Počítal jsem to dvakrát. C. H.“
+THEO: Kdo je C. H.?
+== maggie
+MAGGIE: Někdo, kdo posílá květiny dřív než sanitku.
+THEO: A vy jste kdo?
+MAGGIE: Zastavárna. Tady máš lístek.
+THEO: Nemám co zastavit.
+MAGGIE: Máš vztek. Půjčovala jsem i na horší věci.
+THEO: Zabijete ho?
+MAGGIE: Vezmu mu, co mu nepatří. Jestli to přežije, je jeho věc.
+MAGGIE: Zítra v šest. A to páčidlo si nech.

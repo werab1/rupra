@@ -25,6 +25,20 @@ const spin = (k: FxKit, e: FxIn, n: number, r: number, o: (i: number) => Partial
 
 /** Obrazová podoba každé schopnosti. Barva a tvar patří vždy jednomu hrdinovi. */
 export const POWERS: Record<string, F> = {
+  // scénické efekty dílů
+  flash: (k, e) => { for (let i = 0; i < 4; i++) { const a = R() * TAU, q = Math.max(1.5, e.r) * R(); k.pt.add({ k: 'flare', x: e.x + Math.cos(a) * q, y: e.y + (e.y > 1 ? 0 : 1.5) + R() * 0.3, z: e.z + Math.sin(a) * q, life: 0.18, s: 0.9, c: 0xffffff, i: 5, add: 1, wait: i * 0.13 }); } k.light(e.x, e.y + 1.6, e.z, 0xf0f6ff, 40, 11, 0.22); },
+  sparks: (k, e) => { k.pt.burst(34, { k: 'spark', x: e.x, y: e.y, z: e.z, life: 0.7, s: 0.02, c: 0xffb860, i: 6, add: 1, g: 7, hit: 2 }, 0.5, [2, 7]); k.light(e.x, e.y, e.z, 0xffb060, 18, 7, 0.2); },
+  vapor: (k, e) => { k.pt.burst(18, { k: 'puff', x: e.x, y: e.y + 0.4, z: e.z, life: 1.9, s: 0.3, s1: 1.5, c: 0xd8dcdc, a: 0.4, d: 2, vy: 1 }, 0.4, [0.5, 2.6]); },
+  confetti: (k, e) => { for (let i = 0; i < 46 * k.pt.k; i++) k.pt.add({ k: 'paper', x: e.x + (R() - 0.5) * e.r * 2, y: e.y + 2.4 + R() * 2, z: e.z + (R() - 0.5) * e.r * 2, life: 4 + R() * 2, s: 0.06, c: [0xff5a4a, 0xf4e04d, 0x3fb8af, 0xf08ab0, 0xf4efe6][i % 5]!, g: 0.5, d: 1.6, vx: (R() - 0.5) * 2, vz: (R() - 0.5) * 2, vr: 9, hit: 1 }); },
+  money: (k, e) => { papers(k, e, 26, 4, 0x9ab88a); coins(k, e, 8, 3); },
+  splash: (k, e) => { rim(k, e, 26, Math.max(0.5, e.r * 0.4), (_a, c, s) => ({ k: 'puff', life: 0.9, s: 0.16, s1: 0.6, c: 0xa8c0c8, a: 0.55, vx: c * e.r * 1.5, vz: s * e.r * 1.5, vy: 3 + R() * 3, g: 8 })); k.rings.add('water', e.x, e.y, e.z, e.r, 0x8aa8b0, 1.4, { r1: e.r * 1.4, i: 1 }); },
+  shine: (k, e) => { up(k, e, 22, Math.max(0.5, e.r), 0.8, { k: 'glow', life: 1.4, s: 0.05, c: 0xfff0b0, i: 3, add: 1 }); k.light(e.x, e.y + 1, e.z, 0xfff0c0, 14, 8, 0.7); },
+  embers: (k, e) => up(k, e, 30, Math.max(0.6, e.r), 1.6, { k: 'spark', life: 1.8, s: 0.014, c: 0xff9040, i: 5, add: 1 }),
+  petals: (k, e) => { for (let i = 0; i < 26 * k.pt.k; i++) k.pt.add({ k: 'paper', x: e.x + (R() - 0.5) * e.r * 2, y: e.y + 1 + R() * 2.2, z: e.z + (R() - 0.5) * e.r * 2, life: 3.4, s: 0.07, c: [0xf4efe6, 0xe8d0d4, 0xc8a0a8][i % 3]!, g: 0.35, d: 1.8, vx: (R() - 0.5) * 1.4, vz: (R() - 0.5) * 1.4, vr: 5, hit: 1 }); },
+  sporecloud: (k, e) => { up(k, e, 26, Math.max(0.6, e.r), 0.7, { k: 'puff', life: 2.4, s: 0.12, s1: 0.5, c: 0x9aa060, a: 0.4 }); },
+  ink: (k, e) => { rim(k, e, 20, 0.2, (_a, c, s) => ({ k: 'puff', life: 0.7, s: 0.1, s1: 0.3, c: 0x101014, a: 0.9, vx: c * 3, vz: s * 3, vy: 2.4, g: 9 })); },
+  graftout: (k, e) => { k.pt.burst(20, { k: 'glow', x: e.x, y: e.y, z: e.z, life: 1, s: 0.06, c: 0x6af0dc, i: 3.4, add: 1 }, 0.3, [0.5, 2.6]); k.light(e.x, e.y + 0.5, e.z, 0x6af0dc, 20, 8, 0.8); k.post({ chroma: 0.6, t: 0.5 }); },
+  graftpay: (k, e) => { wave(k, { ...e, y: e.y - 1.1, r: 3 }, 0xb0201a, 1.8, 0.8); k.post({ desat: 0.7, chroma: 0.8, t: 1.1 }); },
   // parta
   chain: (k, e) => { wave(k, e, 0xb0a890, 0.8, 0.3); k.pt.burst(14, { k: 'spark', x: e.x, y: e.y + 0.9, z: e.z, life: 0.3, s: 0.016, c: 0xffc070, i: 5, add: 1, g: 8 }, 0.6, [2, 6]); }, blast: (k, e) => { wave(k, e, 0xffe0b0, 1.6, 0.35); k.pt.burst(18, { k: 'puff', x: e.x, y: e.y + 1, z: e.z, life: 0.8, s: 0.3, s1: 1.1, c: 0xb8b0a0, a: 0.5, d: 4 }, 0.2, [2, 7], [Math.sin(e.yaw), 0.1, Math.cos(e.yaw)], 0.6); k.light(e.x, e.y + 1, e.z, 0xffc880, 14, 8, 0.12); k.shake(0.35, e.x, e.z); },
   drone: (k, e) => { k.pt.burst(10, { k: 'glow', x: e.x, y: e.y + 1.4, z: e.z, life: 0.5, s: 0.06, c: 0x5ce8d4, i: 3, add: 1 }, 0.3, [0.4, 1.6]); k.rings.add('marker', e.x, e.y, e.z, 0.7, 0x3fb8af, 0.8, { i: 1.6 }); }, trap: (k, e) => { k.rings.add('marker', e.x, e.y, e.z, Math.max(0.5, e.r), 0xffb020, 1.1, { i: 1.4 }); k.pt.burst(5, { k: 'spark', x: e.x, y: e.y + 0.1, z: e.z, life: 0.3, s: 0.014, c: 0xffc060, i: 4, add: 1 }, 0.1, [1, 2.5]); },

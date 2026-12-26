@@ -4,7 +4,8 @@ import { GraftMini } from './minis/graft';
 import type { FoeId } from '../data/foes';
 import type { Gen, Mission, Spot } from '../sim/mission';
 import { wake } from '../sim/spawn';
-import { hyp } from '../core/math';
+import { hyp, sat } from '../core/math';
+import type { Use } from '../sim/uses';
 
 /** Skupina obyčejných lidí. Vzhledů je málo, ať se rychle načtou; rozestavení určují body nebo zóna. */
 export function crowd(m: Mission, tag: string, kind: string, n: number, where: readonly Spot[] | string, o: { mode?: 'stand' | 'wander' | 'cower' | 'flee'; loop?: Actor['loop']; variety?: number; yaw?: number; first?: number; look?: Spot } = {}): Actor[] {
@@ -24,6 +25,16 @@ export function* beat(m: Mission, a: Actor, o: { id?: string; at?: number; phase
 }
 /** Nechá nepřátele jít domů: odejdou a zmizí. */
 export function dismiss(m: Mission, tag: string): void { for (const a of m.w.group(tag)) if (a.alive) m.w.remove(a); }
+/** Možnost u postavy: drží se jí, dokud žije. */
+export function offer(m: Mission, id: string, a: Actor, label: string, on: (by: Actor) => void, o: Partial<Use> = {}): Use { return m.thing(id, { x: a.x, z: a.z, y: a.y }, label, on, { r: 1.8, at: a, ...o }); }
+/** Ohně v cestě. S hasičákem (m.vars.ext = počet náplní) jdou uhasit. Vrací počet zbývajících. */
+export function fires(m: Mission, l: readonly (readonly [number, number, number?, number?])[], str = 1): () => number {
+  const hs = l.map(([x, z, y, r]) => m.w.hazard('fire', x, y ?? 0, z, r ?? 1.1, 999, null, str)); hs.forEach((h, i) => { const id = `fire${h.id}_${i}`; m.thing(id, { x: h.x, z: h.z, y: h.y }, 'use.ext', () => { const k = Number(m.vars.ext) || 0; if (k <= 0) { m.toast('ext_empty'); m.sfx('dry'); return; } m.vars.ext = k - 1; h.t = Math.min(h.t, 0.5); m.sfx('gas', h, 0.9); m.w.hazard('smoke', h.x, h.y, h.z, h.r * 1.4, 4, null, 1); m.toast('ext_left', { n: k - 1 }); }, { r: h.r + 1.5, hold: 0.7, clip: 'spray', obj: true, show: () => (Number(m.vars.ext) || 0) > 0 }); }); return () => hs.filter((h) => h.t > 1).length;
+}
+/** Kouř: dokud hráč stojí v zóně, ubývá dech. Přikrčením se šetří. */
+export function* air(m: Mission, zones: readonly string[], sec: number, label = 'g_air'): Gen {
+  let v = 1; const g = { text: m.t9(label), v, lo: 0.25, hi: 1 }; m.gauge = g; for (;;) { const a = m.lead; const on = zones.some((z) => m.w.site.inZone(z, a.x, a.y + 0.2, a.z)); if (!m.bars) v = sat(v + (on ? -(a.crouch > 0.5 ? 0.25 : 1) / sec : 0.22) * 0.1); g.v = v; if (v <= 0.02 && !m.bars) { m.w.damage(a, { amt: 5, type: 'drown', src: null, force: 0, part: 0, x: a.x, y: a.y + 1.4, z: a.z, dx: 0, dy: 0, dz: 0 }); if (m.rng.chance(0.3)) m.sfx('choke', a); yield 0.4; } yield 0.1; }
+}
 /** Vlny z několika míst, další přijde, když jich zbývá málo. */
 export function* waves(m: Mission, id: string, l: readonly (readonly FoeId[])[], from: readonly Spot[], o: { left?: number; gap?: number; onWave?: (i: number) => void } = {}): Gen {
   const all = l.reduce((n, q) => n + q.length, 0); let born = 0; const tag = id + '_w'; const live = () => m.w.actors.filter((a) => a.tag === tag && a.alive && a.st !== 'wounded').length; const t = m.task(id, 'survive', { of: all, mark: false }); t.kind = 'free';
