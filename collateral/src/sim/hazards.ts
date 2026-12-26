@@ -7,13 +7,14 @@ export type HazKind = 'fire' | 'gas' | 'smoke' | 'acid' | 'electric' | 'slick' |
 /** Nebezpečná oblast. str = síla, t = zbývající čas. */
 export interface Hazard { id: number; k: HazKind; x: number; y: number; z: number; r: number; t: number; T: number; src: Actor | null; str: number; tick: number }
 export const DEADLY: ReadonlySet<HazKind> = new Set<HazKind>(['fire', 'gas', 'acid', 'electric', 'steam', 'crush', 'grav', 'sleep', 'roots']);
+/** schopnosti, které vlastní lidi nechají na pokoji */ const KIND: ReadonlySet<HazKind> = new Set<HazKind>(['electric', 'roots', 'freeze', 'sleep', 'crush', 'grav']);
 /** Hrozí v místě nebezpečí? Používá AI. */
 export function danger(w: World, x: number, y: number, z: number, pad = 0.4): Hazard | null { for (const h of w.hazards) if (DEADLY.has(h.k) && Math.abs(h.y - y) < 2 && hyp(h.x - x, h.z - z) < h.r + pad) return h; return null; }
 export function hazardStep(w: World, dt: number): void {
   for (let i = w.hazards.length - 1; i >= 0; i--) {
     const h = w.hazards[i]!; if (h.t < 900) h.t -= dt; if (h.t <= 0) { w.hazards.splice(i, 1); continue; } h.tick -= dt; const beat = h.tick <= 0; if (beat) h.tick = 0.4; if (h.k === 'smoke' || h.k === 'slick' || h.k === 'water') continue;
     for (const a of w.actors) {
-      if (a.gone || a.ghost || a.drone || Math.abs(a.y - h.y) > 2.2 || hyp(a.x - h.x, a.z - h.z) > h.r + a.r * 0.5) continue; if (a.inv > 0 && a.a?.k === 'dodge') continue; const leg = (beat && w.rng.chance(0.5) ? 4 : 5) as PartId; const s = h.str; if (!a.alive) { if (h.k === 'fire' && beat) a.burn = Math.max(a.burn, 2); continue; } if (a.hero && !a.exposed) continue; const own = h.src === a; const o = { src: own ? null : h.src, x: a.x, y: a.y + 0.4, z: a.z, noBlock: true, part: leg } as const;
+      if (a.gone || a.ghost || a.drone || Math.abs(a.y - h.y) > 2.2 || hyp(a.x - h.x, a.z - h.z) > h.r + a.r * 0.5) continue; if (a.inv > 0 && a.a?.k === 'dodge') continue; const leg = (beat && w.rng.chance(0.5) ? 4 : 5) as PartId; const s = h.str * (a.team === 'crew' && h.src?.team === 'crew' ? 0.5 : 1); if (!a.alive) { if (h.k === 'fire' && beat) a.burn = Math.max(a.burn, 2); continue; } if (a.hero && !a.exposed) continue; const own = h.src === a; const mate = own || (h.src !== null && h.src.team === a.team); if (mate && KIND.has(h.k)) continue; const o = { src: own ? null : h.src, x: a.x, y: a.y + 0.4, z: a.z, noBlock: true, part: leg } as const;
       switch (h.k) {
         case 'fire': if (beat) { w.damage(a, { ...o, amt: 5 * s, force: 1, type: 'burn' }); a.burn = Math.max(a.burn, 1.6); } break;
         case 'acid': if (beat) w.damage(a, { ...o, amt: 6 * s, force: 1, type: 'acid' }); break;

@@ -7,6 +7,7 @@ import { BM } from './space';
 import type { DecalDef, DoorDef, LevelData, LightDef, Mark, Mood, SignDef, SignStyle } from './leveldata';
 import { solvePlan, type OpenDef, type Piece, type RoomDef } from './plan';
 import { facade, type FacadeOpts } from './facade';
+import { tidy, type Clear } from './tidy';
 
 type PropArgs = Partial<PropOpts> & { y?: number; tag?: string; s?: number; noCol?: boolean };
 export interface PlanOpts { rooms: RoomDef[]; open?: OpenDef[]; h?: number; y?: number; t?: number; ext?: StyleRef; trim?: StyleRef; frame?: StyleRef }
@@ -46,6 +47,7 @@ export class LevelBuilder {
     });
   }
   /** Místnosti s automatickými stěnami, rámy, lištami, podlahami a stropy. */
+  private clear: Clear[] = []; removed: string[] = []; /** co se odklidilo ode dveří, podle úrovní */ static readonly cleaned = new Map<string, string[]>();
   plan(o: PlanOpts): this {
     const h = o.h ?? 3, y = o.y ?? 0, t = o.t ?? 0.2, trim = o.trim ?? 'plasticGrey', frame = o.frame ?? 'woodDark';
     for (const r of o.rooms) {
@@ -55,6 +57,7 @@ export class LevelBuilder {
     for (const p of pieces) this.piece(p, y, t, trim);
     for (const q of openings) {
       const X = q.axis === 'x' ? q.m : q.c, Z = q.axis === 'x' ? q.c : q.m, yaw = q.axis === 'x' ? 0 : Math.PI / 2, k = q.o.k, tag = q.o.tag ?? ''; const y0 = y + q.y0, hh = q.y1 - q.y0;
+      if (k !== 'win' && k !== 'pane' && k !== 'slit' && k !== 'bars') this.clear.push({ x: X, y, z: Z, yaw, w: q.w });
       if (k === 'door' || k === 'dbl' || k === 'steel' || k === 'slide' || k === 'roll') this.door(X, Z, yaw, { w: q.w, h: hh, kind: k === 'door' ? 'swing' : k, locked: !!q.o.locked, s: q.o.s ?? (k === 'steel' || k === 'roll' ? 'steelDark' : k === 'slide' ? 'glassDark' : 'woodMid'), tag, y });
       if (k === 'win' || k === 'pane') this.d.glass.push({ x: X, z: Z, y0, w: q.w, h: hh, yaw, hp: q.o.hp ?? 1, tag, tint: 0x9fc4c8 });
       if (k === 'bars') { this.col(X, Z, q.w, 0.08, y0, y0 + hh, BM.MOVE, yaw); this.vis(X, Z, (g) => g.at(X, y0, Z, yaw, (e) => { for (let i = 0; i <= q.w / 0.13; i++) e.cyl(-q.w / 2 + i * 0.13, 0, 0, 0.014, 0.014, hh, 'iron', 5, { caps: false }); e.box(0, hh - 0.04, 0, q.w, 0.06, 0.05, 'iron'); e.box(0, 0.9, 0, q.w, 0.05, 0.04, 'iron'); })); }
@@ -120,5 +123,5 @@ export class LevelBuilder {
     return this.vis(x, z, (g) => g.at(x, 0, z, yaw, (e) => { const n = Math.max(1, Math.round(L / 2.4)); for (let i = 0; i <= n; i++) e.cyl(-L / 2 + (L * i) / n, 0, 0, 0.035, 0.035, h, k === 'wood' ? 'woodOld' : 'steelDark', 6); if (k === 'chain') { for (let p = -L / 2; p < L / 2; p += 0.22) { e.rod(p, 0.05, 0, Math.min(L / 2, p + h * 0.5), h, 0, 0.006, 'steel', 3); e.rod(p, h, 0.005, Math.min(L / 2, p + h * 0.5), 0.05, 0.005, 0.006, 'steel', 3); } e.rod(-L / 2, h, 0, L / 2, h, 0, 0.025, 'steelDark', 6); } else if (k === 'wood') { const m = Math.round(L / 0.16); for (let i = 0; i < m; i++) e.box(-L / 2 + (i + 0.5) * (L / m), h / 2 + (i % 3) * 0.02, 0.02, L / m - 0.012, h, 0.02, S.woodOld); } else if (k === 'iron') { for (let p = -L / 2; p <= L / 2; p += 0.16) e.cyl(p, 0, 0, 0.012, 0.012, h, 'iron', 5); e.box(0, h - 0.15, 0, L, 0.05, 0.03, 'iron'); e.box(0, 0.15, 0, L, 0.05, 0.03, 'iron'); } else { e.box(0, h - 0.03, 0, L, 0.06, 0.08, 'steel'); e.box(0, h / 2, 0, L, 0.05, 0.05, 'steel'); } }));
   }
   at(n: string): Mark { const m = this.d.marks[n]; if (!m) throw new Error(`Úroveň ${this.d.id}: chybí značka ${n}`); return m; }
-  done(): LevelData { return this.d; }
+  done(): LevelData { this.removed = tidy(this.d, this.clear); LevelBuilder.cleaned.set(this.d.id, this.removed); return this.d; }
 }

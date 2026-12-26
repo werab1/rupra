@@ -14,7 +14,7 @@ import { stepThrown, type Drop, type Thrown } from './things';
 import { useTick, usesStep, type Prompt, type Use } from './uses';
 
 export interface Diff { /** násobek utrženého a rozdaného poškození */ in: number; out: number; acc: number; /** kolik nepřátel útočí naráz */ tokens: number; bleedout: number; assist: number; timing: number; permadeath: boolean }
-export const DIFFS: Record<'story' | 'pro' | 'final', Diff> = { story: { in: 0.5, out: 1.35, acc: 0.6, tokens: 2, bleedout: 60, assist: 1, timing: 1.4, permadeath: false }, pro: { in: 0.85, out: 1, acc: 0.85, tokens: 3, bleedout: 40, assist: 0.6, timing: 1, permadeath: true }, final: { in: 1.35, out: 0.9, acc: 1.1, tokens: 4, bleedout: 25, assist: 0.25, timing: 0.8, permadeath: true } };
+export const DIFFS: Record<'story' | 'pro' | 'final', Diff> = { story: { in: 0.36, out: 1.35, acc: 0.6, tokens: 2, bleedout: 60, assist: 1, timing: 1.4, permadeath: false }, pro: { in: 0.62, out: 1.1, acc: 0.8, tokens: 2, bleedout: 40, assist: 0.6, timing: 1, permadeath: true }, final: { in: 1.1, out: 0.95, acc: 1.05, tokens: 4, bleedout: 25, assist: 0.25, timing: 0.8, permadeath: true } };
 export interface WorldStats { kills: number; civ: number; sever: number; fins: number; dealt: number; shots: number; env: number; downs: number; stealth: number; heroKills: number }
 export interface Hooks { damage: ((t: Actor, d: Dmg) => Dmg | null | void)[]; death: ((t: Actor, d: Dmg | null) => void)[]; down: ((t: Actor) => void)[]; step: ((dt: number) => void)[]; crewDeath: ((t: Actor, d: Dmg) => boolean) | null; heroHit: ((h: Actor, src: Actor, d: Dmg) => boolean) | null; skill?: (a: Actor, i: number) => void }
 

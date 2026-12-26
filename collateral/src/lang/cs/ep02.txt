@@ -1,0 +1,192 @@
+@title = Repo
+@ep.t = REPO
+@ep.s1 = Motel Sleep Cheap, 02:10
+@ep.s2 = Graves & Co., zadní místnost
+@name.soused = Pan v deseti
+@name.reprak = Megafon
+@h_swap = [swap] přepneš mezi Maggie a Theem. [grab] chytí oslabeného nepřítele.
+@h_graft = Operace: myší veď nástroj, [use] potvrdí. Rychle, ale ne zbrkle.
+@t_recepce = Sežeň klíč od dvanáctky
+@t_dvanact = Pokoj 12
+@t_dovnitr = Dovnitř, bez klepání
+@t_coupon = Znehybni Captaina Coupona
+@t_dot = Schovej Dot za roletu
+@t_van = Dones Coupona k dodávce (útokem ho položíš)
+@t_out2 = Pult vepředu
+@use.shutter = Stáhnout roletu
+@paid = Zaplaceno {n} $. Účtenka v kapse.
+@hack_dot = Rezervační systém SLEEP CHEAP
+@hack_fail = Systém tě odhlásil. A políbil.
+@key12 = Klíč od dvanáctky
+@sale1 = −70 % na tuhle ránu
+@sale2 = Druhá rána za polovic
+@sale3 = Zaplaťte v lednu
+@sale4 = Body připsány na kartičku
+@due = Splatno: rána č. {n}
+@joined = Theo zůstává
+@how.dot = Zbloudilá dávka přes pult, 02:31
+@how.coupon = Sto čtrnáct odložených ran, splatných najednou
+
+== dodavka
+MAGGIE: Pravidla. Nemluvíš s ním. Nelituješ ho. A nesaháš mi na rádio.
+THEO: Před týdnem jsem dělal tabulky pro dopravní podnik.
+MAGGIE: Tohle je taky tabulka. Oni mají dát, my máme vzít.
+THEO: Proč zrovna já?
+MAGGIE: Protože jsi šel na Monumenta s páčidlem. To je hloupost, kterou neseženeš na inzerát.
+THEO: A kdo je ve dvanáctce?
+MAGGIE: Captain Coupon. Bankéř nezraněných. Rozdej mu sto ran, on zaplatí třicet. Zbytek prý nikdy.
+THEO: Prý?
+MAGGIE: V zastavárně jsem ještě neviděla slevu, kterou by někdo nezaplatil.
+
+== dot_uvod
+DOT: Vítejte v Sleep Cheap. Pokoj na hodinu, na noc, nebo na úřední pobyt?
+MAGGIE: Potřebujeme do dvanáctky.
+DOT: To já taky, drahoušku. Pán tam bydlí od září a platí kuponem na mražené krocany.
+THEO: My si ho odvedeme.
+DOT: Odveďte si koho chcete. Ale pokoj dvanáct je čtyřicet osm padesát. A já z týhle židle nevstanu, dokud je neuvidím.
+?0 Zaplatit za něj (48 $) => plati
+?0 Opřít se o pult a mlčet => hrozba
+?0 Theo ti opraví ten počítač => hack
+
+== dot_znovu
+DOT: Počítač píše, že jste zloději. Já píšu na papír, tam to nevadí. Tak co?
+?0 Zaplatit za něj (48 $) => plati
+?0 Opřít se o pult a mlčet => hrozba
+?0 Zkusit ten počítač znovu => hack
+
+== klic_plati
+DOT: No vidíte. První člověk, co mi letos zaplatil dvanáctku, a ani tam nebydlí.
+DOT: Účtenku si schovejte. U nás je účtenka víc než svatba.
+
+== klic_hrozba
+MAGGIE [šeptem]: Prosím.
+DOT: Holčičko, já mám za sebou tři manžely a hygienu. Tím obličejem strašíte leda sebe.
+DOT: Ale klíč si vemte. Dlužíte mi čtyřicet osm padesát. Já si to pamatuju do hrobu, a hrob mám zaplacenej.
+
+== klic_hack
+THEO: Hotovo. Podle systému má dvanáctka zaplaceno do roku dva tisíce šedesát.
+DOT: A kde jsou ty peníze?
+THEO: V… systému.
+DOT: Aha. Takže nikde. Klíč máte, ale já vám to nepodepíšu.
+
+== dvere
+COUPON~: …ne, zlato, já se neskrývám. Já jsem na věrnostním pobytu!
+MAGGIE [šeptem]: Dej mu první ránu. Ať vidíš, jak to funguje.
+
+== coupon
+COUPON: Pokojová služba? Mám kupon!
+MAGGIE: Captain Coupon. Máte v hrudníku majetek společnosti Halcyon. Přišli jsme si pro něj.
+COUPON: Paní, jen dnes, jen tady: každá rána o sedmdesát procent levnější! Tak se nestyďte, berte, berte!
+
+== sleva1
+COUPON: Tohle že bolelo? To mi připíšou na kartičku!
+
+== sleva2
+COUPON [křičí]: Kupte dvě, třetí nedostanete! Vlastně dostanete!
+
+== spoutany
+COUPON: Dobrý, dobrý. Ale upozorňuju, že nic necítím.
+THEO: Kam se to všechno podělo? Já ho praštil páčidlem do krku.
+MAGGIE: Odložilo se to. Splatnost má každej.
+COUPON: Splatnost je v obchodních podmínkách. Ty nikdo nečte.
+
+== obklicen
+REPRAK~: Osoby v pokoji dvanáct! Tady Halcyon, oddělení péče o talenty! Položte talent a odejděte s výhodným vyrovnáním!
+MAGGIE: Jeden ho nese, druhej střílí. Domluvte se se sebou.
+THEO: Co ta paní v recepci? Sedí za sklem.
+MAGGIE: Má roletu. Jestli chceš, zatáhni jí ji. Já dávám dolů světla.
+
+== nese
+COUPON: Opatrně! Doprava zdarma jen do dvaceti kilo!
+
+== dot_roleta
+DOT: Ta roleta je na kliku a na hrubost. Obojí máte, tak točte!
+DOT: Kdyby někdo volal, jsem na pauze. První od osmdesátýho třetího.
+
+== glue_vstup
+GLUEHOUND: Čuch, čuch. Někdo tu voní po žalu a po prášku na praní. Pojď blíž, tátova košile ještě nemá límec.
+
+== glue_utek
+GLUEHOUND: To byl můj oblíbenej kus zad. Nevadí. Kousek tebe už mám. Najdu si zbytek.
+
+== dot_padla
+THEO: Dot! …Maggie, ona pořád drží tu propisku.
+
+== ucet
+DOT: Tak moment! Pokoj dvanáct!
+COUPON: Paní Dot! Zrovna jsem se chystal…
+DOT: Od září! Čtyřicet osm padesát krát osmdesát jedna! Víte, co mi dalo dělat, abych si zvykla, že se na vás nezlobím?
+COUPON: Přijímáte slevové…
+DOT: Ne.
+
+== ucet_zaplaceno
+DOT: Tihle dva za vás zaplatili jednu noc. Jednu. Zbývá osmdesát.
+COUPON: Vidíte? Takhle vypadá věrný zákazník.
+DOT: Víte, co za celou tu dobu nikdo neudělal? Nikdo vás nepožádal slušně.
+DOT: Prosím.
+
+== ucet_maggie
+COUPON: Tak vidíte. A ani mě nebolí, že je po ní.
+MAGGIE: Dot ti něco vzkazuje.
+COUPON: Paní, u mě je každá rána…
+MAGGIE: Tahle je v plný ceně.
+
+== ticho
+COUPON: Au.
+COUPON: Počkat. To… to bolelo. To nemělo… Kde mám tu kartičku?
+
+== odjezd
+THEO: Co se mu stalo?
+MAGGIE: Přišel mu účet. Nalož ho, má tak dvacet minut.
+
+== stul
+THEO: On ještě dýchá.
+MAGGIE: Proto spěcháme. Z mrtvýho Graft nevytáhneš, zaleze.
+COUPON [šeptem]: Paní… je tam někde… právo na odstoupení do čtrnácti dnů?
+MAGGIE: Podej mi háček. A nedívej se mu do očí, dívej se mi na ruce.
+THEO: Kde jste se to naučila?
+MAGGIE: Na jedenácti lidech, který jsem měla ráda.
+
+== graft
+MAGGIE: Svorky, háček, žádný hrdinství. Drží se to nervu jako klíště.
+COUPON [šeptem]: Účtenku… prosím. Moje žena mi neuvěří.
+
+== graft.op
+THEO: Ono se to hýbe.
+MAGGIE: Dýchej nosem. A mluv na něj.
+THEO: Já… Jak jste se vlastně jmenoval? Předtím.
+COUPON [šeptem]: Leonard. Prodával jsem koberce. Byl jsem dobrej.
+
+== graft.kill
+COUPON [šeptem]: Leonard… stačí.
+THEO: On umřel.
+MAGGIE: Umřel na sto čtrnáct ran, který si odložil. My jsme mu jen vzali to, na co je odkládal.
+
+== graft.dead
+THEO: Ježíši. Ono mu to… Maggie, co jsem udělal?
+MAGGIE: Prasklo ti to v ruce. Příště pomalejc. Jemu už to jedno je, tobě ne.
+
+== offset
+THEO: Osmnáct čtyřicet dva nula sedm. Monument chytil autobus. A v tu samou vteřinu u nás doma…
+MAGGIE: Říká se tomu Offset. Kdykoli někdo z nich použije Graft, aby zachránil, někdo jinej to zaplatí. Do tří dnů. Vždycky.
+THEO: Takže Sam nebyl náhoda.
+MAGGIE: Sam byl splátka.
+THEO: A kdo vybral zrovna Tallow Street?
+MAGGIE: …Na to se jednou zeptáme někoho, kdo to ví.
+MAGGIE: Beru jim to zpátky. Kus po kuse. Dělala jsem to s partou. Teď mám tebe a rozbitý topení.
+?0 Jdu do toho => jdu
+?0 Jdu, ale chci znát jména => jmena
+
+== offset/jdu
+MAGGIE: To byla rychlá odpověď. Rychlý odpovědi se u nás platí dvakrát. Ale beru tě.
+
+== offset/jmena
+MAGGIE: Jména. Dobře. Tady je kniha. Koho zabijeme my, píšeme my. I toho, kdo nám neudělal nic.
+THEO: Proč?
+MAGGIE: Aby bylo poznat, kdy ta knížka přestane být jejich a začne být naše.
+
+== zed
+THEO: Co je tohle za zeď?
+MAGGIE: Zástavy. Lidi sem nosí věci, který jednou chtějí zpátky.
+THEO: A co ten prázdnej hřebík?
+MAGGIE: Ten je můj. Jdi spát. Zítra hledáme mrtvýho kaskadéra.

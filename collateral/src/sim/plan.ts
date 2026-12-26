@@ -14,6 +14,8 @@ export const OPEN_DIM: Record<OpenKind, { w: number; h: number; y: number }> = {
   gap: { w: 1.6, h: 2.4, y: 0 }, arch: { w: 2.2, h: 2.7, y: 0 }, win: { w: 1.6, h: 1.25, y: 0.95 }, pane: { w: 3, h: 2.7, y: 0 }, slit: { w: 1.2, h: 0.5, y: 1.3 }, bars: { w: 2, h: 2.4, y: 0 },
 };
 
+/** Úzké průchody se zarovnají na střed buňky navigační mřížky (0,5 m), jinak by jimi postavy neprošly. */
+const snap = (m: number, a: number, b: number): number => { const q = Math.floor(m * 2) / 2 + 0.25; return q >= a && q <= b ? q : Math.abs(q - 0.5 - m) < Math.abs(q + 0.5 - m) && q - 0.5 >= a ? q - 0.5 : q + 0.5 <= b ? q + 0.5 : m; };
 /** Z obdélníkových místností a seznamu otvorů spočítá stěny. Sdílené stěny vzniknou jen jednou a z každé strany mají styl své místnosti. */
 export function solvePlan(rooms: readonly RoomDef[], opens: readonly OpenDef[], h: number, ext: StyleRef): { pieces: Piece[]; openings: Opening[] } {
   interface Side { a: number; b: number; room: RoomDef; plus: boolean; skip: boolean }
@@ -41,7 +43,7 @@ export function solvePlan(rooms: readonly RoomDef[], opens: readonly OpenDef[], 
       const s = segs[si]!; const hs: Opening[] = [];
       for (const o of left) {
         const along = l.axis === 'x' ? o.x : o.z, off = l.axis === 'x' ? o.z : o.x; if (Math.abs(off - l.c) > 0.35 || along < s.a || along > s.b) continue;
-        const d = OPEN_DIM[o.k]; const w = Math.min(o.w ?? d.w, s.b - s.a - 0.02), y0 = o.y ?? d.y, y1 = Math.min(s.h - 0.02, y0 + (o.h ?? d.h)); const m = Math.max(s.a + w / 2 + 0.01, Math.min(s.b - w / 2 - 0.01, along)); hs.push({ o, axis: l.axis, c: l.c, m, w, y0, y1 }); left.delete(o);
+        const d = OPEN_DIM[o.k]; const w = Math.min(o.w ?? d.w, s.b - s.a - 0.02), y0 = o.y ?? d.y, y1 = Math.min(s.h - 0.02, y0 + (o.h ?? d.h)); let m = Math.max(s.a + w / 2 + 0.01, Math.min(s.b - w / 2 - 0.01, along)); if (w < 1.45 && y0 < 0.3) m = snap(m, s.a + w / 2, s.b - w / 2); hs.push({ o, axis: l.axis, c: l.c, m, w, y0, y1 }); left.delete(o);
       }
       hs.sort((p, q) => p.m - q.m); openings.push(...hs);
       const mk = (a: number, b: number, y0: number, y1: number, eA: boolean, eB: boolean, full: boolean) => { if (b - a > 0.005 && y1 - y0 > 0.005) pieces.push({ axis: l.axis, c: l.c, a, b, y0, y1, neg: s.neg, pos: s.pos, endA: eA, endB: eB, full, negIn: s.ni, posIn: s.pi, base: [s.bn, s.bp] }); };

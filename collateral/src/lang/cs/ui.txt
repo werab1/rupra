@@ -238,6 +238,7 @@
 @ui.start = Začít
 @hero_open = Teď jde zranit
 @use.graft = Odebrat Graft
+@t_hack = Prolom se dovnitř
 @t_beat = Sraz hrdinu na kolena
 @menu.base = Základna
 @menu.saveq = Neuložený postup v téhle etapě zmizí. Odejít do menu?

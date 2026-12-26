@@ -5,7 +5,7 @@ import type { FoeId } from '../data/foes';
 import type { Gen, Mission, Spot } from '../sim/mission';
 import { wake } from '../sim/spawn';
 import { hyp, sat } from '../core/math';
-import type { Use } from '../sim/uses';
+import { revive, type Use } from '../sim/uses';
 
 /** Skupina obyčejných lidí. Vzhledů je málo, ať se rychle načtou; rozestavení určují body nebo zóna. */
 export function crowd(m: Mission, tag: string, kind: string, n: number, where: readonly Spot[] | string, o: { mode?: 'stand' | 'wander' | 'cower' | 'flee'; loop?: Actor['loop']; variety?: number; yaw?: number; first?: number; look?: Spot } = {}): Actor[] {
@@ -62,3 +62,14 @@ export function* removal(m: Mission, id: HeroId, a: Actor, o: { talk: string; la
   sg.loop = ''; m.fate(id, f); if (!m.s.grafts.some((q) => q.id === id)) m.s.grafts.push({ id, uses: 3 }); m.toast('graft_got', { n: m.t9('name.' + id) }); const after = !ok ? '.dead' : f === 'dead' ? '.kill' : '.spare'; if (f === 'dead') { m.w.kill(a, { type: ok ? 'cut' : 'bleed', src: null, force: 6, x: a.x, y: a.y + 0.4, z: a.z }); m.debt(m.t9('name.' + id), m.t9(ok ? 'how.graft' : 'how.table'), 'hand'); if (ok) m.cruel(0.5); } else { a.team = 'none'; a.essential = true; } if (T.has(o.talk + after)) yield* m.say(o.talk + after); return f;
 }
 const yawTo = (a: Actor, b: Actor): number => Math.atan2(b.x - a.x, b.z - a.z);
+
+/** Odnese živý náklad na místo. Kdo nese, nebojuje; útokem ho položí a jde ho zvednout znovu. */
+export function* haul(m: Mission, id: string, a: Actor, to: Spot, o: { k?: 0 | 1; r?: number; label?: string; done?: () => boolean; onLift?: (by: Actor) => void } = {}): Gen {
+  const w = m.w, p = m.at(to), R = o.r ?? 2.4; const t = m.task(id, 'go', { a, r: 1.8 }); let n = 0; const u = 'h_' + id; const lift = (): void => { offer(m, u, a, o.label ?? 'use.carry', (by) => { m.bear(by, a, o.k ?? 1); w.dropUse(u); t.a = null; t.x = p.x; t.y = p.y; t.z = p.z; t.r = R; if (!n++) o.onLift?.(by); }, { r: 1.9 }); }; lift(); const was = m.bot;
+  m.bot = () => { const l = m.lead, c = a.rides; if (c) return c === l ? { x: p.x, z: p.z, y: p.y, near: R * 0.6, walk: !w.actors.some((q) => q.alive && w.hostile(l, q) && !q.ignore && w.aware(q) >= 1 && q.st !== 'wounded' && q.dist(l) < 15 && w.site.sp.los(l.x, l.y + 1.3, l.z, q.x, q.y + 1.3, q.z, 4)) } : null; return { x: a.x, z: a.z, y: a.y, use: true, near: 1.1 }; };
+  for (;;) { const c = a.rides; if (c && hyp(c.x - p.x, c.z - p.z) < R && Math.abs(c.y - p.y) < 1.5) { m.end(t); w.dropUse(u); m.bot = was; return; } if (o.done?.()) { m.end(t); w.dropUse(u); m.bot = was; return; } if (!c && !w.uses.some((q) => q.id === u && !q.off)) { w.dropUse(u); t.a = a; lift(); } yield 0.05; }
+}
+/** Oddech mezi střety: všichni vstanou a ošetří se. */
+export function rest(m: Mission, k = 0.85): void { for (const c of m.w.crew) { if (c.gone || c.st === 'dead') continue; if (c.st === 'down') revive(m.w, c); c.hp = Math.max(c.hp, c.maxHp * k); c.bleed = 0; c.burn = 0; c.body.mend(0.6); c.syncLimp(); c.bandages = Math.max(c.bandages, 2); } }
+/** Kolik jich ze skupiny ještě stojí. */
+export const left = (m: Mission, tag: string): number => m.w.actors.filter((a) => a.tag === tag && a.alive && a.st !== 'wounded').length;
