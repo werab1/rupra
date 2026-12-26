@@ -19,11 +19,12 @@ const norm = (v: readonly number[]): [number, number, number] => { const l = Mat
 export interface JacketO { open?: number; hem?: number; lapel?: StyleRef; inf?: number; sleeve?: 0 | 0.5 | 1; collar?: 'lapel' | 'stand' | 'fur' | 'none' | 'hood'; collarS?: StyleRef; buttons?: StyleRef; flare?: number; v?: number; wr?: number; cuff?: StyleRef; pockets?: boolean }
 /** Bunda, sako nebo dlouhý kabát. Volat před body(). */
 export function jacket(g: Figure, sr: StyleRef, o: JacketO = {}): Figure {
-  const s = sty(sr), p = g.p, k = g.s, hem = o.hem ?? 0.84, inf = (o.inf ?? 0.012) * 0.62, open = o.open ?? 0.03, T = (x: number, y: number, z: number) => g.T(x, y, z); const wr: P3 = [o.wr ?? 0.005, 11, 0.7]; const bone = hem < 0.8 ? AUTO.tail : AUTO.torso; const long = hem < 0.8;
+  const s = sty(sr), p = g.p, k = g.s, hem = o.hem ?? 0.84, inf = (o.inf ?? 0.012) * 0.62, open = o.open ?? 0.03, T = (x: number, y: number, z: number) => g.T(x, y, z); const wr: P3 = [o.wr ?? 0.005, 11, 0.7]; const bone = hem < 0.8 ? AUTO.tail : AUTO.torso; const long = hem < 0.8; if (long && open <= 0) g.split = Math.min(g.split, hem);
   const I = inf + 0.004, R = (a: number, b2: number, c: number): P3 => [(a + I) * k, (b2 + I) * k, (c + I) * k]; const ot: { k: number; wr: P3 } = { k: 0.04, wr };
   g.ell('outer', T(0, 1.265, -0.008), R(p.ch, 0.18, p.cd), s, AUTO.torso, ot); g.ell('outer', T(0, 1.355, 0), R(p.ch * 1.04, 0.09, p.cd * 0.92), s, AUTO.torso, ot); g.ell('outer', T(0, 1.08, 0.004 + p.be * 0.45), R(p.wa + p.be * 0.25 + 0.004, 0.15 + p.be * 0.25, 0.094 + p.be * 0.75), s, AUTO.torso, { k: 0.05, wr });
   const hr = (p.hi + I + 0.002) * k, fl = (o.flare ?? (long ? 0.05 : 0)) * k; g.cap('outer', T(0, 1.03, -0.004 + p.be * 0.15), T(0, 0.93, -0.012), (Math.max(p.wa, p.hi * 0.93) + I) * k, hr, s, bone, { k: 0.05, z: 0.76 + p.be * 0.9, wr }); if (hem < 0.93) g.cap('outer', T(0, 0.93, -0.012), T(0, hem - 0.1, -0.004), hr, hr + fl, s, bone, { k: 0.04, z: 0.78 + p.be * 0.7, wr });
   if (hem < 0.93) g.pair((L) => g.ell('outer', T(L * 0.07 * (p.hi / 0.142), 0.905, -0.045 - (p.hi - 0.142) * 0.3), R(0.088 + (p.hi - 0.142) * 0.4, 0.092, 0.084), s, bone, { k: 0.05, wr }));
+  if (p.bu <= 0.1) g.pair((L) => g.ell('outer', T(L * 0.072, 1.325, 0.062 + p.mu * 0.012), R(0.078, 0.056, 0.033 + p.mu * 0.022), s, AUTO.torso, { k: 0.045, wr }));
   if (p.bu > 0.1) g.pair((L) => g.ell('outer', T(L * 0.066, 1.3, 0.058 + p.bu * 0.028), R(0.06 + p.bu * 0.012, 0.058 + p.bu * 0.012, 0.034 + p.bu * 0.036), s, AUTO.torso, { k: 0.05, wr }));
   g.cap('outer', T(-p.sh * 0.7, 1.418, -0.018), T(p.sh * 0.7, 1.418, -0.018), (0.056 + I + p.mu * 0.012) * k, (0.056 + I + p.mu * 0.012) * k, s, AUTO.torso, { k: 0.045, wr });
   g.box('outer', T(0, hem - 0.3, 0), [0.32 * k, 0.3 * k, 0.4 * k], s, 0, { op: 'sub', k: 0.004 });
@@ -45,7 +46,7 @@ export function jacket(g: Figure, sr: StyleRef, o: JacketO = {}): Figure {
 }
 export interface SkirtO { hem?: number; top?: number; flare?: number; wr?: number; tutu?: boolean }
 export function skirt(g: Figure, s: StyleRef, o: SkirtO = {}): Figure {
-  const k = g.s, p = g.p, hem = o.hem ?? 0.55, top = o.top ?? 1.03; g.cap('outer', g.T(0, top, 0), g.T(0, 0.92, -0.01), (p.wa + 0.008) * k, (p.hi + 0.018) * k, s, AUTO.torso, { k: 0.04, z: 0.82 + p.be }); g.cap('outer', g.T(0, 0.92, -0.01), g.T(0, hem - 0.08, 0), (p.hi + 0.018) * k, (p.hi + 0.03 + (o.flare ?? 0.05)) * k, s, AUTO.tail, { k: 0.04, z: 0.85, wr: [o.wr ?? 0.01, 16, 0.05] }); g.box('outer', g.T(0, hem - 0.4, 0), [0.5 * k, 0.4 * k, 0.5 * k], s, 0, { op: 'sub', k: 0.004 });
+  const k = g.s, p = g.p, hem = o.hem ?? 0.55, top = o.top ?? 1.03; g.split = Math.min(g.split, hem - 0.01); g.cap('outer', g.T(0, top, 0), g.T(0, 0.92, -0.01), (p.wa + 0.008) * k, (p.hi + 0.018) * k, s, AUTO.torso, { k: 0.04, z: 0.82 + p.be }); g.cap('outer', g.T(0, 0.92, -0.01), g.T(0, hem - 0.08, 0), (p.hi + 0.018) * k, (p.hi + 0.03 + (o.flare ?? 0.05)) * k, s, AUTO.tail, { k: 0.04, z: 0.85, wr: [o.wr ?? 0.01, 16, 0.05] }); g.box('outer', g.T(0, hem - 0.4, 0), [0.5 * k, 0.4 * k, 0.5 * k], s, 0, { op: 'sub', k: 0.004 });
   if (o.tutu) for (let i = 0; i < 3; i++) g.add('outer', 'tor', g.T(0, 0.96 - i * 0.03, 0), g.T(0, 0.96 - i * 0.03, 0), [(0.17 + i * 0.06) * k, 0.05 * k, 0.002], s, AUTO.torso, { k: 0.02, wr: [0.014, 45, 1] }); return g;
 }
 export function cape(g: Figure, s: StyleRef, o: { hem?: number; w?: number; lining?: StyleRef; collar?: boolean } = {}): Figure {

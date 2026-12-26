@@ -1,0 +1,9 @@
+// Spustí hru v prohlížeči nad vlastním dočasným serverem a pořídí snímky.
+// node tools/play.cjs vystup.png "<js nad G>@@<js>" [sirka] [vyska] [dotaz] [stranka]
+const { chromium } = require('playwright'); const path = require('path');
+(async () => {
+  const [out, js, w = '1280', h = '720', q = 'dev=manual&q=1&tex=256', page = 'index.html'] = process.argv.slice(2); const { createServer } = await import('vite'); const port = 5300 + Math.floor(Math.random() * 600);
+  const srv = await createServer({ root: path.join(__dirname, '..'), logLevel: 'error', server: { port, strictPort: false, host: '127.0.0.1', hmr: false, watch: null } }); await srv.listen(); const url = srv.resolvedUrls.local[0]; let code = 0;
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  try { const p = await b.newPage({ viewport: { width: +w, height: +h } }); p.on('console', (m) => { const t = m.text(); if (!/GPU stall|vite/.test(t)) console.log('[' + m.type() + ']', t.slice(0, 1500)); }); p.on('pageerror', (e) => { console.log('[chyba]', e.message, (e.stack || '').slice(0, 500)); code = 1; }); const t = Date.now(); await p.goto(url + page + '?' + q); await p.waitForFunction('window.ready===true', null, { timeout: 180000 }); console.log('start ms', Date.now() - t); const steps = js.split('@@'); let i = 0; for (const s of steps) { const r = await p.evaluate(`(async()=>{${s}})()`); if (r !== undefined) console.log(typeof r === 'string' ? r : JSON.stringify(r)); if (out !== '-') await p.screenshot({ path: steps.length > 1 ? out.replace('.png', `_${i}.png`) : out, timeout: 120000 }); i++; } console.log('ms', Date.now() - t); } catch (e) { console.log('[selhalo]', e.message.slice(0, 1200)); code = 1; } await b.close(); await srv.close(); process.exit(code);
+})();

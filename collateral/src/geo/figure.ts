@@ -23,7 +23,7 @@ export class Figure {
   readonly p: BodyP; readonly f: FaceP; readonly s: number; skin: Style; readonly J: number[][] = [];
   prims: Record<Chunk, Prim[]> = { body: [], head: [], hand: [], outer: [] }; hards: Hard[] = [];
   /** styl oblečení po oblastech */ top: Style; topInf = 0.004; topWr: P3 | null = null; sleeve = 0; bottom: Style; botInf = 0.004; botWr: P3 | null = null; botLen = 0; shoe: Style; shoeKind: 'bare' | 'shoe' | 'boot' | 'heel' | 'sneaker' | 'slipper' = 'bare'; sole: Style = S.rubber; bootH = 0.2; flare = 0; gloveL: Style | null = null; gloveR: Style | null = null;
-  /** chování a doplňky pro animaci */ hasTail = false; hasCape = false; stance = 'normal'; grime = 0; noHead = false; noLegs = false;
+  /** chování a doplňky pro animaci */ hasTail = false; hasCape = false; stance = 'normal'; grime = 0; noHead = false; noLegs = false; /** kam až sahá mezera mezi nohama (sukně ji zakryje) */ split = 0.815;
   readonly A = 40 * (Math.PI / 180);
   constructor(p: Partial<BodyP> = {}, f: Partial<FaceP> = {}, skin = 0xc69a7a) {
     this.p = { ...BODY, ...p }; this.f = { ...FACE, ...f }; this.s = this.p.h / 1.78; this.skin = tint(S.skin, skin); this.top = this.bottom = this.shoe = this.skin; this.joints();
@@ -41,7 +41,7 @@ export class Figure {
   /** střed hlavy */
   get hc(): number[] { const j = this.J[B.head]!; return [0, j[1]! + 0.098 * this.s * (0.6 + 0.4 * this.p.hd), 0.012 * this.s]; }
   y(b: number): number { return this.J[b]![1]!; }
-  add(ch: Chunk, sh: Prim['sh'], a: P3, b: P3, r: P3, s: StyleRef, bone: number, o: Opt = {}): this { this.prims[ch].push({ op: o.op ?? 'add', sh, a, b, r, rot: o.rot ?? Z, k: o.k ?? 0.02, bone, st: sty(s), wr: o.wr ?? null, round: o.round ?? 0, pri: ch === 'outer' ? 0.013 : 0 }); return this; }
+  add(ch: Chunk, sh: Prim['sh'], a: P3, b: P3, r: P3, s: StyleRef, bone: number, o: Opt = {}): this { this.prims[ch].push({ op: o.op ?? 'add', sh, a, b, r, rot: o.rot ?? Z, k: o.k ?? 0.02, bone, st: sty(s), wr: o.wr ?? null, round: o.round ?? 0, pri: ch === 'outer' ? 0.02 : 0 }); return this; }
   cap(ch: Chunk, a: P3, b: P3, r0: number, r1: number, s: StyleRef, bone: number, o: Opt = {}): this { return this.add(ch, 'cap', a, b, [r0, r1, o.z ?? 1], s, bone, o); }
   ell(ch: Chunk, a: P3, r: P3, s: StyleRef, bone: number, o: Opt = {}): this { return this.add(ch, 'ell', a, a, r, s, bone, o); }
   box(ch: Chunk, a: P3, r: P3, s: StyleRef, bone: number, o: Opt = {}): this { return this.add(ch, 'box', a, a, r, s, bone, { round: 0.008, ...o }); }
@@ -82,7 +82,7 @@ export class Figure {
       if (this.botLen > 0.3 && this.botLen < 0.9) this.cap('body', this.leg(L, this.botLen - 0.06), this.leg(L, this.botLen), (0.074 * g + qi) * s, (0.077 * g + qi) * s, Q, th, { k: 0.012 });
       this.foot(L);
     });
-    if (!this.noLegs && !this.hasTail) this.box('body', t(0, 0.41, 0), [0.0055 * s, 0.405 * s, 0.2 * s], Q, to, { op: 'sub', k: 0.02 });
+    if (!this.noLegs && !this.hasTail) this.box('body', t(0, this.split / 2 + 0.0025, 0), [0.0055 * s, Math.max(0.01, this.split / 2 - 0.0025) * s, 0.2 * s], Q, to, { op: 'sub', k: 0.02 });
     return this;
   }
   private foot(L: 1 | -1): void {

@@ -24,3 +24,10 @@
 - Hráč padá na zem („na kolenou“) a parťák ho může zvednout. Když padnou oba, opakuje se etapa. Od 17. dílu nezvednutý člen (kromě Maggie) zemře natrvalo. Vypnout jde ve volbách obtížnosti.
 - Páskou a obvazy se léčí tělo, ne části těla: zraněná noha kulhá až do ošetření u stolu Nurse Apple nebo obvazem.
 - Ukradený Graft se bere do mise jeden. Každé použití bere život hráči a přidá cizí jména na účet mrtvých.
+
+## Zkrácení rozsahu (26. 12., uživatel: „klidně to trochu zkrať“)
+Zkracuje se délka, ne seznam položek. Zůstává 40 dílů, 45 hrdinů, 17 odebrání, 5 konců, 10 zbraní, 40 reklam i všechny režimy.
+- Díl má 2 až 3 etapy a míří na 4 až 7 minut místo 6 až 10.
+- Dialogů bude zhruba 20 až 25 tisíc slov místo 45 tisíc. Jednodílná postava má nejméně 6 replik místo 12.
+- Úrovně sezony sdílejí stavební bloky (ulice, chodby, haly), každý díl má ale vlastní místo a nápad.
+- Skutečná čísla vypíše `npm run obsah` a budou v závěrečné zprávě.

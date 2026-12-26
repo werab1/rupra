@@ -1,0 +1,14 @@
+import { ACTIONS, KEYS, PADS, type KeyMap, type PadMap } from '../app/input';
+import { getItem, setItem } from './db';
+
+export interface Settings { quality: 0 | 1 | 2; dyn: boolean; scale: number; dist: number; gamma: number; fps: boolean; master: number; music: number; sfx: number; voice: number; amb: number; sens: number; psens: number; invY: boolean; tAim: boolean; tCrouch: boolean; assist: number; keys: KeyMap; pads: PadMap; subs: boolean; subSize: number; subBg: boolean; caps: boolean; cb: 0 | 1 | 2 | 3; shake: number; noflash: boolean; contrast: boolean; blood: 0 | 1; limbs: boolean; skipGraft: boolean; din: number; dout: number; dacc: number; dtime: number; hints: boolean; warned: boolean }
+export const DEFAULTS: Settings = { quality: 1, dyn: true, scale: 1, dist: 1, gamma: 1, fps: false, master: 0.8, music: 0.7, sfx: 0.9, voice: 0.9, amb: 0.7, sens: 1, psens: 1, invY: false, tAim: false, tCrouch: true, assist: 0.6, keys: KEYS, pads: PADS, subs: true, subSize: 1, subBg: true, caps: false, cb: 0, shake: 1, noflash: false, contrast: false, blood: 1, limbs: true, skipGraft: false, din: 1, dout: 1, dacc: 1, dtime: 1, hints: true, warned: false };
+const num = (v: unknown, d: number, a: number, b: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d);
+/** Doplní chybějící a opraví nesmyslné hodnoty. */
+export function cleanSettings(q: unknown): Settings {
+  const o = (q && typeof q === 'object' ? q : {}) as Record<string, unknown>; const s = structuredClone(DEFAULTS); const R: Partial<Record<keyof Settings, [number, number]>> = { quality: [0, 2], scale: [0.5, 1], dist: [0.8, 1.5], gamma: [0.6, 1.6], master: [0, 1], music: [0, 1], sfx: [0, 1], voice: [0, 1], amb: [0, 1], sens: [0.2, 3], psens: [0.3, 2.5], assist: [0, 1], subSize: [0.8, 1.6], cb: [0, 3], shake: [0, 1], blood: [0, 1], din: [0.25, 2], dout: [0.5, 2], dacc: [0.3, 1.5], dtime: [0.75, 3] };
+  for (const k of Object.keys(s) as (keyof Settings)[]) { const v = o[k]; const d = s[k]; if (typeof d === 'number') (s as unknown as Record<string, unknown>)[k] = num(v, d, ...(R[k] ?? [0, 1])); else if (typeof d === 'boolean' && typeof v === 'boolean') (s as unknown as Record<string, unknown>)[k] = v; }
+  for (const a of ACTIONS) { const k = (o.keys as Record<string, unknown> | undefined)?.[a]; if (Array.isArray(k) && k.every((c) => typeof c === 'string')) s.keys[a] = k.slice(0, 3) as string[]; const p = (o.pads as Record<string, unknown> | undefined)?.[a]; if (Array.isArray(p) && p.every((c) => typeof c === 'number')) s.pads[a] = p.slice(0, 2) as number[]; } return s;
+}
+export const loadSettings = async (): Promise<Settings> => cleanSettings(await getItem('settings'));
+export const saveSettings = (s: Settings): Promise<boolean> => setItem('settings', structuredClone(s));

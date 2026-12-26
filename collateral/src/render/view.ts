@@ -45,7 +45,7 @@ export class View {
   events(list: Ev[]): void { for (const e of list) { this.ev(e); this.onSound(e, this); } }
   private ev(e: Ev): void {
     const { pt, people, gore } = this; const w = this.w; switch (e.k) {
-      case 'hurt': people.hit(e.a, e.d, e.depth); gore.hit(e.a, e.d, e.depth, e.armor); people.flash(e.a, 0.5); if (e.a.ctl >= 0) { this.hurtK = Math.min(1, this.hurtK + e.hp / 45); this.cam.shake(Math.min(0.45, e.hp / 60)); } if (e.a.drone) pt.burst(8, { k: 'spark', x: e.d.x, y: e.d.y, z: e.d.z, life: 0.4, s: 0.018, c: 0xffd080, i: 5, add: 1, g: 8 }, 0.1, [1, 5]); break;
+      case 'hurt': people.hit(e.a, e.d, e.depth); gore.hit(e.a, e.d, e.depth, e.armor); people.flash(e.a, 0.22); if (e.a.ctl >= 0) { this.hurtK = Math.min(1, this.hurtK + e.hp / 45); this.cam.shake(Math.min(0.45, e.hp / 60)); } if (e.a.drone) pt.burst(8, { k: 'spark', x: e.d.x, y: e.d.y, z: e.d.z, life: 0.4, s: 0.018, c: 0xffd080, i: 5, add: 1, g: 8 }, 0.1, [1, 5]); break;
       case 'sever': if (this.opt.dismember) people.sever(e.a, e.part, e.d); else gore.hit(e.a, e.d, 3, false); break;
       case 'die': people.die(e.a, e.d); if (e.a.drone) { pt.burst(16, { k: 'spark', x: e.a.x, y: e.a.y, z: e.a.z, life: 0.7, s: 0.02, c: 0xffd080, i: 5, add: 1, g: 8, hit: 3 }, 0.1, [2, 6]); this.deb.burst('metal', 6, e.a.x, e.a.y, e.a.z, [0, 0.5, 0], 3, 0.06, { cone: 1 }); this.light(e.a.x, e.a.y, e.a.z, 0xffa050, 6, 5, 0.25); } break;
       case 'knock': people.knock(e.a, e.dx, e.dy, e.dz); break; case 'rise': case 'revive': people.rise(e.a); break; case 'down': if (e.a.ctl >= 0) { this.cam.shake(0.5); this.hurtK = 1; } break;
