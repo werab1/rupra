@@ -239,6 +239,7 @@
 @hero_open = Teď jde zranit
 @use.graft = Odebrat Graft
 @t_hack = Prolom se dovnitř
+@hero_shut = Takhle ne. Nejdřív mu vezmi, co ho chrání. Podruhé tě zabije.
 @t_beat = Sraz hrdinu na kolena
 @menu.base = Základna
 @menu.saveq = Neuložený postup v téhle etapě zmizí. Odejít do menu?

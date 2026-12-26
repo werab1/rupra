@@ -15,7 +15,7 @@ export function crowd(m: Mission, tag: string, kind: string, n: number, where: r
 export interface Way { id: string; gen: () => Gen }
 /** Velký cíl má několik postupů. Stačí splnit need z nich, pak je hrdina zranitelný. */
 export function* ways(m: Mission, a: Actor, l: readonly Way[], need = l.length): Gen<string[]> {
-  const done: string[] = []; const steps = l.map((w) => ({ text: m.t9('way.' + w.id), on: false })); m.boss = { a, steps }; const th = l.map((w, i) => m.fork((function* (): Gen { yield* w.gen(); steps[i]!.on = true; done.push(w.id); m.vars['way_' + w.id] = true; m.sfx('taskdone'); })(), 'way')); yield () => done.length >= need; for (const t of th) if (!t.end) { t.end = true; t.g.return(undefined); } for (const t of m.tasks) if (!t.done && l.some((w) => t.id.startsWith('w_' + w.id))) m.end(t); a.exposed = true; m.toast('hero_open'); m.sfx('crack', a); return done;
+  const done: string[] = []; const steps = l.map((w) => ({ text: m.t9('way.' + w.id), on: false })); m.boss = { a, steps }; const dm = a.dmgMul; a.dmgMul = dm * 0.35; const th = l.map((w, i) => m.fork((function* (): Gen { yield* w.gen(); steps[i]!.on = true; done.push(w.id); m.vars['way_' + w.id] = true; m.sfx('taskdone'); })(), 'way')); yield () => done.length >= need; for (const t of th) if (!t.end) { t.end = true; t.g.return(undefined); } for (const t of m.tasks) if (!t.done && l.some((w) => t.id.startsWith('w_' + w.id))) m.end(t); a.dmgMul = dm * 0.6; a.exposed = true; m.toast('hero_open'); m.sfx('crack', a); return done;
 }
 /** Boj s hrdinou, který už jde zranit. Skončí, když klesne na kolena. */
 export function* beat(m: Mission, a: Actor, o: { id?: string; at?: number; phases?: [number, () => Gen | void][] } = {}): Gen {

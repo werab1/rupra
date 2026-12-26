@@ -1,4 +1,4 @@
-import { clamp, hyp, yawOf } from '../core/math';
+import { angDiff, clamp, hyp, yawOf } from '../core/math';
 import { Rng } from '../core/rng';
 import type { ClipId } from '../anim/clips';
 import { FOES, type FoeId } from '../data/foes';
@@ -9,6 +9,7 @@ import { FEMF, personName, STRANGERS } from '../story/people';
 import { speaker, test, type Ctx, type Line, type Script } from '../story/talk';
 import type { Actor, Slot } from './actor';
 import type { Dmg } from './events';
+import { knock } from './damage';
 import { heroKill } from './herokill';
 import type { LevelData, Mark } from './leveldata';
 import { Civ, Mate } from './mate';
@@ -40,7 +41,7 @@ interface Thread { g: Gen; w: Wait; t: number; end: boolean; name: string }
 export class Mission {
   readonly w: World; readonly rng: Rng; readonly tasks: Task[] = []; line: Speech | null = null; picks: Picks | null = null; shot: Shot | null = null; bars = false; mini: Mini | null = null; mus = { id: '', lv: 0 }; msgs: Msg[] = []; failed = ''; done = false; next = false; auto = false; choose: ((o: { text: string; key: string }[]) => number) | null = null; readonly vars: Record<string, number | boolean> = {}; private threads: Thread[] = []; private cur: Thread | null = null; readonly npcs = new Map<string, Actor>(); fade = 0; fadeTo = 0; black = false; miniIn: MiniIn = noMini(); t = 0; private barkT = 0; private lastPick = ''; noFail = false; spotted = false; slowmo = 1; free = true; onlyLead = false; talkCam: { a: Actor; b: Actor | null; k: number } | null = null; /** souboj v rozhraní */ boss: { a: Actor; steps: { text: string; on: boolean }[] } | null = null; /** žádost o obrazovku: základna, volby */ panel: { id: string; data?: unknown; res: string | null } | null = null; skipGraft = false; seenStr = new Set<string>(); dead = false; /** běží střih na cizího člověka */ cutting = false; /** náklon kamery: předozadní, stranový */ sway: [number, number] = [0, 0]; /** násobek vzdálenosti kamery */ camK = 1; /** měřidlo v rozhraní */ gauge: Gauge | null = null; /** nápověda botovi, když nestačí seznam úkolů */ bot: (() => BotAim | null) | null = null;
   constructor(readonly s: StoryState, readonly level: LevelData, readonly script: Script, readonly strs: (k: string) => string, seed: number) {
-    this.rng = new Rng(seed); this.w = new World(level, DIFFS[s.diff], seed ^ 0x5bd1); wireSummons(this.w); const w = this.w; w.on.heroHit = (h, src, d) => { if (src.team !== 'crew' || this.noFail) return false; this.direct(h, src); void d; return true; }; w.on.down.push((a) => this.fell(a)); w.on.death.push((a, d) => this.bookKill(a, d)); w.on.skill = (a, i) => { if (i === 2 && a.data.graft && a.team === 'crew') this.payGraft(a); };
+    this.rng = new Rng(seed); this.w = new World(level, DIFFS[s.diff], seed ^ 0x5bd1); wireSummons(this.w); const w = this.w; w.on.heroHit = (h, src, d) => (src.team !== 'crew' || this.noFail ? false : (this.touch(h, src, d.type), true)); w.on.down.push((a) => this.fell(a)); w.on.death.push((a, d) => this.bookKill(a, d)); w.on.skill = (a, i) => { if (i === 2 && a.data.graft && a.team === 'crew') this.payGraft(a); };
   }
   t9(k: string, v?: Record<string, string | number>): string { this.seenStr.add(k); let q = this.script.str.get(k) ?? this.strs(k); if (v) for (const [a, b] of Object.entries(v)) q = q.replaceAll('{' + a + '}', String(b)); return q; }
   /** Zapíše každého, koho zabila parta, se jménem. */
@@ -113,7 +114,7 @@ export class Mission {
     for (const n of nodes) {
       const c = this.ctx; if (n.k === 'jump') { if (test(n.if, c)) { last = (yield* this.say(n.to, o)) || last; break; } continue; } if (n.k === 'note') { if (test(n.if, c)) this.msgs.push({ k: 'toast', text: n.text }); continue; }
       if (n.k === 'pick') { const opts = n.opts.filter((q) => test(q.if, c)); if (!opts.length) continue; const p: Picks = { opts: opts.map((q) => ({ text: q.text, key: q.key })), t: 0, time: n.time, sel: -1 }; this.picks = p; if (this.auto) { yield 0.05; p.sel = this.choose ? clamp(this.choose(p.opts), 0, opts.length - 1) : 0; } yield () => { p.t += 1 / 60; if (p.time && p.t > p.time) p.sel = opts.length - 1; return p.sel >= 0; }; this.picks = null; last = opts[p.sel]!.key; this.lastPick = last; const sub = id + '/' + last; if (this.script.talk.has(sub)) last = (yield* this.say(sub, o)) || last; continue; }
-      if (!test(n.if, c)) continue; const w = speaker(n, c); if (!w) continue; const a = this.npcs.get(w) ?? this.w.by(w) ?? null; if (this.line && cam === 'free') yield () => !this.line; this.speak(w, a, n, id, prev, cam === 'auto'); const l = this.line!; if (this.auto) { yield 0.02; } else yield () => l.t >= l.d || (this.next && l.t > 0.18 && cam !== 'free'); if (a) a.talk = 0; if (this.line === l) this.line = null; if (a) prev = a;
+      if (!test(n.if, c)) continue; const w = speaker(n, c); if (!w) continue; const a = this.npcs.get(w) ?? this.w.by(w) ?? null; if (this.line && cam === 'free') yield () => !this.line; this.speak(w, a, n, id, prev, cam === 'auto'); const l = this.line!; if (this.auto) { yield 0.02; } else yield () => l.t >= l.d || this.line !== l || (this.next && l.t > 0.18 && cam !== 'free'); if (a) a.talk = 0; if (this.line === l) this.line = null; if (a) prev = a;
     }
     if (cam !== 'free') { this.bars = was; if (!was) this.talkCam = null; } return last;
   }
@@ -123,7 +124,7 @@ export class Mission {
   private *chatG(id: string): Gen { yield () => !this.line && !this.bars; yield* this.say(id, { cam: 'free' }); }
   /** Jedna věta z rozhovoru náhodně (výkřiky). */
   shout(id: string, who?: string): void { if (this.barkT > 0 || this.line) return; const l = (this.script.talk.get(id) ?? []).filter((n): n is Line => n.k === 'say' && test(n.if, this.ctx) && (!who || n.who.includes(who)) && !!speaker(n, this.ctx)); if (!l.length) return; this.barkT = 4; const n = this.rng.pick(l); this.fork(this.one(n, id), 'shout'); }
-  private *one(n: Line, id: string): Gen { const w = speaker(n, this.ctx); const a = this.npcs.get(w) ?? null; this.speak(w, a, n, id, null, false); const l = this.line!; yield () => l.t >= l.d || this.line !== l; if (this.line === l) this.line = null; if (a) a.talk = 0; }
+  private *one(n: Line, id: string): Gen { if (this.line) return; const w = speaker(n, this.ctx); const a = this.npcs.get(w) ?? null; this.speak(w, a, n, id, null, false); const l = this.line!; yield () => l.t >= l.d || this.line !== l; if (this.line === l) this.line = null; if (a) a.talk = 0; }
   // ── kamera, hudba, zprávy ──
   cut(p: Shot['p'], l: Shot['l'], fov = 45, o: Partial<Shot> = {}): void { this.shot = { p, l, fov, t: 0, ...o }; }
   uncut(): void { this.shot = null; this.talkCam = null; }
@@ -154,6 +155,11 @@ export class Mission {
   /** Vykrvácení: do 16. dílu konec etapy, potom trvalá smrt. */
   bleedouts(): void { for (const c of this.w.crew) if (c.data.gone === 1 && c.st === 'down') { const id = c.kind as MemberId; const perma = this.w.diff.permadeath && this.s.ep >= 17 && id !== 'maggie' && MEMBERS.includes(id) && this.w.crew.some((o) => o !== c && o.able); if (perma || (this.s.mode === 'final' && MEMBERS.includes(id))) { if (id === 'maggie' && this.s.mode === 'final') { killMember(this.s, id, this.t9('how_bled')); this.fail('fail_final'); return; } killMember(this.s, id, this.t9('how_bled')); c.data.gone = 2; c.st = 'dead'; c.loop = 'lie'; this.msgs.push({ k: 'card', text: this.t9('name.' + id), sub: this.t9('member_dead') }); this.debt(this.t9('name.' + id), this.t9('how_bled'), 'hand'); this.w.crew.splice(this.w.crew.indexOf(c), 1); if (this.w.players[0] === c) this.w.players[0] = this.w.crew[0]!; } else if (this.s.diff === 'story') { c.data.gone = 0; revive(this.w, c); } else this.fail('fail_bled'); } }
   /** Přímý útok na hlavního hrdinu: okamžitá, pokaždé jiná smrt. */
+  /** Rána do hrdiny, kterého ještě nejde zranit. Zbloudilé rány a výbuchy nic, první mířená je varování, další je konec. */
+  private touch(h: Actor, src: Actor, type: string): void {
+    if (src.ctl < 0 || type === 'boom' || type === 'burn' || Math.abs(angDiff(src.it.yaw, yawOf(h.x - src.x, h.z - src.z))) > 0.7) return; const last = h.data.warn ?? -99; if (this.t - last < 1.4) return; if (last >= 0) { this.direct(h, src); return; }
+    h.data.warn = this.t; this.toast('hero_shut'); this.w.emit({ k: 'fx', id: 'press', x: h.x, y: h.y + 1.2, z: h.z, r: 1.4 }); this.sfx('clang', h); src.hp = Math.max(6, src.hp - src.maxHp * 0.12); knock(this.w, src, src.x - h.x, 1.4, src.z - h.z);
+  }
   direct(h: Actor, src: Actor): void { if (this.failed || h.data.killing) return; h.data.killing = 1; const n = this.s.deathN[h.kind] ?? 0; this.s.deathN[h.kind] = n + 1; const d = heroKill(this.w, h, src, n); this.vars.herodeath = n; this.w.later(d + 0.6, () => { this.failed = ''; this.fail('fail_hero'); }); }
 }
 /** Hotový úkol po chvíli zmizí ze seznamu. */

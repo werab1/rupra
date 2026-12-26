@@ -1,0 +1,180 @@
+@title = Glass Houses
+@ep.t = GLASS HOUSES
+@ep.s1 = Sand Tower, 40. patro
+@ep.s2 = VENKU, 39. PATRO A DOLŮ
+@ep.s3 = SUTERÉN −2
+@h_sklo = Panopticon vidí každým čistým sklem. Rozbij ho, nebo se od něj drž dál.
+@h_pan = Vidí jen tam, kde je světlo a čisto. Vezmi mu dvě z toho, co má rád.
+@g_oko = Dívá se na tebe
+@g_navijak = Naviják
+@t_server = Serverovna: vypni vysílání
+@t_straz = Ostraha patra
+@t_chodba = Chodba k výtahům
+@t_vytah = Vypáč dveře výtahu
+@t_okno = Kdo to klepe na okno?
+@t_navijak = Drž naviják, než lávka dojede
+@t_pan = Dostaň Panopticona na kolena
+@w_pojistky = Obě pojistkové skříně
+@w_prach = Uhelný větrák
+@w_barva = Zabarvi sklo velínu
+@way.pojistky = Vyhodit pojistky
+@way.prach = Rozfoukat uhelný prach
+@way.barva = Zabarvit velín
+@way.sachta = Otevřít výtah bez výtahu
+@use.vytah = Vypáčit dveře výtahu
+@use.brzda = Držet brzdu navijáku
+@use.pojistky = Vyrvat pojistky
+@use.vetrak = Roztočit větrák
+@use.barva = Vylít barvu na sklo
+@hack_vysilani = Vysílání SVĚT V OKNĚ
+@hack_znovu = Přihlášení selhalo. Usmějte se do kamery a zkuste to znovu.
+@how.riley = Naviják povolil mezi 31. a 2. patrem
+@how.wetfloor = Vlastní chodba, cizí výtah
+
+== base.danny
+DANNY: Spím v kanceláři. Na stole. Tvrdší postel jsem ještě neměl, je to nádhera.
+DANNY: V televizi běžela Maggie. Pak já. Pak Theo, jak tančí v kuchyni. Kdo nás točil v kuchyni?
+
+== base.theo
+THEO: Je to na všech obrazovkách. Naše tváře, adresy, co kupujeme. Kanál se jmenuje Svět v okně.
+THEO: Panopticon. Vidí každým sklem, co je dost čistý. Moje máma myje okna každou sobotu.
+
+== recepce
+JO: Vítejte v Sand Tower. Pan Sand vás viděl přicházet už od úterka.
+{here:maggie} MAGGIE: Pan Sand nám dal obličeje na každou obrazovku ve městě.
+{!here:maggie} THEO/DANNY/RUTH: Pan Sand nám dal obličeje na každou obrazovku ve městě.
+JO: Ano, máte skvělá čísla. Já jsem jenom asistentka. Beru telefony, kabáty a poslední slova.
+JO [šeptem]: Serverovna je za studiem. Neříkala jsem to já, řekl to váš kabát.
+JO: Dveře se otevřou samy. U nás se všechno otevírá samo, hlavně soukromí.
+
+== vidim
+PANOPTICON~: Tady jste. Děkuji, že jste si nechali uklidit okna.
+
+== zaznam
+{here:theo} THEO: To není jenom náš kanál. Je tu archiv. Tallow Street, čtvrté patro. Natočený zevnitř.
+{here:theo} THEO: On se díval, jak Sam… a prodal to. Dvě stě devadesát přehrání.
+{!here:theo} MAGGIE/RUTH/DANNY: Není to jen náš kanál. Je tu archiv. Tallow Street. Díval se, jak to hoří, a prodával vstupenky.
+PANOPTICON~: Neprodával. Pronajímal. Lidé potřebují vidět, že to potkalo někoho jiného.
+PANOPTICON~: Mám tu i starší kousky. Třeba podpis pod Saltmarshem. Krásné písmo. Chcete vidět, čí je?
+{here:maggie} MAGGIE: Vypni to.
+{!here:maggie} THEO/RUTH/DANNY: Vypni to. Odcházíme.
+
+== mokro
+WETFLOOR: Stop. Pohyb na vlastní nebezpečí. Cedule tam je.
+WETFLOOR: Wet Floor, správa budovy. Beru věcem tření. Podlahám, botám, kloubům. Jednou jsem ho vzal schodišti plnému stávkujících.
+MAGGIE/DANNY/THEO/RUTH: Na konci je výtah.
+WETFLOOR: Na konci je výtah, který tu není. Sjel do přízemí ze solidarity.
+
+== otevreno
+WETFLOOR: Ty dveře jste neměli otevírat. Tam je průvan.
+WETFLOOR: Nevadí. Rozběhnu se a sejmu vás oba. Jsem u toho moc hezký.
+
+== brzda
+WETFLOOR [křičí]: Moment. Moment! Kde je tření? KDE JE TŘENÍ?!
+
+== sachta
+{here:danny} DANNY: Čtyřicet pater. Dal bych mu devět bodů. Špičky neměl propnutý.
+{!here:danny} THEO/MAGGIE/RUTH: Mokrá podlaha. Cedule tam byla.
+WETFLOOR~ [šeptem]: …ještě… mě… nemáte…
+
+== tuk
+RILEY: Haló! Vy tam, co po vás střílejí! Já tu mám okno!
+
+== riley
+RILEY: Riley, umývám okna. Vaše zločiny jsem viděla čtyřicetkrát, vždycky zvenku.
+RILEY: Mám lávku, dva kýble a naviják, kterej drží na modlitbu. Dovnitř nesmím, mám boty od mýdla. Vy ven?
+
+== lavka
+RILEY: Tak. Dolů to jede samo. Problém je, že dolů to jede samo.
+RILEY: Ten vlevo má prasklou západku. Někdo ho musí držet, jinak poletíme rychleji než pracovní řád.
+{here:ruth} RUTH: Jak dlouho tu děláte?
+{!here:ruth} MAGGIE/THEO/DANNY: Jak dlouho tu děláte?
+RILEY: Dvanáct let. Dvanáct let mu leštím oči a on mi ani jednou nezamával.
+
+== okna1
+RILEY: Vidíte ty okna? Do jednoho z nich jsem se zamilovala. Pak dali žaluzie.
+
+== okna2
+RILEY: Ty drony jsem minulej měsíc myla. Potvory nevděčný!
+
+== drz
+RILEY [křičí]: Naviják! Drž ten naviják, dole je beton a ten nemyju!
+
+== riley_pad
+RILEY [křičí]: To je dobrý, já to… já nemám…
+
+== dole
+RILEY: Druhý patro. Dál už to zná jen gravitace.
+RILEY: Tady. Barva na rám. Modrá, nesmyvatelná. Když mu ji hodíte do ksichtu, budu mít na zimu konečně volno.
+
+== bez_riley
+{here:theo} THEO: Kýbl s barvou tu zůstal. Modrá. Nesmyvatelná.
+{!here:theo} MAGGIE/RUTH/DANNY: Zůstal tu po ní kýbl s barvou. Modrá. Nesmyvatelná.
+
+== velin
+PANOPTICON~: Suterén. Vtipné. Každý si myslí, že pod zemí nejsou okna. A pak si tam dají skleněný velín.
+MAGGIE/THEO/RUTH/DANNY: Má tu světla, má tu čistý sklo. To jsou jeho oči.
+JO~: Pojišťovna klienta vyvádí. Tedy… pojistky. Dvě skříně, jedna u kotle, jedna u vrat. Nerozumím tomu, já jen čtu, co vidím.
+
+== pojistky
+PANOPTICON [křičí]: Kdo zhasl? Jo! Rozsviťte!
+JO: Hledám vypínač, pane Sande. Bude to chvilku trvat. Asi rok.
+
+== prach
+PANOPTICON: To je… to je uhlí? Na mém skle? Víte, kolik stojí čisté sklo?!
+
+== barva
+PANOPTICON: Modrá. Všechno je modré. Proč je všechno modré?!
+
+== slepy
+PANOPTICON: Nevidím vás. To se mi nestalo od devítky v Kalmaru. Já… já vás nevidím.
+MAGGIE/DANNY/THEO/RUTH: Tak teď víš, jaký to je pro ostatní.
+
+== jo_dvere
+JO: Dveře jsou zamčené, pane Sande. Zvenku. Podávám výpověď.
+
+== vypoved
+PANOPTICON: Jo… vy jste byla tři roky mé oči, když jsem spal.
+JO: Dva a půl. A tolik jste mi toho ukázal, že jsem si dělala kopie.
+PANOPTICON: Vždyť ani nevím, jak se jmenujete doopravdy.
+JO: To je na tom to hezké.
+
+== graft
+PANOPTICON: Víte, jaké to je, vidět každou koupelnu ve městě a nikdy žádnou přítelkyni? Lidé jsou krásní, jen když nevědí.
+{here:maggie} MAGGIE: Nehýbej se. A nemrkej, máš ho za okem.
+{!here:maggie} RUTH/THEO/DANNY: Nehýbej se. Maggie, slyšíš nás? Veď mi ruku.
+
+== graft.op
+PANOPTICON: Saltmarsh. Před šesti lety. Formulář jedenáct C.
+PANOPTICON: Podpis má dlouhé té a tvrdou nohu. Vy víte, čí je. Někdo z vás to ví.
+
+== graft.end
+{here:maggie} PANOPTICON [šeptem]: Nechte mě žít a já neřeknu tomu chlapci, čí to je písmo.
+{!here:maggie} PANOPTICON [šeptem]: Nechte mě žít a já vám řeknu, čí to je písmo. Ale neřeknu to nahlas.
+?12 Nechat ho žít, slepého a mlčícího => spare
+?12 Zavřít mu i to poslední okno => kill
+
+== graft.spare
+PANOPTICON: Je tu tma. …Je tu někdo? Mohl by na mě někdo mluvit?
+JO: Třetí dveře vpravo je vrátný. Je hluchý. Bude vám rozumět.
+
+== graft.kill
+PANOPTICON: Dívejte se… prosím. Aspoň někdo se dívejte…
+
+== graft.dead
+MAGGIE/RUTH/THEO/DANNY: Viděl všechno. Kromě tohohle.
+
+== jo_nabor
+JO: Jo Varga. Dneska. Zítra se uvidí.
+JO: Mám osm průkazek, klíče od poloviny města a disk s jeho kopiemi. Potřebuju místo, kde nejsou okna.
+{here:maggie} MAGGIE: Pro koho děláš?
+{!here:maggie} THEO/RUTH/DANNY: Pro koho děláš?
+JO: Pro toho, kdo mě zrovna nestřílí. Je to jednodušší, než to zní.
+?0 Jdeš s náma => beru
+?0 Jeden falešnej úsměv a letíš ze schodů => hlidam
+
+== jo_nabor/beru
+JO: Bezva. Schody vepředu, nebo vzadu? Já jen abych věděla, odkud budu utíkat.
+
+== jo_nabor/hlidam
+JO: Který z těch osmi mám hlídat? Dobře. Všechny.

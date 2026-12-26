@@ -11,7 +11,7 @@ export function dmg(o: Partial<Dmg> & { amt: number; type: Dmg['type'] }): Dmg {
 export function damage(w: World, t: Actor, d: Dmg): boolean {
   if (t.gone || t.ghost || t.ignore) return false; for (const h of w.on.damage) { const q = h(t, d); if (q === null) return false; if (q) d = q; }
   if (t.st === 'dead') { corpse(w, t, d); return true; } if (t.inv > 0 && !d.fin) return false;
-  if (t.hero && !t.exposed && d.src && !d.fin) { w.heroHit(t, d.src, d); return false; }
+  if (t.hero && !t.exposed && !d.fin) { if (d.src) w.heroHit(t, d.src, d); return false; }
   const src = d.src; const melee = d.type === 'blunt' || d.type === 'cut' || d.type === 'pierce' || d.type === 'crush'; const K = w.diff;
   if (src && !d.noBlock && !d.fin && t.able && !t.stunned) {
     const fx = src.x - t.x, fz = src.z - t.z, l = Math.hypot(fx, fz) || 1; const front = (Math.sin(t.yaw) * fx + Math.cos(t.yaw) * fz) / l;

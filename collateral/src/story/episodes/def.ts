@@ -8,4 +8,5 @@ export interface EpisodeDef {
   /** kdo jde: pevně, nebo null = vybírá hráč v základně */ crew?: (s: StoryState) => readonly MemberId[] | null;
   /** co ještě načíst předem */ looks?: readonly string[]; text: string; /** základna se před dílem přeskočí */ noBase?: boolean; /** hudba */ music?: string; /** lidé ze střihů Offsetu: vzhled a póza */ cuts?: readonly (readonly [string, string])[];
 }
-export const ep = (d: EpisodeDef): EpisodeDef => d;
+/** Hrdinové a host dílu se načítají předem vždycky, i když přijdou až uprostřed etapy. */
+export const ep = (d: EpisodeDef): EpisodeDef => ({ ...d, looks: [...new Set<string>([d.guest, ...d.heroes, ...(d.looks ?? [])])] });

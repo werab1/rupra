@@ -24,4 +24,12 @@ export const STORYPROPS = defProps({
     for (const x of [-1, 1]) { g.box(x * 1.255, 1.35, -0.9, 0.02, 0.18, 6.2, S.plasticWhite); for (let i = 0; i < 4; i++) { g.box(x * 1.26, 1.95, -3.3 + i * 1.55, 0.02, 0.95, 1.35, S.steel, { bevel: 0.01 }); g.box(x * 1.275, 1.55, -3.3 + i * 1.55, 0.02, 0.04, 0.4, S.steelDark); } g.box(x * 1.23, 2.15, 3.4, 0.03, 0.75, 1.0, S.glassDark); g.box(x * 0.9, 1.0, 4.27, 0.36, 0.24, 0.06, glow(0xfff2d0, 8)); for (const z of [-2.8, 2.7]) { g.cyl(x * 1.02, 0.5, z, 0.5, 0.5, 0.28, S.rubber, 18, { roll: (-x * Math.PI) / 2 }); g.cyl(x * 1.31, 0.5, z, 0.3, 0.26, 0.03, S.steel, 14, { roll: (-x * Math.PI) / 2 }); } }
     g.box(0, 2.78, 3.4, 1.8, 0.16, 0.4, glow(0xff2a18, 6), { bevel: 0.03 }); for (const x of [-0.4, 0.4]) g.rod(x, 2.98, -4.4, x, 3.1, 2.4, 0.045, S.steel, 6); for (let i = 0; i < 15; i++) g.rod(-0.4, 2.99 + i * 0.008, -4.2 + i * 0.46, 0.4, 2.99 + i * 0.008, -4.2 + i * 0.46, 0.022, S.steel, 5);
   } },
+  /** Pás skleněné fasády: osm takových jede nahoru, když lávka klesá. Přední strana míří na -z. */
+  facade_strip: { size: [18, 4, 0.4], mat: 'metal', cols: [], solid: false, dyn: true, model: (g) => {
+    g.box(0, 0.35, 0, 18, 0.7, 0.4, S.corpDark); for (let i = 0; i < 9; i++) { const x = -8 + i * 2; const lit = (i * 7) % 5; g.box(x, 2.35, 0.02, 1.86, 3.2, 0.12, lit === 0 ? glow(0xffe0a8, 0.9) : lit === 3 ? glow(0x7fd8cc, 0.35) : S.glassDark); if (lit === 0) { g.box(x - 0.3, 1.5, -0.06, 0.36, 0.9, 0.02, S.steelDark); g.ball(x - 0.3, 2.12, -0.06, 0.13, 0.13, 0.05, S.steelDark, 8); } g.box(x + 1, 2.35, -0.04, 0.12, 3.3, 0.22, S.steel); }
+  } },
+  /** Závěsná lávka umývačů oken. */
+  gondola: { size: [9, 1.1, 2], mat: 'metal', cols: [], solid: false, model: (g) => {
+    g.box(0, -0.12, 0, 9, 0.24, 2, S.steelDark); g.box(0, 0.012, 0, 8.9, 0.02, 1.9, S.grate); for (const z of [-1, 1]) for (const y of [0.55, 1.05]) g.rod(-4.5, y, z, 4.5, y, z, 0.03, S.plasticYellow, 6); for (let x = -4.5; x <= 4.5; x += 1.5) for (const z of [-1, 1]) g.rod(x, 0, z, x, 1.05, z, 0.03, S.plasticYellow, 6); for (const x of [-4.3, 4.3]) { for (const z of [-0.8, 0.8]) g.rod(x, 1, z, x * 0.98, 24, 0, 0.018, S.steel, 5); g.box(x, 0.8, 0, 0.5, 0.6, 0.7, S.paintYellow, { bevel: 0.05 }); g.cyl(x, 0.8, 0, 0.28, 0.28, 0.9, S.steel, 14, { pitch: Math.PI / 2 }); } g.box(1.2, 0.2, 0.6, 0.36, 0.4, 0.36, S.plasticBlue); g.box(0.6, 0.2, 0.62, 0.36, 0.4, 0.36, S.plasticWhite); g.rod(-1, 0.03, 0.7, -0.2, 0.06, 0.4, 0.02, S.woodPale, 5);
+  } },
 });

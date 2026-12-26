@@ -70,7 +70,7 @@ export class Flow {
     }
   }
   /** Po etapě si parta odnese zranění, špínu a statistiky. */
-  private keep(s: StoryState, q: Session): void { const m = q.m; if (!m || !m.done) return; const st = m.w.st; s.stats.kills += st.kills; s.stats.civ += st.civ; s.stats.fins += st.fins; s.stats.env += st.env; s.stats.time += m.t; for (const c of m.w.crew) { const id = c.kind as MemberId; if (!MEMBERS.includes(id)) continue; const p = s.party[id]; p.hp = clamp(c.hp / c.maxHp, 0.3, 1); p.grime = clamp(Math.max(p.grime * 0.9, c.dirt, c.bloodOn), 0, 1); if ((c.data.downs ?? 0) > 0) p.injury = Math.min(3, p.injury + 1); } }
+  private keep(s: StoryState, q: Session): void { const m = q.m; if (!m || !m.done) return; const st = m.w.st; s.stats.kills += st.kills; s.stats.civ += st.civ; s.stats.fins += st.fins; s.stats.env += st.env; s.stats.time += m.t; for (const c of m.w.crew) { const id = c.kind as MemberId; if (!MEMBERS.includes(id)) continue; const p = s.party[id]; p.hp = clamp(0.6 + 0.4 * (c.hp / c.maxHp), 0.6, 1); p.grime = clamp(Math.max(p.grime * 0.9, c.dirt, c.bloodOn), 0, 1); if ((c.data.downs ?? 0) > 0) p.injury = Math.min(3, p.injury + 1); } }
   async epilogue(s: StoryState): Promise<void> { const a = this.app; if (s.ending && !this.meta.endings.includes(s.ending)) { this.meta.endings.push(s.ending); await saveMeta(this.meta); } a.audio.menu('home'); await a.ask<number>((d) => textScreen(T('end.' + (s.ending || 'everybody')), T('end.' + (s.ending || 'everybody') + '.t').split('|'), () => d(0))); await a.ask<number>((d) => recapScreen(a, s, () => d(0))); await a.ask<number>((d) => textScreen(T('menu.credits'), T('credits').split('|'), () => d(0))); }
   // ---- pauza, zprávy, panely
   async pause(): Promise<void> {

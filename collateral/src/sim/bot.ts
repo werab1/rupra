@@ -1,4 +1,4 @@
-import { hyp, segDist, yawOf } from '../core/math';
+import { angDiff, hyp, segDist, yawOf } from '../core/math';
 import type { Actor } from './actor';
 import { Mate } from './mate';
 import type { Mission, Task } from './mission';
@@ -9,7 +9,8 @@ import { face, Walker } from './walker';
 export class Bot {
   private mates = new Map<Actor, Mate>(); private walk = new Walker(); private last: Task | null = null; private t = 0; private best = 1e9; private lazy = new Map<Task, number>(); private bad = new Set<string>(); private fireT = 0;
   /** co musel obejít nebo ošidit */ readonly log: string[] = []; teleports = 0; idle = 0; /** plní i nepovinné úkoly */ side = true;
-  step(m: Mission, dt: number): void {
+  step(m: Mission, dt: number): void { this.play(m, dt); const a = m.lead; if (!a || (!a.it.attack && !a.it.heavy)) return; /* do nezranitelného hrdiny nemlátí */ for (const h of m.w.actors) if (h.hero && !h.exposed && h.alive && !h.ghost && !h.ignore && m.w.hostile(a, h)) { const d = a.dist(h); if (d < (a.wpn.kind === 'melee' ? 2.8 : 30) && Math.abs(angDiff(a.it.yaw, yawOf(h.x - a.x, h.z - a.z))) < (d < 3 ? 1 : 0.18)) { a.it.attack = a.it.heavy = false; return; } } }
+  private play(m: Mission, dt: number): void {
     const a = m.lead; if (!a) return; const it = a.it; it.attack = it.heavy = it.block = it.dodge = it.reload = it.aim = it.sk1 = it.sk2 = it.ult = it.run = it.heal = it.use = it.grab = false; if (m.bars || m.mini || !m.free || !a.able || m.w.cine) { it.mx = it.mz = 0; this.idle = 0; return; }
     const w = m.w; const foes = w.actors.filter((t) => t.alive && t.st !== 'wounded' && !t.ghost && !t.ignore && !t.data.kd && w.hostile(a, t) && (!t.hero || t.exposed) && a.dist(t) < 17 && Math.abs(t.y - a.y) < 3); const near = foes.filter((t) => a.dist(t) < 7 || (w.aware(t) >= 1 && a.dist(t) < 12)); let b = this.mates.get(a); if (!b) { b = new Mate(w, 0); this.mates.set(a, b); }
     const h = m.bot?.(); const op = h && !h.walk && this.side && !a.load ? m.tasks.find((t) => !t.done && t.opt && (t.kind === 'use' || t.kind === 'go') && !this.lazy.get(t)) : undefined; if (h && !op) { if (near.length && !h.walk) { b.think(a, dt); return; } this.to(m, a, h.x, h.y ?? a.y, h.z, dt, h.near ?? 0.6, !h.walk, !!h.crouch, !!h.use); return; }
