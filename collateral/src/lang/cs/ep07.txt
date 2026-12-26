@@ -1,0 +1,169 @@
+@title = Forty Thousand Eyes
+@ep.t = FORTY THOUSAND EYES
+@ep.s1 = Halloran Stadium, pátek 20:55
+@ep.s2 = VEČER HRDINY, 21:20
+@ep.s3 = 21:40
+@h_tlak = Čím výš, tím horší tlak. Skrč se mezi sedadla a dýchej.
+@h_potlesk = Vlnu potlesku přečkáš skrčený za překážkou. Nebo vytrhej cedulím kabely.
+@h_mobil = Kdo na něj svítí, ten se dívá. Když se nedívá nikdo, je to jen chlap.
+@g_tlak = Krevní tlak
+@g_oci = Kolik lidí se dívá
+@t_viola = Kdo to kouří u brány C?
+@t_brana = Odblokuj bránu C
+@t_svetla = Rozvodna: nálož na světla
+@t_vuz = Přenosový vůz: ovládni signál
+@t_ring = Vylez na horní ring
+@t_nose = Řada po řadě k Nosebleedovi
+@t_rezie = Režie obrazovky
+@t_cedule = Vytrhej kabely cedulím POTLESK
+@t_applause = Doctor Applause bez publika
+@t_zhasni = Teď.
+@t_mobily = Sraz lidem mobily
+@use.brana = Zvednout páku brány C
+@use.svetla = Přilepit nálož na rozvaděč
+@use.vuz = Vlézt do přenosového vozu
+@use.rezie = Přepsat scénář obrazovky na „černá“
+@use.kabel = Vytrhnout kabel
+@use.zhasnout = Zhasnout stadion
+@use.mobil = Srazit mobil
+@hack_vuz = Přenos VEČER HRDINY
+@hack_znovu = Signál vás odhalil. Naštěstí vysílá jen reklamy. Znovu.
+@way.cedule = Vzít mu potlesk
+@way.oci = Nikdo se nedívá
+@how.viola = Brána C zůstala zavřená
+@how.panika = Ušlapán(a) v pátek ve 21:40
+
+== base.theo
+THEO: Finchův seznam má na pátek čtyřicet jedna řádků. Všechny na stadionu, všechny ve 21:40.
+{f:finch_theo} FINCH: Dvaačtyřicet, kdybyste mě nehlídali. Máte tu ještě toast?
+MAGGIE: Takže někdo ví, že se tam něco stane.
+THEO: Nebo někdo ví, že tam budem my.
+
+== base.bishop
+BISHOP: Monument je nezničitelný, dokud ho někdo vidí. Cvičil jsem s ním. V šatně zakopl a rozbil si nos. Zhaslo tam světlo.
+
+== plaza
+BISHOP~: Světla, přenos, obrazovka. Když zmizí všechno naráz, je to chlap v trikotu.
+MAGGIE/DANNY/RUTH/JO/THEO: Čtyřicet tisíc lidí bude stát potmě.
+BISHOP~: Ano. O tom jsem chtěl mluvit, ale nechali jste mě v dodávce.
+
+== viola
+VIOLA: Jestli jste z marketingu, tak ne, tu hlavu si nasadím až v poločase. Smrdí to tam jako porážka.
+{here:danny} DANNY: Znám to. Hrál jsem mrtvýho Vikinga v červenci.
+VIOLA: Viola, orel Hallie, maskot. Děti mě objímají, dospělí po mně hážou párky.
+VIOLA: A tohle je brána C. Zablokovali ji, protože je přes ni jeho plakát. Prý „kompozice“.
+VIOLA: Kdyby odtud někdo utíkal, uteče do Hektorova rozkroku. Páka je támhle. Mně ruce v křídlech kloužou.
+
+== brana_ok
+VIOLA~: Otevřeno! Poprvé od zahájení! Slyšíte ten průvan? To je bezpečnost práce!
+
+== svetla_ok
+BISHOP~: Světla máte. Nesahejte na zelený drát. Ani na ten druhý zelený.
+
+== vuz_ok
+MAGGIE/DANNY/RUTH/JO/THEO: Přenos je náš. Zbývá obrazovka. Režie je… až úplně nahoře. Samozřejmě.
+
+== nosebleed
+NOSEBLEED~: Horní ring! Vzduch je tu řidší, lístky levnější a lidem praskají žilky v očích!
+NOSEBLEED~: Nosebleed. Dělám tlak. Čím výš vylezete, tím víc vás má srdce rádo.
+MAGGIE/DANNY/RUTH/JO/THEO: Proč tu ti lidi sedí?
+NOSEBLEED~: Mají permanentky.
+
+== nejvys
+NOSEBLEED: Ještě výš! Výš je moje! Nejvíc síly mám úplně nahoře!
+MAGGIE/DANNY/RUTH/JO/THEO: Tam už nic není.
+NOSEBLEED: Vždycky je něco… výš…
+
+== pripraveno
+MAGGIE/DANNY/RUTH/JO/THEO: Řada Z. Pro nejvěrnější.
+BISHOP~: Scénář obrazovky?
+{here:jo} JO: Přepsaný. Ve 21:40 „černá“. Nikdo to nečetl, podepsali to tři lidi.
+{!here:jo} MAGGIE/DANNY/RUTH/THEO: Přepsaný. Ve 21:40 „černá“.
+{f:gate_c} VIOLA~: A já stojím u céčka. Kdyby něco, budu vypadat jako velký žlutý východ!
+{!f:gate_c} VIOLA~: Hodně štěstí. Já musím do hlavy. Teda do té orlí.
+
+== show
+APPLAUSE [g_bow]: Dobrý večer, Hallorane! Jsem Doctor Applause! Předepisuju dvakrát denně a vždycky vestoje!
+APPLAUSE: Čtyřicet tisíc párů dlaní. Víte, co udělá jeden potlesk, když ho správně nasměrujete? Tlakovou vlnu. Víte, co udělají dva? Přídavek!
+MAGGIE/DANNY/RUTH/JO/THEO: Za cedulí POTLESK vede kabel.
+APPLAUSE [křičí]: Kabel? Oni tleskají ZE SRDCE!
+
+== tleskejte
+APPLAUSE [křičí]: A teď všichni!
+APPLAUSE [křičí]: Neslyším vás!
+APPLAUSE [křičí]: Zadní řady! Jste tam?!
+
+== kabel
+APPLAUSE: Proč ta strana netleská? Co jsem vám udělal, sektore D?
+
+== ticho
+APPLAUSE [šeptem]: Ticho. …Já to ticho znám. To je konzervatoř.
+
+== utek
+APPLAUSE: Děkuji! Byli jste úžasní! Turné pokračuje, lístky v předprodeji!
+
+== vstup
+MONUMENT [pose_hero]: Dobrý večer, Hallorane. Podívejte se na mě.
+MONUMENT: Všichni.
+
+== vstup2
+MONUMENT: A vás znám. Vy jste z toho domu. Kluk neměl ani fotku.
+{here:theo} THEO: Jmenoval se Sam.
+{!here:theo} MAGGIE/DANNY/RUTH/JO: Jmenoval se Sam.
+MONUMENT: Já vím. Podepsal bych mu to.
+BISHOP~: Tlačítko máte v kapse. 21:40.
+
+== tma
+MONUMENT: …Haló? Osvětlovači? Jsem uprostřed věty.
+
+== noc
+MONUMENT: To je v pořádku! Zůstaňte sedět! Vytáhněte telefony! Ať je vidět, že… ať je mě vidět!
+MAGGIE/DANNY/RUTH/JO/THEO: Pět mobilů. Dokud svítí, drží. Zhasnout.
+
+== panika
+VIOLA~ [křičí]: Brána C je zavřená! Netlačte! Je ZAVŘENÁ! Lidi, tady je plakát, za ním nic není!
+
+== foto
+MAGGIE/DANNY/RUTH/JO/THEO: Dneska bez fotek.
+MAGGIE/DANNY/RUTH/JO/THEO: Jednou v životě se nedívej.
+MAGGIE/DANNY/RUTH/JO/THEO: Tohle si jen pamatuj.
+
+== nevidi
+MONUMENT: Kdo… kdo se dívá? Dívá se někdo?
+MONUMENT [šeptem]: Prosím. Stačí jeden.
+
+== vidi
+MONUMENT [křičí]: Vidím vás! VIDÍTE MĚ!
+
+== nikdo
+MONUMENT: Můžete mi aspoň vy říct, jak vypadám?
+{here:theo} THEO: Je tma. Já tě nevidím.
+{!here:theo} MAGGIE/DANNY/RUTH/JO: Je tma. Nevidíme tě.
+MONUMENT: Když jsem byl malej, máma se na mě dívala z okna. Pak zatáhla závěs. Já myslel, že jsem zmizel.
+
+== graft
+MONUMENT: Pomalu. Prosím. Kdyby někdo zapnul světlo, ať to má dobrou kompozici.
+
+== graft.op
+MONUMENT: Vy zachraňujete lidi zezadu. Já vždycky zepředu. To je celej rozdíl.
+
+== graft.kill
+MONUMENT [šeptem]: Dívá se… někdo?
+
+== graft.dead
+MAGGIE/DANNY/RUTH/JO/THEO: Umřel dřív, než jsme skončili. Nikdo to neviděl.
+
+== patek
+BISHOP~: Světla naskočila. Podívejte se k bráně C.
+{!f:gate_c} THEO/MAGGIE/RUTH/DANNY/JO: Čtyřicet jedna. Spočítali je u plakátu. Orel leží nahoře, někdo na něm klečel.
+{f:gate_c} VIOLA~: Utíkali přese mě ven. Sedmnáct to nestihlo. Já jsem ten zbytek držela křídlama, jak jsem mohla!
+{f:gate_c} THEO/MAGGIE/RUTH/DANNY/JO: Sedmnáct. Seznam říkal čtyřicet jedna. Kde je těch dvacet čtyři?
+{f:gate_c} BISHOP~: V rádiu. Na Saltmarshi ve 21:58 spadla střecha tržnice.
+MAGGIE/RUTH/THEO/DANNY/JO: Ten seznam nebyl o nich. Byl o nás. Někdo si nás na dnešek objednal.
+{!f:finch_guard} BISHOP~: A ještě jeden řádek. Notář Finch. Zamkl se doma. Vypadl z okna.
+{f:finch_guard} FINCH~: Je 21:59. Já… já jsem naživu. Může mi to někdo ověřit?
+
+== poza
+MONUMENT [pose_hero]: Tenhle úhel. Tenhle je dobrý.
+MONUMENT [pose_up]: Máte to? Mám to zopakovat?
+MONUMENT [pose_hero]: Dole vpravo je logo sponzora. Děkuji.

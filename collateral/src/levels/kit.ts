@@ -1,4 +1,4 @@
-import { S, type StyleRef } from '../geo/styles';
+import { S, glow, tint, type StyleRef } from '../geo/styles';
 import type { FacadeOpts } from '../sim/facade';
 import type { LevelBuilder } from '../sim/builder';
 
@@ -50,3 +50,8 @@ export function rail(b: B, ax: number, az: number, bx: number, bz: number, y = 0
 /** Tribuna: stupně s lavicemi čelem k yaw. */
 export function stand(b: B, x: number, z: number, yaw: number, w: number, rows: number, o: { rise?: number; run?: number; y?: number } = {}): void { const rise = o.rise ?? 0.42, run = o.run ?? 0.9; const f = at(x, z, yaw); for (let i = 0; i < rows; i++) { const y1 = (o.y ?? 0) + (i + 1) * rise; const c = f(0, -(i + 0.5) * run); b.solid(c[0], c[1], w, run, 0, y1, 'concrete', { yaw, top: true }); const n = Math.floor(w / 4); for (let j = 0; j < n; j++) { const p = f((j - (n - 1) / 2) * 4, -(i + 0.6) * run); b.prop('bleacher', p[0], p[1], yaw, { y: y1, noCol: true, s: 0.95 }); } } }
 export { S };
+/** Tribuna plná lidí jen na koukání: stupně, siluety, blesky mobilů. Přední řada je na (x,z), stoupá dozadu. */
+export function crowdStand(b: B, x: number, z: number, yaw: number, w: number, rows: number, o: { rise?: number; run?: number; y?: number; fill?: number; phones?: number; solid?: boolean } = {}): void {
+  const f = at(x, z, yaw), rise = o.rise ?? 0.55, run = o.run ?? 1, y0 = o.y ?? 0, r = b.rng; const cs = [0x8a3030, 0x2a4a7a, 0xc9b037, 0xd8d0c0, 0x2a5a3a, 0x3a3a44, 0x6a4a7a, 0xb8683a, 0xe0e0e8]; if (o.solid !== false) { const c = f(0, -0.2); b.col(c[0], c[1], w, 0.4, y0, y0 + 3, undefined, yaw); }
+  for (let i = 0; i < rows; i++) { const c = f(0, -(i + 0.5) * run), y = y0 + (i + 1) * rise; b.vis(c[0], c[1], (g) => { g.push(c[0], 0, c[1], yaw); g.box(0, (y0 + y) / 2 - 0.02, 0, w, y - y0, run, S.concreteDark); const n = Math.floor(w / 0.72); for (let j = 0; j < n; j++) { if (r.next() > (o.fill ?? 0.8)) continue; const px = (j - (n - 1) / 2) * 0.72 + r.range(-0.08, 0.08), h = r.range(-0.05, 0.08) + (r.chance(0.2) ? 0.36 : 0); g.box(px, y + 0.42 + h, 0, 0.42, 0.62, 0.26, tint(S.fabricGrey, r.pick(cs)), { bevel: 0.06 }); g.box(px, y + 0.88 + h, 0.02, 0.19, 0.24, 0.2, tint(S.skin, r.pick([0xd8a888, 0x9a6a4a, 0x5a3a2a, 0xe8c0a0])), { bevel: 0.05 }); if (r.chance(0.2)) g.box(px + 0.2, y + 1.15 + h, 0.1, 0.1, 0.5, 0.1, tint(S.skin, 0xc89878)); if (r.next() < (o.phones ?? 0)) g.box(px + 0.2, y + 1.42 + h, 0.12, 0.08, 0.14, 0.02, glow(0xd8f0ff, 5)); } g.pop(); }); }
+}

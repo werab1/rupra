@@ -5,7 +5,8 @@ import { E03 } from './e03';
 import { E04 } from './e04';
 import { E05 } from './e05';
 import { E06 } from './e06';
+import { E07 } from './e07';
 
 /** Všechny díly v pořadí. */
-export const EPISODES: readonly EpisodeDef[] = [E01, E02, E03, E04, E05, E06];
+export const EPISODES: readonly EpisodeDef[] = [E01, E02, E03, E04, E05, E06, E07];
 export const episode = (n: number): EpisodeDef | undefined => EPISODES.find((e) => e.n === n);

@@ -21,7 +21,10 @@ export function* ways(m: Mission, a: Actor, l: readonly Way[], need = l.length):
 export function* beat(m: Mission, a: Actor, o: { id?: string; at?: number; phases?: [number, () => Gen | void][] } = {}): Gen {
   if (!m.boss || m.boss.a !== a) m.boss = { a, steps: m.boss?.steps ?? [] }; a.exposed = true; a.essential = true; wake(m.w, a); const t = m.task(o.id ?? 't_beat', 'kill', { a, mark: true }); const ph = [...(o.phases ?? [])]; const lim = o.at ?? 0.08;
   while (a.hp > a.maxHp * lim && a.st === 'ok') { const p = ph[0]; if (p && a.hp <= a.maxHp * p[0]) { ph.shift(); const g = p[1](); if (g) yield* g; } yield 0.05; }
-  for (const p of ph) { const g = p[1](); if (g) yield* g; } m.end(t); a.noHurt = true; a.hp = Math.max(1, a.maxHp * 0.05); if (a.brain) a.brain = null; a.st = 'ok'; a.guard = false; a.it.mx = a.it.mz = 0; a.it.attack = a.it.heavy = false; a.vx = a.vz = 0; a.float = 0; a.team = 'none'; a.loop = 'kneel_hands'; a.still = true; m.boss = null; m.sfx('exhale', a);
+  for (const p of ph) { const g = p[1](); if (g) yield* g; } m.end(t); kneel(m, a);
+}
+/** Hrdina je dobojovaný: klečí, nebojuje a čeká, co bude. */
+export function kneel(m: Mission, a: Actor): void { a.noHurt = true; a.essential = true; a.hp = Math.max(1, a.maxHp * 0.05); if (a.brain) a.brain = null; a.st = 'ok'; a.guard = false; a.it.mx = a.it.mz = 0; a.it.attack = a.it.heavy = false; a.vx = a.vz = 0; a.float = 0; a.team = 'none'; a.loop = 'kneel_hands'; a.still = true; m.boss = null; m.sfx('exhale', a);
 }
 /** Nechá nepřátele jít domů: odejdou a zmizí. */
 export function dismiss(m: Mission, tag: string): void { for (const a of m.w.group(tag)) if (a.alive) m.w.remove(a); }
