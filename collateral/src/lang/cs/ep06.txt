@@ -1,0 +1,163 @@
+@title = Next of Kin
+@ep.t = NEXT OF KIN
+@ep.s1 = Sklad, kde se schází The Remainder
+@ep.s2 = I-17, SILNIČNÍ VLAK HALCYONU
+@name.doyle = Paní Doyleová
+@name.kid = Kip
+@h_vlak = Mosty jsou nízko. Když troubí klakson, skrč se. Kdo spadne, toho si vezme dálnice.
+@t_dovnitr = Přijmi pozvánku na „podpůrnou skupinu“
+@t_zed = Zeď se jmény
+@t_bishop = Muž na řetězu
+@t_razie = Odraz razii
+@t_razie2 = Druhá vlna
+@t_retezy = Odemkni Bishopa
+@t_vagon1 = První vagon
+@t_vagon2 = Druhý vagon
+@t_skok = Přeskoč na další vagon
+@t_herkules = Shoď Půlcenového Herkula
+@t_dvere = Vypáč kancelář na kolech
+@t_finch = Kdo je uvnitř?
+@way.leva = Bij ho zleva, ta strana byla ve slevě
+@use.precist = Přečíst lístky
+@use.retezy = Rozlomit řetězy
+@use.skok = Skočit
+@most = MOST! Skrč se!
+@spadl = Dálnice si tě chtěla nechat. Vytáhli tě za límec.
+@zaplatil = Sílu zaplatil(a): {name}
+@how.obr = Bishopova síla, sklad The Remainder
+@how.finch = Pátek. Nikdo ho nehlídal.
+
+== base.maggie
+MAGGIE: Přišla kondolence. Mně. „Upřímnou soustrast za všechny, které jste neodebrala včas.“ A adresa.
+THEO/RUTH/DANNY: To je past.
+MAGGIE: To je Al Rusk. Past by byla levnější.
+
+== base.danny
+DANNY: The Remainder. Pozůstalí se zbraněma. Mají prej lepší kafe než my.
+
+== kruh
+RUSK: Ahoj. Já jsem Al a Offset mi zabil ženu a dva kluky.
+DOYLE: Ahoj, Ale.
+KID: Ahoj, Ale.
+RUSK: Tohle je kruh. Kdo přijde poprvé, řekne koho. Kdo lže, jde ven oknem.
+{here:theo} THEO: Theo. Bratr. Sam. Bylo mu… měl zítra opravovat pračku.
+{here:theo} DOYLE: Ahoj, Theo.
+{!here:theo} RUTH/DANNY/JO/MAGGIE: Přišli jsme za toho, kdo přijít nemohl. Jmenoval se Sam Okafor.
+{!here:theo} DOYLE: Ahoj, Same.
+RUSK: Kafe je tamhle. Zeď je támhle. Zbraně si nechte, stejně přijdou.
+
+== zed1
+MAGGIE/RUTH/DANNY/JO/THEO: „Tři zachránění z jachty. Moje holka stála na zastávce.“ Lístek na autobus, proděravělý.
+KID: To je moje ségra. Zastávka byla dvě stě kiláků od moře.
+
+== zed2
+{here:theo} THEO: Tady je místo. Vedle nějakýho Reese. Půjčíte mi špendlík?
+{!here:theo} RUTH/MAGGIE/DANNY/JO: Sam Okafor, Tallow Street 17. Někdo sem dal jeho klíč od pračky.
+DOYLE: Špendlíky kupujeme po tisíci. Vydrží to do Vánoc.
+
+== zed3
+MAGGIE/RUTH/DANNY/JO/THEO: Třicet jedna jmen a jeden nadpis. „Bishop.“
+BISHOP: Znám je zpaměti. Zkoušejí mě z nich každý večer.
+
+== soud
+RUSK: Bishop. Býval na krabici od cereálií. Třicet jedna záchran, třicet jedna lístků. V neděli ho spálíme.
+BISHOP: Graft jsem si vyřízl sám. Kuchyňským nožem. Kus tam zůstal. Občas se protáhne.
+DOYLE: Je na řetězu dobrovolně. To je na tom to otravný.
+?0 Je teď náš. Kdo umí Graft vyříznout, toho neplýtvejte. => nas
+?0 Je váš. Ale do neděle ho půjčte. => puj
+
+== soud/nas
+RUSK: Vezmete si ho i s těma jedenatřiceti? …Dobře. Ale lístky zůstanou tady.
+
+== soud/puj
+BISHOP: V neděli budu zpátky. Mám to v kalendáři.
+
+== cip
+CLAUSE: Vrrr.
+RUSK: Kdo vám dal toho psa? Má čip v uchu. Bliká.
+RUSK [křičí]: Skupina končí! Berte si zbraně a sušenky!
+
+== druha
+RUSK [křičí]: Další! A mají štít! Na štít jděte ze strany, jako na úřad!
+DOYLE [křičí]: Tohle je za Dennise! A tohle taky!
+
+== volny
+BISHOP: Uhněte. A nedívejte se na mě, až to skončí. Dívejte se na to jméno.
+
+== plan
+RUSK: Zapíšu ho. Špendlíky mám u sebe.
+BISHOP: Vždycky někdo. Můžu to udělat jednou. Podruhé by to zaplatil někdo z téhle místnosti.
+MAGGIE/RUTH/DANNY/JO/THEO: Proč jste nás pozvali, Ale?
+RUSK: Dneska v noci jede po sedmnáctce vlak Halcyonu. Jeden tahač, čtyři vagony, v posledním prý čerstvé Grafty. My umíme vlak zničit. Vy ho umíte vykrást.
+BISHOP: Pojedu vedle v dodávce. Skákat už jsem doskákal.
+
+== naskok
+BISHOP~: Jste na posledním voze! Dopředu je to přes tři mezery. Dolů je to všude!
+
+== silnice
+MAGGIE/RUTH/DANNY/JO/THEO: Vystoupil za jízdy.
+BISHOP~: Přejel jsem něco měkkého?
+
+== mezi
+BISHOP~: Držte se! Řidič zná jen jednu rychlost a tu má z reklamy!
+
+== hercules
+HERCULES: Stát! Tenhle vagon chrání… počkat, já to mám napsaný. „Mýtická síla za rozumnou cenu!“
+HERCULES: Half-Price Hercules. Pravá ruka dvě tuny. Levá… levá byla v akci.
+{here:danny} DANNY: Kdo si koupí Graft na jednu ruku?
+{!here:danny} MAGGIE/RUTH/JO/THEO: Kdo si koupí Graft na jednu ruku?
+HERCULES: Ten, kdo má dvě hypotéky. Pojďte zprava, prosím. Zprava jsem skvělej.
+
+== prava
+HERCULES: Zprava! Vidíte? Zprava jsem na plakátě!
+
+== leva
+HERCULES: Au. Ne, tam ne, tam je to sádra a naděje!
+
+== ruka
+HERCULES: Visím. Za tu blbou. Ta pravá je na vagonu zaklíněná vzadu, já na ni nedosáhnu.
+HERCULES: Hele, já mám doma dvojčata. Neříkám to, abyste mě litovali. Jen ať to někdo ví.
+?9 Podat mu ruku => podat
+?9 Nechat ho viset => nechat
+
+== ruka/podat
+HERCULES: Díky. Fakt díky. Dejte mi sekundu, jen se přichytím tou…
+
+== ruka/nechat
+HERCULES: Jo. To je fér. Já bych… já bych asi taky nevěděl.
+
+== ruka_konec
+HERCULES: …tou levou. Ajéje.
+
+== finch
+FINCH: Moment. Jen dotočím osmičku. Tak. Finch, notář. Razítka, závěti, ověřené podpisy za jízdy.
+MAGGIE/RUTH/DANNY/JO/THEO: Kde jsou Grafty?
+FINCH: Grafty? Tohle je kancelář. Vozím seznamy. Dnešní je na pátek. Čtyřicet jedna jmen, čas i příčina. Ověřuji shodu s opisem.
+{here:theo} THEO: Dneska je středa.
+{!here:theo} RUTH/MAGGIE/DANNY/JO: Dnes je středa.
+FINCH: Ano. Chodí mi dva dny předem. Myslel jsem, že je to… pojistná matematika.
+MAGGIE/RUTH/DANNY/JO/THEO: Offset někdo plánuje. Jako jízdní řád.
+FINCH: Stadion Halloran, pátek, 21:40. Ušlapání, ušlapání, ušlapání… A tady dole. Řádek čtyřicet jedna. To je… to je můj podpis.
+FINCH [šeptem]: Ne. To je moje jméno.
+
+== hlidka
+FINCH: Mám dvě kočky a strach z davu. Já na stadion vůbec nechodím. Nemohl by mě v pátek někdo… mít na očích?
+?0 Theo si tě vezme k sobě. Spí se zapnutým počítačem. => theo
+?0 Pohlídá tě Al a jeho skupina. Mají dobré kafe. => al
+?0 Máme jednu dvojici a stadion plný lidí. Zamkni se. => nikdo
+
+== hlidka/theo
+FINCH: Děkuji. Přinesu si vlastní hrnek. A razítko.
+
+== hlidka/al
+FINCH: Podpůrná skupina? Jako… s podporou? To jsem ještě neměl.
+
+== hlidka/nikdo
+FINCH: Zamknout. Ano. To… to udělám. Já to chápu. Opravdu.
+
+== streda
+{here:theo} THEO: Čtyřicet jedna lidí. Někdo ví, kdo umře, dřív než se to stane.
+{!here:theo} MAGGIE/RUTH/DANNY/JO: Čtyřicet jedna lidí. Někdo ví, kdo umře, dřív než se to stane.
+BISHOP~: V pátek má na stadionu velký večer Monument. Čtyřicet tisíc očí.
+{here:maggie} MAGGIE: Tak si o ně řekneme.
+{!here:maggie} THEO/RUTH/DANNY/JO: Tak mu je zavřeme.
