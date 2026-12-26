@@ -1,0 +1,123 @@
+@title = Nine Seconds
+@ep.t = NINE SECONDS
+@ep.s1 = First Halloran Trust, 11:59:51
+@ep.s2 = TOOTH & CO.
+@devet = DEVĚT VTEŘIN PŘEDTÍM
+@devet2 = Hýbeš se jenom ty.
+@name.toothco2 = Tooth & Co. (sestra)
+@name.zakaznik = zákazník banky
+@how.kulka = Kulka, kterou nikdo neotočil
+@name.halcyon = Ochranka
+@zed = zeď
+@h_kulky = Kulky visí ve vzduchu. Červená dráha trefí někoho, kdo za to nemůže. Otoč ji. Každý zásah stojí Sunday šest let.
+@h_zuby = Když Sunday zastaví čas, zubaři ztuhnou. Zuby ne. Lezou za tebou pořád.
+@g_sunday = Sunday: {n} let
+@g_stoji = Čas stojí
+@t_kulky = Přesměruj kulky
+@t_granat = Sundej granát ze vzduchu
+@t_poloz = Dej granát ke dveřím trezoru
+@t_pust = Řekni Sunday, ať pustí čas
+@t_zbytek = Dodělej, co kulky nestihly
+@t_box = Schránka 1211 v trezoru
+@t_schody = Vchod je zavřený. Po schodech nahoru
+@t_zubari = Tooth & Co.
+@t_sunday = Promluv se Sunday
+@use.kulka = Otočit kulku
+@use.granat = Vzít granát
+@use.poloz = Položit granát k trezoru
+@use.pust = Pustit čas
+@use.box = Otevřít schránku
+@kulka_do = Kulka teď trefí: {n}
+@plan_mam = Plán Switchboardu. Ručně kreslený, s omluvou na rubu.
+@fail_granat = Granát zůstal, kde byl.
+@how.mitch = Hodinář, který stál o vteřinu vedle
+
+== base
+MAGGIE: Klíč ke Switchboardu máme. Teď ještě dveře, ke kterým patří.
+THEO/DANNY/RUTH/JO/BISHOP: Wren si platil bankovní schránku. Číslo 1211. Každý měsíc hotově, jako by se bál vlastního účtu.
+{here:danny} DANNY: Přepadnout banku kvůli kusu papíru. Moje babička by plakala. Pyšně.
+
+== base.jo
+JO: V té bance mám pořád otevřený účet na jméno Claude von Amsel. Je na něm minus čtyři sta.
+
+== schranka
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Klid. Jdeme jenom ke schránce. Žádné hrdinství.
+MITCH: Pozor na žebřík, prosím! Ty hodiny jdou o devět vteřin napřed. Už třicet let.
+MITCH: Každý čtvrtek je srovnám a každý pátek jdou zase napřed. Jako by se jim někam spěchalo.
+MITCH: Kdybyste stáli dva metry doleva, neměl bych vás v zrcátku. Děkuju. Takhle ne. No nic.
+{here:danny} DANNY: To zní jako znamení.
+
+== ruce
+HALCYON~: Nikdo se nehne.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Kdo tohle ve skutečnosti kdy poslechl?
+
+== mrtvi
+SUNDAY~: Hm. Tak takhle ne.
+
+== sunday
+SUNDAY: Jedenáct padesát devět padesát jedna. Mám ráda, když se nikdo nehýbe. Nikdo pak neodchází.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Sunday. Ty stojíš proti nám.
+SUNDAY: V neděli. Dneska je čtvrtek. Máte devět doteků. Každý stojí šest let a platím je já.
+SUNDAY: Otočte, co letí. Odneste, co tiká. A pak mi řekněte.
+
+== sunday_pul
+SUNDAY: Tohle bývala moje oblíbená ruka.
+
+== sunday_malo
+SUNDAY: Pospěšte si. Začínám si pamatovat válku.
+
+== pustit
+SUNDAY: Jste si jistí? Já nikdy nejsem.
+
+== dost
+SUNDAY: Dost. Víc už nemám. Jak jste to nechali, tak to bude.
+
+== dva
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Zbytek ručně!
+
+== mitch
+MITCH: Vy jste mě… já tu stál a pak jsem stál jinde. Ne? Kulka je v hlídači.
+MITCH: Ty hodiny teď jdou přesně. Nechápu to. Nikdy v životě nešly přesně.
+MITCH: Kam se podělo těch devět vteřin? Devět vteřin se přece neztratí. Někdo je musel mít v kapse.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Nesahejte na ně, Mitchi.
+
+== bez_mitche
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Ten na žebříku. Tu jednu jsme neotočili.
+SUNDAY~: Vždycky někdo zbyde. Proto si nikdy nepočítám do deseti.
+
+== ordinace
+TOOTHCO: Další, prosím! Dobrý den. Kdypak jste byli naposled?
+TOOTHCO2: Otevřít. Pusu. OTEVŘÍT PUSU.
+TOOTHCO: Zuby si pamatují každého, kdo je kdy měl v hlavě. A stýská se jim.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Proč se ta podlaha hýbe?
+
+== stuj
+SUNDAY~: Nehýbat se. Vy ne. Oni.
+SUNDAY~: Pět vteřin. Neutraťte je celé.
+SUNDAY~: Stůj, světe. A zuby… ach, ty zase ne.
+
+== jeden
+TOOTHCO2: Bráško! Kdo teď bude držet hadičku?
+TOOTHCO: Sestřičko! Ne! Ona má vrtačku!
+
+== domu
+TOOTHCO: Jsme jenom unavení. To nic. Nikdo nesmí vědět, že jsme unavení.
+TOOTHCO2: Bráško. Ony to vědí. Ony jdou domů.
+
+== dluh
+SUNDAY: Devatenáct tisíc pacientů. Všechny ty zuby se vrátily. Hezké, když se něco vrátí.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Kolik ti je?
+SUNDAY: Ráno mi bylo třicet jedna. Čas nejde vzít. Jde jenom zaplatit. A celý život ho platím za cizí.
+SUNDAY: Chtěla bych, aby mi to jednou někdo splatil. Klidně jednu neděli.
+?0 „Dlužíme ti.“ => dluh
+?0 „Nikdo se tě o to neprosil.“ => nic
+
+== dluh/dluh
+SUNDAY: To mi ještě nikdo neřekl. Zapamatuju si to. Dokud mi to půjde.
+
+== dluh/nic
+SUNDAY: To je pravda. Nikdo se nikdy neprosil. Jen všichni brali.
+
+== konec
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Venku je dvanáct pryč.
+{saved:mitch} MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: A přesně.

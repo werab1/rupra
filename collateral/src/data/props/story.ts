@@ -54,4 +54,13 @@ export const STORYPROPS = defProps({
   flatbed: { size: [4.6, 1.2, 12], mat: 'metal', cols: [[0, 0, 0, 4.6, 1.15, 12]], top: true, model: (g) => {
     g.box(0, 1.05, 0, 4.6, 0.26, 12, S.corpDark, { bevel: 0.03 }); g.box(0, 1.185, 0, 4.4, 0.02, 11.8, S.grate); g.box(0, 0.75, 0, 1.2, 0.34, 11.4, S.iron); for (const x of [-1.7, 1.7]) for (const z of [-4.6, -3.4, 3.4, 4.6]) { g.cyl(x, 0.5, z, 0.5, 0.5, 0.42, S.rubber, 16, { roll: (-Math.sign(x) * Math.PI) / 2 }); } for (const x of [-2.31, 2.31]) for (let i = 0; i < 5; i++) g.box(x, 1.05, -5 + i * 2.5, 0.03, 0.09, 0.24, glow(i % 2 ? 0xffa020 : 0x40e0d0, 5)); g.box(0, 0.7, 6.5, 0.24, 0.16, 1.6, S.steel); g.box(0, 0.98, -6.02, 3.8, 0.12, 0.03, glow(0xff2a18, 4));
   } },
+  // zastavená kulka: nábojnice se světlou stopou za sebou, letí po +Z
+  kulka: { size: [0.1, 0.1, 0.9], mat: 'metal', cols: [], solid: false, dyn: true, model: (g) => { g.cyl(0, 0, 0, 0.022, 0.022, 0.07, S.copper, 8, { pitch: Math.PI / 2 }); g.cyl(0, 0, 0.07, 0.022, 0.004, 0.05, S.copper, 8, { pitch: Math.PI / 2 }); for (let i = 0; i < 6; i++) g.box(0, 0, -0.08 - i * 0.12, 0.012 - i * 0.0015, 0.012 - i * 0.0015, 0.1, glow(0xfff0c0, 6 - i * 0.8)); for (const z of [-0.25, -0.5]) g.torus(0, 0, z, 0.06 - z * 0.06, 0.004, glow(0xc0e0ff, 1.4), 16, { pitch: 0 }); } },
+  // laserový plot 4 m podél Z, zapíná a vypíná se
+  laser: { size: [0.1, 2, 4], mat: 'metal', cols: [], solid: false, dyn: true, model: (g) => { for (const y of [0.25, 0.8, 1.35, 1.9]) g.box(0, y, 0, 0.022, 0.022, 4, glow(0xff2a3a, 9)); } },
+  // sloupek laserového plotu
+  laserpost: { size: [0.16, 2.1, 0.16], mat: 'metal', cols: [[0, 0, 0, 0.16, 2.1, 0.16]], model: (g) => { g.box(0, 1.05, 0, 0.14, 2.1, 0.14, S.steelDark, { bevel: 0.02 }); for (const y of [0.25, 0.8, 1.35, 1.9]) g.box(0, y, 0, 0.16, 0.06, 0.16, S.plasticRed); } },
+  // dráha kulky: tečkovaná čára 9 m po +Z, červená trefí někoho, koho nechceš, zelená hlídače
+  draha: { size: [0.05, 0.05, 9], mat: 'metal', cols: [], solid: false, dyn: true, model: (g) => { for (let i = 0; i < 22; i++) g.box(0, 0, 0.35 + i * 0.4, 0.016, 0.016, 0.2, glow(0xff3a3a, 5 - i * 0.17)); } },
+  zelena: { size: [0.05, 0.05, 9], mat: 'metal', cols: [], solid: false, dyn: true, model: (g) => { for (let i = 0; i < 22; i++) g.box(0, 0, 0.35 + i * 0.4, 0.016, 0.016, 0.2, glow(0x50ffb0, 5 - i * 0.17)); } },
 });

@@ -1,0 +1,168 @@
+@title = Split Custody
+@ep.t = SPLIT CUSTODY
+@ep.s1 = Vila Duet, rozvodové řízení, den třetí
+@ep.s2 = CO JE TVOJE, JE MOJE
+@name.hajduk_a = Bílá ochranka
+@name.hajduk_b = Černá ochranka
+@h_cara = Přes čáru jen když nesvítí. Platí to pro tebe i pro ty, co tě honí.
+@h_dve = Každá rána patří oběma tělům. Ada a Ida si nikdy nesmějí být v ničem zajedno. Donuť je.
+@t_irma = Promluv s právničkou na čáře
+@t_pulky = Najdi obě půlky smlouvy
+@t_srovnat = Slož smlouvu na Irmině stole
+@t_irma2 = Odveď Irmu od čáry
+@w_podpis = Dej jim podepsat společný papír
+@w_cil = Rozbij to jediné, co chtějí obě
+@w_odpoved = Zavolej jejich matce
+@way.podpis = Společný podpis
+@way.cil = Stejný cíl
+@way.odpoved = Stejná odpověď
+@use.pulka = Prohledat přihrádku
+@use.srovnat = Přiložit půlky k sobě
+@use.odved = Odvést Irmu od čáry
+@use.podpis = Předložit společnou smlouvu
+@use.matka = Shodit portrét matky
+@use.zavolat = Zavolat mamince
+@how.irma = Právnička, která poctivě seděla uprostřed
+
+== base
+THEO/DANNY/RUTH/JO/BISHOP: Dvě obálky. Dvě objednávky. V první chce Ada, abychom vyřízli Graft Idě.
+MAGGIE: A ve druhé chce Ida, abychom ho vyřízli Adě. Stejná záloha, stejný papír, stejná známka.
+{here:danny} DANNY: To je vůbec poprvé, co máme dvojí poptávku. Můžeme zdražit?
+MAGGIE: Je to jeden Graft ve dvou tělech. Vyřízneme ho jednou a vyfakturujeme dvakrát.
+
+== base.velma
+VELMA: Můj bývalý si taky nakreslil čáru uprostřed domu. Já dostala půlku s dveřma.
+
+== vitani
+DUET: Konečně. Pojďte dál do mé…
+DUET2: …poloviny domu. Kdo jí věří, ten je…
+DUET: …vítaný. Přestaň mi dokončovat…
+DUET2: …věty. Já dokončuju svoje.
+DUET: Vezměte jí to. Já zaplatím.
+DUET2: Vezměte to jí. Já zaplatím víc.
+?0 Podepsat Adě => ada
+?0 Podepsat Idě => ida
+?0 Podepsat oběma => obe
+
+== vitani/ada
+DUET: Rozumná volba.
+DUET2: Nerozumná volba.
+
+== vitani/ida
+DUET2: Rozumná volba.
+DUET: Nerozumná volba.
+
+== vitani/obe
+DUET: To je střet zájmů!
+DUET2: To je střet zájmů!
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Vidíte? Už jste se na něčem shodly.
+
+== irma
+IRMA: Volková, zastupuji obě strany. Prosím neopírat se o stůl, polovina je předmětem sporu.
+IRMA: Dva klavíry, dvě ložnice, jeden portrét matky a jeden Graft. Kdo překročí čáru, ztrácí nárok. Kdo překročí čáru, když svítí, ztrácí kotník.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: A vy sedíte přímo na ní.
+IRMA: Nestrannost je geometrie. Do sedmnácté hodiny.
+IRMA: Jedna věc mi ale nedá spát. Obě mi přinesly svou smlouvu v tutéž vteřinu. Každé chybí půlka. Kdybyste je našli v ložnicích… já nic neřekla.
+
+== prvni
+DUET~: Zloději! Bílá ochranko!
+DUET2~: Zloději! Černá ochranko!
+
+== druha
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Mám obě. Trhané stejnou rukou.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Obě půlky. Zpátky k Irmě.
+
+== jeden
+IRMA: Podívejte se na podpisy. Ada tlačí doprava, Ida doleva.
+IRMA: A když je dám přes sebe… je to jeden podpis. Jeden tah. Dvěma rukama najednou.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Takže se nesoudí spolu.
+IRMA: Soudí se sama se sebou. A vyhrává na obou stranách. Za dvacet let praxe jsem tak smutný spis neviděla.
+
+== pozvani
+DUET: Takže jste to složili.
+DUET2: Takže jste to složili.
+DUET: To jsem neměla říkat já.
+DUET2: To jsem řekla já.
+IRMA: Pozor na čáru, prosím!
+
+== boj
+DUET: Dvanáct let zpívám dvojhlas a nikdy…
+DUET2: …nikdo netleskal jen mně. Nikdy…
+DUET: …nevím, která z nás se lekla.
+DUET2: Zabijte ji!
+DUET: Zabijte ji!
+
+== natri
+DUET: Na tři!
+DUET2: Dva! Raz!
+DUET2: Řež podél čáry!
+
+== irma_jde
+IRMA: Odcházím z důvodu zjevného střetu zájmů. A nožů.
+
+== irma_konec
+DUET: To byla naše právnička.
+DUET2: To byla MOJE právnička.
+
+== podpis
+IRMA: Tady, tady a parafu sem. Obě.
+DUET: Já podepíšu první!
+
+== matka
+DUET: MAMINKA!
+DUET2: MAMINKA!
+
+== vola
+DUET~: Haló? Mami? Kterou z nás máš radši?
+
+== mne
+DUET: Mě!
+DUET2: Mě!
+
+== rozlad
+DUET2: Přestaň se mnou souhlasit!
+DUET: Přestaň se mnou souhlasit!
+
+== pul
+DUET: Bolí tě to?
+DUET2: Bolí mě to.
+
+== jedna
+DUET: Obě smlouvy jsem psala já.
+DUET2: Já.
+DUET: Najala jsem vás na sebe. Dvakrát, pro jistotu.
+DUET2: Dvanáct let vyhrávám každou hádku a každou taky prohraju. Chtěla jsem to jednou prohrát doopravdy.
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Jak se jmenuješ? Doopravdy.
+DUET: Adéla.
+DUET2: Ida bylo moje druhé jméno. Potom dostalo tělo.
+
+== graft
+DUET: Má to dva kořeny. Jeden je ve mně.
+DUET2: A druhý taky.
+
+== graft.op
+DUET2: Už neslyším, co si myslím.
+DUET: Já… já jo. Poprvé jenom jednou.
+
+== graft.end
+DUET: Je tu ticho. A místo jenom pro jednu.
+DUET2: Vezmi si maminčin portrét. Já ho stejně nikdy neměla ráda.
+?0 Nechat žít tu, která zbyla => spare
+?0 Ukončit spor => kill
+
+== graft.spare
+DUET: Ona… já… jak se to teď říká?
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: „Já.“ Říká se „já“.
+
+== graft.kill
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Spis uzavřen.
+
+== graft.dead
+MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Přestaly dýchat ve stejnou vteřinu.
+
+== konec
+{saved:irma} IRMA: Sedmnáct nula nula. Od téhle chvíle nejsem nestranná.
+{saved:irma} IRMA: Kdybyste někdy potřebovali smlouvu přečíst, místo podepsat, tady je moje vizitka. Celá.
+{!saved:irma} MAGGIE/THEO/DANNY/RUTH/JO/BISHOP: Na vizitce má napsáno „vždy uprostřed“.
+{here:danny} DANNY: A komu pošleme fakturu?
+{f:duet_zije} MAGGIE/THEO/RUTH/JO/BISHOP: Té, co zbyla.

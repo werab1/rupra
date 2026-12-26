@@ -35,6 +35,8 @@ export const POWERS: Record<string, F> = {
   shine: (k, e) => { up(k, e, 22, Math.max(0.5, e.r), 0.8, { k: 'glow', life: 1.4, s: 0.05, c: 0xfff0b0, i: 3, add: 1 }); k.light(e.x, e.y + 1, e.z, 0xfff0c0, 14, 8, 0.7); },
   embers: (k, e) => up(k, e, 30, Math.max(0.6, e.r), 1.6, { k: 'spark', life: 1.8, s: 0.014, c: 0xff9040, i: 5, add: 1 }),
   petals: (k, e) => { for (let i = 0; i < 26 * k.pt.k; i++) k.pt.add({ k: 'paper', x: e.x + (R() - 0.5) * e.r * 2, y: e.y + 1 + R() * 2.2, z: e.z + (R() - 0.5) * e.r * 2, life: 3.4, s: 0.07, c: [0xf4efe6, 0xe8d0d4, 0xc8a0a8][i % 3]!, g: 0.35, d: 1.8, vx: (R() - 0.5) * 1.4, vz: (R() - 0.5) * 1.4, vr: 5, hit: 1 }); },
+  spark: (k, e) => { k.pt.burst(14, { k: 'spark', x: e.x, y: e.y, z: e.z, life: 0.5, s: 0.02, c: 0xffd890, i: 5, add: 1, g: 6, hit: 1 }, 0.1, [1.5, 5], [0, 1, 0], 0.9); k.light(e.x, e.y + 0.3, e.z, 0xffd090, 5, 3, 0.16); },
+  blood: (k, e) => { const a = R() * TAU; k.gore.burst(e.x, e.y + 0.1, e.z, Math.cos(a) * 0.7, Math.sin(a) * 0.7, Math.min(1.2, 0.35 + e.r * 0.5)); k.gore.pool(e.x + (R() - 0.5) * 0.5, e.a ? e.a.gy : 0, e.z + (R() - 0.5) * 0.5, 0.35 + e.r * 0.35, 3); },
   sporecloud: (k, e) => { up(k, e, 26, Math.max(0.6, e.r), 0.7, { k: 'puff', life: 2.4, s: 0.12, s1: 0.5, c: 0x9aa060, a: 0.4 }); },
   ink: (k, e) => { rim(k, e, 20, 0.2, (_a, c, s) => ({ k: 'puff', life: 0.7, s: 0.1, s1: 0.3, c: 0x101014, a: 0.9, vx: c * 3, vz: s * 3, vy: 2.4, g: 9 })); },
   graftout: (k, e) => { k.pt.burst(20, { k: 'glow', x: e.x, y: e.y, z: e.z, life: 1, s: 0.06, c: 0x6af0dc, i: 3.4, add: 1 }, 0.3, [0.5, 2.6]); k.light(e.x, e.y + 0.5, e.z, 0x6af0dc, 20, 8, 0.8); k.post({ chroma: 0.6, t: 0.5 }); },
